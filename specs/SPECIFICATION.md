@@ -487,8 +487,11 @@ tree:
   and does not infer event meaning from field names or language.
 
 Portrait image fields are configured separately through `@meta@.image_field`;
-the mapping is shared by details cards and tree nodes. A viewer must not infer
-an image field from its name. See section 12.
+the mapping is shared by details cards and tree nodes. An optional
+`@meta@.image_caption` identifies the record field whose value is displayed as
+an italic caption beneath the portrait on a details card. This caption setting
+does not affect tree nodes. A viewer must not infer either field from its name.
+See section 12.
 
 A viewer must not infer relationships from field names or reverse references
 when no mapping is supplied. It must preserve the underlying record values and
@@ -789,9 +792,24 @@ field names. For compatibility, a viewer may read older per-record-type
 mappings by combining their configured fields into one shared list, but new
 and edited metadata must use the single shared setting.
 
-The original media reference must remain available in the record. A configured
-portrait must not be redundantly rendered again as a second thumbnail in its
-ordinary field row.
+The optional `@meta@.image_caption` property contains one field name. The value
+stored in that field on each record is displayed unchanged in italic text
+beneath that record's portrait on its details card. For example:
+
+```yaml
+image_field: obje_file
+image_caption: obje_titl
+```
+
+In this example, `obje_titl` is an ordinary record field containing the image
+caption or credit. The caption setting applies to all record types and does not
+change the stored value. It is used on details cards only; tree nodes continue
+to use the shared image field without a caption. If the configured caption
+field is absent or empty, no caption is displayed.
+
+The original media reference and caption must remain available in the record.
+A configured portrait must not be redundantly rendered again as a second
+thumbnail in its ordinary field row.
 
 For local media paths, a browser application may require the user to select the media directory. It must not assume that a local path is a publicly accessible URL.
 

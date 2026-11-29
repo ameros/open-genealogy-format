@@ -11,7 +11,7 @@ used by the viewer, not only an isolated mock object.
 - `sample-en-repeated-events.ogf.yaml` — repeated structured occurrences and
   the association of each occurrence's own nested values.
 - `sample-en.ogf.yaml` — larger English dataset and broad viewer compatibility.
-- `sample-pl.ogf.yaml` — Polish metadata and localized display phrases.
+- `sample-pl.ogf.yaml` — a compact Polish-language dataset with localized field names, three individuals, one family and one source.
 - `sample-en-custom-keys.ogf.yaml` — custom metadata and vocabulary configuration.
 
 ## Running checks
@@ -54,3 +54,5 @@ sample already covers the behaviour. Prefer extending the existing sample so
 that it remains a useful end-to-end example as well as a regression fixture.
 
 The GEDCOM-derived English fixture currently contains 2,145 Individual records, 1,042 Family records and one Source record. The fixture test checks these counts so accidental truncation is detected. It also checks that every sample/default metadata and dictionary document carries its explanatory YAML comment block.
+
+The JavaScript regression suite also checks configured image-caption field lookup, including missing and empty values, without changing the source record.

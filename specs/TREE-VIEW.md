@@ -63,7 +63,9 @@ tree:
   relationships.
 - Portrait fields are configured once through the shared
   `@meta@.image_field` setting; the same field or ordered field list applies
-  to every record type and is used by tree nodes and record details cards. See
+  to every record type and is used by tree nodes and record details cards.
+  The optional `@meta@.image_caption` is displayed beneath portraits on record
+  details cards only; tree nodes do not render captions. See
   [Images and media](SPECIFICATION.md#12-images-and-media).
 
 ## Shared gender interpretation

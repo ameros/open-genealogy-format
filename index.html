@@ -17,7 +17,7 @@
 <style>
 /* Keep the portrait at its existing display size, centred above the record data. */
 .card-content-layout { display:flex; flex-direction:column; align-items:center; gap:18px; padding:16px; }
-.card-portrait-column { flex:0 0 auto; width:260px; max-width:100%; margin:0 auto; display:flex; justify-content:center; }
+.card-portrait-column { flex:0 0 auto; width:260px; max-width:100%; margin:0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; }
 .record-portrait { display:block; width:100%; max-width:260px; max-height:360px; object-fit:contain; object-position:center; border-radius:18px; margin:0 auto; }
 #card-fields { display:block; flex:1 1 auto; align-self:stretch; min-width:0; width:100%; padding:0; margin:0; }
 @media (max-width: 760px) { .card-content-layout { padding:12px; gap:16px; } .card-portrait-column { width:260px; max-width:100%; } .record-portrait { max-width:260px; max-height:360px; } }
@@ -365,6 +365,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/5.16.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dagre-d3/0.6.4/dagre-d3.min.js"></script>
 <script src="js/date-phrasing.js"></script>
+<script src="js/image-caption.js"></script>
 <script src="js/open-genealogy-format.js"></script>
 <script src="js/ogf-tree.js"></script>
 

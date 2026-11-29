@@ -35,6 +35,7 @@ tree:
     marriage: { date: marr_date, place: marr_plac }
     divorce: { date: div_date }
 image_field: obje_file
+image_caption: obje_titl
 date_approx: "About {date}"
 date_uncertain: "Possibly {date}"
 date_range: "Between {start} and {end}"

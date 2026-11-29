@@ -2,12 +2,16 @@
 
 ## [1.3.1] - 2026-11-29
 
+### Added
+- Added optional `@meta@.image_caption` configuration to display a record's configured caption or photo-credit field in italic beneath its portrait on details cards. The setting is shared across record types and does not alter stored values or tree-node layout.
+
 ### Fixed
 - Restored the explanatory YAML comment blocks for `@meta@` and `@dictionary@` across sample and default documents.
 - Confirmed and regression-locked that the GEDCOM-derived sample retains the complete underlying Individual, Family and Source records from the English sample (2,145 Individuals, 1,042 Families and one Source); differences are metadata and dictionary presentation, not missing genealogy records.
 - Updated the image guide to use the individual/family/source folder convention and removed the superseded generic `media/portraits/` example.
 - Removed repeated source-storage guidance from the folder-organisation article.
 - Removed duplicated article navigation from the Learn landing page, fixed its self-referential back link, and strengthened generated-page navigation, duplicate-body, sitemap and sample-comment regression checks.
+- Restored the Polish-language sample as a complete illustrative OGF dataset with localized dictionary labels, three individual records, one family record and one source record. Added fixture assertions to prevent it regressing to metadata-only content.
 
 ## [1.3.0] - 2026-11-28
 
@@ -195,6 +199,3 @@ First stable release of Open Genealogy Format (OGF).
    responsive to screen orientation, with synchronized navigation between
    tree nodes and record references.
 
-
-
-- Unified gender interpretation under `@meta@.gender` and introduced readable, type-prefixed IDs for newly created records while preserving imported and existing identifiers.

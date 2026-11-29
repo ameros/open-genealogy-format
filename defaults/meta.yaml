@@ -30,6 +30,7 @@ id_counters:
   Source: 0
   Repository: 0
 image_field: obje_file
+image_caption: obje_titl
 tree:
   individual_type: Individual
   family_type: Family

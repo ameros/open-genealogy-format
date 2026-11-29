@@ -16,7 +16,7 @@ Open the [OGF viewer](../../index.html), choose a sample from **Project / sample
 
 - [English sample YAML](../../samples/sample-en.ogf.yaml) — a larger example with people, families, sources and image references.
 - [GEDCOM-derived sample YAML](../../samples/sample-en-from-gedcom.ogf.yaml) — shows how imported GEDCOM values and date expressions are kept.
-- [Polish sample YAML](../../samples/sample-pl.ogf.yaml) — demonstrates Polish field names and display wording.
+- [Polish sample YAML](../../samples/sample-pl.ogf.yaml) — a compact example with Polish field names, three individuals, one family and one source record.
 - [Custom keys sample YAML](../../samples/sample-en-custom-keys.ogf.yaml) — shows that field names can be chosen for a project.
 - [Repeated events sample YAML](../../samples/sample-en-repeated-events.ogf.yaml) — shows how several structured occurrences keep their own details together.
 

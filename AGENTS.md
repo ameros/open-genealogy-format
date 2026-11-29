@@ -53,8 +53,8 @@ Skills contain the repeatable procedures. This file defines when they are requir
   their own child values. Never invent dictionary keys such as `event_1`.
 - `@meta@` is the source of truth for metadata configuration and controlled
   vocabularies. `@dictionary@` describes field labels, meaning and grouping.
-- Review the shared `image_field` behavior and local/remote media compatibility
-  before changing image handling.
+- Review the shared `image_field` and optional `image_caption` behavior and
+  local/remote media compatibility before changing image handling.
 - Do not assume GEDCOM tags form OGF's universal field vocabulary.
 
 ## Required implementation discipline

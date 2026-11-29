@@ -14,6 +14,14 @@ The viewer displays the records in your project. Select a record to inspect its 
 
 The dictionary supplies readable labels and organizes fields for display. A field key is still the data identifier: changing its label does not rename the stored key. Custom keys are allowed; add them to the dictionary when you want to give them a clear label or organize them for display.
 
+## Show a caption under a record portrait
+
+Configure `@meta@.image_field` to select the portrait field. If a record also
+has a caption or photo credit, set `@meta@.image_caption` to the name of that
+record field (for example, `obje_titl`). Its value appears in italic beneath
+the portrait on the details card. This caption setting does not change the
+stored record value and is not shown in tree nodes.
+
 ## Choose which names appear
 
 An Individual can store more than one name variant. The viewer uses the name-display settings in `@meta@` to choose the title shown for a person and in references. Changing the display setting does not rewrite the recorded names. See [Name display](specs/NAME-DISPLAY.md) for examples.

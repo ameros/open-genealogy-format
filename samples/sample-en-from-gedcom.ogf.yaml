@@ -25,6 +25,7 @@ gender:
   male: M
   female: F
 image_field: obje_file
+image_caption: obje_titl
 tree:
   individual_type: Individual
   family_type: Family

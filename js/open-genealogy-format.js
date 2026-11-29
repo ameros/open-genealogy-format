@@ -1133,6 +1133,13 @@ function renderInspectorDetailed() {
       });
       portraitLink.appendChild(portrait);
       portraitColumn.appendChild(portraitLink);
+      const imageCaption = getConfiguredImageCaption(doc, state.meta?.image_caption);
+      if (imageCaption) {
+        const caption = document.createElement("p");
+        caption.className = "record-image-caption";
+        caption.textContent = imageCaption;
+        portraitColumn.appendChild(caption);
+      }
       contentLayout.insertBefore(portraitColumn, fieldsEl);
     } catch (mediaError) {
       console.warn("Could not display record portrait; rendering the record without it.", mediaError);
@@ -1804,6 +1811,7 @@ function convertGedcomToOgf(gedText) {
         { key: "family_display_field", value: "{$wife.name} & {$husb.name}", group: 0 },
         { key: "gender", value: { field: "sex", values: ["M", "F", "U"], labels: { M: "Male", F: "Female", U: "Unknown" }, male: "M", female: "F" }, group: 0 },
         { key: "image_field", value: "obje_file", group: 0 },
+        { key: "image_caption", value: "obje_titl", group: 0 },
         { key: "tree", value: {
           individual_type: "Individual",
           family_type: "Family",
@@ -2170,14 +2178,18 @@ document.getElementById("apply-replacer-btn").addEventListener("click", () => {
           e.value = renameNestedKeys(e.value);
         }
       }
-      // image_field stores field names as metadata values, not YAML keys.
-      // Keep those references aligned with the renamed record/dictionary keys.
+      // image_field and image_caption store field names as metadata values,
+      // not YAML keys. Keep those references aligned with renamed data keys.
       if (doc.id === "@meta@" || doc.type === "Meta") {
         const genderEntry = doc.entries.find(entry => entry.key === "gender");
         if (genderEntry && genderEntry.value && typeof genderEntry.value === "object" && !Array.isArray(genderEntry.value)) {
           if (typeof genderEntry.value.field === "string") {
             genderEntry.value.field = mapping[genderEntry.value.field] || genderEntry.value.field;
           }
+        }
+        const imageCaptionEntry = doc.entries.find(entry => entry.key === "image_caption");
+        if (imageCaptionEntry && typeof imageCaptionEntry.value === "string") {
+          imageCaptionEntry.value = mapping[imageCaptionEntry.value] || imageCaptionEntry.value;
         }
         const imageFieldEntry = doc.entries.find(entry => entry.key === "image_field");
         if (imageFieldEntry) {
@@ -2498,6 +2510,8 @@ function openMetadataEditor() {
     { key: "encoding", value: "UTF-8" },
     { key: "individual_display_field", value: "name" },
     { key: "family_display_field", value: "{$wife.name} & {$husb.name}" },
+    { key: "image_field", value: "obje_file" },
+    { key: "image_caption", value: "obje_titl" },
     { key: "date_approx", value: "About {date}" },
     { key: "date_uncertain", value: "Possibly {date}" },
     { key: "date_range", value: "Between {start} and {end}" },
@@ -2553,6 +2567,9 @@ document.getElementById("save-metadata-btn").addEventListener("click", () => {
         ? validField(storedValue)
         : Array.isArray(storedValue) && storedValue.length > 0 && storedValue.every(validField);
       if (!validConfig) { error = "image_field must contain field names."; break; }
+    }
+    if (key === "image_caption" && (typeof storedValue !== "string" || !storedValue.trim())) {
+      error = "image_caption must contain one field name."; break;
     }
     entries.push({ key, value: storedValue, group: index + 1 });
   }

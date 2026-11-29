@@ -39,6 +39,11 @@ image_field: obje_file</code></pre>
   - portrait
   - photograph</code></pre>
 <p>The viewer checks the fields in that order and uses the first image it can load.</p>
+<h2 id="show-a-caption-beneath-the-photograph">Show a caption beneath the photograph</h2>
+<p>If your records contain a caption or photo credit in another field, set <code>image_caption</code> to that field name. For example, GEDCOM-derived records may already contain an <code>obje_titl</code> field:</p>
+<pre><code>image_field: obje_file
+image_caption: obje_titl</code></pre>
+<p>The viewer reads the value of <code>obje_titl</code> from each record and displays it in italic text beneath the photograph on the record details card. The field name is configured once for all record types. If a record has no value in that field, no caption is shown. Tree nodes continue to show the portrait without its caption.</p>
 <h2 id="images-stored-on-your-computer">Images stored on your computer</h2>
 <p>Store a person&#39;s photographs with that person&#39;s individual folder, and photographs of a couple or family group with the corresponding family folder. Use a relative path from the project root:</p>
 <pre><code>obje_file: individuals/alex-smith-P0001/photos/alex-smith.jpg</code></pre>

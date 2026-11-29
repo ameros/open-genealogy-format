@@ -34,6 +34,17 @@ image_field:
 
 The viewer checks the fields in that order and uses the first image it can load.
 
+## Show a caption beneath the photograph
+
+If your records contain a caption or photo credit in another field, set `image_caption` to that field name. For example, GEDCOM-derived records may already contain an `obje_titl` field:
+
+```yaml
+image_field: obje_file
+image_caption: obje_titl
+```
+
+The viewer reads the value of `obje_titl` from each record and displays it in italic text beneath the photograph on the record details card. The field name is configured once for all record types. If a record has no value in that field, no caption is shown. Tree nodes continue to show the portrait without its caption.
+
 ## Images stored on your computer
 
 Store a person's photographs with that person's individual folder, and photographs of a couple or family group with the corresponding family folder. Use a relative path from the project root:

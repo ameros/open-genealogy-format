@@ -309,6 +309,9 @@ These include:
   an explicit entry in `@meta@.image_field`. The importer may provide the
   default `obje_file` configuration for Individual, Family and Source records;
   viewers must use the configured field names rather than guessing them.
+- Displaying the value imported from `OBJE.TITL` as an italic portrait caption
+  on record details cards. The importer may provide `image_caption: obje_titl`;
+  the caption remains an ordinary record field and is not rewritten.
 - Displaying dictionary descriptions beside field labels.
 - Organizing fields into visual groups.
 

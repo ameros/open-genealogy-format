@@ -67,6 +67,31 @@ assert people["@I25@"]["birt_date"] == "ABT 1825"
 assert people["@I25@"]["deat_date"] == "ABT 1865"
 assert any(doc.get("birt_date") == "BEF 16 DEC 1884" or doc.get("deat_date") == "BEF 16 DEC 1884" for doc in people.values())
 
+# Polish-language sample: localized dictionary labels and representative records
+# must remain present (the file is not merely a metadata template).
+polish_docs = fixture_docs["sample-pl.ogf.yaml"]
+polish_by_id = {doc["id"]: doc for doc in polish_docs}
+assert len(polish_docs) == 7, "Polish sample must contain metadata, dictionary, 3 individuals, 1 family and 1 source"
+assert polish_by_id["@meta@"].get("language") == "pl"
+polish_dictionary = polish_by_id["@dictionary@"]
+assert polish_dictionary.get("imie") == "Imię"
+assert polish_dictionary.get("urodzenie_data") == "Data urodzenia"
+assert polish_dictionary.get("zrodlo_id") == "Źródło"
+assert polish_by_id["@I1@"].get("imie") == "Jan"
+assert polish_by_id["@I1@"].get("zrodlo_id") == "@S1@"
+assert polish_by_id["@F1@"].get("dziecko_id") == "@I1@"
+assert polish_by_id["@S1@"].get("tytul") == "Przykładowy akt urodzenia"
+
+# Image captions are configured as a field name and read from ordinary record data.
+english_meta = next(doc for doc in english_docs if doc.get("id") == "@meta@")
+gedcom_meta = next(doc for doc in gedcom_docs if doc.get("id") == "@meta@")
+assert english_meta.get("image_field") == "obje_file"
+assert english_meta.get("image_caption") == "obje_titl"
+assert gedcom_meta.get("image_caption") == "obje_titl"
+english_people = {doc["id"]: doc for doc in english_docs if doc.get("type") == "Individual"}
+assert english_people["@I1@"].get("obje_titl"), "English image-caption fixture must contain a real caption value"
+assert english_people["@I2@"].get("obje_titl"), "English sample must preserve another image caption"
+
 # Repeated structured events fixture: occurrences must remain separate and ordered.
 event_docs = fixture_docs["sample-en-repeated-events.ogf.yaml"]
 example = next(doc for doc in event_docs if doc.get("id") == "@I-1@")
