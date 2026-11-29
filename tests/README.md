@@ -52,3 +52,5 @@ When implementing a feature:
 Do not replace existing sample data with synthetic fixtures if the existing
 sample already covers the behaviour. Prefer extending the existing sample so
 that it remains a useful end-to-end example as well as a regression fixture.
+
+The GEDCOM-derived English fixture currently contains 2,145 Individual records, 1,042 Family records and one Source record. The fixture test checks these counts so accidental truncation is detected. It also checks that every sample/default metadata and dictionary document carries its explanatory YAML comment block.

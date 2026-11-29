@@ -1,4 +1,8 @@
 ---
+# FIELD DICTIONARY (not family-history data)
+# This document provides human-readable labels and optional value choices for
+# fields used in the records below. It helps OGF viewers display and edit fields
+# consistently; it does not contain genealogical facts or add data to records.
 id: "@dictionary@"
 type: Dictionary
 name: "Full name — Name as recorded"

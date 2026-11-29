@@ -20,6 +20,8 @@ Open the [OGF viewer](../../index.html), choose a sample from **Project / sample
 - [Custom keys sample YAML](../../samples/sample-en-custom-keys.ogf.yaml) — shows that field names can be chosen for a project.
 - [Repeated events sample YAML](../../samples/sample-en-repeated-events.ogf.yaml) — shows how several structured occurrences keep their own details together.
 
+The English sample and the GEDCOM-derived sample currently contain the same underlying individual, family and source records. The difference is in their metadata and dictionary presentation: the GEDCOM-derived version keeps GEDCOM-style field keys and simple tag-derived labels, while the English sample demonstrates more descriptive labels. The GEDCOM-derived sample has not had its people or family records removed.
+
 ## Try this
 
 1. Open one sample YAML file.

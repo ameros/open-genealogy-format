@@ -1,4 +1,9 @@
 ---
+# OGF FILE METADATA (not family-history data)
+# This document configures how an OGF file is interpreted and presented by a viewer.
+# It defines the versioned data-to-renderer contract, including shared
+# interpretation mappings and renderer-specific settings.
+# These settings do not describe people, events, or relationships themselves.
 id: "@meta@"
 type: Meta
 format_version: 1

@@ -30,6 +30,17 @@ for (const page of pages) {
   assert.match(html, /<meta name="robots" content="index,follow">/, `${path.relative(ROOT, page)} is indexable`);
   assert.match(html, /<link rel="canonical" href="https:\/\/ameros\.github\.io\/open-genealogy-format\/learn\//, `${path.relative(ROOT, page)} has a canonical URL`);
   assert.doesNotMatch(html, /<script\b/i, "learning content is present without client-side rendering");
+  assert.equal((html.match(/<article>/g) || []).length, 1, `${path.relative(ROOT, page)} has one article body`);
+  assert.equal((html.match(/<h1\b/g) || []).length, 1, `${path.relative(ROOT, page)} has one main heading`);
+  if (path.resolve(page) === path.join(LEARN, "index.html")) {
+    assert.doesNotMatch(html, /class="back-link"/, "Learn landing page must not link back to itself");
+    assert.doesNotMatch(html, /class="article-nav"/, "Learn landing page must not duplicate its article list in a sidebar");
+  } else {
+    assert.match(html, /class="article-nav"/, `${path.relative(ROOT, page)} has cross-article navigation`);
+    assert.match(html, /<a class="back-link" href="\.\.\/">← All learning articles<\/a>/, `${path.relative(ROOT, page)} links back to the Learn index`);
+    const backTarget = path.resolve(path.dirname(page), "../");
+    assert.equal(path.join(backTarget, "index.html"), path.join(LEARN, "index.html"), `${path.relative(ROOT, page)} back link resolves to Learn index`);
+  }
   for (const match of html.matchAll(/href="([^"]+)"/g)) {
     const href = match[1].replace(/&amp;/g, "&");
     if (/^(?:https?:|mailto:|#)/i.test(href)) continue;
@@ -43,20 +54,26 @@ for (const page of pages) {
 }
 
 const imageArticle = fs.readFileSync(path.join(LEARN, "images", "index.html"), "utf8");
-for (const phrase of ["image_field", "Select media folder", "relative path", "direct web address", "privacy", "individuals/alex-smith-P0001/photos/alex-smith.jpg"]) {
+for (const phrase of ["image_field", "Select media folder", "relative path", "direct web address", "privacy", "individuals/alex-smith-P0001/photos/alex-smith.jpg", "families/smith-alex-jamie-F0001/photos/alex-and-jamie.jpg"]) {
   assert.ok(imageArticle.includes(phrase), `image guide covers ${phrase}`);
 }
 const indexPage = fs.readFileSync(path.join(LEARN, "index.html"), "utf8");
 assert.ok(indexPage.includes("Your first OGF file"), "learning index links to the first-steps page");
 assert.ok(indexPage.includes("Organising genealogy files and folders"), "learning index links to the folder-organisation article");
+assert.ok(indexPage.includes('href="samples/"'), "learning index links to the sample catalogue");
+assert.ok(!indexPage.includes("sample-en.ogf.yaml"), "learning index does not duplicate the sample catalogue's file list");
 const folderArticle = fs.readFileSync(path.join(LEARN, "organising-files", "index.html"), "utf8");
 for (const phrase of ["individuals/", "families/", "sources/", "P0001", "F0001", "S0001", "photos/", "one canonical copy", "relative paths", "living people", "backup"]) {
   assert.ok(folderArticle.toLowerCase().includes(phrase.toLowerCase()), `folder-organisation guide covers ${phrase}`);
 }
 assert.ok(folderArticle.includes("https://github.com/ameros/genyaml/tree/main/examples/kennedy/families"), "folder-organisation guide links to the Kennedy families example");
 assert.ok(imageArticle.includes("../organising-files/"), "image guide links to the broader folder-organisation guide");
+assert.ok(!imageArticle.includes("media/portraits/"), "image guide does not retain the superseded generic media-folder example");
+assert.equal((imageArticle.match(/individuals\/alex-smith-P0001\/photos\/alex-smith\.jpg/g) || []).length, 1, "image guide shows the canonical local individual-image path once");
 assert.ok(fs.existsSync(path.join(ROOT, "sitemap.xml")), "sitemap.xml is generated");
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 assert.equal((sitemap.match(/<url>/g) || []).length, pages.length, "sitemap lists every learning page");
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "sitemap URLs are unique");
 assert.ok(fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8").includes("sitemap.xml"), "robots.txt points to the sitemap");
 console.log(`OGF Learn site checks passed (${pages.length} static pages; ${linkCount} local links; image guide and sitemap checked).`);

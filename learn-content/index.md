@@ -26,7 +26,7 @@ This guide starts with simple examples. You do not need to know programming. You
 
 Open the [OGF viewer](../index.html), choose a sample, and use the **Open current sample YAML** button to see the text behind it. Try changing a copy of the sample, then open your own file in the viewer.
 
-The sample files are also available directly: [English sample](../samples/sample-en.ogf.yaml), [GEDCOM example](../samples/sample-en-from-gedcom.ogf.yaml), [Polish sample](../samples/sample-pl.ogf.yaml), and [repeated groups sample](../samples/sample-en-repeated-events.ogf.yaml).
+Browse the [sample files](samples/) for complete English, GEDCOM-derived, Polish, custom-key and repeated-group examples.
 
 ## Looking for the technical rules?
 

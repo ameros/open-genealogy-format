@@ -1,8 +1,13 @@
 ## [Unreleased]
 
-### Added
-- Added a software-independent folder guide built around one folder per individual, one per family unit and one per source, with stable IDs, photographs kept with the person or family, and source documents stored once alongside the source record.
-- Updated the image guide's folder example to keep individual and family photographs with their records, and linked it to the broader folder-organisation guide.
+## [1.3.1] - 2026-11-29
+
+### Fixed
+- Restored the explanatory YAML comment blocks for `@meta@` and `@dictionary@` across sample and default documents.
+- Confirmed and regression-locked that the GEDCOM-derived sample retains the complete underlying Individual, Family and Source records from the English sample (2,145 Individuals, 1,042 Families and one Source); differences are metadata and dictionary presentation, not missing genealogy records.
+- Updated the image guide to use the individual/family/source folder convention and removed the superseded generic `media/portraits/` example.
+- Removed repeated source-storage guidance from the folder-organisation article.
+- Removed duplicated article navigation from the Learn landing page, fixed its self-referential back link, and strengthened generated-page navigation, duplicate-body, sitemap and sample-comment regression checks.
 
 ## [1.3.0] - 2026-11-28
 

@@ -1,6 +1,11 @@
 ---
 # Demonstrates repeated structured source occurrences. All people and events
 # in this sample are fictional and exist only to illustrate the OGF structure.
+# OGF FILE METADATA (not family-history data)
+# This document configures how an OGF file is interpreted and presented by a viewer.
+# It defines the versioned data-to-renderer contract, including shared
+# interpretation mappings and renderer-specific settings.
+# These settings do not describe people, events, or relationships themselves.
 id: "@meta@"
 type: Meta
 format_version: 1
@@ -30,6 +35,10 @@ gender:
   female: F
 individual_display_field: name
 ---
+# FIELD DICTIONARY (not family-history data)
+# This document provides human-readable labels and optional value choices for
+# fields used in the records below. It helps OGF viewers display and edit fields
+# consistently; it does not contain genealogical facts or add data to records.
 id: "@dictionary@"
 type: Dictionary
 name: Name

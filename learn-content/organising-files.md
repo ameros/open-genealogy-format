@@ -126,12 +126,6 @@ john-and-jacqueline-wedding-1953.jpg
 
 Keep the original filename in the source notes when it provides useful information about where the file came from. Avoid names such as `scan001.jpg`, `final-final2.pdf` or filenames that depend on a temporary download folder.
 
-## Keep source documents with the source, not with every person
-
-It can be tempting to put every certificate or census page into the folder of the person it mentions. That becomes awkward when one document concerns a couple, parents and children, or an entire household. The source folder solves this: store the document once, then link to it from all the records it supports.
-
-This does not mean that every file must be a formal source. Personal photographs belong with the individual or family they depict. A personal letter, diary or other item that you treat as a source can have its own source folder. Keep the distinction practical and consistent: **photos with the person or family; evidence documents with the source record**.
-
 ## Keep paths portable
 
 Use relative paths when records need to refer to files in other folders. For example, a person record can refer to a source directory using a path relative to the project root or a stable source ID resolved by your software. Avoid machine-specific paths such as `/Users/alex/Desktop/` or `C:\\Users\\Alex\\Downloads\\` because they will break when the project moves to another computer.

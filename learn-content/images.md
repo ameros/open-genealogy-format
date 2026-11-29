@@ -21,15 +21,7 @@ type: Meta
 image_field: obje_file
 ```
 
-Then put the image reference in that field on a person, family or other record:
-
-```yaml
----
-id: "@I1@"
-type: Individual
-name: Alex Smith
-obje_file: individuals/alex-smith-P0001/photos/alex-smith.jpg
-```
+Put the image path or web address in that field on the relevant person, family or other record. The local-path example appears in the next section.
 
 The same `image_field` setting is used for all record types. You can also provide an ordered list if your project uses more than one possible image field:
 
@@ -44,24 +36,15 @@ The viewer checks the fields in that order and uses the first image it can load.
 
 ## Images stored on your computer
 
-A local image is usually stored in a folder beside your OGF file. Use a relative path rather than a path that only works on your computer:
+Store a person's photographs with that person's individual folder, and photographs of a couple or family group with the corresponding family folder. Use a relative path from the project root:
 
 ```yaml
-obje_file: media/portraits/alex-smith.jpg
+obje_file: individuals/alex-smith-P0001/photos/alex-smith.jpg
 ```
 
-For a small OGF project, the image folder might look like this:
+A family photograph might use a path such as `families/smith-alex-jamie-F0001/photos/alex-and-jamie.jpg`. A scan that belongs to a source record should stay with that source under `sources/`, rather than being copied into every person's folder.
 
-```text
-family-history/
-  family-tree.ogf.yaml
-  media/
-    portraits/
-      alex-smith.jpg
-      jamie-taylor.jpg
-```
-
-This is only the image-related part of a project, not a complete filing system. For a broader, software-independent approach to organising people, family records, sources, original documents, working copies and research notes, see [Organising genealogy files and folders](../organising-files/).
+The image paths above assume a project organised around `individuals/`, `families/` and `sources/`. For the complete, software-independent folder convention—including stable IDs, source documents and research notes—see [Organising genealogy files and folders](../organising-files/).
 
 When you open the project in the browser, choose the **Select media folder** button and select the folder containing the images. The viewer asks you to choose the files because a web page cannot freely browse your computer. It can then match the paths in your OGF records to the files you selected.
 

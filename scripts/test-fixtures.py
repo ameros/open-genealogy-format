@@ -39,9 +39,30 @@ for sample_path in sorted(SAMPLES.glob("*.ogf.yaml")):
     if len(docs) > 1:
         assert any(doc.get("id") == "@dictionary@" and doc.get("type") == "Dictionary" for doc in docs), f"{sample_path.name}: multi-document sample needs @dictionary@"
 
+
+# The explanatory comment blocks are part of the human-facing sample contract.
+for yaml_path in [*sorted(SAMPLES.glob("*.ogf.yaml")), *sorted((ROOT / "defaults").glob("*.yaml"))]:
+    raw = yaml_path.read_text(encoding="utf-8")
+    docs = list(yaml.safe_load_all(raw))
+    for doc in docs:
+        if doc.get("id") == "@meta@":
+            assert "# OGF FILE METADATA (not family-history data)" in raw, f"{yaml_path.name}: missing @meta@ explanatory comment block"
+        if doc.get("id") == "@dictionary@":
+            assert "# FIELD DICTIONARY (not family-history data)" in raw, f"{yaml_path.name}: missing @dictionary@ explanatory comment block"
+
 # GEDCOM-derived fixture: assert source date qualifiers survive YAML loading.
 gedcom_docs = fixture_docs["sample-en-from-gedcom.ogf.yaml"]
+english_docs = fixture_docs["sample-en.ogf.yaml"]
+record_types = {"Individual", "Family", "Source"}
+gedcom_records = [doc for doc in gedcom_docs if doc.get("type") in record_types]
+english_records = [doc for doc in english_docs if doc.get("type") in record_types]
+assert gedcom_records == english_records, "GEDCOM-derived sample must retain the complete underlying records from the English sample"
 people = {doc["id"]: doc for doc in gedcom_docs if doc.get("type") == "Individual"}
+families = [doc for doc in gedcom_docs if doc.get("type") == "Family"]
+sources = [doc for doc in gedcom_docs if doc.get("type") == "Source"]
+assert len(people) == 2145, "GEDCOM-derived sample must retain all 2,145 individual records"
+assert len(families) == 1042, "GEDCOM-derived sample must retain all 1,042 family records"
+assert len(sources) == 1, "GEDCOM-derived sample must retain its source record"
 assert people["@I25@"]["birt_date"] == "ABT 1825"
 assert people["@I25@"]["deat_date"] == "ABT 1865"
 assert any(doc.get("birt_date") == "BEF 16 DEC 1884" or doc.get("deat_date") == "BEF 16 DEC 1884" for doc in people.values())
