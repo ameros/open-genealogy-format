@@ -1,24 +1,15 @@
 ---
 # OGF FILE METADATA (not family-history data)
-# This document configures how an OGF file is interpreted and presented by a viewer.
-# It defines the versioned data-to-renderer contract, including shared
-# interpretation mappings and renderer-specific settings.
-# These settings do not describe people, events, or relationships themselves.
+# METADANE PLIKU OGF (nie są to dane genealogiczne)
+# Ten dokument określa sposób interpretacji i prezentacji pliku OGF.
+# Zawiera ustawienia języka, płci i formatowania opisów dat.
+# Nie opisuje osób, zdarzeń ani relacji rodzinnych.
 id: "@meta@"
 type: Meta
 format_version: 1
 version: 3
 language: pl
 encoding: UTF-8
-date_approx: "Około {date}"
-date_uncertain: "Prawdopodobnie {date}"
-date_range: "Między {start} a {end}"
-date_before: "Przed {date}"
-date_after: "Po {date}"
-date_calculated: "Obliczono {date}"
-date_estimated: "Szacunkowo {date}"
-date_from: "Od {date}"
-date_to: "Do {date}"
 gender:
   field: plec
   values:
@@ -31,3 +22,94 @@ gender:
     U: Nieznana
   male: M
   female: F
+date_approx: "Około {date}"
+date_uncertain: "Prawdopodobnie {date}"
+date_range: "Między {start} a {end}"
+date_before: "Przed {date}"
+date_after: "Po {date}"
+date_calculated: "Obliczono {date}"
+date_estimated: "Szacunkowo {date}"
+date_from: "Od {date}"
+date_to: "Do {date}"
+---
+# FIELD DICTIONARY (not family-history data)
+# SŁOWNIK PÓL (nie są to dane genealogiczne)
+# Ten dokument nadaje polskie, czytelne etykiety polom używanym w rekordach.
+# Nie dodaje faktów genealogicznych ani nie zmienia wartości zapisanych w rekordach.
+id: "@dictionary@"
+type: Dictionary
+
+imie: Imię
+drugie_imie: Drugie imię
+nazwisko: Nazwisko
+plec: Płeć
+
+urodzenie_data: Data urodzenia
+urodzenie_miejsce: Miejsce urodzenia
+zgon_data: Data śmierci
+zgon_miejsce: Miejsce śmierci
+zawod: Zawód
+
+maz_id: Mąż
+zona_id: Żona
+dziecko_id: Dziecko
+slub_data: Data ślubu
+slub_miejsce: Miejsce ślubu
+
+zrodlo_id: Źródło
+notatka: Notatka
+tytul: Tytuł
+autor: Autor
+publikacja: Publikacja
+tekst: Treść
+strona_www: Strona WWW
+---
+id: "@I1@"
+type: Individual
+
+imie: Jan
+drugie_imie: Adam
+nazwisko: Kowalski
+plec: M
+urodzenie_data: 1980-03-12
+urodzenie_miejsce: Kraków, Polska
+zawod: Architekt
+zrodlo_id: "@S1@"
+notatka: Przykładowy rekord osoby z polskimi nazwami pól.
+---
+id: "@I2@"
+type: Individual
+
+imie: Anna
+nazwisko: Nowak
+plec: F
+urodzenie_data: 1982~
+urodzenie_miejsce: Gdańsk, Polska
+zawod: Nauczycielka
+---
+id: "@I3@"
+type: Individual
+
+imie: Piotr
+nazwisko: Kowalski
+plec: M
+urodzenie_data: 1952-07
+---
+id: "@F1@"
+type: Family
+
+tytul: Rodzina Kowalskich
+maz_id: "@I3@"
+zona_id: "@I2@"
+dziecko_id: "@I1@"
+slub_data: 1978-06-24
+slub_miejsce: Gdańsk, Polska
+---
+id: "@S1@"
+type: Source
+
+tytul: Przykładowy akt urodzenia
+autor: Urząd Stanu Cywilnego
+publikacja: Rejestr przykładowy
+tekst: Wpis dotyczący przykładowej osoby.
+strona_www: https://example.org/akt-urodzenia
