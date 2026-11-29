@@ -1,14 +1,23 @@
 ## [Unreleased]
 
+## [1.3.0] - 2026-11-28
+
 ### Added
-- Added a practical guide to writing genealogy data by hand in YAML, linked from the README motto and viewer help.
-- Added a Markdown articles/field-notes section rendered by the existing viewer help interpreter.
-- Added direct links from help articles and the sample toolbar to the actual YAML sample files.
-- Added regression assertions for documentation navigation and sample-source links.
+- Added the public OGF Learn website with directly accessible, search-indexable HTML pages generated from Markdown source.
+- Added beginner-friendly pages for getting started, people and families, dates and sources, photographs, samples, and repeated groups.
+- Added a practical image guide covering local folders, relative paths, remote image URLs, privacy and browser permissions.
+- Added a sitemap and regression checks for generated pages, navigation and sample-source links.
+- Added a dependency-free Markdown-to-static-HTML build script so public pages contain readable content without client-side JavaScript.
+- Added `AGENTS.md` as the canonical repository instruction map for OpenAI Codex and other compatible coding agents.
+- Added repo-local Agent Skills under `.agents/skills/` for feature changes, regression testing, documentation/specification updates, versioning and final review.
+- Added a GitHub Actions workflow to run project checks on pushes and pull requests.
+- Added automated checks for Agent Skills metadata, mandatory workflow routing and project version/changelog consistency.
 
 ### Changed
-- Moved repeated structured occurrence guidance out of the short viewer usage guide and clarified its normative home in the specification and GEDCOM import guide.
-- Corrected the GEDCOM import guide to distinguish top-level dictionary entries from reusable dotted-path labels for nested fields.
+- Replaced the earlier repository-only tutorial and in-viewer article collection with one public learning section; removed superseded copies to avoid conflicting guidance.
+- Kept repeated-structure rules in the specification and GEDCOM import guide, with a plain-language explanation in OGF Learn.
+- Made the OpenAI Codex instruction and skill layout canonical; removed the Claude-specific instruction and skill files to avoid competing sources of truth.
+- Updated the test runner to use the project virtual environment automatically when available.
 
 ## [1.2.6] - 2026-11-27
 ### Fixed

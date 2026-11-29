@@ -1,8 +1,8 @@
 # Open Genealogy Format (OGF)
 
-OGF is a human-readable, self-describing format for genealogical data. 
+OGF is a human-readable, self-describing format for genealogical data.
 
-[ _>> You can read it - you can write it <<_ ](docs/WRITING-OGF-YAML.md)
+[ _>> You can read it - you can write it <<_ ](https://ameros.github.io/open-genealogy-format/learn/)
 
 It uses YAML multi-document files and keeps records, metadata and presentation separate.
 
@@ -13,8 +13,7 @@ The dictionary defines useful OGF fields and labels; it does not translate tags
 from GEDCOM or other source formats. The viewer starts with an empty project by
 loading reusable defaults from `defaults/meta.yaml` and
 `defaults/dictionary.yaml`. These standalone YAML documents can be copied and
-adapted for other OGF projects. For a practical introduction, see the
-[guide to writing genealogy data by hand](docs/WRITING-OGF-YAML.md).
+adapted for other OGF projects. For a practical introduction written for genealogists, visit [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/).
 
 ## A small example
 
@@ -58,29 +57,40 @@ details cards. See
 - `index.html` — browser-based OGF viewer.
 - `js/` and `css/` — application source.
 - `samples/` — example OGF files, also used as regression-test fixtures.
-- `docs/` — practical guides for creating and editing OGF data.
-- `articles/` — topic-based Markdown articles rendered in the viewer help.
-- `scripts/test-all.sh` — runs date-phrasing and sample-fixture regression checks.
+- `learn-content/` — Markdown source for the public, beginner-friendly learning pages.
+- `learn/` — generated static HTML pages published on the project website.
+- `scripts/build-learn-site.js` — builds the public learning pages from Markdown.
+- `scripts/test-all.sh` — rebuilds and checks the learning pages, date phrasing and sample fixtures.
 - `defaults/meta.yaml` — reusable starter `@meta@` configuration.
 - `defaults/dictionary.yaml` — reusable starter `@dictionary@` vocabulary and labels.
 - `VERSION.json` — current project and data-contract release manifest.
+- `AGENTS.md` — repository instructions and mandatory workflow routing for coding agents.
+- `.agents/skills/` — focused Agent Skills for implementation, regression testing, documentation, versioning and final review.
 - `CHANGELOG.md` — notable changes by project release.
 - `VERSIONING.md` — versioning and compatibility policy.
 
 Run `node scripts/check-versions.js` before a release to check that the
 manifest, specification, viewer, importer defaults and sample declarations agree.
-Run `scripts/test-all.sh` during development to validate the sample YAML fixtures
-and regression-test date phrasing. The checks require Node.js, Python 3, and the
-PyYAML test dependency. Install the Python dependency once with
-`python3 -m pip install -r requirements-test.txt`. If it is missing, the test
-runner prints this instruction and exits cleanly.
+Run `node scripts/build-learn-site.js` after editing a file in `learn-content/` to rebuild the public learning pages. The generated HTML is static and can be indexed without JavaScript. Run `scripts/test-all.sh` during development to validate the sample YAML fixtures, learning pages and date phrasing. The checks require Node.js, Python 3, and the PyYAML test dependency. On macOS,
+create a virtual environment rather than installing packages into the system
+Python:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-test.txt
+scripts/test-all.sh
+```
+
+The test runner checks for PyYAML before starting and prints an installation
+hint if the dependency is missing.
 
 ## Documentation
 
 
 - [Viewer guide](VIEWER-GUIDE.md) — a short guide to using the OGF viewer.
-- [Writing genealogy data by hand](docs/WRITING-OGF-YAML.md) — a practical YAML tutorial.
-- [Articles and field notes](articles/README.md) — focused explanations with links to complete sample files.
+- [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/) — the public, beginner-friendly guide to writing genealogy data, with separate pages for people, families, dates, sources, images and examples.
+- Markdown source for the learning pages is kept in `learn-content/`; generated HTML is in `learn/`.
 
 The [OGF specification](specs/SPECIFICATION.md) is the authoritative
 description of the format.
@@ -124,6 +134,13 @@ Use **Save / Export → PDF** to open the print layout. Choose a paper size (A4�
 - **Actual size** preserves the tree's native SVG scale (96 CSS pixels per inch). If the tree is larger than the selected sheet, the output is tiled across multiple pages with 10 mm margins. Assemble the sheets after printing.
 
 Choose **Print → Save as PDF** in the browser. For reliable dimensions, use the same paper size and orientation in the print dialog and disable browser headers and footers. SVG export remains available under **Advanced export formats**; it omits photographs and is intended for vector editing or web publishing.
+
+## Development workflow
+
+Contributors and coding agents (including OpenAI Codex) should follow the
+project-wide rules in [AGENTS.md](AGENTS.md) and the repeatable development checklist in
+[DEVELOPMENT.md](DEVELOPMENT.md). The sample datasets are regression fixtures;
+run `scripts/test-all.sh` before handing off a change.
 
 ## Licensing
 

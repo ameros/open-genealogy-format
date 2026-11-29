@@ -35,25 +35,15 @@ The tree can also be exported as SVG or prepared for PDF printing:
 
 For a clean PDF, select the same paper size and orientation in the browser print dialog and turn off its headers and footers. Check the resulting PDF before sending it to a print shop, especially when printing a large tree with photographs.
 
-## Learn more
+## Learn to write genealogy data
 
-- [OGF specification](specs/SPECIFICATION.md) — how the data format works.
-- [GEDCOM import](specs/GEDCOM-IMPORT.md) — what happens when GEDCOM data is imported.
-- [Tree view](specs/TREE-VIEW.md) — tree configuration and behaviour.
-- [Name display](specs/NAME-DISPLAY.md) — name variants and display settings.
+For a friendly, step-by-step introduction, visit [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/). It explains how to write people and family records, use dates and sources, add photographs, and learn from complete YAML samples.
 
-## Learn to write OGF YAML
+The toolbar's **Open current sample YAML** button opens the actual file behind the selected sample. You can also browse the [English sample](samples/sample-en.ogf.yaml), [GEDCOM-derived sample](samples/sample-en-from-gedcom.ogf.yaml), [Polish sample](samples/sample-pl.ogf.yaml), and [repeated-groups sample](samples/sample-en-repeated-events.ogf.yaml) directly.
 
-OGF files can be created and edited in a text editor. Start with the
-[step-by-step YAML tutorial](docs/WRITING-OGF-YAML.md), then explore the
-[articles and field notes](articles/README.md).
+## Technical documentation
 
-The sample files are also practical examples of how to write the data:
-
-- [English sample YAML](samples/sample-en.ogf.yaml)
-- [GEDCOM-derived sample YAML](samples/sample-en-from-gedcom.ogf.yaml)
-- [Repeated events sample YAML](samples/sample-en-repeated-events.ogf.yaml)
-
-Repeated structured occurrences remain ordered and keep their own nested
-values together. The dictionary defines their labels and position among other
-card sections. See [repeated structures in the specification](specs/SPECIFICATION.md#61-repeated-source-occurrences).
+- [OGF specification](https://github.com/ameros/open-genealogy-format/blob/main/specs/SPECIFICATION.md) — the rules of the data format.
+- [GEDCOM import guide](https://github.com/ameros/open-genealogy-format/blob/main/specs/GEDCOM-IMPORT.md) — how imported GEDCOM information is preserved, including repeated structures.
+- [Tree view](https://github.com/ameros/open-genealogy-format/blob/main/specs/TREE-VIEW.md) — tree configuration and behaviour.
+- [Name display](https://github.com/ameros/open-genealogy-format/blob/main/specs/NAME-DISPLAY.md) — name variants and display settings.

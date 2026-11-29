@@ -17,11 +17,15 @@ used by the viewer, not only an isolated mock object.
 ## Running checks
 
 The test runner needs Node.js, Python 3, and the PyYAML test dependency.
-Install the Python dependency once from the project root:
+On macOS, use a virtual environment so that you do not change the system Python:
 
 ```sh
-python3 -m pip install -r requirements-test.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-test.txt
 ```
+
+The runner automatically prefers `.venv/bin/python` when that environment exists. You can also set `PYTHON` to an interpreter with PyYAML installed.
 
 Then run:
 
@@ -29,10 +33,7 @@ Then run:
 scripts/test-all.sh
 ```
 
-This validates that every sample is parseable YAML with valid document headers,
-checks key structural invariants in the GEDCOM and repeated-event fixtures, and
-runs date-phrase unit tests against real values found in the GEDCOM-derived
-sample. It requires Node.js and Python 3. The required Python package is declared in
+This checks version/changelog consistency and the repository Agent Skills setup, rebuilds and checks the public static learning pages and their links, validates that every sample is parseable YAML with valid document headers, checks key structural invariants in the GEDCOM and repeated-event fixtures, and runs date-phrase unit tests against real values found in the GEDCOM-derived sample. It requires Node.js and Python 3. The required Python package is declared in
 `requirements-test.txt`; the runner prints the install command if it is missing.
 
 ## Adding a regression case

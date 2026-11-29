@@ -9,6 +9,10 @@ const spec = read('specs/SPECIFICATION.md');
 const engine = read('js/open-genealogy-format.js');
 const html = read('index.html');
 const errors = [];
+const changelog = read('CHANGELOG.md');
+if (!changelog.includes(`## [${manifest.projectVersion}] - `)) {
+  errors.push('projectVersion does not have a matching CHANGELOG release heading');
+}
 
 if (!html.includes('id="version-badge"')) {
   errors.push('index.html is missing the version badge');

@@ -1,0 +1,31 @@
+---
+title: Learn from the samples
+description: Open complete OGF YAML examples and see how real records are written.
+slug: samples
+---
+
+# Learn from the samples
+
+The sample files are more than demonstrations. They are complete examples you can open, read, copy and adapt. They are also checked during OGF development so that changes do not quietly break important structures.
+
+## Open a sample in the viewer
+
+Open the [OGF viewer](../../index.html), choose a sample from **Project / samples…**, then select **Open current sample YAML** in the toolbar. This opens the exact YAML file used by the viewer.
+
+## Browse the sample files directly
+
+- [English sample YAML](../../samples/sample-en.ogf.yaml) — a larger example with people, families, sources and image references.
+- [GEDCOM-derived sample YAML](../../samples/sample-en-from-gedcom.ogf.yaml) — shows how imported GEDCOM values and date expressions are kept.
+- [Polish sample YAML](../../samples/sample-pl.ogf.yaml) — demonstrates Polish field names and display wording.
+- [Custom keys sample YAML](../../samples/sample-en-custom-keys.ogf.yaml) — shows that field names can be chosen for a project.
+- [Repeated events sample YAML](../../samples/sample-en-repeated-events.ogf.yaml) — shows how several structured occurrences keep their own details together.
+
+## Try this
+
+1. Open one sample YAML file.
+2. Save a copy under a different name.
+3. Change a person's name or add a note.
+4. Open the copy in the viewer.
+5. Keep the original sample unchanged so you can compare your work.
+
+When a sample demonstrates a structure you want to use, copy the smallest relevant part and adjust it to match your own evidence. Do not copy fictional sample facts into your family history.
