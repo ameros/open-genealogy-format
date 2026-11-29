@@ -20,6 +20,7 @@
 <div class="layout"><nav class="article-nav" aria-label="Learning articles"><strong>Learn OGF</strong><a href="../dates-and-sources/">Dates and sources</a>
 <a href="../first-steps/">Your first OGF file</a>
 <a href="#" aria-current="page">Photographs and other images</a>
+<a href="../organising-files/">Organising genealogy files and folders</a>
 <a href="../people-and-families/">People and families</a>
 <a href="../repeated-groups/">Repeated events and groups</a>
 <a href="../samples/">Learn from the samples</a></nav><main><a class="back-link" href="../">← All learning articles</a><article><h1 id="photographs-and-other-images">Photographs and other images</h1>
@@ -36,7 +37,7 @@ image_field: obje_file</code></pre>
 id: &quot;@I1@&quot;
 type: Individual
 name: Alex Smith
-obje_file: media/alex-smith.jpg</code></pre>
+obje_file: individuals/alex-smith-P0001/photos/alex-smith.jpg</code></pre>
 <p>The same <code>image_field</code> setting is used for all record types. You can also provide an ordered list if your project uses more than one possible image field:</p>
 <pre><code>image_field:
   - obje_file
@@ -46,13 +47,14 @@ obje_file: media/alex-smith.jpg</code></pre>
 <h2 id="images-stored-on-your-computer">Images stored on your computer</h2>
 <p>A local image is usually stored in a folder beside your OGF file. Use a relative path rather than a path that only works on your computer:</p>
 <pre><code>obje_file: media/portraits/alex-smith.jpg</code></pre>
-<p>A simple folder layout could look like this:</p>
+<p>For a small OGF project, the image folder might look like this:</p>
 <pre><code>family-history/
   family-tree.ogf.yaml
   media/
     portraits/
       alex-smith.jpg
       jamie-taylor.jpg</code></pre>
+<p>This is only the image-related part of a project, not a complete filing system. For a broader, software-independent approach to organising people, family records, sources, original documents, working copies and research notes, see <a href="../organising-files/">Organising genealogy files and folders</a>.</p>
 <p>When you open the project in the browser, choose the <strong>Select media folder</strong> button and select the folder containing the images. The viewer asks you to choose the files because a web page cannot freely browse your computer. It can then match the paths in your OGF records to the files you selected.</p>
 <p>Keep the folder structure when you move or back up the project. If you move the OGF file without its images, the references will no longer find them. Avoid absolute paths such as <code>/Users/yourname/...</code> because they will not work on another computer.</p>
 <h2 id="images-available-online">Images available online</h2>

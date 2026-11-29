@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, "..");
 const LEARN = path.join(ROOT, "learn");
 const sourceDir = path.join(ROOT, "learn-content");
 const sourceFiles = fs.readdirSync(sourceDir).filter(name => name.endsWith(".md"));
-assert.equal(sourceFiles.length, 7, "expected the seven planned public learning pages");
+assert.equal(sourceFiles.length, 8, "expected the eight planned public learning pages");
 
 const pages = [];
 function walk(dir) {
@@ -43,11 +43,18 @@ for (const page of pages) {
 }
 
 const imageArticle = fs.readFileSync(path.join(LEARN, "images", "index.html"), "utf8");
-for (const phrase of ["image_field", "Select media folder", "relative path", "direct web address", "privacy", "media/alex-smith.jpg"]) {
+for (const phrase of ["image_field", "Select media folder", "relative path", "direct web address", "privacy", "individuals/alex-smith-P0001/photos/alex-smith.jpg"]) {
   assert.ok(imageArticle.includes(phrase), `image guide covers ${phrase}`);
 }
 const indexPage = fs.readFileSync(path.join(LEARN, "index.html"), "utf8");
 assert.ok(indexPage.includes("Your first OGF file"), "learning index links to the first-steps page");
+assert.ok(indexPage.includes("Organising genealogy files and folders"), "learning index links to the folder-organisation article");
+const folderArticle = fs.readFileSync(path.join(LEARN, "organising-files", "index.html"), "utf8");
+for (const phrase of ["individuals/", "families/", "sources/", "P0001", "F0001", "S0001", "photos/", "one canonical copy", "relative paths", "living people", "backup"]) {
+  assert.ok(folderArticle.toLowerCase().includes(phrase.toLowerCase()), `folder-organisation guide covers ${phrase}`);
+}
+assert.ok(folderArticle.includes("https://github.com/ameros/genyaml/tree/main/examples/kennedy/families"), "folder-organisation guide links to the Kennedy families example");
+assert.ok(imageArticle.includes("../organising-files/"), "image guide links to the broader folder-organisation guide");
 assert.ok(fs.existsSync(path.join(ROOT, "sitemap.xml")), "sitemap.xml is generated");
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 assert.equal((sitemap.match(/<url>/g) || []).length, pages.length, "sitemap lists every learning page");

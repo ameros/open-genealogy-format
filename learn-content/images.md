@@ -28,7 +28,7 @@ Then put the image reference in that field on a person, family or other record:
 id: "@I1@"
 type: Individual
 name: Alex Smith
-obje_file: media/alex-smith.jpg
+obje_file: individuals/alex-smith-P0001/photos/alex-smith.jpg
 ```
 
 The same `image_field` setting is used for all record types. You can also provide an ordered list if your project uses more than one possible image field:
@@ -50,7 +50,7 @@ A local image is usually stored in a folder beside your OGF file. Use a relative
 obje_file: media/portraits/alex-smith.jpg
 ```
 
-A simple folder layout could look like this:
+For a small OGF project, the image folder might look like this:
 
 ```text
 family-history/
@@ -60,6 +60,8 @@ family-history/
       alex-smith.jpg
       jamie-taylor.jpg
 ```
+
+This is only the image-related part of a project, not a complete filing system. For a broader, software-independent approach to organising people, family records, sources, original documents, working copies and research notes, see [Organising genealogy files and folders](../organising-files/).
 
 When you open the project in the browser, choose the **Select media folder** button and select the folder containing the images. The viewer asks you to choose the files because a web page cannot freely browse your computer. It can then match the paths in your OGF records to the files you selected.
 

@@ -89,7 +89,7 @@ hint if the dependency is missing.
 
 
 - [Viewer guide](VIEWER-GUIDE.md) — a short guide to using the OGF viewer.
-- [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/) — the public, beginner-friendly guide to writing genealogy data, with separate pages for people, families, dates, sources, images and examples.
+- [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/) — the public, beginner-friendly guide to writing genealogy data, with separate pages for people, families, dates, sources, images, examples and general folder organisation.
 - Markdown source for the learning pages is kept in `learn-content/`; generated HTML is in `learn/`.
 
 The [OGF specification](specs/SPECIFICATION.md) is the authoritative

@@ -20,6 +20,7 @@ This guide starts with simple examples. You do not need to know programming. You
 - [Photographs and other images](images/) — use images stored on your computer or available online.
 - [Learn from the samples](samples/) — open real OGF examples and inspect their YAML.
 - [Repeated events and groups](repeated-groups/) — keep details that belong together in one occurrence.
+- [Organising genealogy files and folders](organising-files/) — arrange people, family records, sources, documents and research notes in a durable folder structure.
 
 ## A good way to learn
 

@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Added
+- Added a software-independent folder guide built around one folder per individual, one per family unit and one per source, with stable IDs, photographs kept with the person or family, and source documents stored once alongside the source record.
+- Updated the image guide's folder example to keep individual and family photographs with their records, and linked it to the broader folder-organisation guide.
+
 ## [1.3.0] - 2026-11-28
 
 ### Added
