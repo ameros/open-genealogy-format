@@ -12,7 +12,7 @@ used by the viewer, not only an isolated mock object.
   the association of each occurrence's own nested values.
 - `sample-en.ogf.yaml` — larger English dataset and broad viewer compatibility.
 - `sample-pl.ogf.yaml` — a compact Polish-language dataset with localized field names, three individuals, one family and one source.
-- `sample-en-custom-keys.ogf.yaml` — custom metadata and vocabulary configuration.
+- `sample-en-custom-keys.ogf.yaml` — a separate compact Morgan family dataset (three individuals, one family and one source) demonstrating custom field names, a matching dictionary, display settings and relationship mappings.
 
 ## Running checks
 

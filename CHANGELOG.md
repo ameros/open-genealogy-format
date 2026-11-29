@@ -12,6 +12,7 @@
 - Removed repeated source-storage guidance from the folder-organisation article.
 - Removed duplicated article navigation from the Learn landing page, fixed its self-referential back link, and strengthened generated-page navigation, duplicate-body, sitemap and sample-comment regression checks.
 - Restored the Polish-language sample as a complete illustrative OGF dataset with localized dictionary labels, three individual records, one family record and one source record. Added fixture assertions to prevent it regressing to metadata-only content.
+- Restored the compact English custom-keys sample as its original, separate Morgan family dataset, with three individuals, one family, one source, a matching dictionary and current metadata-driven display and relationship mappings. Added regression checks to keep it distinct from the GEDCOM-derived sample.
 
 ## [1.3.0] - 2026-11-28
 

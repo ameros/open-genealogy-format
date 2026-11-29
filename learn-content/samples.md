@@ -17,7 +17,7 @@ Open the [OGF viewer](../../index.html), choose a sample from **Project / sample
 - [English sample YAML](../../samples/sample-en.ogf.yaml) — a larger example with people, families, sources and image references.
 - [GEDCOM-derived sample YAML](../../samples/sample-en-from-gedcom.ogf.yaml) — shows how imported GEDCOM values and date expressions are kept.
 - [Polish sample YAML](../../samples/sample-pl.ogf.yaml) — a compact example with Polish field names, three individuals, one family and one source record.
-- [Custom keys sample YAML](../../samples/sample-en-custom-keys.ogf.yaml) — shows that field names can be chosen for a project.
+- [Custom keys sample YAML](../../samples/sample-en-custom-keys.ogf.yaml) — a separate, compact Morgan family dataset showing custom field names, a matching dictionary, display settings and relationship mappings.
 - [Repeated events sample YAML](../../samples/sample-en-repeated-events.ogf.yaml) — shows how several structured occurrences keep their own details together.
 
 The English sample and the GEDCOM-derived sample currently contain the same underlying individual, family and source records. The difference is in their metadata and dictionary presentation: the GEDCOM-derived version keeps GEDCOM-style field keys and simple tag-derived labels, while the English sample demonstrates more descriptive labels. The GEDCOM-derived sample has not had its people or family records removed.

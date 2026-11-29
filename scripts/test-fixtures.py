@@ -82,6 +82,34 @@ assert polish_by_id["@I1@"].get("zrodlo_id") == "@S1@"
 assert polish_by_id["@F1@"].get("dziecko_id") == "@I1@"
 assert polish_by_id["@S1@"].get("tytul") == "Przykładowy akt urodzenia"
 
+# Custom-key fixture: restore and protect the separate Morgan family example.
+custom_docs = fixture_docs["sample-en-custom-keys.ogf.yaml"]
+custom_by_id = {doc["id"]: doc for doc in custom_docs}
+assert len(custom_docs) == 7, "Custom-key sample must contain metadata, dictionary, 3 individuals, 1 family and 1 source"
+assert custom_by_id["@meta@"].get("version") == 3
+assert custom_by_id["@meta@"].get("individual_display_field") == "full_name"
+assert custom_by_id["@meta@"].get("family_display_field") == "{$wife_id.full_name} & {$husband_id.full_name}"
+custom_tree = custom_by_id["@meta@"].get("tree", {})
+assert custom_tree.get("family", {}).get("partners") == ["husband_id", "wife_id"]
+assert custom_tree.get("family", {}).get("children") == ["child_id"]
+custom_dictionary = custom_by_id["@dictionary@"]
+for key in ("full_name", "given_name", "birth_date", "husband_id", "wife_id", "child_id", "source_id"):
+    assert key in custom_dictionary, f"Custom-key sample dictionary must define {key}"
+custom_people = {doc["id"]: doc for doc in custom_docs if doc.get("type") == "Individual"}
+assert len(custom_people) == 3
+assert custom_people["@I1@"].get("full_name") == "Alex Morgan"
+assert custom_people["@I1@"].get("gender") == "nonbinary"
+assert custom_people["@I1@"].get("source_id") == "@S1@"
+assert custom_people["@I2@"].get("full_name") == "Jamie Morgan"
+assert custom_people["@I3@"].get("full_name") == "Robin Morgan"
+custom_family = custom_by_id["@F1@"]
+assert custom_family.get("husband_id") == "@I3@" and custom_family.get("wife_id") == "@I2@"
+assert custom_family.get("child_id") == "@I1@"
+assert str(custom_family.get("marriage_date")) == "1978-06-24"
+assert custom_by_id["@S1@"].get("title") == "Example birth registration"
+assert custom_by_id["@S1@"].get("website") == "https://example.org/birth-registration"
+assert custom_by_id["@I1@"].get("full_name") != next(doc for doc in gedcom_docs if doc.get("id") == "@I1@").get("name"), "Custom-key sample must remain a distinct dataset, not a copy of the GEDCOM-derived sample"
+
 # Image captions are configured as a field name and read from ordinary record data.
 english_meta = next(doc for doc in english_docs if doc.get("id") == "@meta@")
 gedcom_meta = next(doc for doc in gedcom_docs if doc.get("id") == "@meta@")
