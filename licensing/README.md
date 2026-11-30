@@ -11,3 +11,15 @@ Different parts of this repository have different licenses.
 
 Do not describe the whole repository as being under one license. Each notice
 applies only to the material it identifies.
+
+
+## Required Notice in the root license
+
+The indented `Required Notice: Copyright Yoyodyne, Inc. (http://example.com)`
+line in the **Notices** section of the root `LICENSE` is an illustrative example
+reproduced as part of the upstream PolyForm Noncommercial License text. It is
+not an OGF copyright notice and must not be mistaken for the project's
+attribution. The actual OGF notice is the separate `Required Notice:` line
+appended at the end of the root `LICENSE`. When redistributing OGF software,
+retain the complete license text and the actual OGF notice; do not substitute
+the illustrative Yoyodyne example for it.

@@ -4,8 +4,17 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 const { explainDate } = require("../js/date-phrasing.js");
-const { getConfiguredImageCaption } = require("../js/image-caption.js");
+const viewerAppPath = path.join(__dirname, "../js/open-genealogy-format.js");
+const viewerAppSourceForHelper = fs.readFileSync(viewerAppPath, "utf8");
+const captionHelperStart = viewerAppSourceForHelper.indexOf("function getConfiguredImageCaption(");
+assert.ok(captionHelperStart >= 0, "image-caption helper is part of the main viewer script");
+const captionHelperEnd = viewerAppSourceForHelper.indexOf("\n}\n", captionHelperStart);
+assert.ok(captionHelperEnd > captionHelperStart, "image-caption helper has a complete function body");
+const getConfiguredImageCaption = vm.runInNewContext(
+  `${viewerAppSourceForHelper.slice(captionHelperStart, captionHelperEnd + 2)}\ngetConfiguredImageCaption`
+);
 
 const captionRecord = { map: { obje_titl: "Portrait / photographer / licence", empty: "   ", year: 1908, nested: { text: "not a caption" } } };
 assert.equal(getConfiguredImageCaption(captionRecord, "obje_titl"), "Portrait / photographer / licence");
@@ -67,8 +76,8 @@ const readme = fs.readFileSync(path.join(__dirname, "../README.md"), "utf8");
 const viewerGuide = fs.readFileSync(path.join(__dirname, "../VIEWER-GUIDE.md"), "utf8");
 const viewerHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
 const viewerApp = fs.readFileSync(path.join(__dirname, "../js/open-genealogy-format.js"), "utf8");
-const viewerCaption = fs.readFileSync(path.join(__dirname, "../js/image-caption.js"), "utf8");
 const viewerCss = fs.readFileSync(path.join(__dirname, "../css/styles.css"), "utf8");
+const licenseGuide = fs.readFileSync(path.join(__dirname, "../licensing/README.md"), "utf8");
 assert.ok(readme.includes("https://ameros.github.io/open-genealogy-format/learn/"), "README links directly to public OGF Learn");
 assert.ok(readme.includes("learn-content/"), "README identifies the Markdown source for learning pages");
 assert.ok(viewerGuide.includes("https://ameros.github.io/open-genealogy-format/learn/"), "viewer help links to public OGF Learn");
@@ -77,11 +86,24 @@ assert.ok(viewerHtml.includes('href="./learn/"'), "viewer Help has a direct link
 assert.ok(viewerHtml.includes("open-sample-yaml-btn"), "viewer toolbar provides a direct sample YAML source link");
 assert.ok(viewerApp.includes("setCurrentSampleSource(filename)"), "loading a sample enables its YAML source link");
 assert.ok(viewerApp.includes("setCurrentSampleSource(null)"), "starting a new project clears the sample YAML source link");
-assert.ok(viewerHtml.indexOf('src="js/image-caption.js"') < viewerHtml.indexOf('src="js/open-genealogy-format.js"'), "image-caption helper loads before the viewer");
+assert.ok(!viewerHtml.includes("js/image-caption.js"), "viewer no longer loads a separate image-caption script");
 assert.ok(viewerApp.includes('className = "record-image-caption"'), "record cards render configured image captions");
 assert.ok(viewerApp.includes('imageCaptionEntry.value = mapping[imageCaptionEntry.value] || imageCaptionEntry.value'), "Replace keys updates the configured image-caption field");
 assert.ok(viewerCss.includes(".record-image-caption") && viewerCss.includes("font-style:italic"), "image captions use italic styling");
-assert.ok(viewerCaption.includes("function getConfiguredImageCaption"), "image-caption lookup helper is available");
+assert.ok(viewerHtml.includes("toolbar-group--project") && viewerHtml.includes("toolbar-group--view") && viewerHtml.includes("toolbar-group--actions"), "toolbar is grouped into project, view and other-action groups");
+const projectGroupStart = viewerHtml.indexOf('class="toolbar-group toolbar-group--project"');
+const viewGroupStart = viewerHtml.indexOf('class="toolbar-group toolbar-group--view"');
+const actionsGroupStart = viewerHtml.indexOf('class="toolbar-group toolbar-group--actions"');
+assert.ok(projectGroupStart >= 0 && projectGroupStart < viewGroupStart && viewGroupStart < actionsGroupStart, "toolbar groups follow project, view, actions order");
+const viewGroupHtml = viewerHtml.slice(viewGroupStart, actionsGroupStart);
+assert.ok(viewGroupHtml.indexOf('id="tree-view-btn"') < viewGroupHtml.indexOf('id="toggle-yaml-btn"') && viewGroupHtml.indexOf('id="toggle-yaml-btn"') < viewGroupHtml.indexOf('id="open-sample-yaml-btn"'), "view group orders tree, YAML editor and sample YAML");
+const actionsGroupHtml = viewerHtml.slice(actionsGroupStart, viewerHtml.indexOf("</header>"));
+assert.ok(actionsGroupHtml.indexOf('id="viewer-help-btn"') > actionsGroupHtml.indexOf('id="save-project-btn"'), "viewer help is the final toolbar action");
+assert.ok(viewerCss.includes("header .toolbar-group--project") && viewerCss.includes("header .toolbar-group--view") && viewerCss.includes("header .toolbar-group--actions"), "mobile toolbar groups have dedicated row layout");
+assert.ok(viewerCss.includes("@media (min-width:761px)") && viewerCss.includes("header .brand { order:0; margin-left:0; margin-right:auto; width:auto; }"), "desktop toolbar keeps branding left and aligns all controls right");
+assert.ok(viewerHtml.includes('<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/">'), "viewer root declares its canonical URL");
+assert.ok(licenseGuide.includes("illustrative example") && licenseGuide.includes("Yoyodyne") && licenseGuide.includes("appended at the end"), "licensing guide distinguishes the upstream example notice from the OGF notice");
+assert.ok(viewerApp.includes("function getConfiguredImageCaption"), "image-caption lookup helper is integrated into the main viewer script");
 assert.ok(!fs.existsSync(path.join(__dirname, "../docs/WRITING-OGF-YAML.md")), "superseded repository-only tutorial is removed");
 assert.ok(!fs.existsSync(path.join(__dirname, "../articles/README.md")), "superseded internal article collection is removed");
 console.log("Documentation entry-point and image-caption regression checks passed.");

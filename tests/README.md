@@ -55,4 +55,4 @@ that it remains a useful end-to-end example as well as a regression fixture.
 
 The GEDCOM-derived English fixture currently contains 2,145 Individual records, 1,042 Family records and one Source record. The fixture test checks these counts so accidental truncation is detected. It also checks that every sample/default metadata and dictionary document carries its explanatory YAML comment block.
 
-The JavaScript regression suite also checks configured image-caption field lookup, including missing and empty values, without changing the source record.
+The JavaScript regression suite also checks the image-caption helper integrated in the main viewer script, including missing and empty values, without changing the source record.

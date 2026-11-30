@@ -1,6 +1,16 @@
 const SUPPORTED_OGF_FORMAT_VERSION = 1;
 const SUPPORTED_META_CONTRACT_VERSION = 3;
 
+// Resolve the optional image-caption field configured in @meta@. The caption
+// is presentation-only: it is read from the record and never changes its data.
+function getConfiguredImageCaption(record, configuredField) {
+  if (typeof configuredField !== "string" || !configuredField.trim() || !record?.map) return null;
+  const value = record.map[configuredField.trim()];
+  if (value === null || value === undefined || typeof value === "object") return null;
+  const caption = String(value);
+  return caption.trim() ? caption : null;
+}
+
 const SAMPLE_FILES = {
   "en-gedcom": "samples/sample-en-from-gedcom.ogf.yaml",
   pl: "samples/sample-pl.ogf.yaml",

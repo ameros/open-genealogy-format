@@ -72,8 +72,14 @@ assert.ok(!imageArticle.includes("media/portraits/"), "image guide does not reta
 assert.equal((imageArticle.match(/individuals\/alex-smith-P0001\/photos\/alex-smith\.jpg/g) || []).length, 1, "image guide shows the canonical local individual-image path once");
 assert.ok(fs.existsSync(path.join(ROOT, "sitemap.xml")), "sitemap.xml is generated");
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
-assert.equal((sitemap.match(/<url>/g) || []).length, pages.length, "sitemap lists every learning page");
+assert.equal((sitemap.match(/<url>/g) || []).length, pages.length + 1, "sitemap lists the viewer root and every learning page");
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "sitemap URLs are unique");
+assert.ok(sitemapUrls.includes("https://ameros.github.io/open-genealogy-format/"), "sitemap includes the project root page");
+for (const page of pages) {
+  const html = fs.readFileSync(page, "utf8");
+  assert.ok(html.includes("--link:hsl(88,86%,29%)") && html.includes("--accent:hsl(348,80%,53%)"), `${path.relative(ROOT, page)} uses the viewer's green and rose brand palette`);
+  assert.match(html, /h1\{color:var\(--accent\)\}h2,h3\{color:var\(--ink\)\}/, `${path.relative(ROOT, page)} reserves rose for the main page heading`);
+}
 assert.ok(fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8").includes("sitemap.xml"), "robots.txt points to the sitemap");
 console.log(`OGF Learn site checks passed (${pages.length} static pages; ${linkCount} local links; image guide and sitemap checked).`);

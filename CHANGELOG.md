@@ -1,9 +1,20 @@
 ## [Unreleased]
 
+### Changed
+- Merged the image-caption lookup helper into the main viewer script and removed the separate `js/image-caption.js` asset.
+
 ## [1.3.1] - 2026-11-29
 
 ### Added
 - Added optional `@meta@.image_caption` configuration to display a record's configured caption or photo-credit field in italic beneath its portrait on details cards. The setting is shared across record types and does not alter stored values or tree-node layout.
+
+### Changed
+- On desktop, keep the OGF logo and branding on the left and align the project selectors and all toolbar controls on the right; mobile toolbar layout remains unchanged.
+- Added the project root URL to the generated sitemap and canonical metadata to the viewer landing page.
+- Grouped the viewer toolbar into navigation, project/configuration and record/file action rows on mobile while preserving the desktop toolbar layout.
+- Applied the viewer’s green link color to Learn pages while limiting rose to the main page heading; secondary headings and callout borders remain neutral to preserve the editorial feel.
+- Reorganised the mobile toolbar into project/sample configuration, view controls and other actions, with Help as the final action.
+- Clarified that the Yoyodyne Required Notice in the upstream PolyForm license text is an illustrative example; the separate notice at the end of the root license is the OGF attribution.
 
 ### Fixed
 - Restored the explanatory YAML comment blocks for `@meta@` and `@dictionary@` across sample and default documents.

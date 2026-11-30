@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Open Genealogy Format is a human-readable YAML format and viewer for organising, exploring and sharing family-history data.">
+<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/">
 <title>Open Genealogy Viewer (OGF)</title>
 <!-- Reuse the branding assets from gedcom-svg-tree. -->
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
@@ -126,49 +128,56 @@
 <body>
 
 <header>
-  <a class="brand" href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer" aria-label="Open Genealogy Format project on GitHub">
-    <img class="brand-logo" src="https://ameros.github.io/gedcom-svg-tree/apple-touch-icon.png" alt="" width="34" height="34">
-    <span>Open Genealogy Viewer</span>
-    <span class="badge" id="version-badge" hidden aria-label="Project version"></span>
-  </a>
-  <button id="viewer-help-btn" class="toolbar-icon" type="button" title="Viewer help" aria-label="Open viewer help"><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button>
-  <button id="toggle-yaml-btn" class="toolbar-icon" type="button" title="Show YAML editor" aria-label="Show YAML editor"><i class="fa-solid fa-code" aria-hidden="true"></i></button>
-  <button id="tree-view-btn" class="toolbar-icon" type="button" title="Open tree view" aria-label="Open tree view" aria-pressed="false"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></button>
-  <label class="toolbar-select-wrap" aria-label="Load a sample">
-    <span class="sr-only">Samples</span>
-    <select id="sample-select" class="toolbar-select">
-      <option value="">Project / samples…</option>
-      <option value="new">New empty project</option>
-      <option value="en-gedcom">English — GEDCOM example</option>
-      <option value="pl">Polski — polskie klucze</option>
-      <option value="en-custom">English — custom keys</option>
-      <option value="en-repeated">English — repeated events and groups</option>
-    </select>
-  </label>
-  <button id="open-sample-yaml-btn" class="toolbar-icon" type="button" title="Open current sample YAML" aria-label="Open current sample YAML" disabled><i class="fa-solid fa-file-code" aria-hidden="true"></i></button>
-  <label class="toolbar-select-wrap" aria-label="Configuration">
-    <span class="sr-only">Configuration</span>
-    <select id="config-select" class="toolbar-select">
-      <option value="">Configuration…</option>
-      <option value="replace-keys">Replace keys</option>
-      <option value="dictionary">Edit dictionary</option>
-      <option value="metadata">Edit metadata</option>
-    </select>
-  </label>
-  <button id="replace-keys-btn" type="button" hidden></button>
-  <button id="edit-dictionary-btn" type="button" hidden></button>
-  <div class="spacer"></div>
-  <button id="add-ind-btn" class="toolbar-icon" type="button" title="Add Individual" aria-label="Add Individual"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></button>
-  <button id="add-fam-btn" class="toolbar-icon" type="button" title="Add Family" aria-label="Add Family"><i class="fa-solid fa-users" aria-hidden="true"></i></button>
-  <button id="add-source-btn" class="toolbar-icon" type="button" title="Add Source" aria-label="Add Source"><i class="fa-solid fa-book-open" aria-hidden="true"></i></button>
-  <button id="add-repository-btn" class="toolbar-icon" type="button" title="Add Repository" aria-label="Add Repository"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></button>
-  <button id="import-ged-btn" class="toolbar-icon" type="button" title="Import GEDCOM file" aria-label="Import GEDCOM file"><i class="fa-solid fa-file-import" aria-hidden="true"></i></button>
-  <input type="file" id="ged-input" accept=".ged,.gedcom" style="display:none">
-  <button id="load-media-btn" class="toolbar-icon" type="button" title="Select the folder containing media referenced by relative paths in your OGF/GEDCOM file (for example, its media/ folder)." aria-label="Select the media folder referenced by your OGF or GEDCOM file"><i class="fa-solid fa-photo-film" aria-hidden="true"></i></button>
-  <input type="file" id="media-folder-input" webkitdirectory directory multiple style="display:none">
-  <button id="open-yaml-btn" class="toolbar-icon" type="button" title="Open YAML file" aria-label="Open YAML file"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></button>
-  <input type="file" id="yaml-input" accept=".yaml,.yml,.txt" style="display:none">
-  <button class="primary toolbar-icon" id="save-project-btn" type="button" title="Save / Export" aria-label="Save / Export"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i></button>
+  <div class="toolbar-group toolbar-group--project" aria-label="Project samples and configuration">
+    <a class="brand" href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer" aria-label="Open Genealogy Format project on GitHub" title="Open Genealogy Format">
+      <img class="brand-logo" src="https://ameros.github.io/gedcom-svg-tree/apple-touch-icon.png" alt="" width="34" height="34">
+      <span>Open Genealogy Viewer</span>
+      <span class="badge" id="version-badge" hidden aria-label="Project version"></span>
+    </a>
+    <label class="toolbar-select-wrap" aria-label="Load a sample">
+      <span class="sr-only">Samples</span>
+      <select id="sample-select" class="toolbar-select">
+        <option value="">Project / samples…</option>
+        <option value="new">New empty project</option>
+        <option value="en-gedcom">English — GEDCOM example</option>
+        <option value="pl">Polski — polskie klucze</option>
+        <option value="en-custom">English — custom keys</option>
+        <option value="en-repeated">English — repeated events and groups</option>
+      </select>
+    </label>
+    <label class="toolbar-select-wrap" aria-label="Configuration">
+      <span class="sr-only">Configuration</span>
+      <select id="config-select" class="toolbar-select">
+        <option value="">Project configuration…</option>
+        <option value="replace-keys">Replace keys</option>
+        <option value="dictionary">Edit dictionary</option>
+        <option value="metadata">Edit metadata</option>
+      </select>
+    </label>
+    <button id="replace-keys-btn" type="button" hidden></button>
+    <button id="edit-dictionary-btn" type="button" hidden></button>
+  </div>
+
+  <div class="toolbar-group toolbar-group--view" aria-label="View controls">
+    <button id="tree-view-btn" class="toolbar-icon" type="button" title="Open tree view" aria-label="Open tree view" aria-pressed="false"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></button>
+    <button id="toggle-yaml-btn" class="toolbar-icon" type="button" title="Show YAML editor" aria-label="Show YAML editor"><i class="fa-solid fa-code" aria-hidden="true"></i></button>
+    <button id="open-sample-yaml-btn" class="toolbar-icon" type="button" title="Open current sample YAML" aria-label="Open current sample YAML" disabled><i class="fa-solid fa-file-code" aria-hidden="true"></i></button>
+  </div>
+
+  <div class="toolbar-group toolbar-group--actions" aria-label="Other actions">
+    <button id="add-ind-btn" class="toolbar-icon" type="button" title="Add Individual" aria-label="Add Individual"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></button>
+    <button id="add-fam-btn" class="toolbar-icon" type="button" title="Add Family" aria-label="Add Family"><i class="fa-solid fa-users" aria-hidden="true"></i></button>
+    <button id="add-source-btn" class="toolbar-icon" type="button" title="Add Source" aria-label="Add Source"><i class="fa-solid fa-book-open" aria-hidden="true"></i></button>
+    <button id="add-repository-btn" class="toolbar-icon" type="button" title="Add Repository" aria-label="Add Repository"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></button>
+    <button id="import-ged-btn" class="toolbar-icon" type="button" title="Import GEDCOM file" aria-label="Import GEDCOM file"><i class="fa-solid fa-file-import" aria-hidden="true"></i></button>
+    <input type="file" id="ged-input" accept=".ged,.gedcom" style="display:none">
+    <button id="load-media-btn" class="toolbar-icon" type="button" title="Select the folder containing media referenced by relative paths in your OGF/GEDCOM file (for example, its media/ folder)." aria-label="Select the media folder referenced by your OGF or GEDCOM file"><i class="fa-solid fa-photo-film" aria-hidden="true"></i></button>
+    <input type="file" id="media-folder-input" webkitdirectory directory multiple style="display:none">
+    <button id="open-yaml-btn" class="toolbar-icon" type="button" title="Open YAML file" aria-label="Open YAML file"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></button>
+    <input type="file" id="yaml-input" accept=".yaml,.yml,.txt" style="display:none">
+    <button class="primary toolbar-icon" id="save-project-btn" type="button" title="Save / Export" aria-label="Save / Export"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i></button>
+    <button id="viewer-help-btn" class="toolbar-icon" type="button" title="Viewer help" aria-label="Open viewer help"><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button>
+  </div>
 </header>
 
 <main>
@@ -365,7 +374,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/5.16.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dagre-d3/0.6.4/dagre-d3.min.js"></script>
 <script src="js/date-phrasing.js"></script>
-<script src="js/image-caption.js"></script>
 <script src="js/open-genealogy-format.js"></script>
 <script src="js/ogf-tree.js"></script>
 

@@ -154,7 +154,7 @@ The repository does not use one license for every kind of material.
 
 See the [licensing guide](licensing/README.md) for the full breakdown,
 [commercial licensing](licensing/COMMERCIAL-LICENSING.md), and
-[third-party notices](licensing/THIRD-PARTY-LICENSES.md).
+[third-party notices](licensing/THIRD-PARTY-LICENSES.md). The licensing guide also distinguishes the illustrative Yoyodyne notice in the upstream PolyForm text from OGF’s actual notice.
 
 ## Core rule
 
