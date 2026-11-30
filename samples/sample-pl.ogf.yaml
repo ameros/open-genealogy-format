@@ -31,6 +31,33 @@ date_calculated: "Obliczono {date}"
 date_estimated: "Szacunkowo {date}"
 date_from: "Od {date}"
 date_to: "Do {date}"
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    birth:
+      date: urodzenie_data
+      place: urodzenie_miejsce
+      event_label: Urodzenie
+    death:
+      date: zgon_data
+      place: zgon_miejsce
+      event_label: Śmierć
+    additional_dates: []
+    children_birth_event_label: Narodziny dziecka
+    spouse_death_event_label: Śmierć współmałżonka
+    children_death_event_label: Śmierć dziecka
+    parents_death_event_label: Śmierć rodzica
+  family:
+    partners:
+      - maz_id
+      - zona_id
+    children:
+      - dziecko_id
+    marriage:
+      date: slub_data
+      place: slub_miejsce
+      event_label: Ślub
 ---
 # FIELD DICTIONARY (not family-history data)
 # SŁOWNIK PÓL (nie są to dane genealogiczne)

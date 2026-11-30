@@ -30,9 +30,28 @@ An Individual can store more than one name variant. The viewer uses the name-dis
 
 Open the tree view from the viewer. Select a node to focus on that record; use the ancestor, descendant and other-generation controls to change how much of the family is shown. Use zoom and pan to move around the graph. The tree displays relationships already present in Family records; it does not invent missing relationships. See [Tree view](specs/TREE-VIEW.md) for configuration details.
 
+## Explore a person's timeline
+
+Open an Individual card and choose **Show timeline**. The separate SVG timeline
+collects that person's configured dates, marriages and divorces from linked
+Family records, children's births and deaths of spouses and children linked through those families. A spouse's birth stays on that spouse's own timeline. A child's death is shown only when it falls within the selected parent's known lifetime (inclusive); an unknown parent birth or death boundary is treated as open. Related people are shown once even if they appear in multiple linked families. Additional
+date fields can be configured under `@meta@.tree.individual.additional_dates`; use `event_label` for a fixed label or `event_field` to take the label from the same event occurrence.
+use dotted paths such as `resi.date` for repeated nested groups. Each occurrence
+keeps its own details, using the dictionary labels.
+
+Drag to pan and use the mouse wheel or zoom buttons. The timeline fits the
+available view when opened; use the reset-view icon to fit it again after zooming
+or panning. Select an event to see its details and open a related person.
+The timeline is a read-only view assembled from existing records; it does not
+create or modify genealogical facts. See [Person Timeline configuration](specs/TREE-VIEW.md#person-timeline)
+and try the [Person Timeline sample](samples/sample-en-person-timeline.ogf.yaml).
+
 ## Save and export
 
-Choose **Save / Export** to save the complete project as OGF YAML. The same action is available from the tree toolbar while the tree is open.
+Use the **YAML** toolbar menu to **Edit YAML** in the viewer, **Open YAML file…**
+to load a YAML file from your computer, or **Download YAML** for the complete
+current project. Use **Export tree** for PDF output; SVG remains
+available under Advanced export formats.
 
 The tree can also be exported as SVG or prepared for PDF printing:
 
@@ -47,7 +66,7 @@ For a clean PDF, select the same paper size and orientation in the browser print
 
 For a friendly, step-by-step introduction, visit [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/). It explains how to write people and family records, use dates and sources, add photographs, and learn from complete YAML samples.
 
-The toolbar's **Open current sample YAML** button opens the actual file behind the selected sample. You can also browse the [English sample](samples/sample-en.ogf.yaml), [GEDCOM-derived sample](samples/sample-en-from-gedcom.ogf.yaml), [Polish sample](samples/sample-pl.ogf.yaml), and [repeated-groups sample](samples/sample-en-repeated-events.ogf.yaml) directly.
+The toolbar's **Open current sample YAML** button opens the actual file behind the selected sample. The separate **YAML** menu edits or downloads the current in-memory project. You can also browse the [English sample](samples/sample-en.ogf.yaml), [GEDCOM-derived sample](samples/sample-en-from-gedcom.ogf.yaml), [Polish sample](samples/sample-pl.ogf.yaml), [repeated-groups sample](samples/sample-en-repeated-events.ogf.yaml), and [Person Timeline sample](samples/sample-en-person-timeline.ogf.yaml) directly.
 
 ## Technical documentation
 

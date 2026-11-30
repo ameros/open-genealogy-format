@@ -15,18 +15,12 @@ const SAMPLE_FILES = {
   "en-gedcom": "samples/sample-en-from-gedcom.ogf.yaml",
   pl: "samples/sample-pl.ogf.yaml",
   "en-custom": "samples/sample-en-custom-keys.ogf.yaml",
-  "en-repeated": "samples/sample-en-repeated-events.ogf.yaml"
+  "en-repeated": "samples/sample-en-repeated-events.ogf.yaml",
+  "en-timeline": "samples/sample-en-person-timeline.ogf.yaml"
 };
 let currentSampleSourcePath = null;
-const openSampleYamlButton = document.getElementById("open-sample-yaml-btn");
-openSampleYamlButton?.addEventListener("click", () => {
-  if (!currentSampleSourcePath) return;
-  window.open(new URL(currentSampleSourcePath, document.baseURI).href, "_blank", "noopener,noreferrer");
-});
-
 function setCurrentSampleSource(path) {
   currentSampleSourcePath = path || null;
-  if (openSampleYamlButton) openSampleYamlButton.disabled = !currentSampleSourcePath;
 }
 
 // The starter project is intentionally empty: it contains configuration and a
@@ -1088,7 +1082,8 @@ function renderInspectorDetailed() {
         <div class="card-title">${escapeHtml(title)}</div>
         <div class="card-meta">${escapeHtml(doc.type)} &bull; ${escapeHtml(doc.id)}</div>
       </div>
-      <div style="display:flex; gap:6px;">
+      <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+        ${state.meta?.tree && doc.type === (state.meta.tree.individual_type || "Individual") ? '<button id="show-person-timeline-btn" class="secondary" title="Open the interactive timeline for this person"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Show timeline</button>' : ''}
         <button id="edit-card-btn" title="Edit card"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit</button>
         <button id="delete-card-btn" class="icon-button delete-entry-btn" title="Delete record" aria-label="Delete record"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
       </div>
@@ -1336,6 +1331,10 @@ function renderInspectorDetailed() {
   card.querySelector("#edit-card-btn").addEventListener("click", () => {
     state.editMode = true;
     renderInspector();
+  });
+
+  card.querySelector("#show-person-timeline-btn")?.addEventListener("click", event => {
+    if (window.OGFTimeline?.open) window.OGFTimeline.open(doc.id, event.currentTarget);
   });
 
   card.querySelector("#delete-card-btn").addEventListener("click", () => {
@@ -1826,15 +1825,20 @@ function convertGedcomToOgf(gedText) {
           individual_type: "Individual",
           family_type: "Family",
           individual: {
-            birth: { date: "birt_date", place: "birt_plac" },
-            death: { date: "deat_date", place: "deat_plac" },
-            burial: { date: "buri_date", place: "buri_plac" }
+            birth: { date: "birt_date", place: "birt_plac", event_label: "Birth" },
+            death: { date: "deat_date", place: "deat_plac", event_label: "Death" },
+            burial: { date: "buri_date", place: "buri_plac", event_label: "Burial" },
+            additional_dates: [],
+            children_birth_event_label: "Child born",
+            spouse_death_event_label: "Death of spouse",
+            children_death_event_label: "Death of child",
+            parents_death_event_label: "Death of parent"
           },
           family: {
             partners: ["husb", "wife"],
             children: ["chil"],
-            marriage: { date: "marr_date", place: "marr_plac" },
-            divorce: { date: "div_date" }
+            marriage: { date: "marr_date", place: "marr_plac", event_label: "Marriage" },
+            divorce: { date: "div_date", event_label: "Divorce" }
           }
         }, group: 0 },
         { key: "date_approx", value: "About {date}", group: 1 },
@@ -2450,7 +2454,7 @@ function metadataNode(key, value, options = {}) {
     children.className = "meta-node-children";
     if (node.dataset.kind === "object") {
       for (const [childKey, childValue] of Object.entries(value)) {
-        children.appendChild(metadataNode(childKey, childValue));
+        children.appendChild(metadataNode(childKey, childValue, { path: options.path ? `${options.path}.${childKey}` : childKey }));
       }
       const add = document.createElement("button");
       add.type = "button";
@@ -2461,7 +2465,7 @@ function metadataNode(key, value, options = {}) {
       ));
       children.appendChild(add);
     } else {
-      value.forEach(item => children.appendChild(metadataNode("", item, { arrayItem: true })));
+      value.forEach(item => children.appendChild(metadataNode("", item, { arrayItem: true, path: options.path })));
       const add = document.createElement("button");
       add.type = "button";
       add.className = "secondary meta-add-child";
@@ -2469,8 +2473,12 @@ function metadataNode(key, value, options = {}) {
       add.addEventListener("click", () => {
         const firstItem = children.querySelector(":scope > .meta-node");
         const templateKind = firstItem?.dataset.kind || "scalar";
-        const emptyValue = templateKind === "object" ? {} : templateKind === "array" ? [] : "";
-        children.insertBefore(metadataNode("", emptyValue, { arrayItem: true }), add);
+        // An empty additional_dates list still needs object-shaped entries so
+        // users can add { date, event_label } configurations in the metadata UI.
+        const emptyValue = options.path === "tree.individual.additional_dates"
+          ? { date: "", event_label: "", event_field: "" }
+          : templateKind === "object" ? {} : templateKind === "array" ? [] : "";
+        children.insertBefore(metadataNode("", emptyValue, { arrayItem: true, path: options.path }), add);
       });
       children.appendChild(add);
     }
@@ -2480,7 +2488,7 @@ function metadataNode(key, value, options = {}) {
 }
 
 function addMetadataEditorRow(key = "", value = "") {
-  metadataRowsEl.appendChild(metadataNode(key, value, { topLevel: true }));
+  metadataRowsEl.appendChild(metadataNode(key, value, { topLevel: true, path: key }));
 }
 
 function metadataNodeValue(node) {
@@ -2600,27 +2608,77 @@ document.getElementById("config-select").addEventListener("change", event => {
   if (action === "metadata") openMetadataEditor();
 });
 
-// Keep exactly one icon inside the YAML toggle. Clicks may originate on the
-// nested <i>, so always update the button itself rather than event.target.
-function updateYamlToggleButton() {
-  const button = document.getElementById("toggle-yaml-btn");
-  const pane = document.getElementById("yaml-pane");
-  if (!button || !pane) return;
-
-  const isHidden = pane.classList.contains("hidden");
-  const icon = document.createElement("i");
-  icon.className = isHidden ? "fa-solid fa-code" : "fa-solid fa-code-branch";
-  icon.setAttribute("aria-hidden", "true");
-  button.replaceChildren(icon);
-  button.title = isHidden ? "Show YAML editor" : "Hide YAML editor";
-  button.setAttribute("aria-label", button.title);
+// YAML actions are grouped in one toolbar menu: edit in place or download
+// the current project stream. Keep both actions available without duplicating
+// YAML controls across the toolbar.
+const yamlMenuButton = document.getElementById("yaml-menu-btn");
+const yamlMenu = document.getElementById("yaml-menu");
+const yamlMenuWrap = document.getElementById("yaml-menu-wrap");
+function closeYamlMenu() {
+  if (!yamlMenu || !yamlMenuButton) return;
+  yamlMenu.hidden = true;
+  yamlMenuButton.setAttribute("aria-expanded", "false");
 }
+yamlMenuButton?.addEventListener("click", () => {
+  const opening = yamlMenu.hidden;
+  yamlMenu.hidden = !opening;
+  yamlMenuButton.setAttribute("aria-expanded", String(opening));
+});
+document.getElementById("yaml-edit-action")?.addEventListener("click", () => {
+  document.getElementById("yaml-pane").classList.remove("hidden");
+  closeYamlMenu();
+  document.getElementById("yaml-editor")?.focus();
+});
+document.getElementById("yaml-close-btn")?.addEventListener("click", () => {
+  document.getElementById("yaml-pane")?.classList.add("hidden");
+});
+document.getElementById("yaml-open-action")?.addEventListener("click", () => {
+  closeYamlMenu();
+  document.getElementById("yaml-input")?.click();
+});
+document.getElementById("yaml-download-action")?.addEventListener("click", () => {
+  const yaml = document.getElementById("yaml-editor")?.value || "";
+  const blob = new Blob([yaml], { type: "text/yaml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  const sampleName = (currentSampleSourcePath || "").split("/").pop()?.replace(/\.ogf\.ya?ml$/i, "");
+  anchor.href = url;
+  anchor.download = `${sampleName || "family-tree"}.ogf.yaml`;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  closeYamlMenu();
+});
+document.addEventListener("click", event => {
+  if (yamlMenuWrap && !yamlMenuWrap.contains(event.target)) closeYamlMenu();
+});
+document.addEventListener("keydown", event => { if (event.key === "Escape") closeYamlMenu(); });
 
-// UI Wiring
-document.getElementById("toggle-yaml-btn").addEventListener("click", () => {
-  const pane = document.getElementById("yaml-pane");
-  pane.classList.toggle("hidden");
-  updateYamlToggleButton();
+// Record creation actions share one compact toolbar menu. The existing
+// action buttons keep their IDs and click handlers; only their presentation
+// moves into this menu.
+const addRecordMenuButton = document.getElementById("add-record-menu-btn");
+const addRecordMenu = document.getElementById("add-record-menu");
+const addRecordMenuWrap = document.getElementById("add-record-menu-wrap");
+function closeAddRecordMenu() {
+  if (!addRecordMenu || !addRecordMenuButton) return;
+  addRecordMenu.hidden = true;
+  addRecordMenuButton.setAttribute("aria-expanded", "false");
+}
+addRecordMenuButton?.addEventListener("click", () => {
+  const opening = addRecordMenu.hidden;
+  addRecordMenu.hidden = !opening;
+  addRecordMenuButton.setAttribute("aria-expanded", String(opening));
+});
+["add-ind-btn", "add-fam-btn", "add-source-btn", "add-repository-btn"].forEach(id => {
+  document.getElementById(id)?.addEventListener("click", closeAddRecordMenu);
+});
+document.addEventListener("click", event => {
+  if (addRecordMenuWrap && !addRecordMenuWrap.contains(event.target)) closeAddRecordMenu();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeAddRecordMenu();
 });
 
 async function loadNewProject() {
@@ -2691,7 +2749,6 @@ async function loadSample(language) {
     status.style.color = "#f87171";
     const pane = document.getElementById("yaml-pane");
     pane.classList.remove("hidden");
-    updateYamlToggleButton();
   } finally {
     sampleSelect.disabled = false;
     sampleSelect.value = "";
@@ -2853,10 +2910,6 @@ document.getElementById("media-folder-input")?.addEventListener("change", e => {
   e.target.value = "";
 });
 
-document.getElementById("open-yaml-btn").addEventListener("click", () => {
-  document.getElementById("yaml-input").click();
-});
-
 document.getElementById("yaml-input").addEventListener("change", e => {
   const file = e.target.files[0];
   if (!file) return;
@@ -2906,9 +2959,9 @@ function updateSaveFormatHelp() {
 }
 
 function openSaveModal() {
-  // Keep the primary dialog focused on YAML and PDF. SVG remains available
-  // under Advanced export formats.
-  saveFileFormat.value = "yaml";
+  // YAML download is available from the YAML toolbar menu. This dialog is
+  // reserved for tree PDF export; SVG remains under Advanced export formats.
+  saveFileFormat.value = "pdf";
   updateSaveFormatHelp();
   saveModal?.classList.add("open");
   saveFileName?.focus();
@@ -2964,24 +3017,7 @@ async function runTreeExport(format) {
 advancedSvgButton?.addEventListener("click", () => runTreeExport("svg"));
 
 confirmSaveButton?.addEventListener("click", () => {
-  const format = saveFileFormat.value;
-  if (format === "pdf") {
-    runTreeExport("pdf");
-    return;
-  }
-
-  const filename = normalizedExportName(saveFileName.value, ".ogf.yaml");
-  const yaml = document.getElementById("yaml-editor").value;
-  const blob = new Blob([yaml], { type: "text/yaml;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  closeSaveModal();
+  runTreeExport("pdf");
 });
 
 document.addEventListener("keydown", event => {

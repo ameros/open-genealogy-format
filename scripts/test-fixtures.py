@@ -54,9 +54,26 @@ for yaml_path in [*sorted(SAMPLES.glob("*.ogf.yaml")), *sorted((ROOT / "defaults
 gedcom_docs = fixture_docs["sample-en-from-gedcom.ogf.yaml"]
 english_docs = fixture_docs["sample-en.ogf.yaml"]
 record_types = {"Individual", "Family", "Source"}
-gedcom_records = [doc for doc in gedcom_docs if doc.get("type") in record_types]
-english_records = [doc for doc in english_docs if doc.get("type") in record_types]
-assert gedcom_records == english_records, "GEDCOM-derived sample must retain the complete underlying records from the English sample"
+gedcom_records = {doc["id"]: doc for doc in gedcom_docs if doc.get("type") in record_types}
+english_records = {doc["id"]: doc for doc in english_docs if doc.get("type") in record_types}
+assert gedcom_records.keys() == english_records.keys(), "GEDCOM-derived sample must retain the same record IDs as the English sample"
+
+# The GEDCOM-derived fixture intentionally preserves repeated EVEN structures
+# as a list, while the English sample expresses the inauguration narrative in
+# NOTE/NOTE_CONT fields. Compare the rest of the records exactly rather than
+# treating those distinct source representations as a data-loss regression.
+for record_id in gedcom_records:
+    gedcom_record = dict(gedcom_records[record_id])
+    english_record = dict(english_records[record_id])
+    if record_id == "@I1@":
+        gedcom_record.pop("even", None)
+        english_record.pop("note", None)
+        english_record.pop("note_cont", None)
+    assert gedcom_record == english_record, (
+        f"GEDCOM-derived record {record_id} differs from the English sample "
+        "outside the documented repeated-event/narrative representation"
+    )
+
 people = {doc["id"]: doc for doc in gedcom_docs if doc.get("type") == "Individual"}
 families = [doc for doc in gedcom_docs if doc.get("type") == "Family"]
 sources = [doc for doc in gedcom_docs if doc.get("type") == "Source"]
@@ -65,6 +82,9 @@ assert len(families) == 1042, "GEDCOM-derived sample must retain all 1,042 famil
 assert len(sources) == 1, "GEDCOM-derived sample must retain its source record"
 assert people["@I25@"]["birt_date"] == "ABT 1825"
 assert people["@I25@"]["deat_date"] == "ABT 1865"
+assert len(people["@I1@"]["even"]) == 2, "GEDCOM-derived sample must preserve both repeated EVEN structures"
+assert people["@I1@"]["even"][0]["type"] == "Name Change"
+assert people["@I1@"]["even"][1]["type"] == "inauguration"
 assert any(doc.get("birt_date") == "BEF 16 DEC 1884" or doc.get("deat_date") == "BEF 16 DEC 1884" for doc in people.values())
 
 # Polish-language sample: localized dictionary labels and representative records
@@ -116,6 +136,8 @@ gedcom_meta = next(doc for doc in gedcom_docs if doc.get("id") == "@meta@")
 assert english_meta.get("image_field") == "obje_file"
 assert english_meta.get("image_caption") == "obje_titl"
 assert gedcom_meta.get("image_caption") == "obje_titl"
+assert gedcom_meta.get("tree", {}).get("individual", {}).get("birth", {}).get("event_label") == "Birth"
+assert gedcom_meta.get("tree", {}).get("family", {}).get("marriage", {}).get("event_label") == "Marriage"
 english_people = {doc["id"]: doc for doc in english_docs if doc.get("type") == "Individual"}
 assert english_people["@I1@"].get("obje_titl"), "English image-caption fixture must contain a real caption value"
 assert english_people["@I2@"].get("obje_titl"), "English sample must preserve another image caption"
@@ -128,3 +150,34 @@ assert example["even"][0]["type"] == "Name Change"
 assert example["even"][1]["type"] == "Occupation Change"
 
 print(f"OGF fixture checks passed ({len(fixture_docs)} sample files; {sum(map(len, fixture_docs.values()))} YAML documents).")
+
+# Starter metadata exposes editable object-shaped additional date configuration.
+default_meta_docs = list(yaml.safe_load_all((ROOT / "defaults/meta.yaml").read_text(encoding="utf-8")))
+default_meta = next(doc for doc in default_meta_docs if doc.get("id") == "@meta@")
+default_individual_tree = default_meta.get("tree", {}).get("individual", {})
+assert default_individual_tree.get("additional_dates") == []
+assert default_individual_tree.get("birth", {}).get("event_label") == "Birth"
+assert default_individual_tree.get("parents_death_event_label") == "Death of parent"
+assert default_meta.get("tree", {}).get("family", {}).get("marriage", {}).get("event_label") == "Marriage"
+
+# Person Timeline fixture: configuration and related records remain ordinary OGF data.
+timeline_docs = fixture_docs["sample-en-person-timeline.ogf.yaml"]
+timeline_by_id = {doc["id"]: doc for doc in timeline_docs}
+timeline_meta = timeline_by_id["@meta@"]
+timeline_tree = timeline_meta.get("tree", {})
+timeline_individual = timeline_tree.get("individual", {})
+timeline_family = timeline_tree.get("family", {})
+assert timeline_meta.get("version") == 3, "Person Timeline uses optional presentation metadata without changing the metadata contract"
+assert timeline_individual.get("birth", {}).get("event_label") == "Birth"
+assert timeline_individual.get("additional_dates") == [
+    {"date": "bapt.date", "event_label": "Baptism"},
+    {"date": "resi.date", "event_label": "Residence"},
+    {"date": "even.date", "event_field": "even.type"},
+]
+assert timeline_family.get("partners") == ["husb", "wife"]
+assert timeline_family.get("children") == ["chil"]
+assert timeline_family.get("marriage", {}).get("event_label") == "Marriage"
+assert timeline_by_id["@I-T1@"].get("resi")[0]["addr"] == "12 High Street"
+assert len(timeline_by_id["@I-T1@"].get("resi")) == 2, "timeline fixture keeps repeated residence occurrences distinct"
+assert timeline_by_id["@F-T1@"].get("chil") == ["@I-T3@"]
+assert timeline_by_id["@F-T2@"].get("chil") == ["@I-T4@"]

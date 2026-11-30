@@ -24,7 +24,7 @@ This guide starts with simple examples. You do not need to know programming. You
 
 ## A good way to learn
 
-Open the [OGF viewer](../index.html), choose a sample, and use the **Open current sample YAML** button to see the text behind it. Try changing a copy of the sample, then open your own file in the viewer.
+Open the [OGF viewer](../index.html), choose a sample, and use the **Open current sample YAML** button to inspect the original sample file. Use the **YAML** toolbar menu to edit the current project or download its current YAML. Try changing a copy of the sample, then open your own file in the viewer.
 
 Browse the [sample files](samples/) for complete English, GEDCOM-derived, Polish, custom-key and repeated-group examples.
 

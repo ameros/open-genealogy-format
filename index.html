@@ -143,6 +143,7 @@
         <option value="pl">Polski — polskie klucze</option>
         <option value="en-custom">English — custom keys</option>
         <option value="en-repeated">English — repeated events and groups</option>
+        <option value="en-timeline">English — Person Timeline</option>
       </select>
     </label>
     <label class="toolbar-select-wrap" aria-label="Configuration">
@@ -160,22 +161,32 @@
 
   <div class="toolbar-group toolbar-group--view" aria-label="View controls">
     <button id="tree-view-btn" class="toolbar-icon" type="button" title="Open tree view" aria-label="Open tree view" aria-pressed="false"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></button>
-    <button id="toggle-yaml-btn" class="toolbar-icon" type="button" title="Show YAML editor" aria-label="Show YAML editor"><i class="fa-solid fa-code" aria-hidden="true"></i></button>
-    <button id="open-sample-yaml-btn" class="toolbar-icon" type="button" title="Open current sample YAML" aria-label="Open current sample YAML" disabled><i class="fa-solid fa-file-code" aria-hidden="true"></i></button>
+    <div class="toolbar-menu-wrap" id="yaml-menu-wrap">
+      <button id="yaml-menu-btn" class="toolbar-icon" type="button" title="YAML actions" aria-label="YAML actions" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-file-code" aria-hidden="true"></i><span class="toolbar-menu-caret" aria-hidden="true">▾</span></button>
+      <div class="toolbar-menu" id="yaml-menu" hidden>
+        <button id="yaml-edit-action" type="button"><i class="fa-solid fa-code" aria-hidden="true"></i> Edit YAML</button>
+        <button id="yaml-open-action" type="button"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Open YAML file…</button>
+        <button id="yaml-download-action" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i> Download YAML</button>
+      </div>
+    </div>
   </div>
 
   <div class="toolbar-group toolbar-group--actions" aria-label="Other actions">
-    <button id="add-ind-btn" class="toolbar-icon" type="button" title="Add Individual" aria-label="Add Individual"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></button>
-    <button id="add-fam-btn" class="toolbar-icon" type="button" title="Add Family" aria-label="Add Family"><i class="fa-solid fa-users" aria-hidden="true"></i></button>
-    <button id="add-source-btn" class="toolbar-icon" type="button" title="Add Source" aria-label="Add Source"><i class="fa-solid fa-book-open" aria-hidden="true"></i></button>
-    <button id="add-repository-btn" class="toolbar-icon" type="button" title="Add Repository" aria-label="Add Repository"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></button>
+    <div class="toolbar-menu-wrap" id="add-record-menu-wrap">
+      <button id="add-record-menu-btn" class="toolbar-icon" type="button" title="Add record" aria-label="Add record" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-plus" aria-hidden="true"></i><span class="toolbar-menu-caret" aria-hidden="true">▾</span></button>
+      <div class="toolbar-menu" id="add-record-menu" hidden>
+        <button id="add-ind-btn" type="button"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Add Individual</button>
+        <button id="add-fam-btn" type="button"><i class="fa-solid fa-users" aria-hidden="true"></i> Add Family</button>
+        <button id="add-source-btn" type="button"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Add Source</button>
+        <button id="add-repository-btn" type="button"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Add Repository</button>
+      </div>
+    </div>
     <button id="import-ged-btn" class="toolbar-icon" type="button" title="Import GEDCOM file" aria-label="Import GEDCOM file"><i class="fa-solid fa-file-import" aria-hidden="true"></i></button>
     <input type="file" id="ged-input" accept=".ged,.gedcom" style="display:none">
     <button id="load-media-btn" class="toolbar-icon" type="button" title="Select the folder containing media referenced by relative paths in your OGF/GEDCOM file (for example, its media/ folder)." aria-label="Select the media folder referenced by your OGF or GEDCOM file"><i class="fa-solid fa-photo-film" aria-hidden="true"></i></button>
     <input type="file" id="media-folder-input" webkitdirectory directory multiple style="display:none">
-    <button id="open-yaml-btn" class="toolbar-icon" type="button" title="Open YAML file" aria-label="Open YAML file"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></button>
     <input type="file" id="yaml-input" accept=".yaml,.yml,.txt" style="display:none">
-    <button class="primary toolbar-icon" id="save-project-btn" type="button" title="Save / Export" aria-label="Save / Export"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i></button>
+    <button class="primary toolbar-icon" id="save-project-btn" type="button" title="Export tree as PDF / SVG" aria-label="Export tree as PDF / SVG"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i></button>
     <button id="viewer-help-btn" class="toolbar-icon" type="button" title="Viewer help" aria-label="Open viewer help"><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button>
   </div>
 </header>
@@ -184,7 +195,10 @@
   <section id="yaml-pane" class="hidden">
     <div class="pane-header">
       <span>Raw YAML Stream</span>
-      <span id="yaml-status" style="color:#4ade80">Valid</span>
+      <div class="yaml-pane-actions">
+        <span id="yaml-status" style="color:#4ade80">Valid</span>
+        <button id="yaml-close-btn" class="icon-button yaml-close-btn" type="button" title="Close YAML editor" aria-label="Close YAML editor"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
     </div>
     <textarea id="yaml-editor" spellcheck="false"></textarea>
   </section>
@@ -199,7 +213,7 @@
       <button id="tree-zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
       <button id="tree-zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
       <button id="tree-reset" type="button" title="Focus selected person and immediate family">Focus</button>
-      <button id="tree-save-export-btn" type="button" title="Save / Export the currently displayed tree"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save / Export</button>
+      <button id="tree-save-export-btn" type="button" title="Export the currently displayed tree as PDF / SVG"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Export tree</button>
       <button id="tree-show-details" type="button" title="Show details for the selected record">Show details</button>
       <button id="tree-close-btn" class="tree-close-btn" type="button" title="Close tree view" aria-label="Close tree view"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     </div>
@@ -236,6 +250,28 @@
     <div id="card-container"></div>
   </section>
 </main>
+
+<!-- Person Timeline is a read-only SVG view assembled from existing records. -->
+<div class="modal-backdrop person-timeline-backdrop" id="person-timeline-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="person-timeline-title">
+  <div class="modal person-timeline-modal">
+    <div class="modal-header person-timeline-header">
+      <span id="person-timeline-title">Person timeline</span>
+      <div class="person-timeline-controls">
+        <button id="person-timeline-zoom-out" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+        <button id="person-timeline-zoom-in" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+        <button id="person-timeline-fit" type="button" title="Reset timeline view" aria-label="Reset timeline view"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+        <button id="close-person-timeline-btn" class="icon-button" type="button" title="Close timeline" aria-label="Close timeline"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="person-timeline-main">
+      <div id="person-timeline-canvas" class="person-timeline-canvas">
+        <svg id="person-timeline-svg" role="group" aria-label="Interactive chronological person timeline"></svg>
+      </div>
+      <div id="person-timeline-details" class="person-timeline-details" hidden aria-live="polite"></div>
+    </div>
+    <div id="person-timeline-status" class="person-timeline-status" aria-live="polite"></div>
+  </div>
+</div>
 
 <!-- Viewer help is rendered from the project-root Markdown guide. -->
 <div class="modal-backdrop" id="viewer-help-modal" role="dialog" aria-modal="true" aria-labelledby="viewer-help-title">
@@ -320,7 +356,7 @@
 <div class="modal-backdrop" id="save-modal" role="dialog" aria-modal="true" aria-labelledby="save-modal-title">
   <div class="modal save-modal">
     <div class="modal-header">
-      <span id="save-modal-title">Save / Export</span>
+      <span id="save-modal-title">Export tree</span>
       <button id="close-save-modal-btn" class="icon-button" type="button" title="Close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     </div>
     <div class="modal-body">
@@ -331,7 +367,6 @@
       <div class="save-form-field">
         <label for="save-file-format">Format</label>
         <select id="save-file-format">
-          <option value="yaml">OGF YAML (.ogf.yaml)</option>
           <option value="pdf">PDF — print with photos</option>
         </select>
       </div>
@@ -376,6 +411,7 @@
 <script src="js/date-phrasing.js"></script>
 <script src="js/open-genealogy-format.js"></script>
 <script src="js/ogf-tree.js"></script>
+<script src="js/ogf-timeline.js"></script>
 
 <script>
   // Render project Markdown documentation inside the Help modal.

@@ -26,14 +26,19 @@ tree:
   individual_type: Individual
   family_type: Family
   individual:
-    birth: { date: birt_date, place: birt_plac }
-    death: { date: deat_date, place: deat_plac }
-    burial: { date: buri_date, place: buri_plac }
+    birth: { date: birt_date, place: birt_plac, event_label: Birth }
+    death: { date: deat_date, place: deat_plac, event_label: Death }
+    burial: { date: buri_date, place: buri_plac, event_label: Burial }
+    additional_dates: []
+    children_birth_event_label: Child born
+    spouse_death_event_label: Death of spouse
+    children_death_event_label: Death of child
+    parents_death_event_label: Death of parent
   family:
     partners: [husb, wife]
     children: [chil]
-    marriage: { date: marr_date, place: marr_plac }
-    divorce: { date: div_date }
+    marriage: { date: marr_date, place: marr_plac, event_label: Marriage }
+    divorce: { date: div_date, event_label: Divorce }
 image_field: obje_file
 image_caption: obje_titl
 date_approx: "About {date}"

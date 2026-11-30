@@ -54,3 +54,9 @@ A person's name may change or you may correct a spelling later. If the family re
 A source can also have its own record and identifier. A person can refer to it without copying the source description into every fact. See [Dates and sources](../dates-and-sources/) for an example.
 
 Try the [English sample](../../samples/sample-en.ogf.yaml) or the [Polish sample](../../samples/sample-pl.ogf.yaml) to see people and family records together.
+
+## Explore a person's timeline
+
+The OGF viewer can assemble a read-only timeline from the dates already stored in a person's record and related Family and child records. Open an Individual card and choose **Show timeline**. The timeline can include marriages, children's births and deaths of spouses and children, as well as additional configured events such as baptism or residence. A spouse's birth belongs on that spouse's own timeline and is not copied here. A child's death is included only when it falls within the selected parent's known lifetime, inclusive; if the parent's birth or death date is unknown, that boundary remains open. Repeated groups remain separate, and each event keeps the details from its own occurrence.
+
+Try the [Person Timeline sample](../../samples/sample-en-person-timeline.ogf.yaml) to see how the records and configuration fit together. The [tree-view configuration guide](../../specs/TREE-VIEW.md#person-timeline) explains how to configure additional date fields.

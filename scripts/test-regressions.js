@@ -83,7 +83,7 @@ assert.ok(readme.includes("learn-content/"), "README identifies the Markdown sou
 assert.ok(viewerGuide.includes("https://ameros.github.io/open-genealogy-format/learn/"), "viewer help links to public OGF Learn");
 assert.ok(viewerGuide.includes("samples/sample-en-repeated-events.ogf.yaml"), "viewer guide links to the repeated-groups YAML sample");
 assert.ok(viewerHtml.includes('href="./learn/"'), "viewer Help has a direct link to public OGF Learn");
-assert.ok(viewerHtml.includes("open-sample-yaml-btn"), "viewer toolbar provides a direct sample YAML source link");
+assert.ok(!viewerHtml.includes("open-sample-yaml-btn"), "viewer has no separate current-sample YAML toolbar icon");
 assert.ok(viewerApp.includes("setCurrentSampleSource(filename)"), "loading a sample enables its YAML source link");
 assert.ok(viewerApp.includes("setCurrentSampleSource(null)"), "starting a new project clears the sample YAML source link");
 assert.ok(!viewerHtml.includes("js/image-caption.js"), "viewer no longer loads a separate image-caption script");
@@ -96,7 +96,19 @@ const viewGroupStart = viewerHtml.indexOf('class="toolbar-group toolbar-group--v
 const actionsGroupStart = viewerHtml.indexOf('class="toolbar-group toolbar-group--actions"');
 assert.ok(projectGroupStart >= 0 && projectGroupStart < viewGroupStart && viewGroupStart < actionsGroupStart, "toolbar groups follow project, view, actions order");
 const viewGroupHtml = viewerHtml.slice(viewGroupStart, actionsGroupStart);
-assert.ok(viewGroupHtml.indexOf('id="tree-view-btn"') < viewGroupHtml.indexOf('id="toggle-yaml-btn"') && viewGroupHtml.indexOf('id="toggle-yaml-btn"') < viewGroupHtml.indexOf('id="open-sample-yaml-btn"'), "view group orders tree, YAML editor and sample YAML");
+assert.ok(viewGroupHtml.indexOf('id="tree-view-btn"') < viewGroupHtml.indexOf('id="yaml-menu-btn"') && !viewGroupHtml.includes("open-sample-yaml-btn"), "view group contains tree view and a single unified YAML menu");
+assert.ok(viewGroupHtml.includes('id="yaml-edit-action"') && viewGroupHtml.includes('id="yaml-open-action"') && viewGroupHtml.includes('id="yaml-download-action"'), "YAML menu offers edit, open-file and download actions");
+assert.ok(viewerApp.includes('yaml-download-action') && viewerApp.includes('yaml-edit-action') && viewerApp.includes('yaml-open-action'), "YAML menu actions are wired");
+assert.ok(viewerHtml.includes('id="yaml-close-btn"'), "YAML editor card provides a close control");
+assert.ok(viewerHtml.includes('id="add-record-menu-btn"') && viewerHtml.includes('id="add-record-menu"'), "record creation actions are grouped in an Add record menu");
+for (const id of ["add-ind-btn", "add-fam-btn", "add-source-btn", "add-repository-btn"]) {
+  assert.ok(viewerHtml.includes(`id="${id}"`), `Add record menu retains ${id}`);
+}
+assert.ok(viewerApp.includes("add-record-menu-btn") && viewerApp.includes("closeAddRecordMenu"), "Add record menu opens and closes while retaining existing action handlers");
+assert.ok(viewerApp.includes('yaml-close-btn') && viewerApp.includes('classList.add("hidden")'), "YAML editor close control hides the editor card");
+assert.ok(viewerCss.includes(".yaml-close-btn") && viewerCss.includes("border-radius:50%"), "YAML editor close control is circular");
+assert.ok(!viewerHtml.includes('id="open-yaml-btn"'), "standalone Open YAML toolbar button is removed");
+assert.ok(!viewerHtml.includes('id="toggle-yaml-btn"'), "separate YAML editor toolbar button is removed");
 const actionsGroupHtml = viewerHtml.slice(actionsGroupStart, viewerHtml.indexOf("</header>"));
 assert.ok(actionsGroupHtml.indexOf('id="viewer-help-btn"') > actionsGroupHtml.indexOf('id="save-project-btn"'), "viewer help is the final toolbar action");
 assert.ok(viewerCss.includes("header .toolbar-group--project") && viewerCss.includes("header .toolbar-group--view") && viewerCss.includes("header .toolbar-group--actions"), "mobile toolbar groups have dedicated row layout");
@@ -106,4 +118,17 @@ assert.ok(licenseGuide.includes("illustrative example") && licenseGuide.includes
 assert.ok(viewerApp.includes("function getConfiguredImageCaption"), "image-caption lookup helper is integrated into the main viewer script");
 assert.ok(!fs.existsSync(path.join(__dirname, "../docs/WRITING-OGF-YAML.md")), "superseded repository-only tutorial is removed");
 assert.ok(!fs.existsSync(path.join(__dirname, "../articles/README.md")), "superseded internal article collection is removed");
-console.log("Documentation entry-point and image-caption regression checks passed.");
+assert.ok(viewerHtml.includes('id="person-timeline-modal"') && viewerHtml.includes('id="person-timeline-svg"'), "viewer provides a closable SVG Person Timeline overlay");
+assert.ok(viewerHtml.includes('js/ogf-timeline.js'), "viewer loads the independent Person Timeline renderer");
+assert.ok(viewerApp.includes('id="show-person-timeline-btn"') && viewerApp.includes('window.OGFTimeline?.open') && viewerApp.includes('state.meta?.tree && doc.type'), "configured Individual cards provide a Show timeline action");
+assert.ok(viewerHtml.includes('value="en-timeline"') && viewerApp.includes('"en-timeline": "samples/sample-en-person-timeline.ogf.yaml"'), "Person Timeline sample is available from the sample selector");
+assert.ok(viewerApp.includes('options.path === "tree.individual.additional_dates"') && viewerApp.includes('{ date: "", event_label: "", event_field: "" }'), "metadata editor creates object-shaped additional date items from an empty list");
+const timelineModule = fs.readFileSync(path.join(__dirname, "../js/ogf-timeline.js"), "utf8");
+assert.ok(timelineModule.includes("individualConfig.additional_dates") && timelineModule.includes("familyConfig.marriage") && timelineModule.includes("familyConfig.children") && timelineModule.includes("spouse_death_event_label") && timelineModule.includes("children_death_event_label") && timelineModule.includes("parents_death_event_label") && timelineModule.includes("event_field"), "Person Timeline follows configured additional dates, marriages and child links");
+assert.ok(viewerApp.includes('additional_dates: []') && viewerApp.includes('children_birth_event_label: "Child born"'), "new-project and GEDCOM import defaults include Person Timeline configuration");
+assert.ok(timelineModule.includes("d3.zoom()") && timelineModule.includes("fitToView"), "Person Timeline supports SVG zoom, pan and reset-to-fit");
+assert.ok(viewerHtml.includes('title="Reset timeline view"') && viewerHtml.includes('fa-expand'), "timeline fit action is presented as a compact reset-view icon");
+assert.ok(viewerCss.includes(".person-timeline-modal") && viewerCss.includes(".timeline-event-card"), "Person Timeline has dedicated responsive SVG styling");
+console.log("Documentation entry-point, image-caption and Person Timeline integration regression checks passed.");
+
+assert.ok(viewerApp.includes('spouse_death_event_label: \"Death of spouse\"') && viewerApp.includes('children_death_event_label: \"Death of child\"') && viewerApp.includes('parents_death_event_label: \"Death of parent\"'), 'new-project defaults include spouse and child death timeline labels');

@@ -77,9 +77,9 @@ if (errors.length) {
   console.log('Version consistency check passed.');
 }
 
-// Save / Export dialog must expose both native YAML and SVG options.
+// YAML editing/downloading is in one toolbar menu; tree export handles PDF/SVG.
 const saveUi = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-for (const token of ['save-project-btn', 'save-modal', 'save-file-format', 'export-svg-advanced-btn', 'value="pdf"', 'value="actual"']) {
+for (const token of ['yaml-menu-btn', 'yaml-edit-action', 'yaml-download-action', 'save-project-btn', 'save-modal', 'save-file-format', 'export-svg-advanced-btn', 'value="pdf"', 'value="actual"']) {
   if (!saveUi.includes(token)) throw new Error(`Missing Save / Export UI token: ${token}`);
 }
 

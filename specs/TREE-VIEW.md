@@ -20,12 +20,24 @@ tree:
     birth:
       date: birth_date
       place: birth_place
+      event_label: Birth
     death:
       date: death_date
       place: death_place
+      event_label: Death
     burial:
       date: burial_date
       place: burial_place
+      event_label: Burial
+    additional_dates:
+      - date: baptism.date
+        event_label: Baptism
+      - date: residence.date
+        event_field: event.type
+    children_birth_event_label: Child born
+    spouse_death_event_label: Death of spouse
+    children_death_event_label: Death of child
+    parents_death_event_label: Death of parent
 
   family:
     partners:
@@ -36,6 +48,10 @@ tree:
     marriage:
       date: marriage_date
       place: marriage_place
+      event_label: Marriage
+    divorce:
+      date: divorce_date
+      event_label: Divorce
 ```
 
 - `individual_type` and `family_type` identify the record types rendered by
@@ -43,9 +59,27 @@ tree:
 - `family.partners` lists Family fields whose values reference Individuals.
 - `family.children` lists Family fields whose values reference child Individuals.
 - `individual.birth`, `individual.death` and `individual.burial` configure
-  the date and place fields displayed on Individual nodes.
+  the date and place fields displayed on Individual nodes. Their optional
+  `event_label` values are used in the Person Timeline.
+- `individual.additional_dates` is an ordered list of additional date paths
+  and labels. Use dotted paths such as `resi.date` to select a date inside an
+  existing nested group. Each repeated group occurrence becomes a separate
+  timeline event and retains its own sibling details.
+- `individual.children_birth_event_label` optionally labels births collected
+  from children in linked Family records; the default label is `Child born`.
+- `individual.spouse_death_event_label` optionally labels deaths collected from
+  the other partners in linked Family records; the default is `Death of spouse`.
+- `individual.children_death_event_label` optionally labels deaths collected
+  from children in linked Family records; the default is `Death of child`.
+  Both use the configured `individual.death.date` and `individual.death.place`
+  paths and link back to the related Individual record. Related people are
+  deduplicated when they occur in more than one linked Family record. A child's
+  death is included only when its date falls within the selected parent's known
+  lifetime, inclusive; an unknown parent birth or death boundary is left open.
+  A spouse's birth is not included because it belongs to that spouse's own timeline.
 - `family.marriage` configures the date and place fields displayed on Family
-  nodes.
+  nodes and the marriage event shown on each linked partner's timeline.
+  `family.divorce` similarly configures divorce events.
 - Field names are open identifiers. They may use any language or naming
   convention; the renderer uses the configured identifiers and does not infer
   event meaning from field names or dictionary labels.
@@ -67,6 +101,39 @@ tree:
   The optional `@meta@.image_caption` is displayed beneath portraits on record
   details cards only; tree nodes do not render captions. See
   [Images and media](SPECIFICATION.md#12-images-and-media).
+
+## Person Timeline
+
+The Individual card offers **Show timeline**. It opens a separate, closable SVG
+view; the existing family tree and the record data remain unchanged. The timeline
+combines:
+
+- The person's configured birth, death and burial dates.
+- Every occurrence of each configured `individual.additional_dates` path. Each item may use `event_field` to obtain its label dynamically from the same occurrence; a non-empty value takes precedence over `event_label`, and otherwise the date is shown without a label.
+- Marriage and divorce dates from Family records that reference the person in
+  the configured partner fields.
+- Birth dates from children referenced by those Family records, using the
+  configured Individual birth-date mapping.
+
+For a repeated nested group such as `resi: [{ date: ..., plac: ... }, ...]`,
+configure `date: resi.date`. Each occurrence is rendered separately, with its
+own sibling values (place, address, notes, and other scalar fields) shown as
+that event's details. Dictionary labels are used for those details. The timeline
+does not create a new event record, copy values into metadata, or invent
+relationships. It follows the Family partner/child mappings only.
+
+The SVG supports wheel/button zoom, drag-to-pan, fit-to-view and selectable
+event cards. Selecting an event reveals its full details; related people can be
+opened from the event detail panel. Events are placed by recognizable year and,
+when available, month/day components. Qualified and ranged date strings are
+displayed unchanged; year-only values use a mid-year anchor and ranges use
+their first endpoint as an approximate anchor.
+Date values without a recognizable year are omitted from the plotted timeline
+and counted in its status line.
+
+See the [Person Timeline sample](../samples/sample-en-person-timeline.ogf.yaml)
+for an end-to-end example with repeated residences, two marriages, divorce and
+children.
 
 ## Shared gender interpretation
 
@@ -127,7 +194,7 @@ Related: [OGF specification](SPECIFICATION.md) · [Project overview](../README.m
 
 ## Save and SVG export
 
-The unified Save / Export dialog offers the native OGF YAML project and SVG.
+The YAML toolbar menu handles editing and downloading the project stream. The Export tree dialog handles PDF output; SVG remains available under Advanced export formats.
 YAML saves the complete project. SVG exports the graph currently rendered by
 the tree view, using the active ancestor, descendant and other-generation
 controls. It does not export records outside that rendered graph.
