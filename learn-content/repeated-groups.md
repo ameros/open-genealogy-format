@@ -45,4 +45,4 @@ The dictionary controls where the group appears among other sections in the view
 
 Use a nested group when several details belong to the same occurrence and you want to keep their connection clear. This is especially useful for repeated information. Simple single values can remain ordinary fields.
 
-Try the [repeated-events sample](../../samples/sample-en-repeated-events.ogf.yaml), then read the [technical rules for repeated GEDCOM structures](https://github.com/ameros/open-genealogy-format/blob/main/specs/GEDCOM-IMPORT.md#51-repeated-tags-general-rules).
+Try the [repeated-events sample](../../samples/sample-en-repeated-events.ogf.yaml). Its metadata also configures the repeated residence and event dates for the Person Timeline, where each occurrence remains a separate dated entry with its own details. Then read the [technical rules for repeated GEDCOM structures](https://github.com/ameros/open-genealogy-format/blob/main/specs/GEDCOM-IMPORT.md#51-repeated-tags-general-rules).

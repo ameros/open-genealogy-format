@@ -10,6 +10,8 @@ used by the viewer, not only an isolated mock object.
   expressions (`ABT`, `BEF`, etc.), source references and imported record shapes.
 - `sample-en-repeated-events.ogf.yaml` — repeated structured occurrences and
   the association of each occurrence's own nested values.
+- `sample-en-person-timeline.ogf.yaml` — Person Timeline configuration,
+  repeated event details, multiple marriages, divorce and linked child births.
 - `sample-en.ogf.yaml` — larger English dataset and broad viewer compatibility.
 - `sample-pl.ogf.yaml` — a compact Polish-language dataset with localized field names, three individuals, one family and one source.
 - `sample-en-custom-keys.ogf.yaml` — a separate compact Morgan family dataset (three individuals, one family and one source) demonstrating custom field names, a matching dictionary, display settings and relationship mappings.
@@ -56,3 +58,8 @@ that it remains a useful end-to-end example as well as a regression fixture.
 The GEDCOM-derived English fixture currently contains 2,145 Individual records, 1,042 Family records and one Source record. The fixture test checks these counts so accidental truncation is detected. It also checks that every sample/default metadata and dictionary document carries its explanatory YAML comment block.
 
 The JavaScript regression suite also checks the image-caption helper integrated in the main viewer script, including missing and empty values, without changing the source record.
+
+The Person Timeline unit suite runs from `scripts/test-person-timeline.js`. It
+checks date-year extraction, repeated-group occurrence boundaries, dictionary
+labels, marriage and child-birth collection, related-record links, and the
+requirement that timeline construction never mutates source records.

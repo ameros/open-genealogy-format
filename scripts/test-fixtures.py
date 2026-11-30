@@ -116,6 +116,8 @@ gedcom_meta = next(doc for doc in gedcom_docs if doc.get("id") == "@meta@")
 assert english_meta.get("image_field") == "obje_file"
 assert english_meta.get("image_caption") == "obje_titl"
 assert gedcom_meta.get("image_caption") == "obje_titl"
+assert gedcom_meta.get("tree", {}).get("individual", {}).get("birth", {}).get("event_label") == "Birth"
+assert gedcom_meta.get("tree", {}).get("family", {}).get("marriage", {}).get("event_label") == "Marriage"
 english_people = {doc["id"]: doc for doc in english_docs if doc.get("type") == "Individual"}
 assert english_people["@I1@"].get("obje_titl"), "English image-caption fixture must contain a real caption value"
 assert english_people["@I2@"].get("obje_titl"), "English sample must preserve another image caption"
@@ -128,3 +130,34 @@ assert example["even"][0]["type"] == "Name Change"
 assert example["even"][1]["type"] == "Occupation Change"
 
 print(f"OGF fixture checks passed ({len(fixture_docs)} sample files; {sum(map(len, fixture_docs.values()))} YAML documents).")
+
+# Starter metadata exposes editable object-shaped additional date configuration.
+default_meta_docs = list(yaml.safe_load_all((ROOT / "defaults/meta.yaml").read_text(encoding="utf-8")))
+default_meta = next(doc for doc in default_meta_docs if doc.get("id") == "@meta@")
+default_individual_tree = default_meta.get("tree", {}).get("individual", {})
+assert default_individual_tree.get("additional_dates") == []
+assert default_individual_tree.get("birth", {}).get("event_label") == "Birth"
+assert default_individual_tree.get("parents_death_event_label") == "Death of parent"
+assert default_meta.get("tree", {}).get("family", {}).get("marriage", {}).get("event_label") == "Marriage"
+
+# Person Timeline fixture: configuration and related records remain ordinary OGF data.
+timeline_docs = fixture_docs["sample-en-person-timeline.ogf.yaml"]
+timeline_by_id = {doc["id"]: doc for doc in timeline_docs}
+timeline_meta = timeline_by_id["@meta@"]
+timeline_tree = timeline_meta.get("tree", {})
+timeline_individual = timeline_tree.get("individual", {})
+timeline_family = timeline_tree.get("family", {})
+assert timeline_meta.get("version") == 3, "Person Timeline uses optional presentation metadata without changing the metadata contract"
+assert timeline_individual.get("birth", {}).get("event_label") == "Birth"
+assert timeline_individual.get("additional_dates") == [
+    {"date": "bapt.date", "event_label": "Baptism"},
+    {"date": "resi.date", "event_label": "Residence"},
+    {"date": "even.date", "event_field": "even.type"},
+]
+assert timeline_family.get("partners") == ["husb", "wife"]
+assert timeline_family.get("children") == ["chil"]
+assert timeline_family.get("marriage", {}).get("event_label") == "Marriage"
+assert timeline_by_id["@I-T1@"].get("resi")[0]["addr"] == "12 High Street"
+assert len(timeline_by_id["@I-T1@"].get("resi")) == 2, "timeline fixture keeps repeated residence occurrences distinct"
+assert timeline_by_id["@F-T1@"].get("chil") == ["@I-T3@"]
+assert timeline_by_id["@F-T2@"].get("chil") == ["@I-T4@"]

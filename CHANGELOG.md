@@ -1,7 +1,22 @@
-## [Unreleased]
+## [1.4.0] - 2026-11-30
+
+- Simplified timeline controls: opening the timeline automatically fits the view, and a compact reset-view icon restores that framing.
+- Combined YAML editing and downloading under one toolbar menu; separated tree PDF/SVG export from YAML actions. Updated viewer guidance.
+
+### Added
+- Added a separate, closable Person Timeline view rendered as interactive SVG, opened from Individual cards without changing the existing family tree.
+- Added timeline event labels to configured Individual and Family date mappings, plus an ordered `tree.individual.additional_dates` list. Additional date items support `event_field` for occurrence-specific dynamic labels, falling back to `event_label` and then date-only display.
+- Assembled person timelines from the person's own configured dates, linked Family marriages/divorces, and the configured birth and death dates of spouses and children referenced by those Family records. Related people are deduplicated across multiple linked families.
+- Added timeline pan, zoom, fit-to-view, selectable event details and navigation to related people.
+- Added configurable labels for spouse deaths, child deaths and parent deaths, reusing the existing Individual death date/place mapping and linking each event to its source Individual record. Parent and child deaths are included only when they fall within the selected person’s known lifetime.
+- Added regression tests for spouse/child deaths, repeated relationships, event links, date positioning and source-data preservation.
+- Extended the repeated-events sample with Person Timeline mappings for residence and recorded events, and added localized Person Timeline mappings to the Polish sample using its existing Polish field names and family relationships.
 
 ### Changed
+- Added **Open YAML file…** to the unified YAML toolbar menu; removed the duplicate standalone Open YAML toolbar button.
+- Person Timelines do not include a spouse's birth; a child's death is included only when it falls within the selected parent's known lifetime (inclusive), with unknown parent boundaries left open.
 - Merged the image-caption lookup helper into the main viewer script and removed the separate `js/image-caption.js` asset.
+- Updated the specification to describe the optional timeline configuration while retaining OGF format version 1 and metadata contract version 3; the new settings are optional presentation metadata.
 
 ## [1.3.1] - 2026-11-29
 

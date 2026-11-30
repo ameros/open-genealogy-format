@@ -38,12 +38,20 @@ tree:
     birth:
       date: birth_date
       place: birth_place
+      event_label: Birth
     death:
       date: death_date
       place: death_place
+      event_label: Death
     burial:
       date: burial_date
       place: burial_place
+      event_label: Burial
+    additional_dates: []
+    children_birth_event_label: Child born
+    spouse_death_event_label: Death of spouse
+    children_death_event_label: Death of child
+    parents_death_event_label: Death of parent
   family:
     partners:
       - husb
@@ -53,8 +61,10 @@ tree:
     marriage:
       date: marriage_date
       place: marriage_place
+      event_label: Marriage
     divorce:
       date: div_date
+      event_label: Divorce
 
 date_approx: "About {date}"
 

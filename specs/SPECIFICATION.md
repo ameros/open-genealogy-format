@@ -1,7 +1,7 @@
 # Open Genealogy Format — Specification
 
 **Status:** Stable release  
-**Version:** 1.2.4
+**Version:** 1.3.0
 
 ## 1. Purpose
 
@@ -450,12 +450,24 @@ tree:
     birth:
       date: birth_date
       place: birth_place
+      event_label: Birth
     death:
       date: death_date
       place: death_place
+      event_label: Death
     burial:
       date: burial_date
       place: burial_place
+      event_label: Burial
+    additional_dates:
+      - date: baptism.date
+        event_label: Baptism
+      - date: residence.date
+        event_field: event.type
+    children_birth_event_label: Child born
+    spouse_death_event_label: Death of spouse
+    children_death_event_label: Death of child
+    parents_death_event_label: Death of parent
   family:
     partners:
       - husb
@@ -465,8 +477,10 @@ tree:
     marriage:
       date: marriage_date
       place: marriage_place
+      event_label: Marriage
     divorce:
       date: divorce_date
+      event_label: Divorce
 ```
 
 - `individual_type` and `family_type` identify the record types rendered by
@@ -476,15 +490,48 @@ tree:
 - `family.children` lists Family fields containing references to child
   Individual records.
 - `individual.birth`, `individual.death` and `individual.burial` configure the
-  date and place fields displayed on Individual nodes.
+  date and place fields displayed on Individual nodes. Each may also specify
+  `event_label`, a presentation label used by the Person Timeline.
+- `individual.additional_dates` is an optional ordered list of date-field
+  configurations. Each item uses `date` for a field path and `event_label` for
+  its timeline label or `event_field` path for a dynamic label taken from the same occurrence. If both are configured, a non-empty `event_field` value takes precedence; otherwise `event_label` is used. If neither supplies a label, only the date is displayed. Dotted paths (for example `residence.date`) address a
+  child field inside an existing nested object or repeated occurrence list.
+  Each repeated occurrence becomes its own timeline event; sibling values from
+  that same occurrence provide its displayed details. No timeline event data
+  is written back to the record and no numbered dictionary keys are created.
+- `individual.children_birth_event_label` optionally labels birth events
+  collected from children linked through Family records; its default viewer
+  label is `Child born`.
+- `individual.spouse_death_event_label` optionally labels deaths collected
+  from the other partners in linked Family records; the default is `Death of spouse`.
+- `individual.children_death_event_label` optionally labels deaths collected
+  from linked children; the default is `Death of child`. Both use the configured
+  `individual.death` date/place mapping, retain the related person's own record
+  details and provide a link to that Individual. Related people are deduplicated
+  across multiple linked Family records. A child's death is included only when
+  it falls within the selected parent's known lifetime, inclusive; an unknown
+  parent birth or death boundary is treated as open. A spouse's birth is not
+  included on this timeline; it belongs to the spouse's own timeline.
 - `family.marriage` configures the date and place fields displayed on Family
-  nodes.
+  nodes and the event label used for each linked partner's Person Timeline.
 - `family.divorce.date` configures the optional divorce date field displayed
-  on Family nodes.
+  on Family nodes and in the Person Timeline; `event_label` supplies its label.
 - A configured relationship field may contain a single reference or a list of
   references.
 - Field names are open identifiers; the tree renderer uses configured keys
   and does not infer event meaning from field names or language.
+
+The viewer's optional Person Timeline is a separate presentation of an existing
+Individual record. It combines configured Individual dates, configured
+additional date occurrences, marriage/divorce dates from Family records in
+which the person appears in the configured partner fields, and configured
+birth dates from children referenced by those Family records, deaths of children within the selected person’s lifetime, and deaths of parents within the selected person’s lifetime when the selected person is linked as a child. It follows only
+the configured Family partner and child references; it does not infer missing
+relationships or create genealogical facts. A date must contain a recognizable
+year to be positioned. When month/day components are recognizable they refine
+the approximate horizontal position; year-only dates use a mid-year anchor,
+and ranges use their first endpoint. The original date text is displayed
+unchanged. The timeline is read-only and does not alter YAML data.
 
 Portrait image fields are configured separately through `@meta@.image_field`;
 the mapping is shared by details cards and tree nodes. An optional

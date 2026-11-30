@@ -1,0 +1,158 @@
+---
+# Demonstrates the read-only Person Timeline assembled from existing records.
+# All names and events in this sample are fictional.
+# OGF FILE METADATA (not family-history data)
+# This document configures how an OGF file is interpreted and presented by a viewer.
+# It defines the versioned data-to-renderer contract, including shared
+# interpretation mappings and renderer-specific settings.
+# These settings do not describe people, events, or relationships themselves.
+id: "@meta@"
+type: Meta
+format_version: 1
+version: 3
+language: en
+encoding: UTF-8
+individual_display_field: name
+family_display_field: "{$husb.name} & {$wife.name}"
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    birth:
+      date: birt_date
+      place: birt_plac
+      event_label: Birth
+    death:
+      date: deat_date
+      place: deat_plac
+      event_label: Death
+    burial:
+      date: buri_date
+      place: buri_plac
+      event_label: Burial
+    additional_dates:
+      - date: bapt.date
+        event_label: Baptism
+      - date: resi.date
+        event_label: Residence
+      - date: even.date
+        event_field: even.type
+    children_birth_event_label: Child born
+    spouse_death_event_label: Death of spouse
+    children_death_event_label: Death of child
+    parents_death_event_label: Death of parent
+  family:
+    partners:
+      - husb
+      - wife
+    children:
+      - chil
+    marriage:
+      date: marr_date
+      place: marr_plac
+      event_label: Marriage
+    divorce:
+      date: div_date
+      event_label: Divorce
+---
+# FIELD DICTIONARY (not family-history data)
+# This document provides human-readable labels and optional value choices for
+# fields used in the records below. It helps OGF viewers display and edit fields
+# consistently; it does not contain genealogical facts or add data to the records.
+id: "@dictionary@"
+type: Dictionary
+name: Name
+birt_date: Birth date
+birt_plac: Birth place
+deat_date: Death date
+deat_plac: Death place
+bapt: Baptism
+bapt.date: Date
+bapt.plac: Place
+bapt.officiant: Officiant
+resi: Residence
+resi.date: Date
+resi.plac: Place
+resi.addr: Address
+even: Recorded event
+even.type: Event type
+even.date: Date
+even.plac: Place
+even.note: Notes
+husb: Husband
+wife: Wife
+chil: Child
+marr_date: Marriage date
+marr_plac: Marriage place
+div_date: Divorce date
+---
+id: "@I-T1@"
+type: Individual
+name: Alex Example
+birt_date: "15 MAR 1870"
+birt_plac: London
+bapt:
+  date: "28 MAR 1870"
+  plac: St Mary's, London
+  officiant: Reverend Thomas Green
+resi:
+  - date: "1885"
+    plac: London
+    addr: 12 High Street
+  - date: "1905"
+    plac: Manchester
+    addr: 8 Market Street
+even:
+  - type: Employment
+    date: "1892"
+    plac: London
+    note: Began an apprenticeship
+  - type: Community role
+    date: "1920"
+    plac: Manchester
+    note: Joined the local association
+deat_date: "ABT 1945"
+deat_plac: Manchester
+---
+id: "@I-T2@"
+type: Individual
+name: Mary Example
+birt_date: "4 JUN 1875"
+birt_plac: York
+---
+id: "@I-T3@"
+type: Individual
+name: Alice Example
+birt_date: "12 SEP 1900"
+birt_plac: Manchester
+---
+id: "@I-T4@"
+type: Individual
+name: Thomas Example
+birt_date: "3 FEB 1915"
+birt_plac: Manchester
+---
+id: "@I-T5@"
+type: Individual
+name: Eleanor Example
+birt_date: "18 APR 1880"
+birt_plac: Leeds
+---
+id: "@F-T1@"
+type: Family
+husb: "@I-T1@"
+wife: "@I-T2@"
+chil:
+  - "@I-T3@"
+marr_date: "22 OCT 1898"
+marr_plac: Manchester
+div_date: "BEF 1910"
+---
+id: "@F-T2@"
+type: Family
+husb: "@I-T1@"
+wife: "@I-T5@"
+chil:
+  - "@I-T4@"
+marr_date: "14 MAY 1912"
+marr_plac: Leeds

@@ -34,6 +34,18 @@ gender:
   male: M
   female: F
 individual_display_field: name
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    additional_dates:
+      - date: resi.date
+        event_label: Residence
+      - date: even.date
+        event_field: even.type
+  family:
+    partners: []
+    children: []
 ---
 # FIELD DICTIONARY (not family-history data)
 # This document provides human-readable labels and optional value choices for
