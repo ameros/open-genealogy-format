@@ -107,6 +107,7 @@ for (const id of ["add-ind-btn", "add-fam-btn", "add-source-btn", "add-repositor
 assert.ok(viewerApp.includes("add-record-menu-btn") && viewerApp.includes("closeAddRecordMenu"), "Add record menu opens and closes while retaining existing action handlers");
 assert.ok(viewerApp.includes('yaml-close-btn') && viewerApp.includes('classList.add("hidden")'), "YAML editor close control hides the editor card");
 assert.ok(viewerCss.includes(".yaml-close-btn") && viewerCss.includes("border-radius:50%"), "YAML editor close control is circular");
+assert.ok(viewerCss.includes("@media (max-width:760px)") && viewerCss.includes("background:#fff !important") && viewerCss.includes("color:#263238 !important"), "mobile toolbar dropdowns use a readable white surface");
 assert.ok(!viewerHtml.includes('id="open-yaml-btn"'), "standalone Open YAML toolbar button is removed");
 assert.ok(!viewerHtml.includes('id="toggle-yaml-btn"'), "separate YAML editor toolbar button is removed");
 const actionsGroupHtml = viewerHtml.slice(actionsGroupStart, viewerHtml.indexOf("</header>"));

@@ -952,6 +952,19 @@ a:hover,
 }
 
 
+/* Compact toolbar menus */
+@media (max-width:760px) {
+  .toolbar-menu {
+    background:#fff !important;
+    color:#263238 !important;
+    border-color:#d8dee3;
+    box-shadow:0 8px 24px rgba(0,0,0,.2);
+  }
+  .toolbar-menu button { color:#263238; }
+  .toolbar-menu button:hover,
+  .toolbar-menu button:focus-visible { background:#eef2f4; }
+}
+
 /* Compact YAML action menu */
 .toolbar-menu-wrap { position:relative; display:inline-flex; align-items:center; }
 .toolbar-menu-caret { font-size:10px; margin-left:3px; }
