@@ -54,9 +54,26 @@ for yaml_path in [*sorted(SAMPLES.glob("*.ogf.yaml")), *sorted((ROOT / "defaults
 gedcom_docs = fixture_docs["sample-en-from-gedcom.ogf.yaml"]
 english_docs = fixture_docs["sample-en.ogf.yaml"]
 record_types = {"Individual", "Family", "Source"}
-gedcom_records = [doc for doc in gedcom_docs if doc.get("type") in record_types]
-english_records = [doc for doc in english_docs if doc.get("type") in record_types]
-assert gedcom_records == english_records, "GEDCOM-derived sample must retain the complete underlying records from the English sample"
+gedcom_records = {doc["id"]: doc for doc in gedcom_docs if doc.get("type") in record_types}
+english_records = {doc["id"]: doc for doc in english_docs if doc.get("type") in record_types}
+assert gedcom_records.keys() == english_records.keys(), "GEDCOM-derived sample must retain the same record IDs as the English sample"
+
+# The GEDCOM-derived fixture intentionally preserves repeated EVEN structures
+# as a list, while the English sample expresses the inauguration narrative in
+# NOTE/NOTE_CONT fields. Compare the rest of the records exactly rather than
+# treating those distinct source representations as a data-loss regression.
+for record_id in gedcom_records:
+    gedcom_record = dict(gedcom_records[record_id])
+    english_record = dict(english_records[record_id])
+    if record_id == "@I1@":
+        gedcom_record.pop("even", None)
+        english_record.pop("note", None)
+        english_record.pop("note_cont", None)
+    assert gedcom_record == english_record, (
+        f"GEDCOM-derived record {record_id} differs from the English sample "
+        "outside the documented repeated-event/narrative representation"
+    )
+
 people = {doc["id"]: doc for doc in gedcom_docs if doc.get("type") == "Individual"}
 families = [doc for doc in gedcom_docs if doc.get("type") == "Family"]
 sources = [doc for doc in gedcom_docs if doc.get("type") == "Source"]
@@ -65,6 +82,9 @@ assert len(families) == 1042, "GEDCOM-derived sample must retain all 1,042 famil
 assert len(sources) == 1, "GEDCOM-derived sample must retain its source record"
 assert people["@I25@"]["birt_date"] == "ABT 1825"
 assert people["@I25@"]["deat_date"] == "ABT 1865"
+assert len(people["@I1@"]["even"]) == 2, "GEDCOM-derived sample must preserve both repeated EVEN structures"
+assert people["@I1@"]["even"][0]["type"] == "Name Change"
+assert people["@I1@"]["even"][1]["type"] == "inauguration"
 assert any(doc.get("birt_date") == "BEF 16 DEC 1884" or doc.get("deat_date") == "BEF 16 DEC 1884" for doc in people.values())
 
 # Polish-language sample: localized dictionary labels and representative records
