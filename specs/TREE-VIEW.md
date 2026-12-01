@@ -41,10 +41,10 @@ tree:
 
   family:
     partners:
-      - husb
+      - husband
       - wife
     children:
-      - chil
+      - children
     marriage:
       date: marriage_date
       place: marriage_place
@@ -58,6 +58,7 @@ tree:
   the tree.
 - `family.partners` lists Family fields whose values reference Individuals.
 - `family.children` lists Family fields whose values reference child Individuals.
+- The viewer uses these same configured fields to provide relationship suggestions while editing Family records. It offers records of `individual_type` only for fields listed here. Field names are not interpreted: no `_id` suffix, GEDCOM key or conventional English name is required. Unconfigured fields remain ordinary editable values.
 - `individual.birth`, `individual.death` and `individual.burial` configure
   the date and place fields displayed on Individual nodes. Their optional
   `event_label` values are used in the Person Timeline.

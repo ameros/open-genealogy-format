@@ -40,7 +40,7 @@ the referenced record:
 
 ```yaml
 individual_display_field: "{given_name} {family_name}"
-family_display_field: "{$wife.name} & {$husb.name}"
+family_display_field: "{$wife.name} & {$husband.name}"
 ```
 
 Template values should be quoted in YAML. Reference placeholders require a

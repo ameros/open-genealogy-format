@@ -735,6 +735,23 @@ function resolveDisplayTemplate(doc, template, docMap) {
     .trim();
 }
 
+// Relationship suggestions are driven exclusively by the existing tree metadata.
+// Field names have no semantics by themselves: only Family fields listed in
+// tree.family.partners or tree.family.children are treated as links to people.
+function getRelationshipTargetTypes(fieldKey, recordType) {
+  if (!fieldKey) return null;
+  const tree = state.meta?.tree || {};
+  const familyType = tree.family_type;
+  const individualType = tree.individual_type;
+  const family = tree.family || {};
+  if (!familyType || !individualType || recordType !== familyType) return null;
+  const partnerFields = Array.isArray(family.partners) ? family.partners : [];
+  const childFields = Array.isArray(family.children) ? family.children : [];
+  return partnerFields.includes(fieldKey) || childFields.includes(fieldKey)
+    ? [individualType]
+    : null;
+}
+
 function getRecordTitle(doc, docMap) {
   const m = doc.map;
   if (doc.type === "Individual") {
@@ -1092,7 +1109,20 @@ function renderInspectorDetailed() {
     if (other.id === doc.id) continue;
     for (const e of other.entries) {
       const vals = Array.isArray(e.value) ? e.value : [e.value];
-      if (vals.includes(doc.id)) {
+      // OGF stores record IDs without delimiters, while relationship values
+      // use @...@ reference notation. Compare both exact legacy IDs and the
+      // unwrapped target so generated OGF references produce backlinks too.
+      const targetId = String(doc.id ?? "").replace(/^@|@$/g, "");
+      const hasIncomingReference = vals.some(value => {
+        if (value === null || value === undefined) return false;
+        const reference = String(value).trim();
+        if (reference === String(doc.id)) return true;
+        if (reference.startsWith("@") && reference.endsWith("@")) {
+          return reference.slice(1, -1) === targetId;
+        }
+        return reference === targetId;
+      });
+      if (hasIncomingReference) {
         backlinks.push({ from: other, key: e.key });
       }
     }
@@ -1622,22 +1652,32 @@ function renderEditorCard(container, doc) {
       input.value = currentValue;
       input.placeholder = isMultipleValue ? "One value per line" : "Value or @id@";
       if (isMultipleValue) input.rows = Math.min(5, Math.max(2, String(currentValue).split("\n").length));
-      const isRelationshipField = /(?:^|_)id$/.test(fieldKey) && fieldKey !== "id";
-      if (isRelationshipField && !isMultipleValue) {
+      const relationshipTargetTypes = getRelationshipTargetTypes(fieldKey, doc.type);
+      if (relationshipTargetTypes && !isMultipleValue) {
         const listId = `relationship-options-${Math.random().toString(36).slice(2)}`;
         const datalist = document.createElement("datalist");
         datalist.id = listId;
-        const targetTypes = /(?:husband|wife|spouse|parent|child|individual|person|father|mother)/i.test(fieldKey)
-          ? ["Individual"] : null;
+        const docsById = Object.fromEntries(state.docs.map(item => [item.id, item]));
+        const selectableReferences = new Map();
         for (const candidate of state.docs) {
-          if (candidate.id === doc.id || (targetTypes && !targetTypes.includes(candidate.type))) continue;
+          if (candidate.id === doc.id || !relationshipTargetTypes.includes(candidate.type)) continue;
           const option = document.createElement("option");
-          option.value = `@${String(candidate.id).replace(/^@|@$/g, "")}@`;
-          option.label = `${getRecordTitle(candidate, Object.fromEntries(state.docs.map(item => [item.id, item])))} · ${candidate.type} · ${candidate.id})`;
+          const reference = `@${String(candidate.id).replace(/^@|@$/g, "")}@`;
+          const choiceLabel = `${getRecordTitle(candidate, docsById)} · ${candidate.type} · ${candidate.id}`;
+          option.value = choiceLabel;
+          // Keep the autocomplete display/search label human-readable. The
+          // selected display string is translated to the canonical @ID@ value
+          // by the change handler below.
+          option.label = choiceLabel;
+          selectableReferences.set(choiceLabel, reference);
           datalist.appendChild(option);
         }
+        input.addEventListener("change", () => {
+          if (selectableReferences.has(input.value)) input.value = selectableReferences.get(input.value);
+        });
         input.setAttribute("list", listId);
-        input.placeholder = "Choose or enter a record reference…";
+        input.placeholder = "Start typing a person's name or choose a reference…";
+        input.setAttribute("aria-label", `${formatKeyLabel(fieldKey)} relationship reference`);
         const wrapper = document.createElement("div");
         wrapper.className = "relationship-input-wrap";
         wrapper.append(input, datalist);

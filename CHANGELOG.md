@@ -1,13 +1,27 @@
+## [1.5.1] - 2026-12-01
+
+## 1.5.1
+
+- Fixed relationship autocomplete labels so people can be searched and selected by their readable display names; selecting a suggestion still stores the canonical `@ID@` reference.
+
+
+- Made relationship suggestions fully configuration-driven using the existing `@meta@.tree.family.partners` and `@meta@.tree.family.children` fields and `tree.individual_type`.
+- Removed relationship detection based on `_id` suffixes, GEDCOM keys, or hardcoded English field names. Unconfigured fields remain ordinary editable values.
+- Updated the Learn article and specifications to describe the configuration-driven behavior and use descriptive OGF field names in relationship examples.
+
 ## [1.5.0] - 2026-12-01
 
 ### Added
 - Added copy-reference actions to record list entries. The copied value uses OGF reference notation (`@record-id@`), ready to paste into relationship fields or YAML.
-- Added record suggestions to single-value relationship fields ending in `_id`. Suggestions show record names, types and IDs while storing the exact `@record-id@` reference.
+- Added record suggestions to single-value Family relationship fields configured under `tree.family.partners` and `tree.family.children`. Suggestions show record names, types and IDs while storing the exact `@record-id@` reference. This behavior is now exclusively configuration-driven (see 1.5.1).
 - Added a manual-copy fallback when browser clipboard access is unavailable.
 
 ### Changed
 - Relationship editing now guides users toward selecting existing records instead of manually remembering identifiers; manually entered references remain supported.
 - Project version updated to 1.5.0. OGF format version and metadata contract remain unchanged.
+
+### Fixed
+- Person cards now show **Referenced In** backlinks when another record stores a relationship as `@individual-id@` or `@family-id@`. Backlink matching compares the reference target with the plain record ID while retaining exact matching for imported GEDCOM IDs.
 
 ## [1.4.0] - 2026-11-30
 

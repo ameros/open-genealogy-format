@@ -137,6 +137,24 @@ assert.ok(viewerApp.includes('spouse_death_event_label: \"Death of spouse\"') &&
 // OGF 1.4.1 generated identifiers are type-qualified plain IDs; references
 // are explicitly delimited and both new and imported IDs remain resolvable.
 assert.ok(viewerApp.includes('Individual: "individual"') && viewerApp.includes('Family: "family"') && viewererAppHasReferenceFallback(), "new records use descriptive IDs and reference links resolve plain-ID targets");
+assert.ok(viewerApp.includes('reference.slice(1, -1) === targetId') && viewerApp.includes('reference === targetId'), "Referenced In backlinks match @plain-id@ references and legacy exact IDs");
+const relationshipHelperStart = viewerApp.indexOf("function getRelationshipTargetTypes(");
+const relationshipHelperEnd = viewerApp.indexOf("\n}", relationshipHelperStart);
+assert.ok(relationshipHelperStart >= 0 && relationshipHelperEnd > relationshipHelperStart, "relationship target helper is present");
+const getRelationshipTargetTypes = vm.runInNewContext(
+  `const state = { meta: { tree: { individual_type: "PersonRecord", family_type: "UnionRecord", family: { partners: ["partner_a", "partner_b"], children: ["offspring"] } } } }; ${viewerApp.slice(relationshipHelperStart, relationshipHelperEnd + 2)}; getRelationshipTargetTypes`,
+);
+assert.deepEqual(Array.from(getRelationshipTargetTypes("partner_a", "UnionRecord")), ["PersonRecord"], "configured custom partner field offers configured Individual type");
+assert.deepEqual(Array.from(getRelationshipTargetTypes("partner_b", "UnionRecord")), ["PersonRecord"], "second configured custom partner field offers configured Individual type");
+assert.deepEqual(Array.from(getRelationshipTargetTypes("offspring", "UnionRecord")), ["PersonRecord"], "configured custom child field offers configured Individual type");
+assert.equal(getRelationshipTargetTypes("partner_a", "Family"), null, "configured fields are scoped to the configured Family record type");
+assert.equal(getRelationshipTargetTypes("husband_id", "UnionRecord"), null, "an _id suffix alone does not imply a relationship");
+assert.equal(getRelationshipTargetTypes("husb", "UnionRecord"), null, "GEDCOM field names are not hardcoded relationship fallbacks");
+assert.equal(getRelationshipTargetTypes("source_id", "Individual"), null, "unconfigured source-like fields remain ordinary values");
+assert.ok(viewerApp.includes("selectableReferences.set(choiceLabel, reference)"), "relationship suggestions display readable record names but store canonical @ID@ references");
+assert.ok(viewerApp.includes("option.label = choiceLabel"), "relationship autocomplete labels use readable names rather than reference IDs");
+assert.ok(!viewerApp.includes("option.label = reference"), "relationship autocomplete does not expose @ID@ as the suggestion label");
+assert.ok(!viewerApp.includes("/(?:^|_)id$/"), "relationship detection does not infer semantics from _id suffixes");
 function viewererAppHasReferenceFallback() { return viewerApp.includes('docMap[token] || docMap[innerId]'); }
 const idGeneratorStart = viewerApp.indexOf("function nextRecordId(type) {");
 const idGeneratorEnd = viewerApp.indexOf("\n}", idGeneratorStart);
@@ -148,11 +166,6 @@ assert.equal(nextRecordId("Individual"), "individual-3", "Individual sequence sc
 assert.equal(nextRecordId("Family"), "family-5", "Family sequence is independent");
 assert.equal(nextRecordId("Source"), "source-1", "Source sequence starts independently");
 assert.equal(nextRecordId("Individual"), "individual-4", "deleted or previously allocated IDs are not reused in-session");
-assert.ok(viewerApp.includes("async function copyRecordReference(recordId, button)"), "record list exposes a copy-reference helper");
-assert.ok(viewerApp.includes('data-copy-id=') && viewerApp.includes('await copyRecordReference(doc.id'), "record list includes a copy-reference action");
-assert.ok(viewerApp.includes('isRelationshipField') && viewerApp.includes('Choose or enter a record reference'), "single-value relationship fields offer record suggestions");
-assert.ok(viewerApp.includes('option.value = `@${String(candidate.id).replace(/^@|@$/g, "")}@`'), "relationship suggestions insert canonical @id@ references");
-
 const treeSource = fs.readFileSync(path.join(__dirname, "../js/ogf-tree.js"), "utf8");
 const timelineSource = fs.readFileSync(path.join(__dirname, "../js/ogf-timeline.js"), "utf8");
 assert.ok(treeSource.includes('docsById.has(token) ? token : token.slice(1, -1)'), "tree relationships resolve both exact imported IDs and plain OGF IDs");

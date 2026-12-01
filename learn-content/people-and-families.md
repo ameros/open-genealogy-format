@@ -42,9 +42,9 @@ name: Casey Smith
 ---
 id: family-1
 type: Family
-husband_id: "@individual-1@"
-wife_id: "@individual-2@"
-child_ids:
+husband: "@individual-1@"
+wife: "@individual-2@"
+children:
   - "@individual-3@"
 ```
 
@@ -70,4 +70,6 @@ Try the [Person Timeline sample](../../samples/sample-en-person-timeline.ogf.yam
 
 ### Selecting and copying relationship references
 
-When editing a single-value relationship field such as `husband_id`, `wife_id` or `parent_id`, the viewer offers suggestions from existing records. Choose a suggestion to insert its complete `@record-id@` reference; you can also type a reference manually. The record directory includes a copy action beside each record ID. It copies the complete reference (including the `@` delimiters), ready to paste into a relationship field or YAML. Imported IDs such as `@I1@` are copied without changing their original identifier.
+Relationship suggestions are controlled by the existing tree configuration in `@meta@`. The fields listed under `tree.family.partners` and `tree.family.children` are treated as references to records of the configured `tree.individual_type`. The field names themselves are arbitrary: a project can use `husband`, `wife` and `children`, or `partner_a`, `partner_b` and `offspring`, without changing the viewer code. Fields that are not listed in this configuration are not guessed to be relationships based on their names or an `_id` suffix.
+
+When editing a configured single-value Family relationship field, the viewer offers suggestions from existing Individual records. Choose a suggestion to insert its complete `@record-id@` reference; manual entry remains possible. The record directory also has a copy action beside each record ID. It copies the complete reference, including the `@` delimiters. Imported IDs such as `@I1@` are copied without changing their original identifier.

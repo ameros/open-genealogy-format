@@ -84,7 +84,7 @@ birth_date: "25 NOV 1976"
 id: "@F1@"
 type: Family
 
-husb: "@I1@"
+husband: "@I1@"
 ```
 
 YAML lists may be used where a field contains multiple values.
@@ -129,9 +129,9 @@ Example:
 id: "@F1@"
 type: Family
 
-husb: "@I1@"
+husband: "@I1@"
 wife: "@I2@"
-chil:
+children:
   - "@I3@"
 ```
 
@@ -318,7 +318,7 @@ version: 1
 language: en
 encoding: UTF-8
 individual_display_field: name
-family_display_field: "{$wife.name} & {$husb.name}"
+family_display_field: "{$wife.name} & {$husband.name}"
 date_approx: "About {date}"
 date_uncertain: "Possibly {date}"
 date_range: "Between {start} and {end}"
@@ -335,7 +335,7 @@ The viewer's standard metadata defaults are:
 | `language` | `en` | Primary presentation language |
 | `encoding` | `UTF-8` | Text encoding declaration |
 | `individual_display_field` | `name` | Individual card and link title |
-| `family_display_field` | `{$wife.name} & {$husb.name}` | Family card and link title |
+| `family_display_field` | `{$wife.name} & {$husband.name}` | Family card and link title |
 | `date_approx` | `About {date}` | Approximate-date description |
 | `date_uncertain` | `Possibly {date}` | Uncertain-date description |
 | `date_range` | `Between {start} and {end}` | Date-range description |
@@ -470,10 +470,10 @@ tree:
     parents_death_event_label: Death of parent
   family:
     partners:
-      - husb
+      - husband
       - wife
     children:
-      - chil
+      - children
     marriage:
       date: marriage_date
       place: marriage_place
@@ -580,7 +580,7 @@ individual_display_field: "{given_name} {family_name}"
 `{$reference_key.field_key}` follows a reference field on the current record, then reads the named field from the referenced record:
 
 ```yaml
-family_display_field: "{$wife_id.name_given} & {$husband_id.name}"
+family_display_field: "{$wife.name_given} & {$husband.name}"
 ```
 
 The reference field must contain a single record identifier. The referenced record must exist and contain the requested field. Literal text between placeholders, such as the ampersand and spaces in the example, is retained.
@@ -618,9 +618,9 @@ type: Dictionary
 name: Full name — Name as recorded
 birth_date: Date of birth — Date associated with the birth event
 birth_place: Place of birth — Place associated with the birth event
-husb: Husband
+husband: Husband
 wife: Wife
-chil: Child
+children: Children
 event_type: Event type
 event_date: Event date
 event_place: Event place
@@ -641,10 +641,11 @@ or tags from any other source format to OGF fields. Importers preserve source
 tags as source-derived keys; users may explicitly rename those keys when they
 want to adopt a preferred OGF field name.
 
-Relationship field keys such as `husb`, `wife` and `chil` are enumerated in the
-`@dictionary@` for human-readable display. Their relationship meaning and use
-are configured by `@meta@.tree.relationships`; they are not separately defined
-by the dictionary.
+Relationship fields such as `husband`, `wife` and `children` are enumerated in
+the `@dictionary@` for human-readable display. Their relationship meaning and
+use are configured by `@meta@.tree.family.partners` and
+`@meta@.tree.family.children`; field names do not determine relationship
+semantics.
 
 ### 8.2 Grouping
 
@@ -790,7 +791,7 @@ are opaque, stable and unique across the project; applications must not derive
 them from names, dates or other mutable facts, and must not reuse deleted IDs.
 
 A reference to a record is written as the record identifier enclosed in `@`
-delimiters, for example `husband_id: "@individual-1@"`. The delimiters mark a
+delimiters, for example `husband: "@individual-1@"`. The delimiters mark a
 reference; they are not part of the target record's plain identifier. A viewer
 resolves the enclosed identifier to the matching record and preserves the
 reference value exactly when saving or exporting.

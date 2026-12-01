@@ -29,8 +29,8 @@ id_counters:
   Family: 0
   Source: 0
   Repository: 0
-image_field: obje_file
-image_caption: obje_titl
+image_field: image_file
+image_caption: image_title
 tree:
   individual_type: Individual
   family_type: Family
@@ -54,16 +54,16 @@ tree:
     parents_death_event_label: Death of parent
   family:
     partners:
-      - husb
+      - husband
       - wife
     children:
-      - chil
+      - children
     marriage:
       date: marriage_date
       place: marriage_place
       event_label: Marriage
     divorce:
-      date: div_date
+      date: divorce_date
       event_label: Divorce
 
 date_approx: "About {date}"
