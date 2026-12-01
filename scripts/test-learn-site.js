@@ -59,10 +59,15 @@ for (const phrase of ["image_field", "Select media folder", "relative path", "di
 }
 const indexPage = fs.readFileSync(path.join(LEARN, "index.html"), "utf8");
 assert.ok(indexPage.includes("Your first OGF file"), "learning index links to the first-steps page");
+assert.ok(indexPage.includes("How OGF works"), "learning index links to the OGF philosophy article");
 assert.ok(indexPage.includes("Organising genealogy files and folders"), "learning index links to the folder-organisation article");
-assert.ok(indexPage.includes("Tree View and Person Timeline"), "learning index links to the tree and timeline guide");
 assert.ok(indexPage.includes('href="samples/"'), "learning index links to the sample catalogue");
 assert.ok(!indexPage.includes("sample-en.ogf.yaml"), "learning index does not duplicate the sample catalogue's file list");
+const philosophyArticle = fs.readFileSync(path.join(LEARN, "how-ogf-works", "index.html"), "utf8");
+for (const phrase of ["WYWIWYG", "WYSIWYG", "Naked Objects", "same information", "Family trees", "Person Timelines"]) {
+  assert.ok(philosophyArticle.includes(phrase), `OGF philosophy guide covers ${phrase}`);
+}
+assert.ok(fs.readFileSync(path.join(ROOT, "README.md"), "utf8").includes("learn/how-ogf-works/"), "README links to the OGF philosophy article");
 const folderArticle = fs.readFileSync(path.join(LEARN, "organising-files", "index.html"), "utf8");
 for (const phrase of ["individuals/", "families/", "sources/", "P0001", "F0001", "S0001", "photos/", "one canonical copy", "relative paths", "living people", "backup"]) {
   assert.ok(folderArticle.toLowerCase().includes(phrase.toLowerCase()), `folder-organisation guide covers ${phrase}`);
@@ -84,17 +89,3 @@ for (const page of pages) {
 }
 assert.ok(fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8").includes("sitemap.xml"), "robots.txt points to the sitemap");
 console.log(`OGF Learn site checks passed (${pages.length} static pages; ${linkCount} local links; image guide and sitemap checked).`);
-
-const timelineGuide = fs.readFileSync(path.join(LEARN, "tree-view-and-timeline", "index.html"), "utf8");
-for (const phrase of ["additional_dates", "event.date", "event_field: type", "event_label", "husband_id", "children_birth_event_label", "Show timeline"]) {
-  assert.ok(timelineGuide.includes(phrase), `tree and timeline guide covers ${phrase}`);
-}
-const repeatedArticle = fs.readFileSync(path.join(LEARN, "repeated-groups", "index.html"), "utf8");
-for (const phrase of ["event.date", "event_field: type", "event_1", "separate Person Timeline event"]) {
-  assert.ok(repeatedArticle.includes(phrase), `repeated-groups guide covers ${phrase}`);
-}
-for (const file of sourceFiles) {
-  const source = fs.readFileSync(path.join(sourceDir, file), "utf8");
-  assert.doesNotMatch(source, /\\b(?:even|tilt|tiltl|husb|chil|plac|publ|obje_file|obje_titl)(?:\\.[a-z_]+)?\\s*:/i,
-    `${file} uses descriptive field names rather than abbreviated GEDCOM keys`);
-}

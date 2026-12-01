@@ -13,7 +13,7 @@ The dictionary defines useful OGF fields and labels; it does not translate tags
 from GEDCOM or other source formats. The viewer starts with an empty project by
 loading reusable defaults from `defaults/meta.yaml` and
 `defaults/dictionary.yaml`. These standalone YAML documents can be copied and
-adapted for other OGF projects. For a practical introduction written for genealogists, visit [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/).
+adapted for other OGF projects. For a practical introduction written for genealogists, visit [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/). The short guide [How OGF works](https://ameros.github.io/open-genealogy-format/learn/how-ogf-works/) explains its data-first approach, the WYWIWYG idea and its inspiration from Naked Objects.
 
 ## A small example
 
