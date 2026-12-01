@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree View and Person Timeline · OGF Learn</title>
+<meta name="description" content="Configure family relationships, displayed dates and dated event groups using your own OGF field names.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/learn/tree-view-and-timeline/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tree View and Person Timeline · OGF Learn">
+<meta property="og:description" content="Configure family relationships, displayed dates and dated event groups using your own OGF field names.">
+<meta property="og:url" content="https://ameros.github.io/open-genealogy-format/learn/tree-view-and-timeline/">
+<style>
+:root{color-scheme:light;--ink:#202a35;--muted:#5e6b78;--line:#dce3e9;--soft:#f5f8fa;--link:hsl(88,86%,29%);--accent:hsl(348,80%,53%)}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.site-header{border-bottom:1px solid var(--line);background:#fff}.header-inner{max-width:1120px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500}.header-links{display:flex;gap:18px;flex-wrap:wrap}.header-links a,.article-nav a{color:var(--link);text-decoration:none}.header-links a:hover,.article-nav a:hover{text-decoration:underline}.layout{max-width:1120px;margin:34px auto;padding:0 24px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:54px}.layout.home-layout{grid-template-columns:minmax(0,1fr)}.article-nav{align-self:start;position:sticky;top:24px;border-right:1px solid var(--line);padding-right:22px}.article-nav strong{display:block;margin-bottom:10px}.article-nav a{display:block;padding:6px 0;font-size:14px}.article-nav a[aria-current=page]{font-weight:700;color:var(--ink)}main{min-width:0;max-width:760px}h1{font-size:clamp(30px,4vw,42px);line-height:1.2;letter-spacing:-.025em;margin:0 0 16px}h2{font-size:24px;line-height:1.3;margin:36px 0 12px}h3{font-size:19px;margin:28px 0 8px}h1{color:var(--accent)}h2,h3{color:var(--ink)}p{margin:0 0 18px}ul{padding-left:24px;margin:0 0 20px}li{margin:6px 0}a{color:var(--link)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--soft);padding:2px 5px;border-radius:4px}pre{overflow:auto;background:#f4f6f8;border:1px solid var(--line);border-radius:9px;padding:16px 18px;margin:18px 0 24px;line-height:1.55}pre code{background:none;padding:0;font-size:14px}blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid var(--line);background:var(--soft)}.site-footer{border-top:1px solid var(--line);margin-top:60px;padding:24px;color:var(--muted);font-size:13px}.footer-inner{max-width:1120px;margin:auto}.back-link{display:inline-block;margin-bottom:22px;font-size:14px}.intro{font-size:19px;color:#455361}.article-list{list-style:none;padding:0}.article-list li{padding:12px 0;border-bottom:1px solid var(--line)}.article-list a{font-weight:650}.article-list p{font-size:14px;color:var(--muted);margin:3px 0 0}@media(max-width:760px){.header-inner{align-items:flex-start;flex-direction:column}.layout{display:block;margin:22px auto}.article-nav{position:static;border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin-bottom:28px}.article-nav strong{margin-bottom:4px}.article-nav a{display:inline-block;margin-right:12px}.site-footer{margin-top:40px}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../../index.html">Open Genealogy Format <small>Learn · Read it, write it</small></a><nav class="header-links" aria-label="Main navigation"><a href="../../index.html">OGF viewer</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
+<div class="layout"><nav class="article-nav" aria-label="Learning articles"><strong>Learn OGF</strong><a href="../dates-and-sources/">Dates and sources</a>
+<a href="../first-steps/">Your first OGF file</a>
+<a href="../images/">Photographs and other images</a>
+<a href="../organising-files/">Organising genealogy files and folders</a>
+<a href="../people-and-families/">People and families</a>
+<a href="../repeated-groups/">Repeated events and groups</a>
+<a href="../samples/">Learn from the samples</a>
+<a href="#" aria-current="page">Tree View and Person Timeline</a></nav><main><a class="back-link" href="../">← All learning articles</a><article><h1 id="tree-view-and-person-timeline">Tree View and Person Timeline</h1>
+<p>The Tree View displays the relationships already represented by your Individual and Family records. The Person Timeline is a separate view assembled from dates in those records. Neither view creates new genealogy facts or changes your YAML data.</p>
+<p>The configuration lives in the <code>tree</code> object in the <code>@meta@</code> document. Field names are your choice: OGF does not require GEDCOM abbreviations or infer a field&#39;s meaning from its name. The examples below use descriptive names such as <code>husband_id</code>, <code>children</code>, <code>event</code>, <code>title</code> and <code>place</code>.</p>
+<h2 id="configure-family-relationships">Configure family relationships</h2>
+<p>Tell the viewer which Family fields contain references to partner and child Individual records:</p>
+<pre><code>---
+id: &quot;@meta@&quot;
+type: Meta
+tree:
+  individual_type: Individual
+  family_type: Family
+  family:
+    partners:
+      - husband_id
+      - wife_id
+    children:
+      - children</code></pre>
+<p>The Family record can use those same descriptive keys:</p>
+<pre><code>---
+id: &quot;@F1@&quot;
+type: Family
+husband_id: &quot;@I1@&quot;
+wife_id: &quot;@I2@&quot;
+children:
+  - &quot;@I3@&quot;</code></pre>
+<p><code>partners</code> and <code>children</code> are ordered lists of field names. The values in those fields are references to Individual records. Use the names that actually exist in your records; the viewer does not guess relationship fields.</p>
+<h2 id="configure-a-person-s-dates">Configure a person&#39;s dates</h2>
+<p>Map the date and place fields used for birth, death and burial. You can also give each event a fixed label:</p>
+<pre><code>tree:
+  individual:
+    birth:
+      date: birth_date
+      place: birth_place
+      event_label: Birth
+    death:
+      date: death_date
+      place: death_place
+      event_label: Death
+    burial:
+      date: burial_date
+      place: burial_place
+      event_label: Burial</code></pre>
+<p>These mappings are also used when the viewer collects related events. For example, a child&#39;s birth is read from the child&#39;s configured birth date. The timeline can also include configured marriages and divorces from linked Family records.</p>
+<h2 id="treat-a-dated-group-as-a-timeline-event">Treat a dated group as a timeline event</h2>
+<p>A useful pattern is to keep each event&#39;s date and related details together in one repeated group:</p>
+<pre><code>event:
+  - type: Military service
+    date: &quot;1942&quot;
+    place: Warsaw
+    note: Joined the resistance
+  - type: Award
+    date: &quot;1944&quot;
+    title: Cross of Valour</code></pre>
+<p>Configure the date path under <code>additional_dates</code>:</p>
+<pre><code>tree:
+  individual:
+    additional_dates:
+      - date: event.date
+        event_field: type</code></pre>
+<p>The dotted path <code>event.date</code> means “the <code>date</code> field inside each <code>event</code> item”. The viewer creates one timeline entry for each dated occurrence and keeps that occurrence&#39;s other values together as its details. <code>event_field: type</code> reads the label from the same occurrence. This is a relative field name, not another dotted path.</p>
+<p>You can use a fixed label instead:</p>
+<pre><code>tree:
+  individual:
+    additional_dates:
+      - date: event.date
+        event_label: Personal event</code></pre>
+<p>If both <code>event_field</code> and <code>event_label</code> are supplied, a non-empty value from <code>event_field</code> takes precedence. If neither provides a label, the timeline can show the date without inventing one. Each configured date path is evaluated independently; a group item without a usable date is not plotted as a dated timeline event.</p>
+<p>The group is still ordinary OGF record data. You do not need to create <code>event_1</code>, <code>event_2</code> or separate timeline records. The dictionary describes the group once and can label nested values with dotted keys such as <code>event.date</code>, <code>event.place</code> and <code>event.note</code>. See <a href="../repeated-groups/">Repeated events and groups</a> for more about this structure.</p>
+<h2 id="add-related-person-event-labels">Add related-person event labels</h2>
+<p>The viewer can include births of children and deaths of spouses, children and parents where the relevant records and relationships are available. You can customize the labels in the same <code>tree.individual</code> configuration:</p>
+<pre><code>tree:
+  individual:
+    children_birth_event_label: Child born
+    spouse_death_event_label: Death of spouse
+    children_death_event_label: Death of child
+    parents_death_event_label: Death of parent</code></pre>
+<p>Related people are linked to their own Individual records. A spouse&#39;s birth is not copied onto the selected person&#39;s timeline. A child&#39;s death is included only when it falls within the selected parent&#39;s known lifetime; unknown birth or death boundaries remain open.</p>
+<h2 id="a-complete-configuration-example">A complete configuration example</h2>
+<p>This combines relationship fields, the person&#39;s own dates, a repeated event group, and labels for related events:</p>
+<pre><code>tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    birth:
+      date: birth_date
+      place: birth_place
+      event_label: Birth
+    death:
+      date: death_date
+      place: death_place
+      event_label: Death
+    burial:
+      date: burial_date
+      place: burial_place
+      event_label: Burial
+    additional_dates:
+      - date: event.date
+        event_field: type
+    children_birth_event_label: Child born
+    spouse_death_event_label: Death of spouse
+    children_death_event_label: Death of child
+    parents_death_event_label: Death of parent
+  family:
+    partners:
+      - husband_id
+      - wife_id
+    children:
+      - children
+    marriage:
+      date: marriage_date
+      place: marriage_place
+      event_label: Marriage
+    divorce:
+      date: divorce_date
+      event_label: Divorce</code></pre>
+<p>The names in this example are illustrative. Adapt them to the keys in your own records and keep the matching dictionary labels in <code>@dictionary@</code>.</p>
+<h2 id="open-the-timeline">Open the timeline</h2>
+<p>Open an Individual card in the OGF viewer and choose <strong>Show timeline</strong>. The timeline is a separate, closable view. It can be zoomed and panned; select an event to inspect its details and open related people.</p>
+<p>Try the <a href="../../samples/sample-en-person-timeline.ogf.yaml">Person Timeline sample</a> and the <a href="../../samples/sample-en-repeated-events.ogf.yaml">repeated events sample</a>. For the complete technical behavior and date-path rules, see the <a href="https://github.com/ameros/open-genealogy-format/blob/main/specs/TREE-VIEW.md" target="_blank" rel="noopener noreferrer">Tree View specification</a>.</p></article></main></div>
+<footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
+</body></html>

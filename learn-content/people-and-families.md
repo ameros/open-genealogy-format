@@ -37,9 +37,9 @@ name: Jamie Taylor
 ---
 id: "@F1@"
 type: Family
-husb: "@I1@"
-wife: "@I2@"
-chil:
+husband_id: "@I1@"
+wife_id: "@I2@"
+children:
   - "@I3@"
 ```
 
@@ -59,4 +59,4 @@ Try the [English sample](../../samples/sample-en.ogf.yaml) or the [Polish sample
 
 The OGF viewer can assemble a read-only timeline from the dates already stored in a person's record and related Family and child records. Open an Individual card and choose **Show timeline**. The timeline can include marriages, children's births and deaths of spouses and children, as well as additional configured events such as baptism or residence. A spouse's birth belongs on that spouse's own timeline and is not copied here. A child's death is included only when it falls within the selected parent's known lifetime, inclusive; if the parent's birth or death date is unknown, that boundary remains open. Repeated groups remain separate, and each event keeps the details from its own occurrence.
 
-Try the [Person Timeline sample](../../samples/sample-en-person-timeline.ogf.yaml) to see how the records and configuration fit together. The [tree-view configuration guide](../../specs/TREE-VIEW.md#person-timeline) explains how to configure additional date fields.
+Try the [Person Timeline sample](../../samples/sample-en-person-timeline.ogf.yaml) to see how the records and configuration fit together. The [Tree View and Person Timeline guide](../tree-view-and-timeline/) explains how to configure additional date fields, dated groups, relationship fields and event labels.

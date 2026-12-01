@@ -18,7 +18,7 @@ The shared `image_field` setting in the `@meta@` document tells the viewer which
 ---
 id: "@meta@"
 type: Meta
-image_field: obje_file
+image_field: image_file
 ```
 
 Put the image path or web address in that field on the relevant person, family or other record. The local-path example appears in the next section.
@@ -27,7 +27,7 @@ The same `image_field` setting is used for all record types. You can also provid
 
 ```yaml
 image_field:
-  - obje_file
+  - image_file
   - portrait
   - photograph
 ```
@@ -36,21 +36,21 @@ The viewer checks the fields in that order and uses the first image it can load.
 
 ## Show a caption beneath the photograph
 
-If your records contain a caption or photo credit in another field, set `image_caption` to that field name. For example, GEDCOM-derived records may already contain an `obje_titl` field:
+If your records contain a caption or photo credit in another field, set `image_caption` to that field name. The example uses a descriptive `caption` field:
 
 ```yaml
-image_field: obje_file
-image_caption: obje_titl
+image_field: image_file
+image_caption: caption
 ```
 
-The viewer reads the value of `obje_titl` from each record and displays it in italic text beneath the photograph on the record details card. The field name is configured once for all record types. If a record has no value in that field, no caption is shown. Tree nodes continue to show the portrait without its caption.
+The viewer reads the value of `caption` from each record and displays it in italic text beneath the photograph on the record details card. The field name is configured once for all record types. If a record has no value in that field, no caption is shown. Tree nodes continue to show the portrait without its caption.
 
 ## Images stored on your computer
 
 Store a person's photographs with that person's individual folder, and photographs of a couple or family group with the corresponding family folder. Use a relative path from the project root:
 
 ```yaml
-obje_file: individuals/alex-smith-P0001/photos/alex-smith.jpg
+image_file: individuals/alex-smith-P0001/photos/alex-smith.jpg
 ```
 
 A family photograph might use a path such as `families/smith-alex-jamie-F0001/photos/alex-and-jamie.jpg`. A scan that belongs to a source record should stay with that source under `sources/`, rather than being copied into every person's folder.
@@ -66,7 +66,7 @@ Keep the folder structure when you move or back up the project. If you move the 
 You can also use a direct web address to an image:
 
 ```yaml
-obje_file: https://example.org/family-photos/alex-smith.jpg
+image_file: https://example.org/family-photos/alex-smith.jpg
 ```
 
 Use an address that points to the image itself, not just to a web page that contains the image. The image must be reachable by the people who open your project. Some photo services block direct linking, require sign-in, or change their addresses, so test the link in the viewer.

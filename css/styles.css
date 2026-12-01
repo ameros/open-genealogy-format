@@ -909,10 +909,10 @@ a:hover,
 .timeline-event { cursor:pointer; outline:none; }
 .timeline-event-connector { stroke:var(--accentOutline); stroke-width:1.5; }
 .timeline-event-point { fill:var(--action); stroke:var(--auraData); stroke-width:3; }
-.timeline-event-card { fill:var(--auraData); stroke:var(--accentOutline); stroke-width:1.5; filter:drop-shadow(0 2px 4px rgba(0,0,0,.10)); }
-.timeline-event-title { fill:var(--accent); font:600 12px Poppins,sans-serif; pointer-events:none; }
-.timeline-event-date { fill:var(--on-auraData); font:500 11px Poppins,sans-serif; pointer-events:none; }
-.timeline-event-detail { fill:var(--muted); font:10px Poppins,sans-serif; pointer-events:none; }
+.timeline-event-card { fill:#fff; stroke:#cbd3da; stroke-width:1.5; filter:drop-shadow(0 2px 4px rgba(0,0,0,.10)); }
+.timeline-event-title { fill:#b84b67; font:600 12px Poppins,sans-serif; pointer-events:none; }
+.timeline-event-date { fill:#263238; font:600 11px Poppins,sans-serif; pointer-events:none; }
+.timeline-event-detail { fill:#596773; font:10px Poppins,sans-serif; pointer-events:none; }
 .timeline-event-marriage .timeline-event-point { fill:#b78b2d; }
 .timeline-event-child .timeline-event-point { fill:#4b9a70; }
 .timeline-event-divorce .timeline-event-point { fill:#b56b6b; }
@@ -955,6 +955,9 @@ a:hover,
 /* Compact toolbar menus */
 @media (max-width:760px) {
   .toolbar-menu {
+    position:fixed;
+    left:8px;
+    right:auto;
     background:#fff !important;
     color:#263238 !important;
     border-color:#d8dee3;

@@ -133,3 +133,11 @@ assert.ok(viewerCss.includes(".person-timeline-modal") && viewerCss.includes(".t
 console.log("Documentation entry-point, image-caption and Person Timeline integration regression checks passed.");
 
 assert.ok(viewerApp.includes('spouse_death_event_label: \"Death of spouse\"') && viewerApp.includes('children_death_event_label: \"Death of child\"') && viewerApp.includes('parents_death_event_label: \"Death of parent\"'), 'new-project defaults include spouse and child death timeline labels');
+
+const toolbarJs = fs.readFileSync(path.join(__dirname, "../js/open-genealogy-format.js"), "utf8");
+assert.match(toolbarJs, /function positionToolbarMenu\(menu, button\)/, "toolbar menus are positioned against the viewport");
+assert.match(toolbarJs, /window\.innerWidth - width - 8/, "toolbar menus stay inside the horizontal viewport");
+assert.match(toolbarJs, /window\.innerHeight - 8/, "toolbar menus avoid the bottom viewport edge");
+const styles = fs.readFileSync(path.join(__dirname, "../css/styles.css"), "utf8");
+assert.match(styles, /\.timeline-event-card \{ fill:#fff;/, "timeline event cards use a white background in dark mode too");
+assert.match(styles, /\.timeline-event-date \{ fill:#263238;/, "timeline event dates use dark readable text");

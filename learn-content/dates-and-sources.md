@@ -28,8 +28,8 @@ Create a separate Source document for a book, certificate, register or website:
 ---
 id: "@S1@"
 type: Source
-titl: Parish register
-publ: St Mary's Parish
+title: Parish register
+publisher: St Mary's Parish
 note: Baptisms for 1870–1880
 ```
 
@@ -50,4 +50,4 @@ The reference is the source's identifier. The dictionary can give `birth_source`
 
 Keep a distinction between what a document says and what you believe happened. If the record gives an approximate year, keep it approximate. If two sources disagree, preserve both pieces of evidence and explain the difference in notes rather than silently choosing one.
 
-For more examples, open the [GEDCOM-derived sample](../../samples/sample-en-from-gedcom.ogf.yaml). It contains real GEDCOM-style date expressions preserved in the OGF data.
+For more examples, open the [GEDCOM-derived sample](../../samples/sample-en-from-gedcom.ogf.yaml). It contains imported date expressions preserved in the OGF data. For guidance on using configured date fields and dated groups in the Person Timeline, see [Tree View and Person Timeline](../tree-view-and-timeline/).
