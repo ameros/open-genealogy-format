@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ameros.github.io/open-genealogy-format/</loc></url>
-  <url><loc>https://ameros.github.io/open-genealogy-format/learn/dates-and-sources/</loc></url>
-  <url><loc>https://ameros.github.io/open-genealogy-format/learn/first-steps/</loc></url>
-  <url><loc>https://ameros.github.io/open-genealogy-format/learn/how-ogf-works/</loc></url>
-  <url><loc>https://ameros.github.io/open-genealogy-format/learn/images/</loc></url>
   <url><loc>https://ameros.github.io/open-genealogy-format/learn/</loc></url>
-  <url><loc>https://ameros.github.io/open-genealogy-format/learn/organising-files/</loc></url>
+  <url><loc>https://ameros.github.io/open-genealogy-format/learn/how-ogf-works/</loc></url>
+  <url><loc>https://ameros.github.io/open-genealogy-format/learn/first-steps/</loc></url>
   <url><loc>https://ameros.github.io/open-genealogy-format/learn/people-and-families/</loc></url>
   <url><loc>https://ameros.github.io/open-genealogy-format/learn/repeated-groups/</loc></url>
+  <url><loc>https://ameros.github.io/open-genealogy-format/learn/dates-and-sources/</loc></url>
+  <url><loc>https://ameros.github.io/open-genealogy-format/learn/images/</loc></url>
+  <url><loc>https://ameros.github.io/open-genealogy-format/learn/organising-files/</loc></url>
   <url><loc>https://ameros.github.io/open-genealogy-format/learn/samples/</loc></url>
 </urlset>

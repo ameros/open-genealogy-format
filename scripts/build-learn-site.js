@@ -12,6 +12,18 @@ const SOURCE_DIR = path.join(ROOT, "learn-content");
 const OUTPUT_DIR = path.join(ROOT, "learn");
 const SITE_URL = "https://ameros.github.io/open-genealogy-format";
 
+// Keep the learning navigation in a deliberate reading order, independent of filenames.
+const ARTICLE_ORDER = [
+  "how-ogf-works",
+  "first-steps",
+  "people-and-families",
+  "repeated-groups",
+  "dates-and-sources",
+  "images",
+  "organising-files",
+  "samples"
+];
+
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, ch => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -140,8 +152,14 @@ function pageTemplate(article, articles, bodyHtml) {
 
 function main() {
   if (!fs.existsSync(SOURCE_DIR)) throw new Error(`Missing Markdown source directory: ${SOURCE_DIR}`);
-  const files = fs.readdirSync(SOURCE_DIR).filter(file => file.endsWith(".md")).sort();
+  const files = fs.readdirSync(SOURCE_DIR).filter(file => file.endsWith(".md"));
   const articles = files.map(file => parseFrontMatter(fs.readFileSync(path.join(SOURCE_DIR, file), "utf8"), file));
+  const orderIndex = slug => {
+    if (slug === "index") return -1;
+    const index = ARTICLE_ORDER.indexOf(slug);
+    return index === -1 ? ARTICLE_ORDER.length : index;
+  };
+  articles.sort((a, b) => orderIndex(a.slug) - orderIndex(b.slug) || a.title.localeCompare(b.title));
   if (!articles.some(article => article.slug === "index")) throw new Error("learn-content/index.md is required");
   const slugs = new Set();
   for (const article of articles) {

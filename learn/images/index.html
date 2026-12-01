@@ -17,14 +17,14 @@
 </head>
 <body>
 <header class="site-header"><div class="header-inner"><a class="brand" href="../../index.html">Open Genealogy Format <small>Learn · Read it, write it</small></a><nav class="header-links" aria-label="Main navigation"><a href="../../index.html">OGF viewer</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
-<div class="layout"><nav class="article-nav" aria-label="Learning articles"><strong>Learn OGF</strong><a href="../dates-and-sources/">Dates and sources</a>
+<div class="layout"><nav class="article-nav" aria-label="Learning articles"><strong>Learn OGF</strong><a href="../how-ogf-works/">How OGF works</a>
 <a href="../first-steps/">Your first OGF file</a>
-<a href="#" aria-current="page">Photographs and other images</a>
-<a href="../organising-files/">Organising genealogy files and folders</a>
 <a href="../people-and-families/">People and families</a>
 <a href="../repeated-groups/">Repeated events and groups</a>
-<a href="../samples/">Learn from the samples</a>
-<a href="../tree-view-and-timeline/">Tree View and Person Timeline</a></nav><main><a class="back-link" href="../">← All learning articles</a><article><h1 id="photographs-and-other-images">Photographs and other images</h1>
+<a href="../dates-and-sources/">Dates and sources</a>
+<a href="#" aria-current="page">Photographs and other images</a>
+<a href="../organising-files/">Organising genealogy files and folders</a>
+<a href="../samples/">Learn from the samples</a></nav><main><a class="back-link" href="../">← All learning articles</a><article><h1 id="photographs-and-other-images">Photographs and other images</h1>
 <p>Photographs can make a family history much easier to explore. OGF records can contain an image reference, and the viewer can use a chosen field to show a portrait on a record card and in the family tree.</p>
 <p>There are two common ways to refer to an image: keep it in a folder with your genealogy files, or use an address on the internet.</p>
 <h2 id="tell-the-viewer-which-field-contains-images">Tell the viewer which field contains images</h2>
@@ -32,29 +32,29 @@
 <pre><code>---
 id: &quot;@meta@&quot;
 type: Meta
-image_field: image_file</code></pre>
+image_field: obje_file</code></pre>
 <p>Put the image path or web address in that field on the relevant person, family or other record. The local-path example appears in the next section.</p>
 <p>The same <code>image_field</code> setting is used for all record types. You can also provide an ordered list if your project uses more than one possible image field:</p>
 <pre><code>image_field:
-  - image_file
+  - obje_file
   - portrait
   - photograph</code></pre>
 <p>The viewer checks the fields in that order and uses the first image it can load.</p>
 <h2 id="show-a-caption-beneath-the-photograph">Show a caption beneath the photograph</h2>
-<p>If your records contain a caption or photo credit in another field, set <code>image_caption</code> to that field name. The example uses a descriptive <code>caption</code> field:</p>
-<pre><code>image_field: image_file
-image_caption: caption</code></pre>
-<p>The viewer reads the value of <code>caption</code> from each record and displays it in italic text beneath the photograph on the record details card. The field name is configured once for all record types. If a record has no value in that field, no caption is shown. Tree nodes continue to show the portrait without its caption.</p>
+<p>If your records contain a caption or photo credit in another field, set <code>image_caption</code> to that field name. For example, GEDCOM-derived records may already contain an <code>obje_titl</code> field:</p>
+<pre><code>image_field: obje_file
+image_caption: obje_titl</code></pre>
+<p>The viewer reads the value of <code>obje_titl</code> from each record and displays it in italic text beneath the photograph on the record details card. The field name is configured once for all record types. If a record has no value in that field, no caption is shown. Tree nodes continue to show the portrait without its caption.</p>
 <h2 id="images-stored-on-your-computer">Images stored on your computer</h2>
 <p>Store a person&#39;s photographs with that person&#39;s individual folder, and photographs of a couple or family group with the corresponding family folder. Use a relative path from the project root:</p>
-<pre><code>image_file: individuals/alex-smith-P0001/photos/alex-smith.jpg</code></pre>
+<pre><code>obje_file: individuals/alex-smith-P0001/photos/alex-smith.jpg</code></pre>
 <p>A family photograph might use a path such as <code>families/smith-alex-jamie-F0001/photos/alex-and-jamie.jpg</code>. A scan that belongs to a source record should stay with that source under <code>sources/</code>, rather than being copied into every person&#39;s folder.</p>
 <p>The image paths above assume a project organised around <code>individuals/</code>, <code>families/</code> and <code>sources/</code>. For the complete, software-independent folder convention—including stable IDs, source documents and research notes—see <a href="../organising-files/">Organising genealogy files and folders</a>.</p>
 <p>When you open the project in the browser, choose the <strong>Select media folder</strong> button and select the folder containing the images. The viewer asks you to choose the files because a web page cannot freely browse your computer. It can then match the paths in your OGF records to the files you selected.</p>
 <p>Keep the folder structure when you move or back up the project. If you move the OGF file without its images, the references will no longer find them. Avoid absolute paths such as <code>/Users/yourname/...</code> because they will not work on another computer.</p>
 <h2 id="images-available-online">Images available online</h2>
 <p>You can also use a direct web address to an image:</p>
-<pre><code>image_file: https://example.org/family-photos/alex-smith.jpg</code></pre>
+<pre><code>obje_file: https://example.org/family-photos/alex-smith.jpg</code></pre>
 <p>Use an address that points to the image itself, not just to a web page that contains the image. The image must be reachable by the people who open your project. Some photo services block direct linking, require sign-in, or change their addresses, so test the link in the viewer.</p>
 <p>A public image address may make the photograph visible to anyone who can access your OGF file. Think about privacy and permission before sharing photographs of living people or private family documents.</p>
 <h2 id="local-or-online-which-should-you-choose">Local or online: which should you choose?</h2>

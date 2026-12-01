@@ -8,6 +8,8 @@ slug: organising-files
 
 A genealogy project often grows beyond the family tree itself. It accumulates photographs, certificates, census pages, parish-register images, transcriptions, notes and files shared by relatives. A predictable folder structure makes those materials easier to find, back up and move between computers—and helps the archive remain understandable even if you change genealogy software.
 
+The structure in this guide is a recommendation, not a requirement of OGF. The format does not prescribe where you must store your files; choose an arrangement that works for your project and keep it consistent.
+
 A useful approach is to organise the archive around three kinds of records:
 
 - **Individuals** — one folder for each person.
