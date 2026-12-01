@@ -18,9 +18,9 @@ This guide starts with simple examples. You do not need to know programming. You
 - [Your first OGF file](first-steps/) — understand the file and create a small project.
 - [People and families](people-and-families/) — describe people and connect them without copying names.
 - [Repeated events and groups](repeated-groups/) — keep details that belong together in one occurrence.
-- [Tree View and Person Timeline](tree-view-and-timeline/) — use family relationships and dated events from your records to explore connections and a person’s life.
 - [Dates and sources](dates-and-sources/) — record what you know, including uncertainty, and keep track of evidence.
 - [Photographs and other images](images/) — use images stored on your computer or available online.
+- [Tree View and Person Timeline](tree-view-and-timeline/) — use family relationships and dated events from your records to explore connections and a person’s life.
 - [Organising genealogy files and folders](organising-files/) — arrange people, family records, sources, documents and research notes in a durable folder structure.
 - [Learn from the samples](samples/) — open real OGF examples and inspect their YAML.
 

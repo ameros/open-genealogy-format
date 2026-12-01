@@ -18,9 +18,9 @@ const ARTICLE_ORDER = [
   "first-steps",
   "people-and-families",
   "repeated-groups",
-  "tree-view-and-timeline",
   "dates-and-sources",
   "images",
+  "tree-view-and-timeline",
   "organising-files",
   "samples"
 ];
