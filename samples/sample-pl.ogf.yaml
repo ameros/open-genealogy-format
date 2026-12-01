@@ -14,14 +14,14 @@ gender:
   field: plec
   values:
     - M
-    - F
-    - U
+    - K
+    - n
   labels:
     M: Mężczyzna
-    F: Kobieta
-    U: Nieznana
+    K: Kobieta
+    U: nieznana
   male: M
-  female: F
+  female: K
 date_approx: "Około {date}"
 date_uncertain: "Prawdopodobnie {date}"
 date_range: "Między {start} a {end}"
@@ -69,6 +69,7 @@ type: Dictionary
 imie: Imię
 drugie_imie: Drugie imię
 nazwisko: Nazwisko
+nazwisko_rodowe: Nazwisko Rodowe
 plec: Płeć
 
 urodzenie_data: Data urodzenia
@@ -108,8 +109,9 @@ id: "@I2@"
 type: Individual
 
 imie: Anna
-nazwisko: Nowak
-plec: F
+nazwisko: Kowalska
+nazwisko_rodowe: Nowak
+plec: K
 urodzenie_data: 1982~
 urodzenie_miejsce: Gdańsk, Polska
 zawod: Nauczycielka
