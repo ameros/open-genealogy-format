@@ -11,7 +11,7 @@ version: 3
 language: en
 encoding: UTF-8
 individual_display_field: name
-family_display_field: "{$wife.name} & {$husb.name}"
+family_display_field: "{$wife.name} & {$husband.name}"
 gender:
   field: sex
   values:
