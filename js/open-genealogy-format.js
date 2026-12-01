@@ -3130,14 +3130,14 @@ window.OGFApp = {
   getImageDisplayUrl: url => getRemoteMediaDisplayUrl(url),
   getCachedImageBlob: url => getCachedRemoteImageBlob(url),
   configureImageRequest: (img,url) => configureRemoteImageRequest(img,url),
-  selectRecord: id => {
+  selectRecord: (id, options = {}) => {
     const doc = state.docs.find(item => item.id === id);
     if (!doc) return;
     state.selectedId = id;
     state.editMode = false;
     state.activeTab = doc.type || "All";
     updateTabUI();
-    renderDirectory();
+    if (!options.skipDirectory) renderDirectory();
     renderInspector();
   }
 };

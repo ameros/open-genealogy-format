@@ -170,3 +170,19 @@ const treeSource = fs.readFileSync(path.join(__dirname, "../js/ogf-tree.js"), "u
 const timelineSource = fs.readFileSync(path.join(__dirname, "../js/ogf-timeline.js"), "utf8");
 assert.ok(treeSource.includes('docsById.has(token) ? token : token.slice(1, -1)'), "tree relationships resolve both exact imported IDs and plain OGF IDs");
 assert.ok(timelineSource.includes('docsById.has(token) ? token : token.slice(1, -1)'), "timeline relationships resolve both exact imported IDs and plain OGF IDs");
+
+
+// Tree navigation performance: selecting a node already in the current graph
+// must not rebuild the relationship adapter or rerun the Dagre/SVG renderer.
+const treeNavigationStart = treeSource.indexOf("  function navigateToRecord(id) {");
+const treeNavigationEnd = treeSource.indexOf("\n  function selectNode(id)", treeNavigationStart);
+assert.ok(treeNavigationStart >= 0 && treeNavigationEnd > treeNavigationStart, "tree navigation function is present");
+const treeNavigation = treeSource.slice(treeNavigationStart, treeNavigationEnd);
+assert.ok(treeNavigation.includes("const alreadyRendered = !!graph?.hasNode(id)"), "tree navigation detects records already in the rendered graph");
+assert.ok(treeNavigation.includes("if (alreadyRendered)"), "existing graph nodes use the fast selection path");
+assert.ok(treeNavigation.includes("applySelection()") && treeNavigation.includes("centerNode(id)"), "fast selection updates the selected node and centers it without rebuilding the graph");
+assert.ok(!treeNavigation.slice(treeNavigation.indexOf("if (alreadyRendered)"), treeNavigation.indexOf("} else if (treeIsCovered)")).includes("renderTree("), "selecting an existing graph node does not rerender the tree");
+assert.ok(treeSource.includes("function buildGraph(startId, adapter = buildAdapterData())"), "graph construction accepts a prebuilt relationship adapter");
+assert.ok(treeSource.includes("function renderTree(resetZoom = true, adapterOverride = null)") && treeSource.includes("buildGraph(selectedId, adapter)"), "tree rendering reuses one adapter instead of rescanning all records");
+assert.ok(viewerApp.includes("selectRecord: (id, options = {})") && viewerApp.includes("if (!options.skipDirectory) renderDirectory()"), "tree selection can refresh the record card without rebuilding the hidden directory");
+assert.ok(treeNavigation.includes("app.selectRecord(id, { skipDirectory: true })"), "tree navigation opts out of redundant directory rendering");

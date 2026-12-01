@@ -455,8 +455,7 @@
     };
   }
 
-  function buildGraph(startId) {
-    const adapter = buildAdapterData();
+  function buildGraph(startId, adapter = buildAdapterData()) {
     if (!adapter.config) return { adapter, graph: null, tree: null };
     const tree = createOrderedTree(adapter, startId);
     const g = new dagreD3.graphlib.Graph({ multigraph: false, compound: false })
@@ -614,23 +613,30 @@
   }
 
   function navigateToRecord(id) {
-    // Records reached from details may not belong to the currently rendered
-    // subgraph. Validate against the complete dataset, then use the same
-    // selection, re-rooting and rendering path as a tree-node click.
-    const records = buildAdapterData().records;
-    if (!records.has(id)) return false;
+    // Selecting an already-rendered node is the common path. Reuse the
+    // existing graph and layout rather than rebuilding the genealogy and
+    // rerunning Dagre on every click.
+    const alreadyRendered = !!graph?.hasNode(id);
+    if (!alreadyRendered) {
+      const docs = app.getDocs() || [];
+      if (!docs.some(record => record && record.id === id)) return false;
+    }
 
     selectedId = id;
-    app.selectRecord(id);
+    app.selectRecord(id, { skipDirectory: true });
 
-    // Never render or transform an SVG while its mobile pane is display:none:
-    // its viewport is zero-sized. Defer the graph render until the tree is
-    // visible again, then run the exact same render-and-fit path as a node click.
+    // Never render or transform an SVG while its mobile pane is display:none.
     const treeIsCovered = mainElement?.classList.contains('tree-details-open');
-    if (treeIsCovered) {
+    if (alreadyRendered) {
+      applySelection();
+      if (!treeIsCovered) centerNode(id);
+    } else if (treeIsCovered) {
       pendingTreeRender = true;
     } else {
-      renderTree(false);
+      // For a record outside the current subgraph, build the adapter once
+      // and reuse it during graph construction and rendering.
+      const adapter = buildAdapterData();
+      renderTree(false, adapter);
       centerNode(id);
     }
 
@@ -648,9 +654,9 @@
     navigateToRecord(id);
   }
 
-  function renderTree(resetZoom = true) {
+  function renderTree(resetZoom = true, adapterOverride = null) {
     const token = ++renderToken;
-    const adapter = buildAdapterData();
+    const adapter = adapterOverride || buildAdapterData();
     if (!adapter.config) {
       inner.selectAll('*').remove();
       status.textContent = 'Configure tree.family.partners and tree.family.children in @meta@ to display the tree.';
@@ -668,7 +674,7 @@
       return;
     }
 
-    const built = buildGraph(selectedId);
+    const built = buildGraph(selectedId, adapter);
     graph = built.graph;
     if (!graph || graph.nodeCount() === 0) {
       inner.selectAll('*').remove();
