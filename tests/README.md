@@ -35,7 +35,7 @@ Then run:
 scripts/test-all.sh
 ```
 
-This checks version/changelog consistency and the repository Agent Skills setup, rebuilds and checks the public static learning pages and their links, validates that every sample is parseable YAML with valid document headers, checks key structural invariants in the GEDCOM and repeated-event fixtures, and runs date-phrase unit tests against real values found in the GEDCOM-derived sample. It requires Node.js and Python 3. The required Python package is declared in
+This checks version/changelog consistency, the Action–Accent–Aura token vocabulary and mobile dark-mode tree-node styling, and the repository Agent Skills setup; rebuilds and checks the public static learning pages and their links; validates that every sample is parseable YAML with valid document headers; checks key structural invariants in the GEDCOM and repeated-event fixtures; and runs date-phrase unit tests against real values found in the GEDCOM-derived sample. It requires Node.js and Python 3. The required Python package is declared in
 `requirements-test.txt`; the runner prints the install command if it is missing.
 
 ## Adding a regression case

@@ -56,12 +56,13 @@ record field shown in italic beneath the portrait on details cards. See
 ## Project files
 
 - `index.html` — browser-based OGF viewer.
+- `DESIGN-SYSTEM.md` — Action–Accent–Aura semantic colour roles and CSS token conventions.
 - `js/` and `css/` — application source, including the interactive family tree and Person Timeline renderers.
 - `samples/` — example OGF files, also used as regression-test fixtures.
 - `learn-content/` — Markdown source for the public, beginner-friendly learning pages.
 - `learn/` — generated static HTML pages published on the project website.
 - `scripts/build-learn-site.js` — builds the public learning pages from Markdown.
-- `scripts/test-all.sh` — rebuilds and checks the learning pages, date phrasing and sample fixtures.
+- `scripts/test-all.sh` — checks theme tokens, learning pages, date phrasing, application regressions and sample fixtures.
 - `defaults/meta.yaml` — reusable starter `@meta@` configuration.
 - `defaults/dictionary.yaml` — reusable starter `@dictionary@` vocabulary and labels.
 - `VERSION.json` — current project and data-contract release manifest.
@@ -88,7 +89,7 @@ hint if the dependency is missing.
 
 ## Documentation
 
-
+- [Action–Accent–Aura design system](DESIGN-SYSTEM.md) — semantic colour roles, light/dark tokens and usage rules.
 - [Viewer guide](VIEWER-GUIDE.md) — a short guide to using the OGF viewer.
 - [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/) — the public, beginner-friendly guide to writing genealogy data, with separate pages for people, families, dates, sources, images, examples and general folder organisation.
 - [How OGF works](https://ameros.github.io/open-genealogy-format/learn/how-ogf-works/) — a short introduction to OGF’s data-first approach and its different views.

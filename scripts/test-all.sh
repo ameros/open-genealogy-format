@@ -23,6 +23,7 @@ if ! "$PYTHON_BIN" -c 'import yaml' >/dev/null 2>&1; then
 fi
 
 node "$SCRIPT_DIR/check-versions.js"
+node "$SCRIPT_DIR/test-theme-tokens.js"
 node "$SCRIPT_DIR/build-learn-site.js"
 node "$SCRIPT_DIR/test-regressions.js"
 node "$SCRIPT_DIR/test-person-timeline.js"

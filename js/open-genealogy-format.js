@@ -895,14 +895,14 @@ function rebuildFromEditor() {
     }
     const lang = (state.meta.language || "en").toUpperCase();
     status.textContent = "Valid · OGF format v" + (formatVersion || "legacy") + " · @meta@ v" + (metaVersion || "legacy") + " (" + docs.length + " docs)";
-    status.style.color = "#4ade80";
+    status.style.color = "var(--success)";
 
     renderDirectory();
     renderInspector();
     window.dispatchEvent(new Event("ogf:data-updated"));
   } catch (err) {
     status.textContent = "Error: " + err.message;
-    status.style.color = "#f87171";
+    status.style.color = "var(--danger)";
   }
 }
 
@@ -1479,7 +1479,7 @@ function renderInspector() {
     const status = document.getElementById("yaml-status");
     if (status) {
       status.textContent = "Data loaded; this card is displayed in compatibility mode.";
-      status.style.color = "#fbbf24";
+      status.style.color = "var(--warning)";
     }
   }
 }
@@ -1699,7 +1699,7 @@ function renderEditorCard(container, doc) {
     removeButton.innerHTML = '<i class="fa-solid fa-trash-can" aria-hidden="true"></i>';
     removeButton.className = "icon-button delete-entry-btn";
     removeButton.setAttribute("aria-label", "Remove field");
-    removeButton.style.cssText = "padding:4px 8px; color:var(--red-text)";
+    removeButton.style.cssText = "padding:4px 8px; color:var(--danger)";
     removeButton.addEventListener("click", () => row.remove());
 
     row.append(keySelect, valueInput, removeButton);
@@ -2208,7 +2208,7 @@ document.getElementById("replace-keys-btn").addEventListener("click", () => {
       const row = document.createElement("div");
       row.className = "replacer-grid";
       row.innerHTML = `
-        <code style="background:#f1f5f9; padding:4px 6px; border-radius:4px;">${escapeHtml(k)}</code>
+        <code style="background:var(--auraSoft); padding:4px 6px; border-radius:4px;">${escapeHtml(k)}</code>
         <span style="text-align:center; color:var(--muted);">&rarr;</span>
         <input type="text" data-old-key="${escapeHtml(k)}" value="${escapeHtml(k)}" placeholder="New key name">
         <span style="color:var(--muted); font-size:12px;">${counts[k]}x</span>
@@ -2780,12 +2780,12 @@ async function loadNewProject() {
     updateTabUI();
     rebuildFromEditor();
     status.textContent = "New empty project · defaults loaded from defaults/meta.yaml and defaults/dictionary.yaml";
-    status.style.color = "#4ade80";
+    status.style.color = "var(--success)";
     document.getElementById("sample-select").value = "";
     setCurrentSampleSource(null);
   } catch (error) {
     status.textContent = `Could not create a new project: ${error.message}`;
-    status.style.color = "#f87171";
+    status.style.color = "var(--danger)";
     console.error(error);
   }
 }
@@ -2798,13 +2798,13 @@ async function loadSample(language) {
 
   if (!filename) {
     status.textContent = `Unknown sample language: ${language}`;
-    status.style.color = "#f87171";
+    status.style.color = "var(--danger)";
     return;
   }
 
   sampleSelect.disabled = true;
   status.textContent = `Loading ${filename}…`;
-  status.style.color = "#fbbf24";
+  status.style.color = "var(--warning)";
 
   try {
     const response = await fetch(new URL(filename, document.baseURI), { cache: "no-store" });
@@ -2828,10 +2828,10 @@ async function loadSample(language) {
     rebuildFromEditor();
 
     status.textContent = `Loaded ${filename} (${docs.length} docs)`;
-    status.style.color = "#4ade80";
+    status.style.color = "var(--success)";
   } catch (error) {
     status.textContent = `Could not load ${filename}: ${error.message}`;
-    status.style.color = "#f87171";
+    status.style.color = "var(--danger)";
     const pane = document.getElementById("yaml-pane");
     pane.classList.remove("hidden");
   } finally {

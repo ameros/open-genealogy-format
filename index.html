@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="white">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
 #card-fields { display:block; flex:1 1 auto; align-self:stretch; min-width:0; width:100%; padding:0; margin:0; }
 @media (max-width: 760px) { .card-content-layout { padding:12px; gap:16px; } .card-portrait-column { width:260px; max-width:100%; } .record-portrait { max-width:260px; max-height:360px; } }
 .media-load-hint { margin:0 0 12px; color:var(--muted); font-size:12px; }
-.map-link { display:inline-block; margin:6px 0 2px; padding:5px 8px; border:1px solid var(--border); border-radius:6px; font-weight:600; }
+.map-link { display:inline-block; margin:6px 0 2px; padding:5px 8px; border:1px solid var(--auraOutline); border-radius:6px; font-weight:600; }
 .map-link-wrap { display:block; }
 .dictionary-grid { display:grid; grid-template-columns:1fr .9fr 1.1fr 1.5fr 58px 28px; gap:8px; align-items:center; }
 .dictionary-row { display:grid; grid-template-columns:1fr .9fr 1.1fr 1.5fr 58px 28px; gap:8px; align-items:center; }
@@ -36,8 +36,8 @@
 .field-group-toolbar {
   position:absolute; top:-10px; right:4px; z-index:5;
   display:flex; align-items:center; justify-content:flex-end; gap:4px;
-  margin:0; padding:3px 5px; border:1px solid var(--border);
-  border-radius:7px; background:var(--card, #fff); box-shadow:0 2px 8px rgba(0,0,0,.10);
+  margin:0; padding:3px 5px; border:1px solid var(--auraOutline);
+  border-radius:7px; background:var(--auraVariant); box-shadow:0 2px 8px rgba(0,0,0,.10);
   opacity:0; visibility:hidden; pointer-events:none; transition:opacity .14s ease, visibility .14s ease;
 }
 .field-group-toolbar button { min-width:25px; padding:3px 6px; font-size:12px; }
@@ -61,14 +61,14 @@
   .field-group-toolbar, .split-field-btn { transition:none; }
 }
 .field-image-preview { display:block; max-width:min(320px, 100%); max-height:280px; object-fit:contain; margin:8px 0 4px; border-radius:6px; }
-.field-val a { color:var(--accent, #2563eb); text-decoration:underline; overflow-wrap:anywhere; }
+.field-val a { color:var(--action); text-decoration:underline; overflow-wrap:anywhere; }
 /* Description markers stay quiet until the user hovers/focuses the field label. */
 .field-label { display:flex; align-items:center; gap:5px; }
 .tip-icon {
   display:inline-flex; align-items:center; justify-content:center;
   width:15px; min-width:15px; height:15px; padding:0;
-  border:1px solid var(--muted, #888); border-radius:50%;
-  background:transparent; color:var(--muted, #888);
+  border:1px solid var(--muted); border-radius:50%;
+  background:transparent; color:var(--muted);
   font:600 10px/1 sans-serif; cursor:help;
   opacity:0; visibility:hidden; pointer-events:none;
   transition:opacity .12s ease, visibility .12s ease;
@@ -101,23 +101,23 @@
 
 .viewer-help-modal { width:min(760px,100%); }
 #viewer-help-content { line-height:1.55; font-size:13px; }
-#viewer-help-content .help-section { border:1px solid var(--accentOutline); border-radius:9px; margin:0 0 9px; overflow:hidden; }
+#viewer-help-content .help-section { border:1px solid var(--auraOutline); border-radius:9px; margin:0 0 9px; overflow:hidden; }
 #viewer-help-content .help-section summary { cursor:pointer; padding:11px 13px; font-weight:600; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px; }
 #viewer-help-content .help-section summary::-webkit-details-marker { display:none; }
 #viewer-help-content .help-section summary::after { content:'+'; color:var(--muted); font-size:17px; font-weight:400; }
 #viewer-help-content .help-section[open] summary::after { content:'−'; }
-#viewer-help-content .help-section-body { padding:0 13px 12px; border-top:1px solid var(--accentOutline); }
+#viewer-help-content .help-section-body { padding:0 13px 12px; border-top:1px solid var(--auraOutline); }
 #viewer-help-content p { margin:10px 0; }
 #viewer-help-content ul { margin:8px 0 10px; padding-left:22px; }
 #viewer-help-content li { margin:4px 0; }
 #viewer-help-content a { color:var(--action); text-decoration:underline; }
-#viewer-help-content code { padding:1px 4px; border-radius:4px; background:var(--actionHover); }
-#viewer-help-content pre { overflow:auto; padding:10px; border-radius:6px; background:var(--actionHover); }
+#viewer-help-content code { padding:1px 4px; border-radius:4px; background:var(--actionSoft); }
+#viewer-help-content pre { overflow:auto; padding:10px; border-radius:6px; background:var(--actionSoft); }
 #viewer-help-content pre code { padding:0; background:transparent; }
 #viewer-help-content h3, #viewer-help-content h4, #viewer-help-content h5, #viewer-help-content h6 { margin:14px 0 6px; font-size:14px; }
 #viewer-help-content .help-table-wrap { overflow-x:auto; margin:10px 0 14px; }
 #viewer-help-content table { border-collapse:collapse; width:100%; font-size:12px; }
-#viewer-help-content th, #viewer-help-content td { border:1px solid var(--accentOutline); padding:6px 8px; text-align:left; vertical-align:top; }
+#viewer-help-content th, #viewer-help-content td { border:1px solid var(--auraOutline); padding:6px 8px; text-align:left; vertical-align:top; }
 #viewer-help-content .help-error { color:var(--muted); }
 #viewer-help-content .help-document-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 12px; }
 #viewer-help-content .help-document-heading h2 { font-size:16px; margin:0; }
@@ -196,7 +196,7 @@
     <div class="pane-header">
       <span>Raw YAML Stream</span>
       <div class="yaml-pane-actions">
-        <span id="yaml-status" style="color:#4ade80">Valid</span>
+        <span id="yaml-status" style="color:var(--success)">Valid</span>
         <button id="yaml-close-btn" class="icon-button yaml-close-btn" type="button" title="Close YAML editor" aria-label="Close YAML editor"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </div>
     </div>
@@ -298,7 +298,7 @@
       <p style="font-size:13px; color:var(--muted)">
         Rename keys across all records (and <code>@dictionary@</code>) in one click. Leave replacement blank or unchanged to keep a key as-is.
       </p>
-      <div class="replacer-grid" style="font-weight:600; color:var(--muted); border-bottom:1px solid var(--border); padding-bottom:6px;">
+      <div class="replacer-grid" style="font-weight:600; color:var(--muted); border-bottom:1px solid var(--auraOutline); padding-bottom:6px;">
         <span>Current Key</span>
         <span></span>
         <span>New Key Name</span>
@@ -324,7 +324,7 @@
       <p style="font-size:13px; color:var(--muted)">
         Define available fields here first. Use dotted keys such as <code>even.date</code> to label nested fields inside repeated structured values; these definitions do not become standalone record fields. Optional choices use code=label pairs separated by | (for example M=Male | F=Female). Records continue to store original codes.
       </p>
-      <div class="dictionary-grid" style="font-weight:600; color:var(--muted); border-bottom:1px solid var(--border); padding-bottom:6px;">
+      <div class="dictionary-grid" style="font-weight:600; color:var(--muted); border-bottom:1px solid var(--auraOutline); padding-bottom:6px;">
         <span>Key</span><span>Label</span><span>Description</span><span>Choices (code=label)</span><span>Group</span><span>Group name</span><span>Order</span><span></span>
       </div>
       <div id="dictionary-rows" style="display:flex; flex-direction:column; gap:8px;"></div>

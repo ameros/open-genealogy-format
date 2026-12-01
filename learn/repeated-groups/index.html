@@ -12,7 +12,7 @@
 <meta property="og:description" content="Keep the date, place and description for each occurrence together in a YAML list.">
 <meta property="og:url" content="https://ameros.github.io/open-genealogy-format/learn/repeated-groups/">
 <style>
-:root{color-scheme:light;--ink:#202a35;--muted:#5e6b78;--line:#dce3e9;--soft:#f5f8fa;--link:hsl(88,86%,29%);--accent:hsl(348,80%,53%)}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.site-header{border-bottom:1px solid var(--line);background:#fff}.header-inner{max-width:1120px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500}.header-links{display:flex;gap:18px;flex-wrap:wrap}.header-links a,.article-nav a{color:var(--link);text-decoration:none}.header-links a:hover,.article-nav a:hover{text-decoration:underline}.layout{max-width:1120px;margin:34px auto;padding:0 24px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:54px}.layout.home-layout{grid-template-columns:minmax(0,1fr)}.article-nav{align-self:start;position:sticky;top:24px;border-right:1px solid var(--line);padding-right:22px}.article-nav strong{display:block;margin-bottom:10px}.article-nav a{display:block;padding:6px 0;font-size:14px}.article-nav a[aria-current=page]{font-weight:700;color:var(--ink)}main{min-width:0;max-width:760px}h1{font-size:clamp(30px,4vw,42px);line-height:1.2;letter-spacing:-.025em;margin:0 0 16px}h2{font-size:24px;line-height:1.3;margin:36px 0 12px}h3{font-size:19px;margin:28px 0 8px}h1{color:var(--accent)}h2,h3{color:var(--ink)}p{margin:0 0 18px}ul{padding-left:24px;margin:0 0 20px}li{margin:6px 0}a{color:var(--link)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--soft);padding:2px 5px;border-radius:4px}pre{overflow:auto;background:#f4f6f8;border:1px solid var(--line);border-radius:9px;padding:16px 18px;margin:18px 0 24px;line-height:1.55}pre code{background:none;padding:0;font-size:14px}blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid var(--line);background:var(--soft)}.site-footer{border-top:1px solid var(--line);margin-top:60px;padding:24px;color:var(--muted);font-size:13px}.footer-inner{max-width:1120px;margin:auto}.back-link{display:inline-block;margin-bottom:22px;font-size:14px}.intro{font-size:19px;color:#455361}.article-list{list-style:none;padding:0}.article-list li{padding:12px 0;border-bottom:1px solid var(--line)}.article-list a{font-weight:650}.article-list p{font-size:14px;color:var(--muted);margin:3px 0 0}@media(max-width:760px){.header-inner{align-items:flex-start;flex-direction:column}.layout{display:block;margin:22px auto}.article-nav{position:static;border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin-bottom:28px}.article-nav strong{margin-bottom:4px}.article-nav a{display:inline-block;margin-right:12px}.site-footer{margin-top:40px}}
+:root{color-scheme:light;--aura:hsl(0,0%,100%);--onAura:hsl(211.4,24.7%,16.7%);--muted:hsl(210,12.1%,42%);--auraOutline:hsl(207.7,22.8%,88.8%);--auraSoft:hsl(204,33.3%,97.1%);--action:hsl(88,86%,29%);--accent:hsl(348,80%,53%)}*{box-sizing:border-box}body{margin:0;background:var(--aura);color:var(--onAura);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.site-header{border-bottom:1px solid var(--auraOutline);background:var(--aura)}.header-inner{max-width:1120px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:700;font-size:18px;color:var(--onAura);text-decoration:none}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500}.header-links{display:flex;gap:18px;flex-wrap:wrap}.header-links a,.article-nav a{color:var(--action);text-decoration:none}.header-links a:hover,.article-nav a:hover{text-decoration:underline}.layout{max-width:1120px;margin:34px auto;padding:0 24px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:54px}.layout.home-layout{grid-template-columns:minmax(0,1fr)}.article-nav{align-self:start;position:sticky;top:24px;border-right:1px solid var(--auraOutline);padding-right:22px}.article-nav strong{display:block;margin-bottom:10px}.article-nav a{display:block;padding:6px 0;font-size:14px}.article-nav a[aria-current=page]{font-weight:700;color:var(--onAura)}main{min-width:0;max-width:760px}h1{font-size:clamp(30px,4vw,42px);line-height:1.2;letter-spacing:-.025em;margin:0 0 16px}h2{font-size:24px;line-height:1.3;margin:36px 0 12px}h3{font-size:19px;margin:28px 0 8px}h1{color:var(--accent)}h2,h3{color:var(--onAura)}p{margin:0 0 18px}ul{padding-left:24px;margin:0 0 20px}li{margin:6px 0}a{color:var(--action)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--auraSoft);padding:2px 5px;border-radius:4px}pre{overflow:auto;background:var(--auraSoft);border:1px solid var(--auraOutline);border-radius:9px;padding:16px 18px;margin:18px 0 24px;line-height:1.55}pre code{background:none;padding:0;font-size:14px}blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid var(--auraOutline);background:var(--auraSoft)}.site-footer{border-top:1px solid var(--auraOutline);margin-top:60px;padding:24px;color:var(--muted);font-size:13px}.footer-inner{max-width:1120px;margin:auto}.back-link{display:inline-block;margin-bottom:22px;font-size:14px}.intro{font-size:19px;color:var(--muted)}.article-list{list-style:none;padding:0}.article-list li{padding:12px 0;border-bottom:1px solid var(--auraOutline)}.article-list a{font-weight:650}.article-list p{font-size:14px;color:var(--muted);margin:3px 0 0}@media(max-width:760px){.header-inner{align-items:flex-start;flex-direction:column}.layout{display:block;margin:22px auto}.article-nav{position:static;border:1px solid var(--auraOutline);border-radius:9px;padding:12px 16px;margin-bottom:28px}.article-nav strong{margin-bottom:4px}.article-nav a{display:inline-block;margin-right:12px}.site-footer{margin-top:40px}}
 </style>
 </head>
 <body>
@@ -28,29 +28,44 @@
 <a href="../samples/">Learn from the samples</a></nav><main><a class="back-link" href="../">← All learning articles</a><article><h1 id="repeated-events-and-groups">Repeated events and groups</h1>
 <p>Sometimes a person has several residences, occupations, awards or other events. When each occurrence has its own details, keep those details together as one item in a list.</p>
 <h2 id="one-item-for-each-occurrence">One item for each occurrence</h2>
-<pre><code>even:
+<pre><code>event:
   - type: Award
     date: &quot;1944&quot;
-    plac: London
+    place: London
     note: Military decoration
   - type: Occupation
     date: &quot;1950&quot;
-    plac: Oxford
+    place: Oxford
     note: Appointed lecturer</code></pre>
 <p>The first event has its own type, date, place and note. The second event has a different set of details. The indentation shows which values belong together.</p>
 <h2 id="do-not-number-the-field-names">Do not number the field names</h2>
-<p>The field is still called <code>even</code>. Do not create names such as <code>even_1</code> or <code>even_2</code>. The list keeps the occurrences in order. The dictionary describes the group once and can give names to the fields inside it:</p>
+<p>The field is still called <code>event</code>. Do not create names such as <code>event_1</code> or <code>event_2</code>. The list keeps the occurrences in order. The dictionary describes the group once and can give names to the fields inside it:</p>
 <pre><code>---
 id: &quot;@dictionary@&quot;
 type: Dictionary
-even: Events
-even.type: Event type
-even.date: Date
-even.plac: Place
-even.note: Note</code></pre>
+event: Events
+event.type: Event type
+event.date: Date
+event.place: Place
+event.note: Note</code></pre>
 <p>The dictionary controls where the group appears among other sections in the viewer. The dotted entries give labels to the nested fields; they are not separate top-level fields.</p>
+<h2 id="make-dated-groups-available-in-person-timeline">Make dated groups available in Person Timeline</h2>
+<p>A group does not need a special event type or a separate timeline record. If each occurrence has a date field, you can configure that date path in <code>@meta@.tree.individual.additional_dates</code>. The viewer then treats every dated occurrence as a separate Person Timeline event and keeps its sibling values—such as type, place and note—with that occurrence.</p>
+<p>For the example above, the configuration is:</p>
+<pre><code>tree:
+  individual:
+    additional_dates:
+      - date: event.date
+        event_field: type</code></pre>
+<p>Here, <code>event.date</code> is the dotted path to the date inside each <code>event</code> item. <code>type</code> is relative to that same item, so its value becomes the event&#39;s label. If you prefer a fixed label for every occurrence, use <code>event_label</code> instead:</p>
+<pre><code>tree:
+  individual:
+    additional_dates:
+      - date: event.date
+        event_label: Personal event</code></pre>
+<p>A dated occurrence can appear in the timeline even if it has no <code>type</code>. An occurrence without a usable date cannot be placed on the dated timeline. The original group and its values remain in the record; the timeline is a view assembled from them.</p>
 <h2 id="when-should-you-use-a-group">When should you use a group?</h2>
 <p>Use a nested group when several details belong to the same occurrence and you want to keep their connection clear. This is especially useful for repeated information. Simple single values can remain ordinary fields.</p>
-<p>Try the <a href="../../samples/sample-en-repeated-events.ogf.yaml">repeated-events sample</a>. Its metadata also configures the repeated residence and event dates for the Person Timeline, where each occurrence remains a separate dated entry with its own details. Then read the <a href="https://github.com/ameros/open-genealogy-format/blob/main/specs/GEDCOM-IMPORT.md#51-repeated-tags-general-rules" target="_blank" rel="noopener noreferrer">technical rules for repeated GEDCOM structures</a>.</p></article></main></div>
+<p>Try the <a href="../../samples/sample-en-repeated-events.ogf.yaml">repeated-events sample</a>. Its metadata also configures repeated residence and event dates for the Person Timeline, where each occurrence remains a separate dated entry with its own details. For the complete configuration—including family relationship fields and labels—see <a href="../tree-view-and-timeline/">Tree View and Person Timeline</a>.</p></article></main></div>
 <footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
 </body></html>

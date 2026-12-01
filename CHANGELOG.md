@@ -1,7 +1,11 @@
 ## [1.5.2] - 2026-12-01
 
+### Changed
+- Standardised viewer colour tokens around the Action–Accent–Aura design system, with camelCase `on...` foreground roles and optional `Soft`/`Variant` expressions. Removed legacy Material-like and inconsistent surface token names; documented the convention in `DESIGN-SYSTEM.md`.
+- Centralised remaining viewer, tree, timeline, status and mobile-menu colours as semantic theme tokens. Removed hardcoded hex colours from the main stylesheet, viewer inline styles, Tree View SVG/print styling and generated Learn-site stylesheet; updated the Learn-site generator so future builds retain the same vocabulary.
+
 ### Fixed
-- Restored white Tree View node faces on mobile in dark mode, while preserving gender/family outline colors and selected-node emphasis. Added a regression assertion for the mobile dark-mode rule.
+- Restored white Tree View node faces on mobile in dark mode, while preserving gender/family outline colors and selected-node emphasis. The white faces and black labels now use named semantic tokens, with regression coverage.
 - Improved Tree View navigation performance for large genealogies. Selecting a record already present in the rendered graph now reuses the existing SVG and Dagre layout instead of rebuilding the relationship adapter, graph and node DOM. Tree-driven selection also skips rebuilding the hidden directory list.
 - Reused the relationship adapter during full graph construction and rendering, avoiding a redundant scan of all records when the tree is refreshed or re-rooted.
 - Kept the full graph rebuild path for navigation to records outside the currently rendered subgraph and for explicit tree configuration changes.
