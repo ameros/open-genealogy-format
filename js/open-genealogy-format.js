@@ -69,7 +69,9 @@ function appendLinkedText(container, value, docMap) {
     if (match.index > cursor) container.appendChild(document.createTextNode(text.slice(cursor, match.index)));
     const token = match[0];
     if (token.startsWith("@") && token.endsWith("@")) {
-      const target = docMap[token];
+      const innerId = token.slice(1, -1);
+      const target = docMap[token] || docMap[innerId];
+      const targetId = target?.id || innerId;
       const pill = document.createElement("span");
       if (target) {
         pill.className = "link-pill";
@@ -77,9 +79,9 @@ function appendLinkedText(container, value, docMap) {
         pill.addEventListener("click", () => {
           // In the tree workspace, follow the reference in both views.
           if (document.querySelector("main")?.classList.contains("tree-mode") &&
-              window.OGFTree?.navigateTo(token)) return;
+              window.OGFTree?.navigateTo(targetId)) return;
 
-          state.selectedId = token;
+          state.selectedId = targetId;
           state.editMode = false;
           if (["Individual", "Family", "Source", "Repository"].includes(target.type)) {
             state.activeTab = target.type;
@@ -715,7 +717,7 @@ function resolveDisplayTemplate(doc, template, docMap) {
       if (path.length < 2) return "";
       const refKey = path.shift();
       const targetId = displayFieldValue(doc.map[refKey]);
-      const target = targetId ? docMap[targetId] : null;
+      const target = targetId ? (docMap[targetId] || docMap[String(targetId).startsWith("@") && String(targetId).endsWith("@") ? String(targetId).slice(1, -1) : `@${targetId}@`]) : null;
       if (!target) return "";
       return displayFieldValue(path.reduce((value, key) => {
         if (value && typeof value === "object" && !Array.isArray(value)) return value[key];
@@ -2614,39 +2616,15 @@ document.getElementById("config-select").addEventListener("change", event => {
 const yamlMenuButton = document.getElementById("yaml-menu-btn");
 const yamlMenu = document.getElementById("yaml-menu");
 const yamlMenuWrap = document.getElementById("yaml-menu-wrap");
-function positionToolbarMenu(menu, button) {
-  if (!menu || !button) return;
-  menu.style.left = "";
-  menu.style.top = "";
-  menu.style.right = "";
-  menu.style.position = "";
-  if (!window.matchMedia("(max-width: 760px)").matches) return;
-
-  // Use viewport coordinates on small screens so menus cannot be clipped by
-  // a toolbar group or positioned off the left/right edge of the screen.
-  const anchor = button.getBoundingClientRect();
-  const width = menu.getBoundingClientRect().width || menu.offsetWidth || 180;
-  const height = menu.getBoundingClientRect().height || menu.offsetHeight || 120;
-  const left = Math.max(8, Math.min(anchor.left, window.innerWidth - width - 8));
-  const top = anchor.bottom + 7 + height > window.innerHeight - 8
-    ? Math.max(8, anchor.top - height - 7)
-    : anchor.bottom + 7;
-  menu.style.position = "fixed";
-  menu.style.left = `${left}px`;
-  menu.style.right = "auto";
-  menu.style.top = `${top}px`;
-}
 function closeYamlMenu() {
   if (!yamlMenu || !yamlMenuButton) return;
   yamlMenu.hidden = true;
-  yamlMenu.style.left = yamlMenu.style.top = yamlMenu.style.right = yamlMenu.style.position = "";
   yamlMenuButton.setAttribute("aria-expanded", "false");
 }
 yamlMenuButton?.addEventListener("click", () => {
   const opening = yamlMenu.hidden;
   yamlMenu.hidden = !opening;
   yamlMenuButton.setAttribute("aria-expanded", String(opening));
-  if (opening) positionToolbarMenu(yamlMenu, yamlMenuButton);
 });
 document.getElementById("yaml-edit-action")?.addEventListener("click", () => {
   document.getElementById("yaml-pane").classList.remove("hidden");
@@ -2688,14 +2666,12 @@ const addRecordMenuWrap = document.getElementById("add-record-menu-wrap");
 function closeAddRecordMenu() {
   if (!addRecordMenu || !addRecordMenuButton) return;
   addRecordMenu.hidden = true;
-  addRecordMenu.style.left = addRecordMenu.style.top = addRecordMenu.style.right = addRecordMenu.style.position = "";
   addRecordMenuButton.setAttribute("aria-expanded", "false");
 }
 addRecordMenuButton?.addEventListener("click", () => {
   const opening = addRecordMenu.hidden;
   addRecordMenu.hidden = !opening;
   addRecordMenuButton.setAttribute("aria-expanded", String(opening));
-  if (opening) positionToolbarMenu(addRecordMenu, addRecordMenuButton);
 });
 ["add-ind-btn", "add-fam-btn", "add-source-btn", "add-repository-btn"].forEach(id => {
   document.getElementById(id)?.addEventListener("click", closeAddRecordMenu);
@@ -2801,8 +2777,8 @@ document.getElementById("search-input").addEventListener("input", renderDirector
 document.getElementById("sort-select").addEventListener("change", renderDirectory);
 
 function nextRecordId(type) {
-  const prefixes = { Individual: "I", Family: "F", Source: "S", Repository: "R" };
-  const prefix = prefixes[type] || "R";
+  const typeNames = { Individual: "individual", Family: "family", Source: "source", Repository: "repository" };
+  const prefix = typeNames[type] || String(type || "record").toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const pattern = new RegExp("^" + escaped + "-(\\d+)$");
   let highest = Number(idCounters[type] || 0);

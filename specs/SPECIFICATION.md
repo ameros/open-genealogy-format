@@ -1,7 +1,7 @@
 # Open Genealogy Format — Specification
 
 **Status:** Stable release  
-**Version:** 1.3.0
+**Version:** 1.4.0
 
 ## 1. Purpose
 
@@ -68,7 +68,7 @@ A record has two required structural fields:
 
 | Field | Requirement | Meaning |
 |---|---|---|
-| `id` | Required | Unique record identifier |
+| `id` | Required | Unique record identifier; stored without reference delimiters for OGF-generated records |
 | `type` | Required | Record type |
 
 Example:
@@ -782,11 +782,31 @@ Help indicators and editing controls are presentation elements only.
 ## 11. Links, URLs and places
 ### 11.1 Internal references
 
-A viewer may detect record identifiers wherever they occur in a field value, including mixed text and list values.
+Record definitions store their identifier as a plain string, without `@` delimiters.
+OGF-generated identifiers should use a descriptive record-type prefix and a
+per-type sequence, such as `individual-1`, `family-1`, `source-1` and
+`repository-1`. The sequence is independent for each record type. Identifiers
+are opaque, stable and unique across the project; applications must not derive
+them from names, dates or other mutable facts, and must not reuse deleted IDs.
 
-Recognized identifiers may be rendered as clickable links.
+A reference to a record is written as the record identifier enclosed in `@`
+delimiters, for example `husband_id: "@individual-1@"`. The delimiters mark a
+reference; they are not part of the target record's plain identifier. A viewer
+resolves the enclosed identifier to the matching record and preserves the
+reference value exactly when saving or exporting.
 
-Unresolved identifiers must remain visible and must not be silently removed.
+For compatibility, identifiers and references imported from other formats,
+including GEDCOM cross-reference identifiers such as `@I1@` and `@F1@`, must be
+preserved exactly. When resolving a reference, applications first check for an
+exact record ID match (supporting imported IDs that include their delimiters),
+then check the enclosed identifier against plain OGF IDs. Applications must
+not rewrite existing identifiers or references merely to adopt the generated
+ID convention.
+
+A viewer may detect references wherever they occur in a field value, including
+mixed text and list values. Recognized references may be rendered as clickable
+links. Unresolved references must remain visible and must not be silently
+removed.
 
 ### 11.2 URLs
 

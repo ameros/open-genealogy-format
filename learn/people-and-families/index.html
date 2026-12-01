@@ -23,12 +23,11 @@
 <a href="../organising-files/">Organising genealogy files and folders</a>
 <a href="#" aria-current="page">People and families</a>
 <a href="../repeated-groups/">Repeated events and groups</a>
-<a href="../samples/">Learn from the samples</a>
-<a href="../tree-view-and-timeline/">Tree View and Person Timeline</a></nav><main><a class="back-link" href="../">← All learning articles</a><article><h1 id="people-and-families">People and families</h1>
+<a href="../samples/">Learn from the samples</a></nav><main><a class="back-link" href="../">← All learning articles</a><article><h1 id="people-and-families">People and families</h1>
 <p>The easiest way to keep a family history clear is to write each person once. Give that person an identifier, then use the identifier wherever you need to connect them to a family or another record.</p>
 <h2 id="write-a-person">Write a person</h2>
 <pre><code>---
-id: &quot;@I1@&quot;
+id: individual-1
 type: Individual
 name: Alex Smith
 sex: M
@@ -39,18 +38,24 @@ birth_place: London</code></pre>
 <h2 id="connect-two-people-with-a-family-record">Connect two people with a family record</h2>
 <p>A family or partnership is a separate record. It points to the people by their identifiers:</p>
 <pre><code>---
-id: &quot;@I2@&quot;
+id: individual-2
 type: Individual
 name: Jamie Taylor
 
 ---
-id: &quot;@F1@&quot;
+id: individual-3
+type: Individual
+name: Casey Smith
+
+---
+id: family-1
 type: Family
-husband_id: &quot;@I1@&quot;
-wife_id: &quot;@I2@&quot;
-children:
-  - &quot;@I3@&quot;</code></pre>
-<p>The values <code>@I1@</code>, <code>@I2@</code> and <code>@I3@</code> are references. They must match the identifiers of the people they point to. The viewer can show the person&#39;s name while keeping the identifier in the data.</p>
+husband_id: &quot;@individual-1@&quot;
+wife_id: &quot;@individual-2@&quot;
+child_ids:
+  - &quot;@individual-3@&quot;</code></pre>
+<p>The values <code>@individual-1@</code>, <code>@individual-2@</code> and <code>@individual-3@</code> are references. The <code>@</code> delimiters identify a reference; the actual record IDs are the plain values <code>individual-1</code>, <code>individual-2</code> and <code>individual-3</code>. They must match the IDs of the records they point to. The viewer can show a person&#39;s name while keeping the reference unchanged in the data.</p>
+<p>OGF-generated IDs use the full record type followed by a sequence number: <code>individual-1</code>, <code>family-1</code>, <code>source-1</code> and <code>repository-1</code>. Counters are independent by type. IDs remain stable when names or other facts change, and deleted IDs are not reused. Imported IDs such as <code>@I1@</code> are preserved exactly; OGF does not rename existing records or rewrite their references. When you copy an ID for a relationship, use the complete reference form, including <code>@</code> delimiters.</p>
 <h2 id="why-not-copy-names-into-the-family">Why not copy names into the family?</h2>
 <p>A person&#39;s name may change or you may correct a spelling later. If the family record stores the person&#39;s identifier, the connection still points to the same person. You only need to update the person&#39;s record.</p>
 <h2 id="add-sources-separately">Add sources separately</h2>
@@ -58,6 +63,6 @@ children:
 <p>Try the <a href="../../samples/sample-en.ogf.yaml">English sample</a> or the <a href="../../samples/sample-pl.ogf.yaml">Polish sample</a> to see people and family records together.</p>
 <h2 id="explore-a-person-s-timeline">Explore a person&#39;s timeline</h2>
 <p>The OGF viewer can assemble a read-only timeline from the dates already stored in a person&#39;s record and related Family and child records. Open an Individual card and choose <strong>Show timeline</strong>. The timeline can include marriages, children&#39;s births and deaths of spouses and children, as well as additional configured events such as baptism or residence. A spouse&#39;s birth belongs on that spouse&#39;s own timeline and is not copied here. A child&#39;s death is included only when it falls within the selected parent&#39;s known lifetime, inclusive; if the parent&#39;s birth or death date is unknown, that boundary remains open. Repeated groups remain separate, and each event keeps the details from its own occurrence.</p>
-<p>Try the <a href="../../samples/sample-en-person-timeline.ogf.yaml">Person Timeline sample</a> to see how the records and configuration fit together. The <a href="../tree-view-and-timeline/">Tree View and Person Timeline guide</a> explains how to configure additional date fields, dated groups, relationship fields and event labels.</p></article></main></div>
+<p>Try the <a href="../../samples/sample-en-person-timeline.ogf.yaml">Person Timeline sample</a> to see how the records and configuration fit together. The <a href="../../specs/TREE-VIEW.md#person-timeline">tree-view configuration guide</a> explains how to configure additional date fields.</p></article></main></div>
 <footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
 </body></html>

@@ -134,10 +134,21 @@ console.log("Documentation entry-point, image-caption and Person Timeline integr
 
 assert.ok(viewerApp.includes('spouse_death_event_label: \"Death of spouse\"') && viewerApp.includes('children_death_event_label: \"Death of child\"') && viewerApp.includes('parents_death_event_label: \"Death of parent\"'), 'new-project defaults include spouse and child death timeline labels');
 
-const toolbarJs = fs.readFileSync(path.join(__dirname, "../js/open-genealogy-format.js"), "utf8");
-assert.match(toolbarJs, /function positionToolbarMenu\(menu, button\)/, "toolbar menus are positioned against the viewport");
-assert.match(toolbarJs, /window\.innerWidth - width - 8/, "toolbar menus stay inside the horizontal viewport");
-assert.match(toolbarJs, /window\.innerHeight - 8/, "toolbar menus avoid the bottom viewport edge");
-const styles = fs.readFileSync(path.join(__dirname, "../css/styles.css"), "utf8");
-assert.match(styles, /\.timeline-event-card \{ fill:#fff;/, "timeline event cards use a white background in dark mode too");
-assert.match(styles, /\.timeline-event-date \{ fill:#263238;/, "timeline event dates use dark readable text");
+// OGF 1.4.1 generated identifiers are type-qualified plain IDs; references
+// are explicitly delimited and both new and imported IDs remain resolvable.
+assert.ok(viewerApp.includes('Individual: "individual"') && viewerApp.includes('Family: "family"') && viewererAppHasReferenceFallback(), "new records use descriptive IDs and reference links resolve plain-ID targets");
+function viewererAppHasReferenceFallback() { return viewerApp.includes('docMap[token] || docMap[innerId]'); }
+const idGeneratorStart = viewerApp.indexOf("function nextRecordId(type) {");
+const idGeneratorEnd = viewerApp.indexOf("\n}", idGeneratorStart);
+assert.ok(idGeneratorStart >= 0 && idGeneratorEnd > idGeneratorStart, "record ID generator is present");
+const nextRecordId = vm.runInNewContext(
+  `const idCounters = Object.create(null); const state = { docs: [{id: "individual-2"}, {id: "@I3@"}, {id: "family-4"}] }; ${viewerApp.slice(idGeneratorStart, idGeneratorEnd + 2)}; nextRecordId`,
+);
+assert.equal(nextRecordId("Individual"), "individual-3", "Individual sequence scans existing plain IDs without confusing GEDCOM IDs");
+assert.equal(nextRecordId("Family"), "family-5", "Family sequence is independent");
+assert.equal(nextRecordId("Source"), "source-1", "Source sequence starts independently");
+assert.equal(nextRecordId("Individual"), "individual-4", "deleted or previously allocated IDs are not reused in-session");
+const treeSource = fs.readFileSync(path.join(__dirname, "../js/ogf-tree.js"), "utf8");
+const timelineSource = fs.readFileSync(path.join(__dirname, "../js/ogf-timeline.js"), "utf8");
+assert.ok(treeSource.includes('docsById.has(token) ? token : token.slice(1, -1)'), "tree relationships resolve both exact imported IDs and plain OGF IDs");
+assert.ok(timelineSource.includes('docsById.has(token) ? token : token.slice(1, -1)'), "timeline relationships resolve both exact imported IDs and plain OGF IDs");

@@ -117,7 +117,10 @@
     for (const item of values) {
       const text = String(item ?? '').trim();
       const found = text.match(/@[^@\s]+@/g);
-      if (found) result.push(...found);
+      if (found) {
+        const docsById = new Map((app.getDocs() || []).filter(doc => doc && doc.id).map(doc => [doc.id, doc]));
+        result.push(...found.map(token => docsById.has(token) ? token : token.slice(1, -1)));
+      }
     }
     return result;
   }

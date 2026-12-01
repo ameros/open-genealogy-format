@@ -1,3 +1,13 @@
+## [1.4.1] - 2026-12-01
+
+### Changed
+- New OGF-created record IDs use descriptive type-qualified identifiers (`individual-1`, `family-1`, `source-1`, `repository-1`) with independent per-type counters.
+- Internal references use `@record-id@` while record definitions store the plain ID. Existing imported identifiers and references, including GEDCOM `@I1@` and `@F1@`, remain unchanged.
+- Updated the specification and People and Families Learn article with the identifier/reference convention.
+
+### Fixed
+- Reference navigation, family-tree relationship resolution and Person Timeline relationship lookup now resolve references to newly generated plain-ID records while preserving exact imported-ID matches.
+
 ## [1.4.0] - 2026-11-30
 
 - Simplified timeline controls: opening the timeline automatically fits the view, and a compact reset-view icon restores that framing.

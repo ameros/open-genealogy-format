@@ -208,11 +208,12 @@
     return details;
   }
 
-  function extractReferences(value) {
+  function extractReferences(value, records = []) {
     const values = Array.isArray(value) ? value : [value];
     return values.flatMap(item => {
       const text = scalarText(item);
-      return text.match(/@[^@\s]+@/g) || [];
+      const docsById = new Map(records.filter(doc => doc && doc.id).map(doc => [doc.id, doc]));
+      return (text.match(/@[^@\s]+@/g) || []).map(token => docsById.has(token) ? token : token.slice(1, -1));
     });
   }
 
@@ -320,7 +321,7 @@
     const relatedFamilyIds = new Set();
 
     for (const family of families) {
-      const partnerIds = [...new Set(partnerFields.flatMap(field => extractReferences(family.map?.[field])))];
+      const partnerIds = [...new Set(partnerFields.flatMap(field => extractReferences(family.map?.[field], records)))];
       if (!partnerIds.includes(personId)) continue;
       relatedFamilyIds.add(family.id);
 
@@ -379,7 +380,7 @@
         add({ events: inLifetimeDeaths, undated: death.undated });
       }
 
-      const childIds = [...new Set(childFields.flatMap(field => extractReferences(family.map?.[field])))];
+      const childIds = [...new Set(childFields.flatMap(field => extractReferences(family.map?.[field], records)))];
       for (const childId of childIds) {
         const child = records.find(record => record.id === childId && record.type === individualType);
         if (!child) continue;
@@ -420,9 +421,9 @@
     // selected child's known lifetime.
     const parentDeathKeys = new Set();
     for (const family of families) {
-      const childIds = [...new Set(childFields.flatMap(field => extractReferences(family.map?.[field])))];
+      const childIds = [...new Set(childFields.flatMap(field => extractReferences(family.map?.[field], records)))];
       if (!childIds.includes(personId)) continue;
-      const parentIds = [...new Set(partnerFields.flatMap(field => extractReferences(family.map?.[field])))];
+      const parentIds = [...new Set(partnerFields.flatMap(field => extractReferences(family.map?.[field], records)))];
       for (const parentId of parentIds) {
         if (parentDeathKeys.has(parentId) || !individualConfig.death) continue;
         const parent = records.find(record => record && record.id === parentId && record.type === individualType);

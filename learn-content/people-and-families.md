@@ -12,7 +12,7 @@ The easiest way to keep a family history clear is to write each person once. Giv
 
 ```yaml
 ---
-id: "@I1@"
+id: individual-1
 type: Individual
 name: Alex Smith
 sex: M
@@ -30,20 +30,27 @@ A family or partnership is a separate record. It points to the people by their i
 
 ```yaml
 ---
-id: "@I2@"
+id: individual-2
 type: Individual
 name: Jamie Taylor
 
 ---
-id: "@F1@"
+id: individual-3
+type: Individual
+name: Casey Smith
+
+---
+id: family-1
 type: Family
-husband_id: "@I1@"
-wife_id: "@I2@"
-children:
-  - "@I3@"
+husband_id: "@individual-1@"
+wife_id: "@individual-2@"
+child_ids:
+  - "@individual-3@"
 ```
 
-The values `@I1@`, `@I2@` and `@I3@` are references. They must match the identifiers of the people they point to. The viewer can show the person's name while keeping the identifier in the data.
+The values `@individual-1@`, `@individual-2@` and `@individual-3@` are references. The `@` delimiters identify a reference; the actual record IDs are the plain values `individual-1`, `individual-2` and `individual-3`. They must match the IDs of the records they point to. The viewer can show a person's name while keeping the reference unchanged in the data.
+
+OGF-generated IDs use the full record type followed by a sequence number: `individual-1`, `family-1`, `source-1` and `repository-1`. Counters are independent by type. IDs remain stable when names or other facts change, and deleted IDs are not reused. Imported IDs such as `@I1@` are preserved exactly; OGF does not rename existing records or rewrite their references. When you copy an ID for a relationship, use the complete reference form, including `@` delimiters.
 
 ## Why not copy names into the family?
 
@@ -59,4 +66,4 @@ Try the [English sample](../../samples/sample-en.ogf.yaml) or the [Polish sample
 
 The OGF viewer can assemble a read-only timeline from the dates already stored in a person's record and related Family and child records. Open an Individual card and choose **Show timeline**. The timeline can include marriages, children's births and deaths of spouses and children, as well as additional configured events such as baptism or residence. A spouse's birth belongs on that spouse's own timeline and is not copied here. A child's death is included only when it falls within the selected parent's known lifetime, inclusive; if the parent's birth or death date is unknown, that boundary remains open. Repeated groups remain separate, and each event keeps the details from its own occurrence.
 
-Try the [Person Timeline sample](../../samples/sample-en-person-timeline.ogf.yaml) to see how the records and configuration fit together. The [Tree View and Person Timeline guide](../tree-view-and-timeline/) explains how to configure additional date fields, dated groups, relationship fields and event labels.
+Try the [Person Timeline sample](../../samples/sample-en-person-timeline.ogf.yaml) to see how the records and configuration fit together. The [tree-view configuration guide](../../specs/TREE-VIEW.md#person-timeline) explains how to configure additional date fields.
