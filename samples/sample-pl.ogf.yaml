@@ -10,6 +10,8 @@ format_version: 1
 version: 3
 language: pl
 encoding: UTF-8
+individual_display_field: nazwisko
+family_display_field: tytul
 gender:
   field: plec
   values:
