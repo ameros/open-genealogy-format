@@ -8,9 +8,18 @@ const css = read('css/styles.css');
 const html = read('index.html');
 const appJs = read('js/open-genealogy-format.js');
 const treeJs = read('js/ogf-tree.js');
+const learnBuilder = read('scripts/build-learn-site.js');
 const inlineStyles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(match => match[1]).join('\n');
 const sources = `${css}\n${inlineStyles}`;
 const errors = [];
+
+// The Action green is shared by the viewer and the generated learning pages.
+if (!/--action\s*:\s*hsl\(88,\s*86%,\s*35%\)/.test(css)) {
+  errors.push('The light-theme Action token must use hsl(88, 86%, 35%)');
+}
+if (!learnBuilder.includes('--action:hsl(88,86%,35%)')) {
+  errors.push('The Learn site must use the same Action green as the viewer');
+}
 
 const requiredTokens = [
   '--action', '--onAction', '--actionSoft', '--onActionSoft',
@@ -25,6 +34,25 @@ for (const token of requiredTokens) {
   if (!new RegExp(`${token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*:`).test(css)) {
     errors.push(`Missing Action–Accent–Aura token ${token}`);
   }
+}
+
+
+// Preserve the original GEDCOM-to-SVG Tree identity palette exactly.
+const expectedTreeColours = {
+  '--treeMaleOutline': 'hsl(205, 100%, 80%)',
+  '--treeMaleMark': 'hsl(205, 100%, 80%)',
+  '--treeFemaleOutline': 'hsl(348, 100%, 83%)',
+  '--treeFemaleMark': 'hsl(348, 100%, 83%)',
+  '--treeFamilyOutline': 'hsl(52, 100%, 49%)'
+};
+for (const [token, expected] of Object.entries(expectedTreeColours)) {
+  const match = css.match(new RegExp(`${token}\\s*:\\s*([^;]+);`));
+  if (!match || match[1].trim() !== expected) {
+    errors.push(`${token} must retain the GEDCOM-to-SVG Tree colour ${expected}`);
+  }
+}
+if (!/--treeNodeFace\s*:\s*hsl\(0,\s*0%,\s*100%\)/.test(css)) {
+  errors.push('Tree node faces, including Family nodes, must remain white');
 }
 
 const legacyTokens = [
@@ -92,7 +120,6 @@ if (hexColourDeclaration.test(appJs) || hexColourDeclaration.test(treeJs)) {
   errors.push('Hardcoded hex colour remains in JavaScript-generated inline styling');
 }
 
-const learnBuilder = read('scripts/build-learn-site.js');
 if (/#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})\b/i.test(learnBuilder)) {
   errors.push('Hardcoded hex colour remains in the generated Learn stylesheet template');
 }

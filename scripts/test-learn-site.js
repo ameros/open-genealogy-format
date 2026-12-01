@@ -108,7 +108,7 @@ assert.ok(sitemapUrls.includes("https://ameros.github.io/open-genealogy-format/"
 for (const page of pages) {
   const html = fs.readFileSync(page, "utf8");
   assert.doesNotMatch(html, /#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})\b/i, `${path.relative(ROOT, page)} contains no hardcoded hex colours`);
-  assert.ok(html.includes("--action:hsl(88,86%,29%)") && html.includes("--accent:hsl(348,80%,53%)"), `${path.relative(ROOT, page)} uses the Action–Accent palette`);
+  assert.ok(html.includes("--action:hsl(88,86%,35%)") && html.includes("--accent:hsl(348,80%,53%)"), `${path.relative(ROOT, page)} uses the Action–Accent palette`);
   assert.match(html, /h1\{color:var\(--accent\)\}h2,h3\{color:var\(--onAura\)\}/, `${path.relative(ROOT, page)} reserves rose for the main page heading`);
 }
 assert.ok(fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8").includes("sitemap.xml"), "robots.txt points to the sitemap");

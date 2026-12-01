@@ -11,7 +11,7 @@
   --auraOutline: hsl(264, 7%, 88%);
 
   /* ACTION: interaction, navigation and calls to action. */
-  --action: hsl(88, 86%, 29%);
+  --action: hsl(88, 86%, 35%);
   --onAction: hsl(0, 0%, 100%);
   --actionSoft: hsl(94.3, 46.7%, 94.1%);
   --onActionSoft: hsl(88, 55%, 22%);
@@ -34,14 +34,14 @@
   --treeNodeFace: hsl(0, 0%, 100%);
   --onTreeNode: hsl(0, 0%, 0%);
   --treeNeutralOutline: hsl(210, 10%, 70%);
-  --treeMaleOutline: hsl(207, 45.3%, 60.6%);
-  --treeFemaleOutline: hsl(338.9, 46.8%, 69%);
+  --treeMaleOutline: hsl(205, 100%, 80%);
+  --treeFemaleOutline: hsl(348, 100%, 83%);
   --treeFamilyOutline: hsl(52, 100%, 49%);
   --treePlaceholderOutline: hsl(210, 13%, 80%);
   --treePlaceholderMark: hsl(210, 15%, 72%);
   --treeFamilyText: hsl(52, 58.8%, 20%);
-  --treeMaleMark: hsl(207, 45.3%, 60.6%);
-  --treeFemaleMark: hsl(338.9, 46.8%, 69%);
+  --treeMaleMark: hsl(205, 100%, 80%);
+  --treeFemaleMark: hsl(348, 100%, 83%);
 
   /* Timeline event cards stay light for legibility in both themes. */
   --timelineNodeFace: hsl(0, 0%, 100%);
