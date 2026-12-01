@@ -17,6 +17,7 @@ This guide starts with simple examples. You do not need to know programming. You
 - [How OGF works](how-ogf-works/) — learn why your information comes first and how cards, trees and timelines use the same records.
 - [Your first OGF file](first-steps/) — understand the file and create a small project.
 - [People and families](people-and-families/) — describe people and connect them without copying names.
+- [Tree View and Person Timeline](tree-view-and-timeline/) — configure family relationships and see dated events from your records.
 - [Repeated events and groups](repeated-groups/) — keep details that belong together in one occurrence.
 - [Dates and sources](dates-and-sources/) — record what you know, including uncertainty, and keep track of evidence.
 - [Photographs and other images](images/) — use images stored on your computer or available online.

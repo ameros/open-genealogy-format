@@ -8,7 +8,19 @@ const ROOT = path.resolve(__dirname, "..");
 const LEARN = path.join(ROOT, "learn");
 const sourceDir = path.join(ROOT, "learn-content");
 const sourceFiles = fs.readdirSync(sourceDir).filter(name => name.endsWith(".md"));
-assert.equal(sourceFiles.length, 9, "expected the nine planned public learning pages");
+const expectedArticles = [
+  "index.md",
+  "how-ogf-works.md",
+  "first-steps.md",
+  "people-and-families.md",
+  "tree-view-and-timeline.md",
+  "repeated-groups.md",
+  "dates-and-sources.md",
+  "images.md",
+  "organising-files.md",
+  "samples.md"
+].sort();
+assert.deepEqual([...sourceFiles].sort(), expectedArticles, "Learn Markdown sources match the planned public article set");
 
 const pages = [];
 function walk(dir) {
@@ -59,16 +71,21 @@ for (const phrase of ["image_field", "Select media folder", "relative path", "di
 }
 const indexPage = fs.readFileSync(path.join(LEARN, "index.html"), "utf8");
 assert.ok(indexPage.includes("Your first OGF file"), "learning index links to the first-steps page");
+assert.ok(indexPage.includes("Tree View and Person Timeline") && indexPage.includes("tree-view-and-timeline/"), "learning index links to the Tree View and Person Timeline guide");
 assert.ok(indexPage.includes("How OGF works"), "learning index links to the OGF philosophy article");
 const sidebarPage = fs.readFileSync(path.join(LEARN, "how-ogf-works", "index.html"), "utf8");
-const sidebarOrder = ["how-ogf-works", "first-steps", "people-and-families", "repeated-groups", "dates-and-sources", "images", "organising-files", "samples"];
+const sidebarOrder = ["how-ogf-works", "first-steps", "people-and-families", "tree-view-and-timeline", "repeated-groups", "dates-and-sources", "images", "organising-files", "samples"];
 const sidebarNav = (sidebarPage.match(/<nav class="article-nav"[\s\S]*?<\/nav>/) || [""])[0];
-const sidebarTitles = ["How OGF works", "Your first OGF file", "People and families", "Repeated events and groups", "Dates and sources", "Photographs and other images", "Organising genealogy files and folders", "Learn from the samples"];
+const sidebarTitles = ["How OGF works", "Your first OGF file", "People and families", "Tree View and Person Timeline", "Repeated events and groups", "Dates and sources", "Photographs and other images", "Organising genealogy files and folders", "Learn from the samples"];
 const sidebarPositions = sidebarTitles.map(title => sidebarNav.indexOf(`>${title}</a>`));
 assert.ok(sidebarPositions.every((position, index) => position >= 0 && (index === 0 || position > sidebarPositions[index - 1])), "sidebar articles follow the intended learning order");
 assert.ok(indexPage.includes("Organising genealogy files and folders"), "learning index links to the folder-organisation article");
 assert.ok(indexPage.includes('href="samples/"'), "learning index links to the sample catalogue");
 assert.ok(!indexPage.includes("sample-en.ogf.yaml"), "learning index does not duplicate the sample catalogue's file list");
+const treeTimelineArticle = fs.readFileSync(path.join(LEARN, "tree-view-and-timeline", "index.html"), "utf8");
+for (const phrase of ["Configure family relationships", "additional_dates", "event_field", "event_label", "event.date", "Show timeline"]) {
+  assert.ok(treeTimelineArticle.includes(phrase), `Tree View and Person Timeline guide covers ${phrase}`);
+}
 const philosophyArticle = fs.readFileSync(path.join(LEARN, "how-ogf-works", "index.html"), "utf8");
 for (const phrase of ["WYWIWYG", "WYSIWYG", "Naked Objects", "same information", "Family trees", "Person Timelines"]) {
   assert.ok(philosophyArticle.includes(phrase), `OGF philosophy guide covers ${phrase}`);

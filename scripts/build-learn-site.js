@@ -17,6 +17,7 @@ const ARTICLE_ORDER = [
   "how-ogf-works",
   "first-steps",
   "people-and-families",
+  "tree-view-and-timeline",
   "repeated-groups",
   "dates-and-sources",
   "images",
