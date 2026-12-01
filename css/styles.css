@@ -1069,3 +1069,9 @@ a:hover,
     color:var(--onTreeNode) !important;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  .brand-logo {
+    content: url("../img/ogf-logo-inverted.png");
+  }
+}
