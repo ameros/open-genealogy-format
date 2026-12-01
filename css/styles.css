@@ -996,3 +996,17 @@ a:hover,
 }
 .relationship-input-wrap { display: contents; }
 .relationship-input-wrap input { min-width: 0; }
+
+/* Mobile dark mode: keep tree nodes as white cards against the dark canvas.
+   Preserve gender/family outlines and the selected-node outline. */
+@media (max-width:760px) and (prefers-color-scheme:dark) {
+  #ogf-tree-svg .node rect,
+  #ogf-tree-svg .node circle {
+    fill:#fff !important;
+  }
+  #ogf-tree-svg .node text,
+  #ogf-tree-svg .node text tspan {
+    fill:#000 !important;
+    color:#000 !important;
+  }
+}

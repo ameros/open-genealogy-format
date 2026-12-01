@@ -1,6 +1,7 @@
 ## [1.5.2] - 2026-12-01
 
 ### Fixed
+- Restored white Tree View node faces on mobile in dark mode, while preserving gender/family outline colors and selected-node emphasis. Added a regression assertion for the mobile dark-mode rule.
 - Improved Tree View navigation performance for large genealogies. Selecting a record already present in the rendered graph now reuses the existing SVG and Dagre layout instead of rebuilding the relationship adapter, graph and node DOM. Tree-driven selection also skips rebuilding the hidden directory list.
 - Reused the relationship adapter during full graph construction and rendering, avoiding a redundant scan of all records when the tree is refreshed or re-rooted.
 - Kept the full graph rebuild path for navigation to records outside the currently rendered subgraph and for explicit tree configuration changes.
