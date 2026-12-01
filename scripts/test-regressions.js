@@ -148,6 +148,11 @@ assert.equal(nextRecordId("Individual"), "individual-3", "Individual sequence sc
 assert.equal(nextRecordId("Family"), "family-5", "Family sequence is independent");
 assert.equal(nextRecordId("Source"), "source-1", "Source sequence starts independently");
 assert.equal(nextRecordId("Individual"), "individual-4", "deleted or previously allocated IDs are not reused in-session");
+assert.ok(viewerApp.includes("async function copyRecordReference(recordId, button)"), "record list exposes a copy-reference helper");
+assert.ok(viewerApp.includes('data-copy-id=') && viewerApp.includes('await copyRecordReference(doc.id'), "record list includes a copy-reference action");
+assert.ok(viewerApp.includes('isRelationshipField') && viewerApp.includes('Choose or enter a record reference'), "single-value relationship fields offer record suggestions");
+assert.ok(viewerApp.includes('option.value = `@${String(candidate.id).replace(/^@|@$/g, "")}@`'), "relationship suggestions insert canonical @id@ references");
+
 const treeSource = fs.readFileSync(path.join(__dirname, "../js/ogf-tree.js"), "utf8");
 const timelineSource = fs.readFileSync(path.join(__dirname, "../js/ogf-timeline.js"), "utf8");
 assert.ok(treeSource.includes('docsById.has(token) ? token : token.slice(1, -1)'), "tree relationships resolve both exact imported IDs and plain OGF IDs");

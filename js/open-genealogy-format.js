@@ -898,6 +898,23 @@ function getDisplayDocs() {
   return state.docs.filter(d => d.id !== "@meta@" && d.id !== "@dictionary@" && d.type !== "Meta" && d.type !== "Dictionary");
 }
 
+async function copyRecordReference(recordId, button) {
+  const reference = `@${String(recordId).replace(/^@|@$/g, "")}@`;
+  try {
+    await navigator.clipboard.writeText(reference);
+    if (button) {
+      const previous = button.innerHTML;
+      button.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i>';
+      button.title = `Copied ${reference}`;
+      setTimeout(() => { button.innerHTML = previous; button.title = "Copy record reference"; }, 1400);
+    }
+  } catch (error) {
+    // Clipboard access may be unavailable outside a secure context; expose the
+    // exact reference for manual copying rather than silently failing.
+    window.prompt("Copy this record reference:", reference);
+  }
+}
+
 function renderDirectory() {
   const allDisplay = getDisplayDocs();
   const docMap = Object.fromEntries(state.docs.map(d => [d.id, d]));
@@ -966,6 +983,7 @@ function renderDirectory() {
       <div class="record-title">
         <span>${escapeHtml(title)}</span>
         <span class="record-id">${escapeHtml(doc.id)}</span>
+        <button type="button" class="record-copy-id" title="Copy record ID" aria-label="Copy ${escapeHtml(doc.id)}" data-copy-id="${escapeHtml(doc.id)}"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
       </div>
       <div class="record-sub">
         ${dt ? `<span>📅 ${escapeHtml(dt)}</span>` : ""}
@@ -973,6 +991,10 @@ function renderDirectory() {
         ${pl ? `<span>📍 ${escapeHtml(pl)}</span>` : ""}
       </div>
     `;
+    item.querySelector("[data-copy-id]").addEventListener("click", async event => {
+      event.stopPropagation();
+      await copyRecordReference(doc.id, event.currentTarget);
+    });
     item.addEventListener("click", () => {
       state.selectedId = doc.id;
       state.editMode = false;
@@ -1600,6 +1622,27 @@ function renderEditorCard(container, doc) {
       input.value = currentValue;
       input.placeholder = isMultipleValue ? "One value per line" : "Value or @id@";
       if (isMultipleValue) input.rows = Math.min(5, Math.max(2, String(currentValue).split("\n").length));
+      const isRelationshipField = /(?:^|_)id$/.test(fieldKey) && fieldKey !== "id";
+      if (isRelationshipField && !isMultipleValue) {
+        const listId = `relationship-options-${Math.random().toString(36).slice(2)}`;
+        const datalist = document.createElement("datalist");
+        datalist.id = listId;
+        const targetTypes = /(?:husband|wife|spouse|parent|child|individual|person|father|mother)/i.test(fieldKey)
+          ? ["Individual"] : null;
+        for (const candidate of state.docs) {
+          if (candidate.id === doc.id || (targetTypes && !targetTypes.includes(candidate.type))) continue;
+          const option = document.createElement("option");
+          option.value = `@${String(candidate.id).replace(/^@|@$/g, "")}@`;
+          option.label = `${getRecordTitle(candidate, Object.fromEntries(state.docs.map(item => [item.id, item])))} · ${candidate.type} · ${candidate.id})`;
+          datalist.appendChild(option);
+        }
+        input.setAttribute("list", listId);
+        input.placeholder = "Choose or enter a record reference…";
+        const wrapper = document.createElement("div");
+        wrapper.className = "relationship-input-wrap";
+        wrapper.append(input, datalist);
+        return wrapper;
+      }
       return input;
     }
     let valueInput = makeValueControl(key, initialValue);
@@ -2777,19 +2820,15 @@ document.getElementById("search-input").addEventListener("input", renderDirector
 document.getElementById("sort-select").addEventListener("change", renderDirectory);
 
 function nextRecordId(type) {
-  const typeNames = { Individual: "individual", Family: "family", Source: "source", Repository: "repository" };
-  const prefix = typeNames[type] || String(type || "record").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const prefixes = { Individual: "individual", Family: "family", Source: "source", Repository: "repository" };
+  const prefix = prefixes[type] || String(type || "record").toLowerCase();
   const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const pattern = new RegExp("^" + escaped + "-(\\d+)$");
   let highest = Number(idCounters[type] || 0);
-
-  // Existing IDs are authoritative. Scan the current project so imported OGF
-  // identifiers and records added during this session are always respected.
   for (const doc of state.docs) {
     const match = String(doc.id || "").match(pattern);
     if (match) highest = Math.max(highest, Number(match[1]));
   }
-
   const id = `${prefix}-${highest + 1}`;
   idCounters[type] = highest + 1;
   return id;

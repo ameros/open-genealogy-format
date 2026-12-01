@@ -1,12 +1,13 @@
-## [1.4.1] - 2026-12-01
+## [1.5.0] - 2026-12-01
+
+### Added
+- Added copy-reference actions to record list entries. The copied value uses OGF reference notation (`@record-id@`), ready to paste into relationship fields or YAML.
+- Added record suggestions to single-value relationship fields ending in `_id`. Suggestions show record names, types and IDs while storing the exact `@record-id@` reference.
+- Added a manual-copy fallback when browser clipboard access is unavailable.
 
 ### Changed
-- New OGF-created record IDs use descriptive type-qualified identifiers (`individual-1`, `family-1`, `source-1`, `repository-1`) with independent per-type counters.
-- Internal references use `@record-id@` while record definitions store the plain ID. Existing imported identifiers and references, including GEDCOM `@I1@` and `@F1@`, remain unchanged.
-- Updated the specification and People and Families Learn article with the identifier/reference convention.
-
-### Fixed
-- Reference navigation, family-tree relationship resolution and Person Timeline relationship lookup now resolve references to newly generated plain-ID records while preserving exact imported-ID matches.
+- Relationship editing now guides users toward selecting existing records instead of manually remembering identifiers; manually entered references remain supported.
+- Project version updated to 1.5.0. OGF format version and metadata contract remain unchanged.
 
 ## [1.4.0] - 2026-11-30
 

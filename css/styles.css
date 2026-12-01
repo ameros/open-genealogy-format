@@ -909,10 +909,10 @@ a:hover,
 .timeline-event { cursor:pointer; outline:none; }
 .timeline-event-connector { stroke:var(--accentOutline); stroke-width:1.5; }
 .timeline-event-point { fill:var(--action); stroke:var(--auraData); stroke-width:3; }
-.timeline-event-card { fill:#fff; stroke:#cbd3da; stroke-width:1.5; filter:drop-shadow(0 2px 4px rgba(0,0,0,.10)); }
-.timeline-event-title { fill:#b84b67; font:600 12px Poppins,sans-serif; pointer-events:none; }
-.timeline-event-date { fill:#263238; font:600 11px Poppins,sans-serif; pointer-events:none; }
-.timeline-event-detail { fill:#596773; font:10px Poppins,sans-serif; pointer-events:none; }
+.timeline-event-card { fill:var(--auraData); stroke:var(--accentOutline); stroke-width:1.5; filter:drop-shadow(0 2px 4px rgba(0,0,0,.10)); }
+.timeline-event-title { fill:var(--accent); font:600 12px Poppins,sans-serif; pointer-events:none; }
+.timeline-event-date { fill:var(--on-auraData); font:500 11px Poppins,sans-serif; pointer-events:none; }
+.timeline-event-detail { fill:var(--muted); font:10px Poppins,sans-serif; pointer-events:none; }
 .timeline-event-marriage .timeline-event-point { fill:#b78b2d; }
 .timeline-event-child .timeline-event-point { fill:#4b9a70; }
 .timeline-event-divorce .timeline-event-point { fill:#b56b6b; }
@@ -955,9 +955,6 @@ a:hover,
 /* Compact toolbar menus */
 @media (max-width:760px) {
   .toolbar-menu {
-    position:fixed;
-    left:8px;
-    right:auto;
     background:#fff !important;
     color:#263238 !important;
     border-color:#d8dee3;
@@ -975,3 +972,27 @@ a:hover,
 .toolbar-menu[hidden] { display:none !important; }
 .toolbar-menu button { display:flex; align-items:center; gap:9px; width:100%; padding:9px 10px; border:0; border-radius:7px; background:transparent; color:inherit; text-align:left; white-space:nowrap; cursor:pointer; }
 .toolbar-menu button:hover, .toolbar-menu button:focus-visible { background:var(--surfaceSecondary, #f1f3f5); outline:none; }
+
+/* Record reference helpers (OGF 1.5.0). */
+.record-title { display: flex; align-items: center; gap: 6px; }
+.record-title > span:first-child { min-width: 0; flex: 1 1 auto; }
+.record-copy-id {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border, #d8dee3);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted, #667085);
+  cursor: pointer;
+}
+.record-copy-id:hover, .record-copy-id:focus-visible {
+  background: var(--surface-2, #eef2f4);
+  color: var(--text, #263238);
+}
+.relationship-input-wrap { display: contents; }
+.relationship-input-wrap input { min-width: 0; }
