@@ -13,7 +13,7 @@ The dictionary defines useful OGF fields and labels; it does not translate tags
 from GEDCOM or other source formats. The viewer starts with an empty project by
 loading reusable defaults from `defaults/meta.yaml` and
 `defaults/dictionary.yaml`. These standalone YAML documents can be copied and
-adapted for other OGF projects. For a practical introduction written for genealogists, visit [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/). The short guide [How OGF works](https://ameros.github.io/open-genealogy-format/learn/how-ogf-works/) explains its data-first approach, the WYWIWYG idea and its inspiration from Naked Objects.
+adapted for other OGF projects. For a practical introduction written for genealogists, visit [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/).
 
 ## A small example
 
@@ -91,6 +91,7 @@ hint if the dependency is missing.
 
 - [Viewer guide](VIEWER-GUIDE.md) — a short guide to using the OGF viewer.
 - [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/) — the public, beginner-friendly guide to writing genealogy data, with separate pages for people, families, dates, sources, images, examples and general folder organisation.
+- [How OGF works](https://ameros.github.io/open-genealogy-format/learn/how-ogf-works/) — a short introduction to OGF’s data-first approach and its different views.
 - Markdown source for the learning pages is kept in `learn-content/`; generated HTML is in `learn/`.
 
 The [OGF specification](specs/SPECIFICATION.md) is the authoritative

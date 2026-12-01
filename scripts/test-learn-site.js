@@ -74,9 +74,9 @@ assert.ok(indexPage.includes("Your first OGF file"), "learning index links to th
 assert.ok(indexPage.includes("Tree View and Person Timeline") && indexPage.includes("tree-view-and-timeline/"), "learning index links to the Tree View and Person Timeline guide");
 assert.ok(indexPage.includes("How OGF works"), "learning index links to the OGF philosophy article");
 const sidebarPage = fs.readFileSync(path.join(LEARN, "how-ogf-works", "index.html"), "utf8");
-const sidebarOrder = ["how-ogf-works", "first-steps", "people-and-families", "tree-view-and-timeline", "repeated-groups", "dates-and-sources", "images", "organising-files", "samples"];
+const sidebarOrder = ["how-ogf-works", "first-steps", "people-and-families", "repeated-groups", "tree-view-and-timeline", "dates-and-sources", "images", "organising-files", "samples"];
 const sidebarNav = (sidebarPage.match(/<nav class="article-nav"[\s\S]*?<\/nav>/) || [""])[0];
-const sidebarTitles = ["How OGF works", "Your first OGF file", "People and families", "Tree View and Person Timeline", "Repeated events and groups", "Dates and sources", "Photographs and other images", "Organising genealogy files and folders", "Learn from the samples"];
+const sidebarTitles = ["How OGF works", "Your first OGF file", "People and families", "Repeated events and groups", "Tree View and Person Timeline", "Dates and sources", "Photographs and other images", "Organising genealogy files and folders", "Learn from the samples"];
 const sidebarPositions = sidebarTitles.map(title => sidebarNav.indexOf(`>${title}</a>`));
 assert.ok(sidebarPositions.every((position, index) => position >= 0 && (index === 0 || position > sidebarPositions[index - 1])), "sidebar articles follow the intended learning order");
 assert.ok(indexPage.includes("Organising genealogy files and folders"), "learning index links to the folder-organisation article");
