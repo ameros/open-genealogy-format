@@ -1075,3 +1075,13 @@ a:hover,
     content: url("../img/ogf-logo-inverted.png");
   }
 }
+
+/* Keep close-button hover feedback consistent across record cards, tree and timeline. */
+.tree-panel-close:hover:not(:disabled),
+.tree-close-btn:hover:not(:disabled),
+.person-timeline-controls #close-person-timeline-btn:hover:not(:disabled) {
+  background:var(--actionSoft) !important;
+  border-color:var(--action) !important;
+  color:var(--action) !important;
+  filter:none !important;
+}
