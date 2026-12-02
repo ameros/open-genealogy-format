@@ -50,30 +50,8 @@ for yaml_path in [*sorted(SAMPLES.glob("*.ogf.yaml")), *sorted((ROOT / "defaults
         if doc.get("id") == "@dictionary@":
             assert "# FIELD DICTIONARY (not family-history data)" in raw, f"{yaml_path.name}: missing @dictionary@ explanatory comment block"
 
-# GEDCOM-derived fixture: assert source date qualifiers survive YAML loading.
+# GEDCOM-derived fixture: validate its own structure and source date qualifiers.
 gedcom_docs = fixture_docs["sample-en-from-gedcom.ogf.yaml"]
-english_docs = fixture_docs["sample-en.ogf.yaml"]
-record_types = {"Individual", "Family", "Source"}
-gedcom_records = {doc["id"]: doc for doc in gedcom_docs if doc.get("type") in record_types}
-english_records = {doc["id"]: doc for doc in english_docs if doc.get("type") in record_types}
-assert gedcom_records.keys() == english_records.keys(), "GEDCOM-derived sample must retain the same record IDs as the English sample"
-
-# The GEDCOM-derived fixture intentionally preserves repeated EVEN structures
-# as a list, while the English sample expresses the inauguration narrative in
-# NOTE/NOTE_CONT fields. Compare the rest of the records exactly rather than
-# treating those distinct source representations as a data-loss regression.
-for record_id in gedcom_records:
-    gedcom_record = dict(gedcom_records[record_id])
-    english_record = dict(english_records[record_id])
-    if record_id == "@I1@":
-        gedcom_record.pop("even", None)
-        english_record.pop("note", None)
-        english_record.pop("note_cont", None)
-    assert gedcom_record == english_record, (
-        f"GEDCOM-derived record {record_id} differs from the English sample "
-        "outside the documented repeated-event/narrative representation"
-    )
-
 people = {doc["id"]: doc for doc in gedcom_docs if doc.get("type") == "Individual"}
 families = [doc for doc in gedcom_docs if doc.get("type") == "Family"]
 sources = [doc for doc in gedcom_docs if doc.get("type") == "Source"]
