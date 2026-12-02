@@ -92,3 +92,15 @@ node faces are a specific visualization treatment rather than the general
   border: 1px solid var(--auraOutline);
 }
 ```
+
+
+## Icon system
+
+OGV uses the official Lucide SVG icon runtime. The pinned UMD distribution is
+loaded in `index.html`; application markup uses Lucide's `data-lucide` attributes.
+`js/ogv-icons.js` calls `lucide.createIcons()` for initial markup and observes
+dynamically inserted UI so cards, menus, timelines and tree controls are covered.
+
+Application icons use the Lucide outline visual language and inherit `currentColor`
+so they follow the Action–Accent–Aura semantic colour roles. Keep icon names
+semantic and reuse an existing Lucide icon before introducing a custom graphic.

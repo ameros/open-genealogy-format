@@ -1,3 +1,11 @@
+## [1.6.1] - 2026-12-02
+
+### Changed
+- Replaced Font Awesome application icons with the official Lucide SVG runtime, loaded from a pinned CDN release.
+- Migrated toolbar, menus, record cards, timeline, tree controls, editors, dictionaries and dynamically generated actions to the same 24px-grid, 2px-stroke icon treatment.
+- Removed the Font Awesome CDN stylesheet dependency; Lucide is loaded from its official pinned UMD distribution.
+- Preserved existing button actions, titles, accessible labels, semantic Action–Accent–Aura colours and destructive-action styling.
+
 ## [1.6.0] - 2026-12-02
 
 ### Changed

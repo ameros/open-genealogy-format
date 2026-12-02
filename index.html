@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/lucide-icons.css">
 <style>
 /* Keep the portrait at its existing display size, centred above the record data. */
 .card-content-layout { display:flex; flex-direction:column; align-items:center; gap:18px; padding:16px; }
@@ -136,13 +136,13 @@
 
   <div class="toolbar-group toolbar-group--primary" aria-label="Project actions">
     <div class="toolbar-menu-wrap" id="project-menu-wrap">
-      <button id="project-menu-btn" class="toolbar-icon toolbar-icon--primary" type="button" title="Open project, import GEDCOM or browse samples" aria-label="Open project, import GEDCOM or browse samples" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></button>
+      <button id="project-menu-btn" class="toolbar-icon toolbar-icon--primary" type="button" title="Open project, import GEDCOM or browse samples" aria-label="Open project, import GEDCOM or browse samples" aria-haspopup="true" aria-expanded="false"><i class="icon-folder-open" aria-hidden="true"></i></button>
       <div class="toolbar-menu" id="project-menu" hidden>
-        <button id="project-open-yaml-action" type="button"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Open YAML…</button>
-        <button id="project-import-ged-action" type="button"><i class="fa-solid fa-file-import" aria-hidden="true"></i> Import GEDCOM…</button>
+        <button id="project-open-yaml-action" type="button"><i class="icon-folder-open" aria-hidden="true"></i> Open YAML…</button>
+        <button id="project-import-ged-action" type="button"><i class="icon-file-input" aria-hidden="true"></i> Import GEDCOM…</button>
         <div class="toolbar-menu-divider"></div>
         <div class="toolbar-menu-label">Samples</div>
-        <button data-sample="new" type="button"><i class="fa-regular fa-file" aria-hidden="true"></i> New empty project</button>
+        <button data-sample="new" type="button"><i class="icon-file" aria-hidden="true"></i> New empty project</button>
         <button data-sample="en-gedcom" type="button">English — GEDCOM example</button>
         <button data-sample="pl" type="button">Polski — polskie klucze</button>
         <button data-sample="en-custom" type="button">English — custom keys</button>
@@ -153,39 +153,39 @@
   </div>
 
   <div class="toolbar-group toolbar-group--navigation" aria-label="Navigation">
-    <button id="search-list-btn" class="toolbar-icon" type="button" title="Show or hide searchable records" aria-label="Show or hide searchable records" aria-pressed="true"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+    <button id="search-list-btn" class="toolbar-icon" type="button" title="Show or hide searchable records" aria-label="Show or hide searchable records" aria-pressed="true"><i class="icon-search" aria-hidden="true"></i></button>
     <div class="toolbar-menu-wrap" id="settings-menu-wrap">
-      <button id="settings-menu-btn" class="toolbar-icon" type="button" title="Project configuration" aria-label="Project configuration" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+      <button id="settings-menu-btn" class="toolbar-icon" type="button" title="Project configuration" aria-label="Project configuration" aria-haspopup="true" aria-expanded="false"><i class="icon-settings" aria-hidden="true"></i></button>
       <div class="toolbar-menu" id="settings-menu" hidden>
-        <button id="settings-dictionary-action" type="button"><i class="fa-solid fa-book" aria-hidden="true"></i> Edit dictionary</button>
-        <button id="settings-metadata-action" type="button"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Edit metadata</button>
-        <button id="settings-yaml-action" type="button"><i class="fa-solid fa-code" aria-hidden="true"></i> Edit YAML</button>
-        <button id="settings-media-action" type="button"><i class="fa-solid fa-images" aria-hidden="true"></i> Indicate images folder</button>
-        <button id="settings-replace-keys-action" type="button"><i class="fa-solid fa-right-left" aria-hidden="true"></i> Replace keys</button>
+        <button id="settings-dictionary-action" type="button"><i class="icon-book" aria-hidden="true"></i> Edit dictionary</button>
+        <button id="settings-metadata-action" type="button"><i class="icon-sliders-horizontal" aria-hidden="true"></i> Edit metadata</button>
+        <button id="settings-yaml-action" type="button"><i class="icon-code" aria-hidden="true"></i> Edit YAML</button>
+        <button id="settings-media-action" type="button"><i class="icon-images" aria-hidden="true"></i> Indicate images folder</button>
+        <button id="settings-replace-keys-action" type="button"><i class="icon-arrow-left-right" aria-hidden="true"></i> Replace keys</button>
       </div>
     </div>
-    <button id="tree-view-btn" class="toolbar-icon" type="button" title="Open tree view" aria-label="Open tree view" aria-pressed="false"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></button>
+    <button id="tree-view-btn" class="toolbar-icon" type="button" title="Open tree view" aria-label="Open tree view" aria-pressed="false"><i class="icon-network" aria-hidden="true"></i></button>
   </div>
 
   <div class="toolbar-group toolbar-group--actions" aria-label="Record and export actions">
     <div class="toolbar-menu-wrap" id="add-record-menu-wrap">
-      <button id="add-record-menu-btn" class="toolbar-icon" type="button" title="Add record" aria-label="Add record" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+      <button id="add-record-menu-btn" class="toolbar-icon" type="button" title="Add record" aria-label="Add record" aria-haspopup="true" aria-expanded="false"><i class="icon-plus" aria-hidden="true"></i></button>
       <div class="toolbar-menu" id="add-record-menu" hidden>
-        <button id="add-ind-btn" type="button"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Add Individual</button>
-        <button id="add-fam-btn" type="button"><i class="fa-solid fa-users" aria-hidden="true"></i> Add Family</button>
-        <button id="add-source-btn" type="button"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Add Source</button>
-        <button id="add-repository-btn" type="button"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Add Repository</button>
+        <button id="add-ind-btn" type="button"><i class="icon-user-plus" aria-hidden="true"></i> Add Individual</button>
+        <button id="add-fam-btn" type="button"><i class="icon-users" aria-hidden="true"></i> Add Family</button>
+        <button id="add-source-btn" type="button"><i class="icon-book-open" aria-hidden="true"></i> Add Source</button>
+        <button id="add-repository-btn" type="button"><i class="icon-landmark" aria-hidden="true"></i> Add Repository</button>
       </div>
     </div>
     <div class="toolbar-menu-wrap" id="export-menu-wrap">
-      <button id="export-menu-btn" class="toolbar-icon" type="button" title="Export project" aria-label="Export project" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-download" aria-hidden="true"></i></button>
+      <button id="export-menu-btn" class="toolbar-icon" type="button" title="Export project" aria-label="Export project" aria-haspopup="true" aria-expanded="false"><i class="icon-download" aria-hidden="true"></i></button>
       <div class="toolbar-menu" id="export-menu" hidden>
-        <button id="export-pdf-action" type="button"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Save as PDF</button>
-        <button id="export-svg-action" type="button"><i class="fa-solid fa-file-code" aria-hidden="true"></i> Export SVG without photos</button>
-        <button id="export-yaml-action" type="button"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Download YAML</button>
+        <button id="export-pdf-action" type="button"><i class="icon-file-type" aria-hidden="true"></i> Save as PDF</button>
+        <button id="export-svg-action" type="button"><i class="icon-file-code" aria-hidden="true"></i> Export SVG without photos</button>
+        <button id="export-yaml-action" type="button"><i class="icon-file-text" aria-hidden="true"></i> Download YAML</button>
       </div>
     </div>
-    <button id="viewer-help-btn" class="toolbar-icon" type="button" title="Viewer help" aria-label="Open viewer help"><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button>
+    <button id="viewer-help-btn" class="toolbar-icon" type="button" title="Viewer help" aria-label="Open viewer help"><i class="icon-circle-help" aria-hidden="true"></i></button>
   </div>
 
   <div class="toolbar-hidden-controls" hidden>
@@ -194,13 +194,16 @@
     </select></label>
     <select id="config-select"><option value="">Configuration…</option><option value="replace-keys">Replace keys</option><option value="dictionary">Edit dictionary</option><option value="metadata">Edit metadata</option></select>
     <button id="replace-keys-btn" type="button"></button><button id="edit-dictionary-btn" type="button"></button>
-    <button id="import-ged-btn" type="button"></button><input type="file" id="ged-input" accept=".ged,.gedcom" style="display:none">
-    <button id="load-media-btn" type="button"></button><input type="file" id="media-folder-input" webkitdirectory directory multiple style="display:none">
-    <input type="file" id="yaml-input" accept=".yaml,.yml,.txt" style="display:none">
+    <button id="import-ged-btn" type="button"></button>
+    <button id="load-media-btn" type="button"></button>
     <button id="save-project-btn" type="button"></button>
     <button id="yaml-open-action" type="button"></button><button id="yaml-download-action" type="button"></button>
     <button id="yaml-edit-action" type="button"></button>
   </div>
+  <!-- Keep native file inputs outside the display:none toolbar controls. They are visually hidden but remain activatable by the toolbar actions. -->
+  <input type="file" id="yaml-input" class="sr-only" accept=".yaml,.yml,.txt" aria-label="Open YAML file" tabindex="-1">
+  <input type="file" id="ged-input" class="sr-only" accept=".ged,.gedcom" aria-label="Import GEDCOM file" tabindex="-1">
+  <input type="file" id="media-folder-input" class="sr-only" webkitdirectory directory multiple aria-label="Choose media folder" tabindex="-1">
 </header>
 
 <main>
@@ -209,7 +212,7 @@
       <span>Raw YAML Stream</span>
       <div class="yaml-pane-actions">
         <span id="yaml-status" style="color:var(--success)">Valid</span>
-        <button id="yaml-close-btn" class="icon-button yaml-close-btn" type="button" title="Close YAML editor" aria-label="Close YAML editor"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <button id="yaml-close-btn" class="icon-button yaml-close-btn" type="button" title="Close YAML editor" aria-label="Close YAML editor"><i class="icon-x" aria-hidden="true"></i></button>
       </div>
     </div>
     <textarea id="yaml-editor" spellcheck="false"></textarea>
@@ -225,9 +228,9 @@
       <button id="tree-zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
       <button id="tree-zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
       <button id="tree-reset" type="button" title="Focus selected person and immediate family">Focus</button>
-      <button id="tree-save-export-btn" type="button" title="Export the currently displayed tree as PDF / SVG"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Export tree</button>
+      <button id="tree-save-export-btn" type="button" title="Export the currently displayed tree as PDF / SVG"><i class="icon-save" aria-hidden="true"></i> Export tree</button>
       <button id="tree-show-details" type="button" title="Show details for the selected record">Show details</button>
-      <button id="tree-close-btn" class="tree-close-btn" type="button" title="Close tree view" aria-label="Close tree view"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <button id="tree-close-btn" class="tree-close-btn" type="button" title="Close tree view" aria-label="Close tree view"><i class="icon-x" aria-hidden="true"></i></button>
     </div>
     <div class="tree-canvas"><svg id="ogf-tree-svg" role="img" aria-label="Interactive family tree"></svg></div>
     <div id="tree-status" class="tree-status" aria-live="polite"></div>
@@ -258,7 +261,7 @@
   </section>
 
   <section id="inspector-pane">
-    <button id="tree-card-close" class="tree-panel-close" type="button" title="Hide selected record card" aria-label="Hide selected record card"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <button id="tree-card-close" class="tree-panel-close" type="button" title="Hide selected record card" aria-label="Hide selected record card" tabindex="-1" aria-hidden="true"><i class="icon-x" aria-hidden="true"></i></button>
     <div id="card-container"></div>
   </section>
 </main>
@@ -271,8 +274,8 @@
       <div class="person-timeline-controls">
         <button id="person-timeline-zoom-out" type="button" title="Zoom out" aria-label="Zoom out">−</button>
         <button id="person-timeline-zoom-in" type="button" title="Zoom in" aria-label="Zoom in">+</button>
-        <button id="person-timeline-fit" type="button" title="Reset timeline view" aria-label="Reset timeline view"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
-        <button id="close-person-timeline-btn" class="icon-button" type="button" title="Close timeline" aria-label="Close timeline"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <button id="person-timeline-fit" type="button" title="Reset timeline view" aria-label="Reset timeline view"><i class="icon-maximize" aria-hidden="true"></i></button>
+        <button id="close-person-timeline-btn" class="icon-button" type="button" title="Close timeline" aria-label="Close timeline"><i class="icon-x" aria-hidden="true"></i></button>
       </div>
     </div>
     <div class="person-timeline-main">
@@ -291,7 +294,7 @@
     <div class="modal-header">
       <span id="viewer-help-title">OGF Viewer Guide</span>
       <a class="secondary" href="./learn/" target="_blank" rel="noopener noreferrer" style="margin-left:auto; text-decoration:none;">Learn OGF online</a>
-      <button id="close-viewer-help-btn" class="icon-button" type="button" title="Close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <button id="close-viewer-help-btn" class="icon-button" type="button" title="Close" aria-label="Close"><i class="icon-x" aria-hidden="true"></i></button>
     </div>
     <div class="modal-body" id="viewer-help-content" aria-live="polite"><p>Loading guide…</p></div>
   </div>
@@ -304,7 +307,7 @@
   <div class="modal">
     <div class="modal-header">
       <span>Batch Rename / Replace YAML Keys</span>
-      <button id="close-replacer-btn" class="icon-button" type="button" title="Close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <button id="close-replacer-btn" class="icon-button" type="button" title="Close" aria-label="Close"><i class="icon-x" aria-hidden="true"></i></button>
     </div>
     <div class="modal-body">
       <p style="font-size:13px; color:var(--muted)">
@@ -330,7 +333,7 @@
   <div class="modal">
     <div class="modal-header">
       <span>Edit Field Dictionary</span>
-      <button id="close-dictionary-btn" class="icon-button" type="button" title="Close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <button id="close-dictionary-btn" class="icon-button" type="button" title="Close" aria-label="Close"><i class="icon-x" aria-hidden="true"></i></button>
     </div>
     <div class="modal-body">
       <p style="font-size:13px; color:var(--muted)">
@@ -340,7 +343,7 @@
         <span>Key</span><span>Label</span><span>Description</span><span>Choices (code=label)</span><span>Group</span><span>Group name</span><span>Order</span><span></span>
       </div>
       <div id="dictionary-rows" style="display:flex; flex-direction:column; gap:8px;"></div>
-      <button id="add-dictionary-row-btn" type="button" class="secondary"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add Dictionary Entry</button>
+      <button id="add-dictionary-row-btn" type="button" class="secondary"><i class="icon-plus" aria-hidden="true"></i> Add Dictionary Entry</button>
     </div>
     <div class="modal-footer">
       <button id="cancel-dictionary-btn">Cancel</button>
@@ -353,12 +356,12 @@
 <!-- Metadata Editor Modal -->
 <div class="modal-backdrop" id="metadata-modal">
   <div class="modal">
-    <div class="modal-header"><span>Edit Metadata (@meta@)</span><button id="close-metadata-btn" class="icon-button" type="button" title="Close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+    <div class="modal-header"><span>Edit Metadata (@meta@)</span><button id="close-metadata-btn" class="icon-button" type="button" title="Close" aria-label="Close"><i class="icon-x" aria-hidden="true"></i></button></div>
     <div class="modal-body">
       <p class="modal-help">Edit viewer-level metadata and display conventions. Values are stored in the <code>@meta@</code> YAML document.</p>
       <div class="metadata-editor-intro">Edit each nested field and list item independently. Objects contain editable fields; lists contain individually editable items.</div>
       <div id="metadata-rows"></div>
-      <button id="add-metadata-row-btn" type="button" class="secondary"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add metadata field</button>
+      <button id="add-metadata-row-btn" type="button" class="secondary"><i class="icon-plus" aria-hidden="true"></i> Add metadata field</button>
     </div>
     <div class="modal-footer"><button id="cancel-metadata-btn" type="button">Cancel</button><button class="primary" id="save-metadata-btn" type="button">Save Metadata</button></div>
   </div>
@@ -369,7 +372,7 @@
   <div class="modal save-modal">
     <div class="modal-header">
       <span id="save-modal-title">Export tree</span>
-      <button id="close-save-modal-btn" class="icon-button" type="button" title="Close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <button id="close-save-modal-btn" class="icon-button" type="button" title="Close" aria-label="Close"><i class="icon-x" aria-hidden="true"></i></button>
     </div>
     <div class="modal-body">
       <div class="save-form-field">
@@ -405,14 +408,14 @@
       </div>
       <details class="advanced-export" id="advanced-export-options">
         <summary>Advanced export formats</summary>
-        <button id="export-svg-advanced-btn" class="secondary" type="button"><i class="fa-solid fa-file-code" aria-hidden="true"></i> Export SVG without photos</button>
+        <button id="export-svg-advanced-btn" class="secondary" type="button"><i class="icon-file-code" aria-hidden="true"></i> Export SVG without photos</button>
         <p class="field-help">SVG is intended for editing in Inkscape or web publishing. Photographs are omitted.</p>
       </details>
       <p class="save-format-help" id="save-format-help">Saves the complete OGF project, including records, dictionary and metadata.</p>
     </div>
     <div class="modal-footer">
       <button id="cancel-save-btn" type="button">Cancel</button>
-      <button class="primary" id="confirm-save-btn" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i> Save</button>
+      <button class="primary" id="confirm-save-btn" type="button"><i class="icon-download" aria-hidden="true"></i> Save</button>
     </div>
   </div>
 </div>

@@ -112,7 +112,7 @@ button {
   border-radius: 15px;
   font-size: 13px;
 }
-.toolbar-icon i { line-height: 1; }
+.toolbar-icon [class^="icon-"] { line-height: 1; width:20px; height:20px; }
 .toolbar-select { min-width: 132px; max-width: 170px; padding: 6px 26px 6px 10px; font-size: 11px; }
 header { gap: 6px; padding: 9px 14px; }
 .brand { font-size: 15px; margin-right: 4px; }
@@ -569,15 +569,11 @@ a:hover,
 }
 
 
-/* Event and gender symbols belong to the SVG tree nodes (not record detail cards). */
+/* Event and gender symbols belong to the SVG tree nodes (not record detail cards).
+   Use the text font for portable Unicode symbols; no external icon font is needed. */
 #ogf-tree-svg .ogf-tree-event-icon {
-  font-family:"Font Awesome 6 Free";
-  font-weight:900;
-}
-#ogf-tree-svg .ogf-tree-gender-icon {
-  font-family:"Font Awesome 6 Free";
-  font-size:1.05em;
-  font-weight:900;
+  font-family:Poppins,sans-serif;
+  font-weight:400;
 }
 #ogf-tree-svg .ogf-gender-female { fill:var(--treeFemaleMark); }
 #ogf-tree-svg .ogf-gender-male { fill:var(--treeMaleMark); }
@@ -585,15 +581,14 @@ a:hover,
 #ogf-tree-svg .ogf-tree-death-icon { fill:var(--onTreeNode); }
 #ogf-tree-svg .ogf-tree-burial-icon { fill:var(--onTreeNode); }
 
-
 /* Final tree-node typography: keep names as-is, enlarge event data. */
 #ogf-tree-svg .ogf-svg-person-detail {
   font-size:12px;
   line-height:1.35;
 }
 #ogf-tree-svg .ogf-tree-event-icon {
-  font-family:"Font Awesome 6 Free";
-  font-weight:900;
+  font-family:Poppins,sans-serif;
+  font-weight:400;
 }
 /* The requested burial mark is a Unicode symbol, not a Font Awesome glyph. */
 #ogf-tree-svg .ogf-tree-event-icon.ogf-tree-burial-icon {
@@ -683,7 +678,7 @@ a:hover,
 
 
 /* GEDCOM SVG Tree-inspired node typography:
-   Poppins 300 throughout, with solid Font Awesome glyphs kept at weight 900. */
+   Poppins 300 throughout, with event symbols in the same portable text font. */
 #ogf-tree-svg .node text,
 #ogf-tree-svg .node text tspan,
 #ogf-tree-svg .node .ogf-svg-person-name,
@@ -698,9 +693,9 @@ a:hover,
   color:var(--onTreeNode) !important;
 }
 #ogf-tree-svg .node .ogf-tree-event-icon {
-  font-family:"Font Awesome 6 Free" !important;
+  font-family:Poppins,sans-serif !important;
   font-size:1em !important;
-  font-weight:900 !important;
+  font-weight:400 !important;
   fill:var(--onTreeNode) !important;
   color:var(--onTreeNode) !important;
 }
@@ -1074,7 +1069,7 @@ a:hover,
 }
 
 
-/* OGV 1.6.0 — compact, icon-first toolbar */
+/* OGV 1.6.1 — compact, icon-first toolbar */
 header {
   display:flex;
   flex-wrap:nowrap;
@@ -1117,11 +1112,11 @@ header {
   padding:7px 10px; border:0; border-radius:8px; background:transparent;
   color:var(--onAuraVariant); text-align:left; font-size:13px;
 }
-.toolbar-menu button i { width:16px; color:var(--muted); text-align:center; }
+.toolbar-menu button [class^="icon-"] { width:16px; height:16px; flex:0 0 16px; color:var(--muted); }
 .toolbar-menu button:hover, .toolbar-menu button:focus-visible {
   color:var(--action); background:var(--actionSoft);
 }
-.toolbar-menu button:hover i, .toolbar-menu button:focus-visible i { color:var(--action); }
+.toolbar-menu button:hover [class^="icon-"], .toolbar-menu button:focus-visible [class^="icon-"] { color:var(--action); }
 .toolbar-menu-divider { height:1px; margin:5px 4px; background:var(--auraOutline); }
 .toolbar-menu-label { padding:5px 10px 3px; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
 .toolbar-hidden-controls { display:none !important; }
@@ -1257,7 +1252,7 @@ main.directory-hidden #inspector-pane { grid-column:1 / -1; }
   header .toolbar-group--actions .toolbar-icon { flex-basis:30px; width:30px; min-width:30px; height:32px; min-height:32px; }
 }
 
-/* OGV 1.6.0 follow-up: dropdowns stay attached to their trigger and readable in dark mode. */
+/* OGV 1.6.1 follow-up: dropdowns stay attached to their trigger and readable in dark mode. */
 #project-menu-wrap > #project-menu {
   left:0;
   right:auto;
@@ -1278,7 +1273,7 @@ main.directory-hidden #inspector-pane { grid-column:1 / -1; }
   .toolbar-menu-label {
     color:var(--onAuraVariant) !important;
   }
-  .toolbar-menu button i {
+  .toolbar-menu button [class^="icon-"] {
     color:var(--muted);
   }
   .toolbar-menu button:hover,
@@ -1286,8 +1281,8 @@ main.directory-hidden #inspector-pane { grid-column:1 / -1; }
     color:var(--action) !important;
     background:var(--actionSoft);
   }
-  .toolbar-menu button:hover i,
-  .toolbar-menu button:focus-visible i {
+  .toolbar-menu button:hover [class^="icon-"],
+  .toolbar-menu button:focus-visible [class^="icon-"] {
     color:var(--action);
   }
 }
@@ -1309,3 +1304,53 @@ main.directory-hidden #inspector-pane { grid-column:1 / -1; }
     margin-left:0;
   }
 }
+
+
+/* Unified close control: one compact green X across cards, tree and timeline. */
+.tree-panel-close {
+  display:none !important;
+}
+main.tree-mode #inspector-pane .card-header {
+  padding-left:0;
+}
+.tree-close-btn,
+.person-timeline-controls #close-person-timeline-btn,
+.record-card-tool#close-record-card-btn {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  width:30px !important;
+  min-width:30px !important;
+  height:30px !important;
+  min-height:30px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:8px !important;
+  background:transparent !important;
+  color:var(--action) !important;
+  box-shadow:none !important;
+  font-size:15px !important;
+}
+.tree-close-btn:hover:not(:disabled),
+.person-timeline-controls #close-person-timeline-btn:hover:not(:disabled),
+.record-card-tool#close-record-card-btn:hover:not(:disabled),
+.tree-close-btn:focus-visible,
+.person-timeline-controls #close-person-timeline-btn:focus-visible,
+.record-card-tool#close-record-card-btn:focus-visible {
+  background:var(--actionSoft) !important;
+  border-color:transparent !important;
+  color:var(--action) !important;
+  outline:2px solid var(--action);
+  outline-offset:2px;
+}
+.tree-close-btn i,
+.person-timeline-controls #close-person-timeline-btn i,
+.record-card-tool#close-record-card-btn i {
+  color:inherit !important;
+}
+
+/* Static Lucide icon font (no runtime SVG conversion). */
+.icon-folder-open, [class^="icon-"], [class*=" icon-"] { display:inline-block; vertical-align:-0.12em; }
+button [class^="icon-"], button [class*=" icon-"] { pointer-events:none; }
+.toolbar-icon [class^="icon-"] { font-size:20px; }
+.toolbar-menu button [class^="icon-"] { font-size:16px; }

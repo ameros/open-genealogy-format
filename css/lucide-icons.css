@@ -1,0 +1,50 @@
+/* Curated Lucide Static 1.84.0 icon-font subset. ISC license: assets/lucide/LICENSE */
+@font-face {
+  font-family: "OGV Lucide";
+  src: url("../assets/lucide/lucide.woff2") format("woff2");
+  font-style: normal;
+  font-weight: normal;
+  font-display: block;
+}
+[class^="icon-"], [class*=" icon-"] {
+  font-family: "OGV Lucide" !important;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  speak: never;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.icon-arrow-down::before { content: "\e042"; }
+.icon-arrow-left-right::before { content: "\e24a"; }
+.icon-arrow-up::before { content: "\e04a"; }
+.icon-book::before { content: "\e05e"; }
+.icon-book-open::before { content: "\e05f"; }
+.icon-check::before { content: "\e06c"; }
+.icon-chevron-down::before { content: "\e06d"; }
+.icon-chevron-up::before { content: "\e070"; }
+.icon-circle-help::before { content: "\e082"; }
+.icon-code::before { content: "\e093"; }
+.icon-copy::before { content: "\e09e"; }
+.icon-download::before { content: "\e0b2"; }
+.icon-file::before { content: "\e0c0"; }
+.icon-file-code::before { content: "\e0c3"; }
+.icon-file-input::before { content: "\e0c5"; }
+.icon-file-text::before { content: "\e0cc"; }
+.icon-file-type::before { content: "\e329"; }
+.icon-folder-open::before { content: "\e247"; }
+.icon-history::before { content: "\e1f5"; }
+.icon-images::before { content: "\e5c4"; }
+.icon-landmark::before { content: "\e23a"; }
+.icon-maximize::before { content: "\e112"; }
+.icon-network::before { content: "\e125"; }
+.icon-plus::before { content: "\e13d"; }
+.icon-save::before { content: "\e14d"; }
+.icon-search::before { content: "\e151"; }
+.icon-settings::before { content: "\e154"; }
+.icon-sliders-horizontal::before { content: "\e29a"; }
+.icon-square-pen::before { content: "\e172"; }
+.icon-trash-2::before { content: "\e18e"; }
+.icon-user-plus::before { content: "\e1a2"; }
+.icon-users::before { content: "\e1a4"; }
+.icon-x::before { content: "\e1b2"; }

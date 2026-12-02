@@ -90,7 +90,7 @@ assert.ok(!viewerHtml.includes("js/image-caption.js"), "viewer no longer loads a
 assert.ok(viewerApp.includes('className = "record-image-caption"'), "record cards render configured image captions");
 assert.ok(viewerApp.includes('imageCaptionEntry.value = mapping[imageCaptionEntry.value] || imageCaptionEntry.value'), "Replace keys updates the configured image-caption field");
 assert.ok(viewerCss.includes(".record-image-caption") && viewerCss.includes("font-style:italic"), "image captions use italic styling");
-assert.ok(viewerHtml.includes("toolbar-group--primary") && viewerHtml.includes("toolbar-group--navigation") && viewerHtml.includes("toolbar-group--actions"), "OGV 1.6.0 toolbar groups project, navigation and record/export actions");
+assert.ok(viewerHtml.includes("toolbar-group--primary") && viewerHtml.includes("toolbar-group--navigation") && viewerHtml.includes("toolbar-group--actions"), "OGV 1.6.1 toolbar groups project, navigation and record/export actions");
 const projectGroupStart = viewerHtml.indexOf('id="project-menu-wrap"');
 const navigationGroupStart = viewerHtml.indexOf('class="toolbar-group toolbar-group--navigation"');
 const actionsGroupStart = viewerHtml.indexOf('class="toolbar-group toolbar-group--actions"');
@@ -130,6 +130,8 @@ assert.ok(viewerCss.includes("header .toolbar-group--primary { margin-right:0; }
 assert.ok(viewerHtml.includes('<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/">'), "viewer root declares its canonical URL");
 assert.ok(licenseGuide.includes("illustrative example") && licenseGuide.includes("Yoyodyne") && licenseGuide.includes("appended at the end"), "licensing guide distinguishes the upstream example notice from the OGF notice");
 assert.ok(viewerApp.includes("record-card-header--person") && viewerApp.includes("close-record-card-btn"), "person cards use the centered title header with close control");
+assert.ok(viewerApp.includes("function renderDirectory({ autoSelect = true } = {})") && viewerApp.includes("renderDirectory({ autoSelect: false })"), "closing a directory-selected record returns to the list without auto-selecting the first record");
+assert.ok(viewerApp.includes("setDirectoryVisible(true);"), "closing a record opened from the searchable directory restores the directory panel");
 assert.ok(viewerCss.includes(".card--person .card-content-layout") && viewerCss.includes("record-card-tools--left") && viewerCss.includes("record-card-tools--right"), "person card photo and fields are exposed below compact side controls");
 assert.ok(viewerApp.includes("function getConfiguredImageCaption"), "image-caption lookup helper is integrated into the main viewer script");
 assert.ok(!fs.existsSync(path.join(__dirname, "../docs/WRITING-OGF-YAML.md")), "superseded repository-only tutorial is removed");
@@ -143,7 +145,7 @@ const timelineModule = fs.readFileSync(path.join(__dirname, "../js/ogf-timeline.
 assert.ok(timelineModule.includes("individualConfig.additional_dates") && timelineModule.includes("familyConfig.marriage") && timelineModule.includes("familyConfig.children") && timelineModule.includes("spouse_death_event_label") && timelineModule.includes("children_death_event_label") && timelineModule.includes("parents_death_event_label") && timelineModule.includes("event_field"), "Person Timeline follows configured additional dates, marriages and child links");
 assert.ok(viewerApp.includes('additional_dates: []') && viewerApp.includes('children_birth_event_label: "Child born"'), "new-project and GEDCOM import defaults include Person Timeline configuration");
 assert.ok(timelineModule.includes("d3.zoom()") && timelineModule.includes("fitToView"), "Person Timeline supports SVG zoom, pan and reset-to-fit");
-assert.ok(viewerHtml.includes('title="Reset timeline view"') && viewerHtml.includes('fa-expand'), "timeline fit action is presented as a compact reset-view icon");
+assert.ok(viewerHtml.includes('title="Reset timeline view"') && viewerHtml.includes('class="icon-maximize"'), "timeline fit action is presented as a compact reset-view icon");
 assert.ok(viewerCss.includes(".person-timeline-modal") && viewerCss.includes(".timeline-event-card"), "Person Timeline has dedicated responsive SVG styling");
 console.log("Documentation entry-point, image-caption and Person Timeline integration regression checks passed.");
 
@@ -183,6 +185,15 @@ assert.equal(nextRecordId("Source"), "source-1", "Source sequence starts indepen
 assert.equal(nextRecordId("Individual"), "individual-4", "deleted or previously allocated IDs are not reused in-session");
 const treeSource = fs.readFileSync(path.join(__dirname, "../js/ogf-tree.js"), "utf8");
 const timelineSource = fs.readFileSync(path.join(__dirname, "../js/ogf-timeline.js"), "utf8");
+assert.ok(treeSource.includes("icon:'♥'") && treeSource.includes("icon:'🕊'"), 'tree event markers use lightweight text glyphs for birth and the new dove');
+assert.ok(treeSource.includes("icon:'⚭'") && treeSource.includes("icon:'⚮'"), 'family nodes retain the original marriage and divorce text symbols');
+assert.ok(treeSource.includes("genderIcon=genderClass==='male'?'♂':genderClass==='female'?'♀':''"), 'gender markers retain the original Unicode symbols');
+assert.ok(treeSource.includes("icon:'⩍'"), 'burial marker retains the original tombstone glyph');
+assert.ok(treeSource.includes("['🕊', '🕊']"), 'standalone SVG export preserves the dove marker');
+assert.ok(viewerHtml.includes('css/lucide-icons.css') && viewerHtml.includes('icon-folder-open'), 'viewer uses the local static Lucide icon font');
+assert.ok(!viewerHtml.includes('js/ogv-icons.js') && !viewerHtml.includes('unpkg.com/lucide'), 'viewer does not load runtime Lucide JavaScript');
+assert.ok(!fs.existsSync(path.join(__dirname, '../js/ogv-icons.js')), 'runtime icon observer module is removed');
+assert.ok(viewerCss.includes('icon-') && fs.existsSync(path.join(__dirname, '../css/lucide-icons.css')), 'curated Lucide icon font CSS is bundled locally');
 assert.ok(treeSource.includes('docsById.has(token) ? token : token.slice(1, -1)'), "tree relationships resolve both exact imported IDs and plain OGF IDs");
 assert.ok(timelineSource.includes('docsById.has(token) ? token : token.slice(1, -1)'), "timeline relationships resolve both exact imported IDs and plain OGF IDs");
 
@@ -201,3 +212,23 @@ assert.ok(treeSource.includes("function buildGraph(startId, adapter = buildAdapt
 assert.ok(treeSource.includes("function renderTree(resetZoom = true, adapterOverride = null)") && treeSource.includes("buildGraph(selectedId, adapter)"), "tree rendering reuses one adapter instead of rescanning all records");
 assert.ok(viewerApp.includes("selectRecord: (id, options = {})") && viewerApp.includes("if (!options.skipDirectory) renderDirectory()"), "tree selection can refresh the record card without rebuilding the hidden directory");
 assert.ok(treeNavigation.includes("app.selectRecord(id, { skipDirectory: true })"), "tree navigation opts out of redundant directory rendering");
+
+
+// OGV 1.6.1 close controls: one visible close action per panel, with a shared style.
+assert.ok(viewerCss.includes(".tree-panel-close {\n  display:none !important;"), "the duplicate inspector-pane close button is hidden");
+assert.ok(viewerApp.includes('document.getElementById("tree-card-close")?.click();'), "the visible record-card close button reuses the tree's hide-details behavior");
+assert.ok(treeSource.includes("hideDetails()") && treeSource.includes("window.OGFTree?.hideDetails();"), "the record-card close action invokes the tree hide-details API directly");
+assert.ok(viewerApp.includes("window.OGFTree?.hideDetails?.()"), "the visible record-card close button does not depend on clicking a hidden proxy control");
+assert.ok(viewerCss.includes(".tree-close-btn,\n.person-timeline-controls #close-person-timeline-btn,\n.record-card-tool#close-record-card-btn"), "tree, timeline and record-card close buttons share one visual rule");
+assert.ok(viewerCss.includes("color:var(--action) !important;") && viewerCss.includes("background:var(--actionSoft) !important;"), "unified close controls use the green action colour and matching hover surface");
+
+
+// OGV static Lucide font integration: no runtime JS or DOM observer.
+const iconSources = viewerHtml + viewerApp;
+assert.ok(!/data-lucide=/.test(iconSources), "runtime Lucide placeholders are removed");
+assert.ok(iconSources.includes('class="icon-folder-open"'), "application markup uses static Lucide font classes");
+assert.ok(viewerHtml.includes('css/lucide-icons.css'), "local curated Lucide stylesheet is loaded");
+assert.ok(!viewerHtml.includes('unpkg.com/lucide') && !viewerHtml.includes('ogv-icons.js'), "no Lucide CDN or runtime helper is loaded");
+assert.ok(!fs.existsSync(path.join(__dirname, "../js/ogv-icons.js")), "MutationObserver icon helper is removed");
+assert.ok(fs.existsSync(path.join(__dirname, "../assets/lucide/lucide.woff2")), "local Lucide font file is bundled");
+

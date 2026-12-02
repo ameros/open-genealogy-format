@@ -921,7 +921,7 @@ async function copyRecordReference(recordId, button) {
     await navigator.clipboard.writeText(reference);
     if (button) {
       const previous = button.innerHTML;
-      button.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i>';
+      button.innerHTML = '<i class="icon-check" aria-hidden="true"></i>';
       button.title = `Copied ${reference}`;
       setTimeout(() => { button.innerHTML = previous; button.title = "Copy record reference"; }, 1400);
     }
@@ -932,7 +932,7 @@ async function copyRecordReference(recordId, button) {
   }
 }
 
-function renderDirectory() {
+function renderDirectory({ autoSelect = true } = {}) {
   const allDisplay = getDisplayDocs();
   const docMap = Object.fromEntries(state.docs.map(d => [d.id, d]));
 
@@ -976,7 +976,7 @@ function renderDirectory() {
     filtered.sort((a, b) => (getRecordDate(b) || "0000").localeCompare(getRecordDate(a) || "0000"));
   }
 
-  if (!state.selectedId && filtered.length > 0) {
+  if (autoSelect && !state.selectedId && filtered.length > 0) {
     state.selectedId = filtered[0].id;
   }
 
@@ -1000,7 +1000,7 @@ function renderDirectory() {
       <div class="record-title">
         <span>${escapeHtml(title)}</span>
         <span class="record-id">${escapeHtml(doc.id)}</span>
-        <button type="button" class="record-copy-id" title="Copy record ID" aria-label="Copy ${escapeHtml(doc.id)}" data-copy-id="${escapeHtml(doc.id)}"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+        <button type="button" class="record-copy-id" title="Copy record ID" aria-label="Copy ${escapeHtml(doc.id)}" data-copy-id="${escapeHtml(doc.id)}"><i class="icon-copy" aria-hidden="true"></i></button>
       </div>
       <div class="record-sub">
         ${dt ? `<span>📅 ${escapeHtml(dt)}</span>` : ""}
@@ -1134,16 +1134,16 @@ function renderInspectorDetailed() {
   card.innerHTML = `
     <div class="card-header record-card-header ${doc.type === "Individual" ? "record-card-header--person" : ""}">
       <div class="record-card-tools record-card-tools--left">
-        ${state.meta?.tree && doc.type === (state.meta.tree.individual_type || "Individual") ? '<button id="show-person-timeline-btn" class="record-card-tool" title="Open the interactive timeline for this person" aria-label="Show timeline"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></button>' : ''}
-        <button id="edit-card-btn" class="record-card-tool" title="Edit card" aria-label="Edit card"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></button>
+        ${state.meta?.tree && doc.type === (state.meta.tree.individual_type || "Individual") ? '<button id="show-person-timeline-btn" class="record-card-tool" title="Open the interactive timeline for this person" aria-label="Show timeline"><i class="icon-history" aria-hidden="true"></i></button>' : ''}
+        <button id="edit-card-btn" class="record-card-tool" title="Edit card" aria-label="Edit card"><i class="icon-square-pen" aria-hidden="true"></i></button>
       </div>
       <div class="record-card-heading">
         <div class="card-title">${escapeHtml(title)}</div>
         ${doc.type === "Individual" ? "" : `<div class="card-meta">${escapeHtml(doc.type)} &bull; ${escapeHtml(doc.id)}</div>`}
       </div>
       <div class="record-card-tools record-card-tools--right">
-        <button id="close-record-card-btn" class="record-card-tool" title="Close record card" aria-label="Close record card"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-        <button id="delete-card-btn" class="record-card-tool record-card-delete" title="Delete record" aria-label="Delete record"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+        <button id="close-record-card-btn" class="record-card-tool" title="Close record card" aria-label="Close record card"><i class="icon-x" aria-hidden="true"></i></button>
+        <button id="delete-card-btn" class="record-card-tool record-card-delete" title="Delete record" aria-label="Delete record"><i class="icon-trash-2" aria-hidden="true"></i></button>
       </div>
     </div>
     <div class="card-body" id="card-fields"></div>
@@ -1246,7 +1246,7 @@ function renderInspectorDetailed() {
         ? dictInfo.desc.trim()
         : "";
       if (fieldDescription) {
-        labelDiv.innerHTML = `<span class="field-label-text">${escapeHtml(labelText)}</span><button type="button" class="tip-icon" aria-label="Show description for ${escapeHtml(labelText)}" title="Show field description"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></button>`;
+        labelDiv.innerHTML = `<span class="field-label-text">${escapeHtml(labelText)}</span><button type="button" class="tip-icon" aria-label="Show description for ${escapeHtml(labelText)}" title="Show field description"><i class="icon-circle-help" aria-hidden="true"></i></button>`;
         const tipIcon = labelDiv.querySelector(".tip-icon");
         tipIcon.addEventListener("mouseenter", e => showTooltip(e, entry.key, fieldDescription));
         tipIcon.addEventListener("mousemove", moveTooltip);
@@ -1387,9 +1387,18 @@ function renderInspectorDetailed() {
   }
 
   card.querySelector("#close-record-card-btn")?.addEventListener("click", () => {
+    if (document.querySelector("main")?.classList.contains("tree-mode")) {
+      // Call the tree's hide-details action directly. The auxiliary close
+      // button is visually hidden and should not be used as an event proxy.
+      if (window.OGFTree?.hideDetails?.()) return;
+      document.getElementById("tree-card-close")?.click();
+      return;
+    }
     state.selectedId = null;
     state.editMode = false;
-    renderDirectory();
+    // Return to the searchable directory without auto-selecting another record.
+    setDirectoryVisible(true);
+    renderDirectory({ autoSelect: false });
     renderInspector();
   });
   card.querySelector("#edit-card-btn").addEventListener("click", () => {
@@ -1504,15 +1513,15 @@ function renderEditorCard(container, doc) {
         <div class="card-meta">${escapeHtml(doc.type)}</div>
       </div>
       <div style="display:flex; gap:6px;">
-        <button id="cancel-edit-btn"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancel</button>
-        <button class="primary" id="save-edit-btn"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save</button>
+        <button id="cancel-edit-btn"><i class="icon-x" aria-hidden="true"></i> Cancel</button>
+        <button class="primary" id="save-edit-btn"><i class="icon-save" aria-hidden="true"></i> Save</button>
       </div>
     </div>
     <div class="card-body">
       <p class="editor-hint">Fields available here come from <code>@dictionary@</code>. Add custom keys in Edit Dictionary first.</p>
       <div id="edit-rows"></div>
       <div>
-        <button id="add-field-btn" class="secondary"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add Field</button>
+        <button id="add-field-btn" class="secondary"><i class="icon-plus" aria-hidden="true"></i> Add Field</button>
       </div>
     </div>
   `;
@@ -1706,7 +1715,7 @@ function renderEditorCard(container, doc) {
     const removeButton = document.createElement("button");
     removeButton.type = "button";
     removeButton.title = "Remove field";
-    removeButton.innerHTML = '<i class="fa-solid fa-trash-can" aria-hidden="true"></i>';
+    removeButton.innerHTML = '<i class="icon-trash-2" aria-hidden="true"></i>';
     removeButton.className = "icon-button delete-entry-btn";
     removeButton.setAttribute("aria-label", "Remove field");
     removeButton.style.cssText = "padding:4px 8px; color:var(--danger)";
@@ -2339,12 +2348,12 @@ function addDictionaryEditorRow(key = "", label = "", desc = "", group = 1, choi
     <input class="dict-group" type="number" min="1" step="1" value="${Number(group) || 1}" title="Display group number">
     <input class="dict-group-label" type="text" value="${escapeHtml(groupLabel)}" placeholder="Group name" title="Card section heading">
     <div class="dict-order-controls">
-      <button type="button" class="icon-button dict-move-up" title="Move field up" aria-label="Move field up"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
-      <button type="button" class="icon-button dict-move-down" title="Move field down" aria-label="Move field down"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-      <button type="button" class="icon-button dict-group-up" title="Move entire group up" aria-label="Move entire group up"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
-      <button type="button" class="icon-button dict-group-down" title="Move entire group down" aria-label="Move entire group down"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+      <button type="button" class="icon-button dict-move-up" title="Move field up" aria-label="Move field up"><i class="icon-chevron-up" aria-hidden="true"></i></button>
+      <button type="button" class="icon-button dict-move-down" title="Move field down" aria-label="Move field down"><i class="icon-chevron-down" aria-hidden="true"></i></button>
+      <button type="button" class="icon-button dict-group-up" title="Move entire group up" aria-label="Move entire group up"><i class="icon-arrow-up" aria-hidden="true"></i></button>
+      <button type="button" class="icon-button dict-group-down" title="Move entire group down" aria-label="Move entire group down"><i class="icon-arrow-down" aria-hidden="true"></i></button>
     </div>
-    <button type="button" class="icon-button delete-entry-btn" title="Remove dictionary entry" aria-label="Remove dictionary entry"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+    <button type="button" class="icon-button delete-entry-btn" title="Remove dictionary entry" aria-label="Remove dictionary entry"><i class="icon-trash-2" aria-hidden="true"></i></button>
   `;
   row.querySelector(".delete-entry-btn").addEventListener("click", () => row.remove());
   row.querySelector(".dict-move-up").addEventListener("click", () => {
@@ -2536,7 +2545,7 @@ function metadataNode(key, value, options = {}) {
   remove.className = "icon-button meta-node-remove";
   remove.title = options.arrayItem ? "Remove item" : "Remove metadata field";
   remove.setAttribute("aria-label", remove.title);
-  remove.innerHTML = '<i class="fa-solid fa-trash-can" aria-hidden="true"></i>';
+  remove.innerHTML = '<i class="icon-trash-2" aria-hidden="true"></i>';
   remove.addEventListener("click", () => node.remove());
   head.appendChild(remove);
   node.appendChild(head);
@@ -2554,7 +2563,7 @@ function metadataNode(key, value, options = {}) {
       const add = document.createElement("button");
       add.type = "button";
       add.className = "secondary meta-add-child";
-      add.innerHTML = '<i class="fa-solid fa-plus" aria-hidden="true"></i> Add nested field';
+      add.innerHTML = '<i class="icon-plus" aria-hidden="true"></i> Add nested field';
       add.addEventListener("click", () => children.insertBefore(
         metadataNode("", ""), add
       ));
@@ -2564,7 +2573,7 @@ function metadataNode(key, value, options = {}) {
       const add = document.createElement("button");
       add.type = "button";
       add.className = "secondary meta-add-child";
-      add.innerHTML = '<i class="fa-solid fa-plus" aria-hidden="true"></i> Add item';
+      add.innerHTML = '<i class="icon-plus" aria-hidden="true"></i> Add item';
       add.addEventListener("click", () => {
         const firstItem = children.querySelector(":scope > .meta-node");
         const templateKind = firstItem?.dataset.kind || "scalar";
@@ -2703,7 +2712,7 @@ document.getElementById("config-select").addEventListener("change", event => {
   if (action === "metadata") openMetadataEditor();
 });
 
-// OGV 1.6.0 toolbar menus reuse the existing project actions and handlers.
+// OGV 1.6.1 toolbar menus reuse the existing project actions and handlers.
 function setupToolbarMenu(buttonId, menuId, wrapId) {
   const button = document.getElementById(buttonId);
   const menu = document.getElementById(menuId);
