@@ -41,6 +41,7 @@
   const inner = svg.append('g').attr('class', 'ogf-tree-inner');
   const graphRenderer = new dagreD3.render();
   let graph = null;
+  let currentAdapter = null;
   let selectedId = null;
   // Mobile uses an explicit tree/details screen switch after the first close.
   // Desktop always opens details on node selection; closing them leaves a
@@ -613,29 +614,24 @@
   }
 
   function navigateToRecord(id) {
-    // Selecting an already-rendered node is the common path. Reuse the
-    // existing graph and layout rather than rebuilding the genealogy and
-    // rerunning Dagre on every click.
-    const alreadyRendered = !!graph?.hasNode(id);
-    if (!alreadyRendered) {
-      const docs = app.getDocs() || [];
-      if (!docs.some(record => record && record.id === id)) return false;
-    }
+    // Keep the relationship index built by the most recent render, but rebuild
+    // the visible subgraph around every newly selected record. Reusing the
+    // current graph here is incorrect: it leaves the old root's ancestors and
+    // descendants in place until another action (such as changing orientation)
+    // happens to trigger a full render.
+    const docs = app.getDocs() || [];
+    const adapter = currentAdapter || buildAdapterData();
+    if (!adapter.records.has(id) && !docs.some(record => record && record.id === id)) return false;
 
     selectedId = id;
     app.selectRecord(id, { skipDirectory: true });
 
     // Never render or transform an SVG while its mobile pane is display:none.
+    // The pending render is performed when the details pane is closed.
     const treeIsCovered = mainElement?.classList.contains('tree-details-open');
-    if (alreadyRendered) {
-      applySelection();
-      if (!treeIsCovered) centerNode(id);
-    } else if (treeIsCovered) {
+    if (treeIsCovered) {
       pendingTreeRender = true;
     } else {
-      // For a record outside the current subgraph, build the adapter once
-      // and reuse it during graph construction and rendering.
-      const adapter = buildAdapterData();
       renderTree(false, adapter);
       centerNode(id);
     }
@@ -657,6 +653,7 @@
   function renderTree(resetZoom = true, adapterOverride = null) {
     const token = ++renderToken;
     const adapter = adapterOverride || buildAdapterData();
+    currentAdapter = adapter;
     if (!adapter.config) {
       inner.selectAll('*').remove();
       status.textContent = 'Configure tree.family.partners and tree.family.children in @meta@ to display the tree.';
