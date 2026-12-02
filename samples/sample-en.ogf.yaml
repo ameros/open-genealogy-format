@@ -146,11 +146,15 @@ refn: Clinton-1
 note: Bill Clinton won the 1992 election over then president George Bush.
 note_cont: He was inaugurated as the 42nd President of the United States on 20 January 1993.
 
-even_type: Name Change
-even_date: 12 June 1962
-even_age: 15
-even_plac: Garland Co., Arkansas
-even_note: Changed surname to Clinton to match his stepfather, Roger Clinton, Sr.
+even:
+  - type: Name Change
+    date: 12 June 1962
+    age: 15
+    plac: Garland Co., Arkansas
+    not: Changed surname to Clinton to match his stepfather, Roger Clinton, Sr.
+  - type: inauguration
+    date: 20 January 1993
+    note: He was inaugurated as 42nd President of the United States. He won the 1992 election over then president George Bush
 
 obje_file: https://upload.wikimedia.org/wikipedia/commons/d/d3/Bill_Clinton.jpg
 obje_titl: Bill CLinton / Bob McNeely, The White House / Public domain
