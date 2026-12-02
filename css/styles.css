@@ -1141,6 +1141,8 @@ main.directory-hidden #inspector-pane { grid-column:1 / -1; }
 .record-card-tool:hover, .record-card-tool:focus-visible {
   color:var(--action); background:var(--actionSoft);
 }
+.record-card-tool [class^="icon-"],
+.record-card-tool [class*=" icon-"] { font-size:15px; line-height:1; }
 .record-card-delete { color:var(--danger); }
 .record-card-delete:hover, .record-card-delete:focus-visible { color:var(--danger); background:var(--dangerSoft); }
 .record-card-header--person .record-card-heading .card-title { font-size:clamp(22px,3vw,34px); line-height:1.2; }

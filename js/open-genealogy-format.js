@@ -1139,7 +1139,6 @@ function renderInspectorDetailed() {
       </div>
       <div class="record-card-heading">
         <div class="card-title">${escapeHtml(title)}</div>
-        ${doc.type === "Individual" ? "" : `<div class="card-meta">${escapeHtml(doc.type)} &bull; ${escapeHtml(doc.id)}</div>`}
       </div>
       <div class="record-card-tools record-card-tools--right">
         <button id="close-record-card-btn" class="record-card-tool" title="Close record card" aria-label="Close record card"><i class="icon-x" aria-hidden="true"></i></button>
