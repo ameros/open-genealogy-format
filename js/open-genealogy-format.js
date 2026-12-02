@@ -1080,6 +1080,27 @@ function renderInspectorDetailed() {
   const recordFields = new Map(doc.entries
     .filter(entry => entry.key !== "id" && entry.key !== "type")
     .map(entry => [entry.key, entry]));
+
+  // The card heading already displays the configured Individual name.
+  // Suppress only the fields used to build that heading in this read-only
+  // presentation; renderEditorCard() above still receives the complete record.
+  if (doc.type === "Individual") {
+    const displayTemplate = String(state.meta?.individual_display_field || "").trim();
+    const headingFields = new Set();
+    if (displayTemplate && !/[{}]/.test(displayTemplate)) {
+      headingFields.add(displayTemplate);
+    } else if (displayTemplate) {
+      for (const match of displayTemplate.matchAll(/\{([^{}]+)\}/g)) {
+        const expression = match[1].trim();
+        if (expression && !expression.startsWith("$")) headingFields.add(expression);
+      }
+    } else if (doc.map.name !== undefined) {
+      // Match getRecordTitle()'s legacy fallback when no display template exists.
+      headingFields.add("name");
+    }
+    for (const key of headingFields) recordFields.delete(key);
+  }
+
   const groupedEntries = new Map();
   for (const key of Object.keys(state.dict)) {
     // Exact scalar fields use their own dictionary entry. Structured roots

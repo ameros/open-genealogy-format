@@ -1,3 +1,17 @@
+## [1.6.2] - 2026-12-02
+
+### Fixed
+- Restored extendable Tree View navigation after the rendering optimisation. Selecting any person or family now rebuilds the visible subgraph around that record, so the relevant ancestors and descendants expand immediately instead of appearing only after changing orientation.
+- Kept tree navigation efficient by reusing the current relationship adapter when rebuilding around a newly selected record; mobile navigation continues to defer rendering while the tree pane is hidden.
+- Removed the duplicate Individual display-name field from read-only person cards when that field is already used in the card heading. The underlying record field remains available in Edit mode and is not removed from YAML.
+- Corrected searchable-record hover contrast so text and secondary details remain readable on the green hover background.
+- Standardised hover and focus treatment for compact person and family card action buttons, preventing inherited global button styles from turning them into solid green rectangles. Destructive actions retain their danger styling.
+- Changed the mobile default layout to show the selected record card instead of the searchable-record panel. The search toolbar button opens and closes the searchable panel on demand.
+- Improved the initial mobile Person Timeline framing: narrow viewports fit the timeline to the available height rather than shrinking long chronological timelines to fit their entire width. Horizontal panning and zooming remain available.
+
+### Compatibility
+- These are viewer, navigation and presentation fixes. OGF format version remains 1, metadata contract version remains 3, and specification version remains 1.4.0. No stored genealogy values or record identifiers are migrated or rewritten.
+
 ## [1.6.1] - 2026-12-02
 
 ### Changed

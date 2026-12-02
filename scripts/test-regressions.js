@@ -131,10 +131,12 @@ assert.ok(viewerHtml.includes('<link rel="canonical" href="https://ameros.github
 assert.ok(licenseGuide.includes("illustrative example") && licenseGuide.includes("Yoyodyne") && licenseGuide.includes("appended at the end"), "licensing guide distinguishes the upstream example notice from the OGF notice");
 assert.ok(viewerApp.includes("record-card-header--person") && viewerApp.includes("close-record-card-btn"), "person cards use the centered title header with close control");
 assert.ok(viewerApp.includes("function renderDirectory({ autoSelect = true } = {})") && viewerApp.includes("renderDirectory({ autoSelect: false })"), "closing a directory-selected record returns to the list without auto-selecting the first record");
-assert.ok(viewerApp.includes('recordFields.delete(displayNameField)') && viewerApp.includes('if (doc.type === "Individual")'), "read-only person cards suppress the duplicate display-name field while leaving the editor path intact");
+assert.ok(viewerApp.includes("const headingFields = new Set()") && viewerApp.includes("for (const key of headingFields) recordFields.delete(key)") && viewerApp.indexOf("if (state.editMode)") < viewerApp.indexOf("const headingFields = new Set()"), "read-only person cards suppress fields used in the heading while leaving the editor path intact");
 assert.ok(viewerCss.includes('.record-item:hover .record-title') && viewerCss.includes('color:var(--onAction)'), "hovered searchable records use the action foreground for readable contrast on green");
 assert.ok(viewerCss.includes('.record-card-tool:hover:not(:disabled)') && viewerCss.includes('filter:none;'), "person and family card tool buttons keep their compact hover surface instead of inheriting the global solid-green button hover");
 assert.ok(viewerApp.includes("setDirectoryVisible(true);"), "closing a record opened from the searchable directory restores the directory panel");
+assert.ok(viewerApp.includes('if (window.matchMedia?.("(max-width: 760px)").matches)') && viewerApp.includes("setDirectoryVisible(false);"), "mobile starts with the searchable directory hidden");
+assert.ok(viewerApp.includes('searchListButton?.addEventListener("click"') && viewerApp.includes('setDirectoryVisible(mainLayout?.classList.contains("directory-hidden"))'), "the search toolbar button toggles the searchable directory");
 assert.ok(viewerCss.includes(".card--person .card-content-layout") && viewerCss.includes("record-card-tools--left") && viewerCss.includes("record-card-tools--right"), "person card photo and fields are exposed below compact side controls");
 assert.ok(viewerApp.includes("function getConfiguredImageCaption"), "image-caption lookup helper is integrated into the main viewer script");
 assert.ok(!fs.existsSync(path.join(__dirname, "../docs/WRITING-OGF-YAML.md")), "superseded repository-only tutorial is removed");
@@ -148,6 +150,7 @@ const timelineModule = fs.readFileSync(path.join(__dirname, "../js/ogf-timeline.
 assert.ok(timelineModule.includes("individualConfig.additional_dates") && timelineModule.includes("familyConfig.marriage") && timelineModule.includes("familyConfig.children") && timelineModule.includes("spouse_death_event_label") && timelineModule.includes("children_death_event_label") && timelineModule.includes("parents_death_event_label") && timelineModule.includes("event_field"), "Person Timeline follows configured additional dates, marriages and child links");
 assert.ok(viewerApp.includes('additional_dates: []') && viewerApp.includes('children_birth_event_label: "Child born"'), "new-project and GEDCOM import defaults include Person Timeline configuration");
 assert.ok(timelineModule.includes("d3.zoom()") && timelineModule.includes("fitToView"), "Person Timeline supports SVG zoom, pan and reset-to-fit");
+assert.ok(timelineModule.includes("const isNarrowViewport = window.matchMedia('(max-width: 760px)').matches") && timelineModule.includes("isNarrowViewport ? heightScale : Math.min(widthScale, heightScale)"), "mobile timeline initial fit prioritises readable height instead of fitting the full chronological width");
 assert.ok(viewerHtml.includes('title="Reset timeline view"') && viewerHtml.includes('class="icon-maximize"'), "timeline fit action is presented as a compact reset-view icon");
 assert.ok(viewerCss.includes(".person-timeline-modal") && viewerCss.includes(".timeline-event-card"), "Person Timeline has dedicated responsive SVG styling");
 console.log("Documentation entry-point, image-caption and Person Timeline integration regression checks passed.");
@@ -201,16 +204,15 @@ assert.ok(treeSource.includes('docsById.has(token) ? token : token.slice(1, -1)'
 assert.ok(timelineSource.includes('docsById.has(token) ? token : token.slice(1, -1)'), "timeline relationships resolve both exact imported IDs and plain OGF IDs");
 
 
-// Tree navigation performance: selecting a node already in the current graph
-// must not rebuild the relationship adapter or rerun the Dagre/SVG renderer.
+// Tree navigation: every selection must rebuild the visible subgraph around
+// the newly selected record, while reusing the relationship adapter.
 const treeNavigationStart = treeSource.indexOf("  function navigateToRecord(id) {");
 const treeNavigationEnd = treeSource.indexOf("\n  function selectNode(id)", treeNavigationStart);
 assert.ok(treeNavigationStart >= 0 && treeNavigationEnd > treeNavigationStart, "tree navigation function is present");
 const treeNavigation = treeSource.slice(treeNavigationStart, treeNavigationEnd);
-assert.ok(treeNavigation.includes("const alreadyRendered = !!graph?.hasNode(id)"), "tree navigation detects records already in the rendered graph");
-assert.ok(treeNavigation.includes("if (alreadyRendered)"), "existing graph nodes use the fast selection path");
-assert.ok(treeNavigation.includes("applySelection()") && treeNavigation.includes("centerNode(id)"), "fast selection updates the selected node and centers it without rebuilding the graph");
-assert.ok(!treeNavigation.slice(treeNavigation.indexOf("if (alreadyRendered)"), treeNavigation.indexOf("} else if (treeIsCovered)")).includes("renderTree("), "selecting an existing graph node does not rerender the tree");
+assert.ok(treeNavigation.includes("const adapter = currentAdapter || buildAdapterData()"), "tree navigation reuses the current relationship adapter");
+assert.ok(treeNavigation.includes("renderTree(false, adapter)") && treeNavigation.includes("centerNode(id)"), "selecting a record rebuilds and centers the visible tree around it");
+assert.ok(treeNavigation.includes("pendingTreeRender = true") && treeNavigation.includes("tree-details-open"), "mobile navigation defers rendering while the tree pane is hidden");
 assert.ok(treeSource.includes("function buildGraph(startId, adapter = buildAdapterData())"), "graph construction accepts a prebuilt relationship adapter");
 assert.ok(treeSource.includes("function renderTree(resetZoom = true, adapterOverride = null)") && treeSource.includes("buildGraph(selectedId, adapter)"), "tree rendering reuses one adapter instead of rescanning all records");
 assert.ok(viewerApp.includes("selectRecord: (id, options = {})") && viewerApp.includes("if (!options.skipDirectory) renderDirectory()"), "tree selection can refresh the record card without rebuilding the hidden directory");
