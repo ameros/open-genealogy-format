@@ -2785,6 +2785,12 @@ searchListButton?.addEventListener("click", () => {
   setDirectoryVisible(mainLayout?.classList.contains("directory-hidden"));
 });
 
+// On phones, prioritise the selected record card. The searchable directory is
+// still available on demand through the magnifying-glass toolbar button.
+if (window.matchMedia?.("(max-width: 760px)").matches) {
+  setDirectoryVisible(false);
+}
+
 
 // YAML actions are grouped in one toolbar menu: edit in place or download
 // the current project stream. Keep both actions available without duplicating

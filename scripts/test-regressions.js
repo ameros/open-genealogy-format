@@ -131,6 +131,9 @@ assert.ok(viewerHtml.includes('<link rel="canonical" href="https://ameros.github
 assert.ok(licenseGuide.includes("illustrative example") && licenseGuide.includes("Yoyodyne") && licenseGuide.includes("appended at the end"), "licensing guide distinguishes the upstream example notice from the OGF notice");
 assert.ok(viewerApp.includes("record-card-header--person") && viewerApp.includes("close-record-card-btn"), "person cards use the centered title header with close control");
 assert.ok(viewerApp.includes("function renderDirectory({ autoSelect = true } = {})") && viewerApp.includes("renderDirectory({ autoSelect: false })"), "closing a directory-selected record returns to the list without auto-selecting the first record");
+assert.ok(viewerApp.includes('recordFields.delete(displayNameField)') && viewerApp.includes('if (doc.type === "Individual")'), "read-only person cards suppress the duplicate display-name field while leaving the editor path intact");
+assert.ok(viewerCss.includes('.record-item:hover .record-title') && viewerCss.includes('color:var(--onAction)'), "hovered searchable records use the action foreground for readable contrast on green");
+assert.ok(viewerCss.includes('.record-card-tool:hover:not(:disabled)') && viewerCss.includes('filter:none;'), "person and family card tool buttons keep their compact hover surface instead of inheriting the global solid-green button hover");
 assert.ok(viewerApp.includes("setDirectoryVisible(true);"), "closing a record opened from the searchable directory restores the directory panel");
 assert.ok(viewerCss.includes(".card--person .card-content-layout") && viewerCss.includes("record-card-tools--left") && viewerCss.includes("record-card-tools--right"), "person card photo and fields are exposed below compact side controls");
 assert.ok(viewerApp.includes("function getConfiguredImageCaption"), "image-caption lookup helper is integrated into the main viewer script");
@@ -198,18 +201,16 @@ assert.ok(treeSource.includes('docsById.has(token) ? token : token.slice(1, -1)'
 assert.ok(timelineSource.includes('docsById.has(token) ? token : token.slice(1, -1)'), "timeline relationships resolve both exact imported IDs and plain OGF IDs");
 
 
-// Tree navigation: every selected record becomes the new graph root so its
-// configured ancestors/descendants expand immediately. The relationship
-// adapter is cached from the previous render to avoid rescanning all records.
+// Tree navigation performance: selecting a node already in the current graph
+// must not rebuild the relationship adapter or rerun the Dagre/SVG renderer.
 const treeNavigationStart = treeSource.indexOf("  function navigateToRecord(id) {");
 const treeNavigationEnd = treeSource.indexOf("\n  function selectNode(id)", treeNavigationStart);
 assert.ok(treeNavigationStart >= 0 && treeNavigationEnd > treeNavigationStart, "tree navigation function is present");
 const treeNavigation = treeSource.slice(treeNavigationStart, treeNavigationEnd);
-assert.ok(treeNavigation.includes("const adapter = currentAdapter || buildAdapterData()"), "tree navigation reuses the current relationship adapter");
-assert.ok(treeNavigation.includes("renderTree(false, adapter)"), "selecting any record rebuilds the visible graph around that record without resetting zoom");
-assert.ok(treeNavigation.includes("centerNode(id)"), "the newly selected graph root is centered after layout");
-assert.ok(treeNavigation.includes("if (treeIsCovered)") && treeNavigation.includes("pendingTreeRender = true"), "mobile navigation defers graph rendering while the tree pane is hidden");
-assert.ok(treeSource.includes("let currentAdapter = null") && treeSource.includes("currentAdapter = adapter"), "the most recently rendered relationship adapter is cached");
+assert.ok(treeNavigation.includes("const alreadyRendered = !!graph?.hasNode(id)"), "tree navigation detects records already in the rendered graph");
+assert.ok(treeNavigation.includes("if (alreadyRendered)"), "existing graph nodes use the fast selection path");
+assert.ok(treeNavigation.includes("applySelection()") && treeNavigation.includes("centerNode(id)"), "fast selection updates the selected node and centers it without rebuilding the graph");
+assert.ok(!treeNavigation.slice(treeNavigation.indexOf("if (alreadyRendered)"), treeNavigation.indexOf("} else if (treeIsCovered)")).includes("renderTree("), "selecting an existing graph node does not rerender the tree");
 assert.ok(treeSource.includes("function buildGraph(startId, adapter = buildAdapterData())"), "graph construction accepts a prebuilt relationship adapter");
 assert.ok(treeSource.includes("function renderTree(resetZoom = true, adapterOverride = null)") && treeSource.includes("buildGraph(selectedId, adapter)"), "tree rendering reuses one adapter instead of rescanning all records");
 assert.ok(viewerApp.includes("selectRecord: (id, options = {})") && viewerApp.includes("if (!options.skipDirectory) renderDirectory()"), "tree selection can refresh the record card without rebuilding the hidden directory");

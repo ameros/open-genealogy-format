@@ -542,7 +542,14 @@
       const bounds = contentGroup.node().getBBox();
       const rect = svgNode.getBoundingClientRect();
       if (!rect.width || !rect.height || !bounds.width || !bounds.height) return;
-      const scale = Math.min((rect.width - 48) / bounds.width, (rect.height - 48) / bounds.height, 1.2);
+      // On phones, fitting the entire chronological width makes long-lived
+      // timelines almost unreadably small. Fit to the available height instead;
+      // the horizontal extent remains pannable/zoomable with the existing D3
+      // gestures and +/- controls. Desktop keeps the full-timeline fit.
+      const isNarrowViewport = window.matchMedia('(max-width: 760px)').matches;
+      const heightScale = (rect.height - 48) / bounds.height;
+      const widthScale = (rect.width - 48) / bounds.width;
+      const scale = Math.min(isNarrowViewport ? heightScale : Math.min(widthScale, heightScale), 1.2);
       const x = (rect.width - bounds.width * scale) / 2 - bounds.x * scale;
       const y = (rect.height - bounds.height * scale) / 2 - bounds.y * scale;
       svg.transition().duration(220).call(zoom.transform, d3.zoomIdentity.translate(x, y).scale(Math.max(0.02, scale)));

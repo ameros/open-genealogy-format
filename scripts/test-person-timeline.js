@@ -2,8 +2,15 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+
 const fs = require('node:fs');
 const path = require('node:path');
+
+// Responsive viewer regression: narrow screens must fit timeline height rather
+// than shrinking the entire chronological width to fit a phone viewport.
+const timelineSource = fs.readFileSync(require.resolve('../js/ogf-timeline.js'), 'utf8');
+assert.match(timelineSource, /matchMedia\('\(max-width: 760px\)'\)/, 'timeline detects the mobile viewport');
+assert.match(timelineSource, /isNarrowViewport \? heightScale : Math\.min\(widthScale, heightScale\)/, 'mobile fit is height-first while desktop fits both dimensions');
 const { buildPersonTimeline, extractTimelineYear, extractTimelinePosition, resolvePathOccurrences } = require('../js/ogf-timeline.js');
 
 const yearCases = [
