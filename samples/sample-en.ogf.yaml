@@ -143,9 +143,6 @@ birt_plac: Hope, Hempstead Co., AR
 
 refn: Clinton-1
 
-note: Bill Clinton won the 1992 election over then president George Bush.
-note_cont: He was inaugurated as the 42nd President of the United States on 20 January 1993.
-
 even:
   - type: Name Change
     date: 12 June 1962
