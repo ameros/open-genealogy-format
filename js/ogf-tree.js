@@ -334,8 +334,8 @@
     const burialDate = configuredEventValue(map, individualConfig.burial, 'date');
     const burialPlace = configuredEventValue(map, individualConfig.burial, 'place');
     const detailLines=[];
-    if(birthDate||birthPlace)detailLines.push({icon:'\uf004',kind:'birth',text:[birthDate,birthPlace].filter(Boolean).join(', ')});
-    if(deathDate||deathPlace)detailLines.push({icon:'\uf4ba',kind:'death',text:[deathDate,deathPlace].filter(Boolean).join(', ')});
+    if(birthDate||birthPlace)detailLines.push({icon:'♥',kind:'birth',text:[birthDate,birthPlace].filter(Boolean).join(', ')});
+    if(deathDate||deathPlace)detailLines.push({icon:'🕊',kind:'death',text:[deathDate,deathPlace].filter(Boolean).join(', ')});
     if(burialDate||burialPlace)detailLines.push({icon:'⩍',kind:'burial',text:[burialDate,burialPlace].filter(Boolean).join(', ')});
     const genderClass = app.getGenderClass ? app.getGenderClass(record) : 'unknown';
     const genderIcon=genderClass==='male'?'♂':genderClass==='female'?'♀':'';
@@ -960,8 +960,8 @@
     // contains a trailing separator, so normalize whitespace before matching.
     // Use actual Unicode code points (not literal backslash-u strings).
     const portableIcons = new Map([
-      ['\uf004', '♥'], // birth
-      ['\uf4ba', '☠'], // death
+      ['♥', '♥'], // birth
+      ['🕊', '🕊'], // death: dove
       ['⩍', '⩍']  // burial
     ]);
     treeClone.querySelectorAll('.ogf-tree-event-icon').forEach(iconNode => {
@@ -1047,6 +1047,24 @@
       if (!mainElement?.classList.contains('tree-mode')) return false;
       return navigateToRecord(id);
     },
+    hideDetails() {
+      if (!mainElement?.classList.contains('tree-mode')) return false;
+      if (isMobileTreeLayout()) {
+        detailsAutoOpen = false;
+        mainElement.classList.remove('tree-details-open');
+      } else {
+        mainElement.classList.add('tree-card-hidden');
+      }
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (pendingTreeRender) {
+          pendingTreeRender = false;
+          renderTree(true);
+        } else {
+          fitToTree();
+        }
+      }));
+      return true;
+    },
     getSelectedId: () => selectedId,
     isAvailable: () => !pane.hidden && !!graph && graph.nodeCount() > 0 && !!inner.node()?.childElementCount,
     exportSvg: (filename, options = {}) => exportCurrentTreeSvg(filename, { ...options, includeImages: false }),
@@ -1082,25 +1100,7 @@
   });
   document.getElementById('tree-close-btn')?.addEventListener('click', closeTreeView);
   document.getElementById('tree-card-close')?.addEventListener('click', () => {
-    if (isMobileTreeLayout()) {
-      detailsAutoOpen = false;
-      mainElement?.classList.remove('tree-details-open');
-    } else {
-      // On desktop, hide only the details pane and let the tree fill the
-      // workspace. Selecting any node will reveal the pane again.
-      mainElement?.classList.add('tree-card-hidden');
-    }
-
-    // Wait until CSS has restored the tree pane to the layout and it has real
-    // dimensions. Rebuild from the selected record, then fit the new graph.
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (pendingTreeRender) {
-        pendingTreeRender = false;
-        renderTree(true);
-      } else {
-        fitToTree();
-      }
-    }));
+    window.OGFTree?.hideDetails();
   });
   document.getElementById('tree-show-details')?.addEventListener('click', () => {
     const id = selectedId || app.getSelectedId?.();

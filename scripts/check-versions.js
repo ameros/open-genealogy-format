@@ -77,7 +77,7 @@ if (errors.length) {
   console.log('Version consistency check passed.');
 }
 
-// OGV 1.6.0 groups project opening, configuration, record search, and exports into icon menus.
+// OGV 1.6.1 groups project opening, configuration, record search, and exports into icon menus.
 const saveUi = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 for (const token of ['project-menu-btn', 'project-open-yaml-action', 'project-import-ged-action', 'settings-menu-btn', 'search-list-btn', 'export-menu-btn', 'export-yaml-action', 'save-modal', 'save-file-format', 'export-svg-advanced-btn', 'value="pdf"', 'value="actual"']) {
   if (!saveUi.includes(token)) throw new Error(`Missing Save / Export UI token: ${token}`);

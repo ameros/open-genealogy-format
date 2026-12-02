@@ -30,4 +30,4 @@ jobs:
         run: python -m pip install -r requirements-test.txt
 
       - name: Run project checks
-        run: bash scripts/test-all.sh
+        run: scripts/test-all.sh
