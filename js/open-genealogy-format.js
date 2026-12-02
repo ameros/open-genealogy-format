@@ -1015,6 +1015,7 @@ function renderDirectory() {
     item.addEventListener("click", () => {
       state.selectedId = doc.id;
       state.editMode = false;
+      setDirectoryVisible(false);
       renderDirectory();
       renderInspector();
     });
@@ -1129,17 +1130,20 @@ function renderInspectorDetailed() {
   }
 
   const card = document.createElement("div");
-  card.className = "card";
+  card.className = "card" + (doc.type === "Individual" ? " card--person" : "");
   card.innerHTML = `
-    <div class="card-header">
-      <div>
-        <div class="card-title">${escapeHtml(title)}</div>
-        <div class="card-meta">${escapeHtml(doc.type)} &bull; ${escapeHtml(doc.id)}</div>
+    <div class="card-header record-card-header ${doc.type === "Individual" ? "record-card-header--person" : ""}">
+      <div class="record-card-tools record-card-tools--left">
+        ${state.meta?.tree && doc.type === (state.meta.tree.individual_type || "Individual") ? '<button id="show-person-timeline-btn" class="record-card-tool" title="Open the interactive timeline for this person" aria-label="Show timeline"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></button>' : ''}
+        <button id="edit-card-btn" class="record-card-tool" title="Edit card" aria-label="Edit card"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></button>
       </div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-        ${state.meta?.tree && doc.type === (state.meta.tree.individual_type || "Individual") ? '<button id="show-person-timeline-btn" class="secondary" title="Open the interactive timeline for this person"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Show timeline</button>' : ''}
-        <button id="edit-card-btn" title="Edit card"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit</button>
-        <button id="delete-card-btn" class="icon-button delete-entry-btn" title="Delete record" aria-label="Delete record"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+      <div class="record-card-heading">
+        <div class="card-title">${escapeHtml(title)}</div>
+        ${doc.type === "Individual" ? "" : `<div class="card-meta">${escapeHtml(doc.type)} &bull; ${escapeHtml(doc.id)}</div>`}
+      </div>
+      <div class="record-card-tools record-card-tools--right">
+        <button id="close-record-card-btn" class="record-card-tool" title="Close record card" aria-label="Close record card"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <button id="delete-card-btn" class="record-card-tool record-card-delete" title="Delete record" aria-label="Delete record"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
       </div>
     </div>
     <div class="card-body" id="card-fields"></div>
@@ -1382,6 +1386,12 @@ function renderInspectorDetailed() {
     card.appendChild(blDiv);
   }
 
+  card.querySelector("#close-record-card-btn")?.addEventListener("click", () => {
+    state.selectedId = null;
+    state.editMode = false;
+    renderDirectory();
+    renderInspector();
+  });
   card.querySelector("#edit-card-btn").addEventListener("click", () => {
     state.editMode = true;
     renderInspector();
@@ -2692,6 +2702,81 @@ document.getElementById("config-select").addEventListener("change", event => {
   if (action === "dictionary") openDictionaryEditor();
   if (action === "metadata") openMetadataEditor();
 });
+
+// OGV 1.6.0 toolbar menus reuse the existing project actions and handlers.
+function setupToolbarMenu(buttonId, menuId, wrapId) {
+  const button = document.getElementById(buttonId);
+  const menu = document.getElementById(menuId);
+  const wrap = document.getElementById(wrapId);
+  if (!button || !menu || !wrap) return;
+  const close = () => { menu.hidden = true; button.setAttribute("aria-expanded", "false"); };
+  button.addEventListener("click", event => {
+    event.stopPropagation();
+    const opening = menu.hidden;
+    document.querySelectorAll(".toolbar-menu").forEach(other => { other.hidden = true; });
+    document.querySelectorAll(".toolbar-menu-wrap > button[aria-haspopup='true']").forEach(other => other.setAttribute("aria-expanded", "false"));
+    menu.hidden = !opening;
+    button.setAttribute("aria-expanded", String(opening));
+  });
+  document.addEventListener("click", event => { if (!wrap.contains(event.target)) close(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape") close(); });
+  return close;
+}
+const closeProjectMenu = setupToolbarMenu("project-menu-btn", "project-menu", "project-menu-wrap");
+const closeSettingsMenu = setupToolbarMenu("settings-menu-btn", "settings-menu", "settings-menu-wrap");
+const closeExportMenu = setupToolbarMenu("export-menu-btn", "export-menu", "export-menu-wrap");
+
+document.getElementById("project-open-yaml-action")?.addEventListener("click", () => {
+  closeProjectMenu?.(); document.getElementById("yaml-input")?.click();
+});
+document.getElementById("project-import-ged-action")?.addEventListener("click", () => {
+  closeProjectMenu?.(); document.getElementById("ged-input")?.click();
+});
+document.querySelectorAll("[data-sample]").forEach(button => button.addEventListener("click", () => {
+  const select = document.getElementById("sample-select");
+  select.value = button.dataset.sample;
+  select.dispatchEvent(new Event("change", { bubbles: true }));
+  closeProjectMenu?.();
+}));
+document.getElementById("settings-dictionary-action")?.addEventListener("click", () => {
+  closeSettingsMenu?.(); openDictionaryEditor();
+});
+document.getElementById("settings-metadata-action")?.addEventListener("click", () => {
+  closeSettingsMenu?.(); openMetadataEditor();
+});
+document.getElementById("settings-yaml-action")?.addEventListener("click", () => {
+  closeSettingsMenu?.(); document.getElementById("yaml-pane").classList.remove("hidden");
+  document.getElementById("yaml-editor")?.focus();
+});
+document.getElementById("settings-media-action")?.addEventListener("click", () => {
+  closeSettingsMenu?.(); document.getElementById("media-folder-input")?.click();
+});
+document.getElementById("settings-replace-keys-action")?.addEventListener("click", () => {
+  closeSettingsMenu?.(); document.getElementById("replace-keys-btn")?.click();
+});
+document.getElementById("export-pdf-action")?.addEventListener("click", () => {
+  closeExportMenu?.(); openSaveModal();
+});
+document.getElementById("export-svg-action")?.addEventListener("click", () => {
+  closeExportMenu?.(); document.getElementById("export-svg-advanced-btn")?.click();
+});
+document.getElementById("export-yaml-action")?.addEventListener("click", () => {
+  closeExportMenu?.(); document.getElementById("yaml-download-action")?.click();
+});
+
+// The record browser is a drawer-like panel: users can reopen it with Search,
+// while selecting a record dismisses it to give the record card the full width.
+const searchListButton = document.getElementById("search-list-btn");
+const mainLayout = document.querySelector("main");
+function setDirectoryVisible(visible) {
+  mainLayout?.classList.toggle("directory-hidden", !visible);
+  searchListButton?.setAttribute("aria-pressed", String(visible));
+  searchListButton?.setAttribute("title", visible ? "Hide searchable records" : "Show searchable records");
+}
+searchListButton?.addEventListener("click", () => {
+  setDirectoryVisible(mainLayout?.classList.contains("directory-hidden"));
+});
+
 
 // YAML actions are grouped in one toolbar menu: edit in place or download
 // the current project stream. Keep both actions available without duplicating
