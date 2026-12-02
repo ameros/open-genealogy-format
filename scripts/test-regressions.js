@@ -90,15 +90,17 @@ assert.ok(!viewerHtml.includes("js/image-caption.js"), "viewer no longer loads a
 assert.ok(viewerApp.includes('className = "record-image-caption"'), "record cards render configured image captions");
 assert.ok(viewerApp.includes('imageCaptionEntry.value = mapping[imageCaptionEntry.value] || imageCaptionEntry.value'), "Replace keys updates the configured image-caption field");
 assert.ok(viewerCss.includes(".record-image-caption") && viewerCss.includes("font-style:italic"), "image captions use italic styling");
-assert.ok(viewerHtml.includes("toolbar-group--project") && viewerHtml.includes("toolbar-group--view") && viewerHtml.includes("toolbar-group--actions"), "toolbar is grouped into project, view and other-action groups");
-const projectGroupStart = viewerHtml.indexOf('class="toolbar-group toolbar-group--project"');
-const viewGroupStart = viewerHtml.indexOf('class="toolbar-group toolbar-group--view"');
+assert.ok(viewerHtml.includes("toolbar-group--primary") && viewerHtml.includes("toolbar-group--navigation") && viewerHtml.includes("toolbar-group--actions"), "OGV 1.6.0 toolbar groups project, navigation and record/export actions");
+const projectGroupStart = viewerHtml.indexOf('id="project-menu-wrap"');
+const navigationGroupStart = viewerHtml.indexOf('class="toolbar-group toolbar-group--navigation"');
 const actionsGroupStart = viewerHtml.indexOf('class="toolbar-group toolbar-group--actions"');
-assert.ok(projectGroupStart >= 0 && projectGroupStart < viewGroupStart && viewGroupStart < actionsGroupStart, "toolbar groups follow project, view, actions order");
-const viewGroupHtml = viewerHtml.slice(viewGroupStart, actionsGroupStart);
-assert.ok(viewGroupHtml.indexOf('id="tree-view-btn"') < viewGroupHtml.indexOf('id="yaml-menu-btn"') && !viewGroupHtml.includes("open-sample-yaml-btn"), "view group contains tree view and a single unified YAML menu");
-assert.ok(viewGroupHtml.includes('id="yaml-edit-action"') && viewGroupHtml.includes('id="yaml-open-action"') && viewGroupHtml.includes('id="yaml-download-action"'), "YAML menu offers edit, open-file and download actions");
-assert.ok(viewerApp.includes('yaml-download-action') && viewerApp.includes('yaml-edit-action') && viewerApp.includes('yaml-open-action'), "YAML menu actions are wired");
+assert.ok(projectGroupStart >= 0 && projectGroupStart < navigationGroupStart && navigationGroupStart < actionsGroupStart, "toolbar follows project, navigation, actions order");
+assert.ok(viewerHtml.includes('id="project-menu-btn"') && viewerHtml.includes('id="project-open-yaml-action"') && viewerHtml.includes('id="project-import-ged-action"'), "primary folder menu opens YAML, imports GEDCOM and lists samples");
+assert.ok(viewerHtml.includes('data-sample="en-timeline"') && viewerHtml.includes('data-sample="pl"'), "project menu exposes the existing sample projects");
+assert.ok(viewerHtml.includes('id="search-list-btn"') && viewerHtml.includes('id="settings-menu-btn"') && viewerHtml.includes('id="tree-view-btn"'), "navigation exposes searchable list, settings and tree");
+assert.ok(viewerHtml.includes('id="settings-dictionary-action"') && viewerHtml.includes('id="settings-metadata-action"') && viewerHtml.includes('id="settings-yaml-action"') && viewerHtml.includes('id="settings-media-action"'), "settings menu exposes dictionary, metadata, YAML and media-folder actions");
+assert.ok(viewerHtml.includes('id="export-menu-btn"') && viewerHtml.includes('id="export-pdf-action"') && viewerHtml.includes('id="export-svg-action"') && viewerHtml.includes('id="export-yaml-action"'), "export menu exposes PDF, SVG without photos and YAML");
+assert.ok(viewerApp.includes("setDirectoryVisible(false)") && viewerApp.includes("directory-hidden"), "selecting a record closes the searchable list and the search icon reopens it");
 assert.ok(viewerHtml.includes('id="yaml-close-btn"'), "YAML editor card provides a close control");
 assert.ok(viewerHtml.includes('id="add-record-menu-btn"') && viewerHtml.includes('id="add-record-menu"'), "record creation actions are grouped in an Add record menu");
 for (const id of ["add-ind-btn", "add-fam-btn", "add-source-btn", "add-repository-btn"]) {
@@ -107,16 +109,28 @@ for (const id of ["add-ind-btn", "add-fam-btn", "add-source-btn", "add-repositor
 assert.ok(viewerApp.includes("add-record-menu-btn") && viewerApp.includes("closeAddRecordMenu"), "Add record menu opens and closes while retaining existing action handlers");
 assert.ok(viewerApp.includes('yaml-close-btn') && viewerApp.includes('classList.add("hidden")'), "YAML editor close control hides the editor card");
 assert.ok(viewerCss.includes(".yaml-close-btn") && viewerCss.includes("border-radius:50%"), "YAML editor close control is circular");
-assert.ok(viewerCss.includes("@media (max-width:760px)") && viewerCss.includes("background:var(--toolbarMenuSurface) !important") && viewerCss.includes("color:var(--onToolbarMenuSurface) !important"), "mobile toolbar dropdowns use semantic high-contrast surface tokens");
+assert.ok(viewerCss.includes("#project-menu-wrap > #project-menu") && viewerCss.includes("background:var(--auraVariant) !important") && viewerCss.includes("color:var(--onAuraVariant) !important"), "toolbar dropdowns stay aligned and use readable semantic surface tokens in dark mode");
 assert.ok(viewerCss.includes("@media (max-width:760px) and (prefers-color-scheme:dark)") && viewerCss.includes("#ogf-tree-svg .node rect,\n  #ogf-tree-svg .node circle") && viewerCss.includes("fill:var(--treeNodeFace) !important"), "tree nodes remain white on the dark mobile canvas through semantic tokens");
 assert.ok(!viewerHtml.includes('id="open-yaml-btn"'), "standalone Open YAML toolbar button is removed");
 assert.ok(!viewerHtml.includes('id="toggle-yaml-btn"'), "separate YAML editor toolbar button is removed");
 const actionsGroupHtml = viewerHtml.slice(actionsGroupStart, viewerHtml.indexOf("</header>"));
-assert.ok(actionsGroupHtml.indexOf('id="viewer-help-btn"') > actionsGroupHtml.indexOf('id="save-project-btn"'), "viewer help is the final toolbar action");
-assert.ok(viewerCss.includes("header .toolbar-group--project") && viewerCss.includes("header .toolbar-group--view") && viewerCss.includes("header .toolbar-group--actions"), "mobile toolbar groups have dedicated row layout");
-assert.ok(viewerCss.includes("@media (min-width:761px)") && viewerCss.includes("header .brand { order:0; margin-left:0; margin-right:auto; width:auto; }"), "desktop toolbar keeps branding left and aligns all controls right");
+assert.ok(actionsGroupHtml.indexOf('id="viewer-help-btn"') > actionsGroupHtml.indexOf('id="export-menu-btn"'), "viewer help is the final toolbar action");
+assert.ok(viewerCss.includes(".toolbar-icon--primary") && viewerCss.includes(".toolbar-icon:hover") && viewerCss.includes("flex-wrap:nowrap"), "toolbar uses transparent icon buttons, a green primary folder action and a single row");
+assert.ok(viewerCss.includes(".toolbar-group--primary { margin-right:0; }"), "primary Folder menu stays adjacent to the other toolbar icon groups on desktop");
+assert.ok(viewerCss.includes("margin:0 auto 0 0;"), "mobile brand stays left while toolbar action groups align together to the right");
+
+assert.ok(viewerCss.includes("#project-menu-wrap > #project-menu") && viewerCss.includes("left:0;") && viewerCss.includes("right:auto;"), "project dropdown anchors to the Folder trigger instead of overflowing left");
+assert.ok(viewerCss.includes(".toolbar-menu-label") && viewerCss.includes("background:var(--auraVariant) !important") && viewerCss.includes("color:var(--onAuraVariant) !important"), "toolbar dropdown uses readable semantic surface and foreground colours in dark mode");
+assert.ok(viewerCss.includes(".brand-name-short { display:none; }") && viewerCss.includes(".brand-name-short { display:inline;"), "mobile toolbar shortens the brand to OGV");
+const mobileToolbarLayout = viewerCss.indexOf("header .toolbar-group {", viewerCss.indexOf("/* Toolbar geometry is theme-independent"));
+const darkThemeAfterToolbar = viewerCss.indexOf("@media (prefers-color-scheme: dark)", mobileToolbarLayout);
+assert.ok(mobileToolbarLayout >= 0 && darkThemeAfterToolbar > mobileToolbarLayout, "mobile toolbar sizing and one-row group layout are defined outside dark-mode-only rules");
+assert.ok(viewerCss.includes("header .toolbar-group--primary { margin-right:0; }") && viewerCss.includes("header .toolbar-group--navigation,") && viewerCss.includes("flex-wrap:nowrap;"), "all mobile toolbar groups remain compact and unwrapped in both colour schemes");
+
 assert.ok(viewerHtml.includes('<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/">'), "viewer root declares its canonical URL");
 assert.ok(licenseGuide.includes("illustrative example") && licenseGuide.includes("Yoyodyne") && licenseGuide.includes("appended at the end"), "licensing guide distinguishes the upstream example notice from the OGF notice");
+assert.ok(viewerApp.includes("record-card-header--person") && viewerApp.includes("close-record-card-btn"), "person cards use the centered title header with close control");
+assert.ok(viewerCss.includes(".card--person .card-content-layout") && viewerCss.includes("record-card-tools--left") && viewerCss.includes("record-card-tools--right"), "person card photo and fields are exposed below compact side controls");
 assert.ok(viewerApp.includes("function getConfiguredImageCaption"), "image-caption lookup helper is integrated into the main viewer script");
 assert.ok(!fs.existsSync(path.join(__dirname, "../docs/WRITING-OGF-YAML.md")), "superseded repository-only tutorial is removed");
 assert.ok(!fs.existsSync(path.join(__dirname, "../articles/README.md")), "superseded internal article collection is removed");

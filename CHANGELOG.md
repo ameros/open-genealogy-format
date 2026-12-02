@@ -1,3 +1,14 @@
+## [1.6.0] - 2026-12-02
+
+### Changed
+- Reorganised the viewer toolbar around a clear project-first workflow: the primary Folder action opens YAML, imports GEDCOM and browses samples; searchable records, project configuration, tree view, add-record, export and help are grouped into compact icon-first controls.
+- Standardised toolbar icons as grey on transparent backgrounds, with green hover feedback and a persistent green Folder action. Mobile branding shortens to OGV and the toolbar stays on one line.
+- Moved dictionary, metadata, YAML editing and media-folder selection into Project Configuration. Grouped PDF, SVG without photos and YAML download under Export.
+- Redesigned person record cards with a centred name directly above the portrait, compact green actions on the left, and close/delete controls on the right. Selecting a record dismisses the searchable list; the search icon reopens it.
+
+### Compatibility
+- Existing record creation, import, sample loading, project configuration, YAML editing, tree view and export workflows retain their existing handlers and underlying behavior.
+
 ## [1.5.2] - 2026-12-01
 
 ### Changed

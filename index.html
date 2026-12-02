@@ -128,52 +128,48 @@
 <body>
 
 <header>
-  <div class="toolbar-group toolbar-group--project" aria-label="Project samples and configuration">
-    <a class="brand" href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer" aria-label="Open Genealogy Format project on GitHub" title="Open Genealogy Format">
-      <img class="brand-logo" src="img/apple-touch-icon.png" alt="" width="34" height="34">
-      <span>Open Genealogy Viewer</span>
-      <span class="badge" id="version-badge" hidden aria-label="Project version"></span>
-    </a>
-    <label class="toolbar-select-wrap" aria-label="Load a sample">
-      <span class="sr-only">Samples</span>
-      <select id="sample-select" class="toolbar-select">
-        <option value="">Project / samples…</option>
-        <option value="new">New empty project</option>
-        <option value="en-gedcom">English — GEDCOM example</option>
-        <option value="pl">Polski — polskie klucze</option>
-        <option value="en-custom">English — custom keys</option>
-        <option value="en-repeated">English — repeated events and groups</option>
-        <option value="en-timeline">English — Person Timeline</option>
-      </select>
-    </label>
-    <label class="toolbar-select-wrap" aria-label="Configuration">
-      <span class="sr-only">Configuration</span>
-      <select id="config-select" class="toolbar-select">
-        <option value="">Project configuration…</option>
-        <option value="replace-keys">Replace keys</option>
-        <option value="dictionary">Edit dictionary</option>
-        <option value="metadata">Edit metadata</option>
-      </select>
-    </label>
-    <button id="replace-keys-btn" type="button" hidden></button>
-    <button id="edit-dictionary-btn" type="button" hidden></button>
-  </div>
+  <a class="brand" href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer" aria-label="Open Genealogy Format project on GitHub" title="Open Genealogy Viewer">
+    <img class="brand-logo" src="img/apple-touch-icon.png" alt="" width="34" height="34">
+    <span class="brand-name"><span class="brand-name-full">Open Genealogy Viewer</span><span class="brand-name-short">OGV</span></span>
+    <span class="badge" id="version-badge" hidden aria-label="Project version"></span>
+  </a>
 
-  <div class="toolbar-group toolbar-group--view" aria-label="View controls">
-    <button id="tree-view-btn" class="toolbar-icon" type="button" title="Open tree view" aria-label="Open tree view" aria-pressed="false"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></button>
-    <div class="toolbar-menu-wrap" id="yaml-menu-wrap">
-      <button id="yaml-menu-btn" class="toolbar-icon" type="button" title="YAML actions" aria-label="YAML actions" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-file-code" aria-hidden="true"></i><span class="toolbar-menu-caret" aria-hidden="true">▾</span></button>
-      <div class="toolbar-menu" id="yaml-menu" hidden>
-        <button id="yaml-edit-action" type="button"><i class="fa-solid fa-code" aria-hidden="true"></i> Edit YAML</button>
-        <button id="yaml-open-action" type="button"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Open YAML file…</button>
-        <button id="yaml-download-action" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i> Download YAML</button>
+  <div class="toolbar-group toolbar-group--primary" aria-label="Project actions">
+    <div class="toolbar-menu-wrap" id="project-menu-wrap">
+      <button id="project-menu-btn" class="toolbar-icon toolbar-icon--primary" type="button" title="Open project, import GEDCOM or browse samples" aria-label="Open project, import GEDCOM or browse samples" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></button>
+      <div class="toolbar-menu" id="project-menu" hidden>
+        <button id="project-open-yaml-action" type="button"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Open YAML…</button>
+        <button id="project-import-ged-action" type="button"><i class="fa-solid fa-file-import" aria-hidden="true"></i> Import GEDCOM…</button>
+        <div class="toolbar-menu-divider"></div>
+        <div class="toolbar-menu-label">Samples</div>
+        <button data-sample="new" type="button"><i class="fa-regular fa-file" aria-hidden="true"></i> New empty project</button>
+        <button data-sample="en-gedcom" type="button">English — GEDCOM example</button>
+        <button data-sample="pl" type="button">Polski — polskie klucze</button>
+        <button data-sample="en-custom" type="button">English — custom keys</button>
+        <button data-sample="en-repeated" type="button">English — repeated events and groups</button>
+        <button data-sample="en-timeline" type="button">English — Person Timeline</button>
       </div>
     </div>
   </div>
 
-  <div class="toolbar-group toolbar-group--actions" aria-label="Other actions">
+  <div class="toolbar-group toolbar-group--navigation" aria-label="Navigation">
+    <button id="search-list-btn" class="toolbar-icon" type="button" title="Show or hide searchable records" aria-label="Show or hide searchable records" aria-pressed="true"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+    <div class="toolbar-menu-wrap" id="settings-menu-wrap">
+      <button id="settings-menu-btn" class="toolbar-icon" type="button" title="Project configuration" aria-label="Project configuration" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+      <div class="toolbar-menu" id="settings-menu" hidden>
+        <button id="settings-dictionary-action" type="button"><i class="fa-solid fa-book" aria-hidden="true"></i> Edit dictionary</button>
+        <button id="settings-metadata-action" type="button"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Edit metadata</button>
+        <button id="settings-yaml-action" type="button"><i class="fa-solid fa-code" aria-hidden="true"></i> Edit YAML</button>
+        <button id="settings-media-action" type="button"><i class="fa-solid fa-images" aria-hidden="true"></i> Indicate images folder</button>
+        <button id="settings-replace-keys-action" type="button"><i class="fa-solid fa-right-left" aria-hidden="true"></i> Replace keys</button>
+      </div>
+    </div>
+    <button id="tree-view-btn" class="toolbar-icon" type="button" title="Open tree view" aria-label="Open tree view" aria-pressed="false"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></button>
+  </div>
+
+  <div class="toolbar-group toolbar-group--actions" aria-label="Record and export actions">
     <div class="toolbar-menu-wrap" id="add-record-menu-wrap">
-      <button id="add-record-menu-btn" class="toolbar-icon" type="button" title="Add record" aria-label="Add record" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-plus" aria-hidden="true"></i><span class="toolbar-menu-caret" aria-hidden="true">▾</span></button>
+      <button id="add-record-menu-btn" class="toolbar-icon" type="button" title="Add record" aria-label="Add record" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
       <div class="toolbar-menu" id="add-record-menu" hidden>
         <button id="add-ind-btn" type="button"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Add Individual</button>
         <button id="add-fam-btn" type="button"><i class="fa-solid fa-users" aria-hidden="true"></i> Add Family</button>
@@ -181,13 +177,29 @@
         <button id="add-repository-btn" type="button"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Add Repository</button>
       </div>
     </div>
-    <button id="import-ged-btn" class="toolbar-icon" type="button" title="Import GEDCOM file" aria-label="Import GEDCOM file"><i class="fa-solid fa-file-import" aria-hidden="true"></i></button>
-    <input type="file" id="ged-input" accept=".ged,.gedcom" style="display:none">
-    <button id="load-media-btn" class="toolbar-icon" type="button" title="Select the folder containing media referenced by relative paths in your OGF/GEDCOM file (for example, its media/ folder)." aria-label="Select the media folder referenced by your OGF or GEDCOM file"><i class="fa-solid fa-photo-film" aria-hidden="true"></i></button>
-    <input type="file" id="media-folder-input" webkitdirectory directory multiple style="display:none">
-    <input type="file" id="yaml-input" accept=".yaml,.yml,.txt" style="display:none">
-    <button class="primary toolbar-icon" id="save-project-btn" type="button" title="Export tree as PDF / SVG" aria-label="Export tree as PDF / SVG"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i></button>
+    <div class="toolbar-menu-wrap" id="export-menu-wrap">
+      <button id="export-menu-btn" class="toolbar-icon" type="button" title="Export project" aria-label="Export project" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-download" aria-hidden="true"></i></button>
+      <div class="toolbar-menu" id="export-menu" hidden>
+        <button id="export-pdf-action" type="button"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Save as PDF</button>
+        <button id="export-svg-action" type="button"><i class="fa-solid fa-file-code" aria-hidden="true"></i> Export SVG without photos</button>
+        <button id="export-yaml-action" type="button"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Download YAML</button>
+      </div>
+    </div>
     <button id="viewer-help-btn" class="toolbar-icon" type="button" title="Viewer help" aria-label="Open viewer help"><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button>
+  </div>
+
+  <div class="toolbar-hidden-controls" hidden>
+    <label class="toolbar-select-wrap" aria-label="Load a sample"><select id="sample-select" class="toolbar-select">
+      <option value="">Project / samples…</option><option value="new">New empty project</option><option value="en-gedcom">English — GEDCOM example</option><option value="pl">Polski — polskie klucze</option><option value="en-custom">English — custom keys</option><option value="en-repeated">English — repeated events and groups</option><option value="en-timeline">English — Person Timeline</option>
+    </select></label>
+    <select id="config-select"><option value="">Configuration…</option><option value="replace-keys">Replace keys</option><option value="dictionary">Edit dictionary</option><option value="metadata">Edit metadata</option></select>
+    <button id="replace-keys-btn" type="button"></button><button id="edit-dictionary-btn" type="button"></button>
+    <button id="import-ged-btn" type="button"></button><input type="file" id="ged-input" accept=".ged,.gedcom" style="display:none">
+    <button id="load-media-btn" type="button"></button><input type="file" id="media-folder-input" webkitdirectory directory multiple style="display:none">
+    <input type="file" id="yaml-input" accept=".yaml,.yml,.txt" style="display:none">
+    <button id="save-project-btn" type="button"></button>
+    <button id="yaml-open-action" type="button"></button><button id="yaml-download-action" type="button"></button>
+    <button id="yaml-edit-action" type="button"></button>
   </div>
 </header>
 
