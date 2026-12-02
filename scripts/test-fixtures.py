@@ -50,8 +50,11 @@ for yaml_path in [*sorted(SAMPLES.glob("*.ogf.yaml")), *sorted((ROOT / "defaults
         if doc.get("id") == "@dictionary@":
             assert "# FIELD DICTIONARY (not family-history data)" in raw, f"{yaml_path.name}: missing @dictionary@ explanatory comment block"
 
-# GEDCOM-derived fixture: validate its own structure and source date qualifiers.
+# Load each sample independently. Samples are separate examples and do not
+# need matching record IDs or identical content.
 gedcom_docs = fixture_docs["sample-en-from-gedcom.ogf.yaml"]
+english_docs = fixture_docs["sample-en.ogf.yaml"]
+
 people = {doc["id"]: doc for doc in gedcom_docs if doc.get("type") == "Individual"}
 families = [doc for doc in gedcom_docs if doc.get("type") == "Family"]
 sources = [doc for doc in gedcom_docs if doc.get("type") == "Source"]
