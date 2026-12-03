@@ -293,9 +293,11 @@
     <aside class="source-network-inspector" id="source-network-inspector">
       <div class="source-network-empty">Select a node to inspect its connections.</div>
     </aside>
-    <div class="source-network-canvas"><svg id="source-network-svg" role="img" aria-label="Interactive source reference network"></svg></div>
+    <div class="source-network-canvas">
+      <svg id="source-network-svg" role="img" aria-label="Interactive source reference network"></svg>
+      <div id="source-network-status" class="source-network-status" aria-live="polite"></div>
+    </div>
   </div>
-  <div id="source-network-status" class="source-network-status" aria-live="polite"></div>
 </div>
 <!-- Person Timeline is a read-only SVG view assembled from existing records. -->
 <div class="modal-backdrop person-timeline-backdrop" id="person-timeline-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="person-timeline-title">

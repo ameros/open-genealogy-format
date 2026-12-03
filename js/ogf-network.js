@@ -250,9 +250,15 @@
   }
 
   function open(recordId = app.getSelectedId?.()) {
+    // Diagram contexts are mutually exclusive. Close Family Tree first so its
+    // fullscreen grid state cannot leak into the Source Network workspace.
+    window.OGFTree?.closeView?.();
     const id = recordId;
     const doc = (app.getDocs?.() || []).find(item => item.id === id);
     if (!doc || !['Individual', 'Family', 'Source'].includes(doc.type)) return;
+    const appHeader = document.querySelector('body > header');
+    const headerBottom = appHeader?.getBoundingClientRect?.().bottom ?? 66;
+    overlay.style.setProperty('--ogf-app-header-bottom', `${Math.max(0, headerBottom)}px`);
     overlay.hidden = false;
     document.body.classList.add('source-network-open');
     requestAnimationFrame(() => render(id));
@@ -280,7 +286,14 @@
     close();
   });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !overlay.hidden) close(); });
-  window.addEventListener('resize', () => { if (!overlay.hidden) render(selectedId); });
+  window.addEventListener('resize', () => {
+    if (!overlay.hidden) {
+      const appHeader = document.querySelector('body > header');
+      const headerBottom = appHeader?.getBoundingClientRect?.().bottom ?? 66;
+      overlay.style.setProperty('--ogf-app-header-bottom', `${Math.max(0, headerBottom)}px`);
+      render(selectedId);
+    }
+  });
   window.OGFSourceNetwork = { updateAvailability: setAvailability, open, close, render };
   setAvailability();
 })();

@@ -246,13 +246,15 @@ assert.ok(fs.existsSync(path.join(__dirname, "../assets/lucide/lucide.woff2")), 
 // uses recursive source-reference paths, and deliberately excludes repositories.
 const networkSource = fs.readFileSync(path.join(__dirname, "../js/ogf-network.js"), "utf8");
 assert.ok(viewerHtml.includes('id="tree-view-btn"') && viewerHtml.includes('id="source-network-overlay"') && viewerHtml.includes('js/ogf-network.js'), "Source Network reuses the existing Tree toolbar action and has its own view module");
-const sourceWorkspaceMarkup = viewerHtml.slice(viewerHtml.indexOf('<div class="source-network-workspace">'), viewerHtml.indexOf('<div id="source-network-status"'));
+const sourceWorkspaceMarkup = viewerHtml.slice(viewerHtml.indexOf('<div class="source-network-workspace">'), viewerHtml.indexOf('</div>\n</div>\n<!-- Person Timeline'));
 assert.ok(sourceWorkspaceMarkup.indexOf('id="source-network-inspector"') < sourceWorkspaceMarkup.indexOf('class="source-network-canvas"'), "Source Network inspector is placed before the graph canvas on the left");
+assert.ok(sourceWorkspaceMarkup.indexOf('id="source-network-status"') > sourceWorkspaceMarkup.indexOf('class="source-network-canvas"'), "Source Network status footer is nested inside the graph canvas panel");
 assert.ok(viewerCss.includes('body.source-network-open .source-network-overlay') && viewerCss.includes('grid-template-columns:minmax(280px, 300px) minmax(0,1fr)') && viewerCss.includes('body.source-network-open .source-network-inspector'), "Source Network uses an independent left inspector and right canvas in a floating workspace");
 assert.ok(viewerCss.includes("body.source-network-open .source-network-inspector h3") && viewerCss.includes("color:var(--accent)") && viewerCss.includes("font-weight:400"), "Source Network record title uses the larger, regular accent-coloured record-title treatment");
 assert.ok(viewerCss.includes("main.tree-mode #inspector-pane .field-label") && viewerCss.includes("main.tree-mode #inspector-pane .field-val"), "Family Tree inspector field typography follows the compact Source Network hierarchy");
 assert.ok(viewerCss.includes('body.source-network-open > header { display:none !important; }') && viewerCss.includes('body.source-network-open .source-network-header') && viewerCss.includes('border-radius:14px'), "diagram contexts hide the app bar and use a rounded floating context bar");
 assert.ok(viewerCss.includes('body.source-network-open .source-network-canvas') && viewerCss.includes('gap:12px') && viewerCss.includes('background:var(--graphCanvasBackground)'), "Source Network inspector, context bar and canvas remain visually separated over the shared graph background");
+assert.ok(viewerCss.includes('.source-network-status { flex:0 0 auto; min-height:34px; padding:8px 12px; border-top:1px solid var(--auraOutline)') && viewerCss.includes('body.source-network-open .source-network-status {') && viewerCss.includes('position:static'), "Source Network status uses the full-width integrated footer treatment from Family Tree, not a floating pill");
 assert.ok(viewerApp.includes("function buildReferenceIndex(docs)") && viewerApp.includes("byTarget") && viewerApp.includes("bySource") && networkSource.includes("app.getReferenceIndex?.()") && !networkSource.includes("function collectSourceRefs"), "Source Network consumes the shared generic reference index rather than scanning or guessing field names");
 const polishSample = fs.readFileSync(path.join(__dirname, "../samples/sample-pl.ogf.yaml"), "utf8");
 assert.ok(polishSample.includes("zrodlo_id: \"@S1@\""), "Polish sample includes a localized source reference for Source Network coverage");
@@ -327,5 +329,9 @@ assert.ok(viewerCss.includes('main.tree-mode .tree-context-toolbar .tree-toolbar
 }
 
 assert.ok(viewerCss.includes('body.source-network-open .source-network-header {\n  display:flex;'), "Source Network context header overrides the shared hidden-by-default tree toolbar rule");
+assert.ok(viewerCss.includes('grid-template-columns:minmax(300px, .85fr) minmax(0, 1.35fr);'), "Family Tree restores its balanced inspector/canvas columns after switching diagram contexts");
+assert.ok(treeSource.includes('closeView() {') && treeSource.includes('closeTreeView();'), "Family Tree exposes a safe close hook for diagram-context switching");
+assert.ok(networkSource.includes('window.OGFTree?.closeView?.();'), "Opening Source Network closes Family Tree before activating its own workspace");
+assert.ok(treeSource.includes('window.OGFSourceNetwork?.close?.();'), "Opening Family Tree closes Source Network before activating its own workspace");
 
 console.log("Generic reference index and reserved id/type regression checks passed.");

@@ -1073,6 +1073,11 @@
   }
 
   window.OGFTree = {
+    closeView() {
+      if (!mainElement?.classList.contains('tree-mode')) return false;
+      closeTreeView();
+      return true;
+    },
     navigateTo(id) {
       if (!mainElement?.classList.contains('tree-mode')) return false;
       return navigateToRecord(id);
@@ -1111,6 +1116,9 @@
   }
 
   function openTreeView() {
+    // Diagram contexts are mutually exclusive; clear Source Network's body
+    // state and overlay before applying the Family Tree fullscreen grid.
+    window.OGFSourceNetwork?.close?.();
     const selected = (app.getDocs?.() || []).find(doc => doc.id === app.getSelectedId?.());
     if (!selected || !['Individual', 'Family'].includes(selected.type)) return;
     mainElement?.classList.add('tree-mode');

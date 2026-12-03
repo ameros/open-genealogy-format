@@ -1455,8 +1455,8 @@ button [class^="icon-"], button [class*=" icon-"] { pointer-events:none; }
 .source-network-header button.tree-icon-button:focus-visible { background:var(--auraSoft); color:var(--action); outline:2px solid var(--action); outline-offset:2px; }
 .source-network-header .tree-icon-button i { pointer-events:none; width:20px; height:20px; }
 .source-network-workspace { display:contents; }
-.source-network-canvas { grid-column:2; grid-row:2; min-width:0; min-height:0; overflow:hidden; background:var(--graphCanvasBackground); }
-#source-network-svg { display:block; width:100%; height:100%; min-height:320px; touch-action:none; }
+.source-network-canvas { grid-column:2; grid-row:2; min-width:0; min-height:0; overflow:hidden; display:flex; flex-direction:column; background:var(--graphCanvasBackground); }
+#source-network-svg { display:block; flex:1 1 auto; width:100%; height:100%; min-height:0; touch-action:none; }
 .source-network-inspector {
   grid-column:1; grid-row:2; min-width:0; min-height:0; overflow:auto; padding:18px;
   border-right:1px solid var(--auraOutline); background:var(--auraVariant);
@@ -1483,7 +1483,7 @@ button [class^="icon-"], button [class*=" icon-"] { pointer-events:none; }
 @media (prefers-color-scheme: dark) {
   .source-network-relationships > div { background:rgba(210,225,205,.055); }
 }
-.source-network-status { grid-column:2; grid-row:3; padding:8px 14px; border-top:1px solid var(--auraOutline); color:var(--muted); font-size:11px; }
+.source-network-status { flex:0 0 auto; min-height:34px; padding:8px 12px; border-top:1px solid var(--auraOutline); background:var(--auraVariant); color:var(--muted); font-size:11px; }
 .source-network-links line { stroke:var(--auraOutline); }
 .source-network-node-circle { fill:var(--auraVariant); stroke:var(--accent); stroke-width:2.5px; }
 .source-network-node--source .source-network-node-circle { stroke:var(--action); }
@@ -1494,10 +1494,9 @@ button [class^="icon-"], button [class*=" icon-"] { pointer-events:none; }
 .source-network-node-type { font-size:8px; font-weight:700; letter-spacing:.06em; }
 .source-network-node-label { font-size:9px; }
 @media (max-width:1050px) {
-  .source-network-overlay { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(120px,34vh) minmax(240px,1fr) auto; }
+  .source-network-overlay { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(120px,34vh) minmax(240px,1fr); }
   .source-network-inspector { grid-column:1; grid-row:2; max-height:none; border-right:0; border-bottom:1px solid var(--auraOutline); }
   .source-network-canvas { grid-column:1; grid-row:3; }
-  .source-network-status { grid-column:1; grid-row:4; }
 }
 @media (max-width:760px) {
   .source-network-header { align-items:flex-start; flex-wrap:wrap; gap:6px; padding:8px 10px; border-radius:0; }
@@ -1637,18 +1636,21 @@ body.source-network-open .source-network-canvas {
 }
 body.source-network-open #source-network-svg { min-height:0; }
 body.source-network-open .source-network-status {
-  position:absolute;
-  right:22px;
-  bottom:20px;
-  z-index:2;
-  max-width:calc(100% - 44px);
-  padding:6px 10px;
-  border:1px solid var(--auraOutline);
-  border-radius:999px;
+  position:static;
+  z-index:auto;
+  max-width:none;
+  width:100%;
+  padding:8px 12px;
+  border:0;
+  border-top:1px solid var(--auraOutline);
+  border-radius:0;
   background:var(--auraVariant);
-  box-shadow:0 2px 8px rgba(40,55,65,.08);
+  box-shadow:none;
 }
 main.tree-mode {
+  /* Keep the record inspector and tree canvas at their intended proportions
+     even after returning from another diagram context. */
+  grid-template-columns:minmax(300px, .85fr) minmax(0, 1.35fr);
   gap:12px;
   background:var(--graphCanvasBackground);
 }
@@ -1671,7 +1673,6 @@ main.tree-mode #tree-pane {
     grid-column:1; grid-row:2; border:1px solid var(--auraOutline); border-radius:14px;
   }
   body.source-network-open .source-network-canvas { grid-column:1; grid-row:3; }
-  body.source-network-open .source-network-status { grid-column:auto; grid-row:auto; }
 }
 @media (max-width:760px) {
   body.source-network-open .source-network-overlay { padding:8px; gap:8px; }
