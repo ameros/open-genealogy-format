@@ -60,7 +60,38 @@ function makeExternalLink(url, label) {
   return a;
 }
 
-function appendLinkedText(container, value, docMap) {
+function getConfiguredReferenceDisplay(meta, sourceField) {
+  const fieldKey = String(sourceField || "").split(".").filter(Boolean).pop();
+  if (!fieldKey) return null;
+  const entries = Array.isArray(meta?.reference_display) ? meta.reference_display : [];
+  return entries.find(entry => entry && entry.field === fieldKey && typeof entry.display === "string") || null;
+}
+
+function isReferenceLabelSupportField(doc, fieldKey) {
+  if (!doc?.map || !fieldKey) return false;
+  const entries = Array.isArray(state.meta?.reference_display) ? state.meta.reference_display : [];
+  for (const entry of entries) {
+    if (!entry || !displayFieldValue(doc.map[entry.field])) continue;
+    const expressions = String(entry.display || "").match(/\{([^{}]+)\}/g) || [];
+    for (const placeholder of expressions) {
+      for (const alternative of placeholder.slice(1, -1).split("||")) {
+        if (alternative.trim() === fieldKey) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function getReferenceDisplayLabel(sourceDoc, sourceField, target, docMap) {
+  const configured = getConfiguredReferenceDisplay(state.meta, sourceField);
+  if (configured && sourceDoc) {
+    const label = resolveDisplayTemplate(sourceDoc, configured.display, docMap);
+    if (label) return label;
+  }
+  return target ? getRecordTitle(target, docMap) : "";
+}
+
+function appendLinkedText(container, value, docMap, sourceDoc = null, sourceField = "") {
   // Preserve all original text while turning embedded OGF references and URLs into links.
   const text = String(value ?? "");
   const tokenRe = /@[^@\s]+@|(?:https?:\/\/[^\s<>"']+|www\.[^\s<>"']+)/gi;
@@ -76,7 +107,7 @@ function appendLinkedText(container, value, docMap) {
       const pill = document.createElement("span");
       if (target) {
         pill.className = "link-pill";
-        pill.textContent = getRecordTitle(target, docMap) + " (" + token + ")";
+        pill.textContent = getReferenceDisplayLabel(sourceDoc, sourceField, target, docMap) + " (" + token + ")";
         pill.addEventListener("click", () => {
           // In the tree workspace, follow the reference in both views.
           if (document.querySelector("main")?.classList.contains("tree-mode") &&
@@ -778,12 +809,11 @@ function resolveDisplayTemplate(doc, template, docMap) {
     return displayFieldValue(doc.map[source]);
   }
 
-  // {field_key} reads from the current record.
-  // {$reference_key.field_key} follows an @id@ reference and reads that
-  // field from the referenced record. Literal text between placeholders
-  // (for example " & ") is preserved.
-  let result = source.replace(/\{(\$?[^{}]+)\}/g, (token, expression) => {
-    const expr = String(expression).trim();
+  // Resolve one field expression. A leading "$" follows one record
+  // reference, then reads a field from that target record.
+  const resolveAlternative = expression => {
+    const expr = String(expression ?? "").trim();
+    if (!expr) return "";
     if (expr.startsWith("$")) {
       const path = expr.slice(1).split(".");
       if (path.length < 2) return "";
@@ -797,6 +827,18 @@ function resolveDisplayTemplate(doc, template, docMap) {
       }, target.map));
     }
     return displayFieldValue(doc.map[expr]);
+  };
+
+  // Within a placeholder, || selects the first present, non-empty value.
+  // It is deliberately value-based rather than JavaScript-truthiness-based:
+  // values such as 0 and false remain valid display values.
+  let result = source.replace(/\{([^{}]+)\}/g, (token, expression) => {
+    const alternatives = String(expression).split("||");
+    for (const alternative of alternatives) {
+      const value = resolveAlternative(alternative);
+      if (value !== "") return value;
+    }
+    return "";
   });
 
   // Avoid dangling separators if one side of a relationship is absent.
@@ -1327,6 +1369,7 @@ function renderInspectorDetailed() {
     }
 
     for (const entry of grp.entries) {
+      if (isReferenceLabelSupportField(doc, entry.key)) continue;
       const row = document.createElement("div");
       row.className = "field-row";
 
@@ -1402,7 +1445,7 @@ function renderInspectorDetailed() {
             const childValues = Array.isArray(childValue) ? childValue : [childValue];
             for (const childItem of childValues) {
               const childSpan = document.createElement("span");
-              appendLinkedText(childSpan, dictionaryValueLabel(childPath, childItem), docMap);
+              appendLinkedText(childSpan, dictionaryValueLabel(childPath, childItem), docMap, doc, childPath);
               childVal.appendChild(childSpan);
             }
             childRow.append(childLabel, childVal);
@@ -1416,7 +1459,7 @@ function renderInspectorDetailed() {
 
       for (const v of values) {
         const valueSpan = document.createElement("span");
-        appendLinkedText(valueSpan, dictionaryValueLabel(entry.key, v), docMap);
+        appendLinkedText(valueSpan, dictionaryValueLabel(entry.key, v), docMap, doc, entry.key);
         valDiv.appendChild(valueSpan);
 
         // Embed image files directly beneath their GEDCOM/OGF field value.

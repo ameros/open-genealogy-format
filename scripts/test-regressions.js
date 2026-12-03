@@ -24,6 +24,63 @@ assert.equal(getConfiguredImageCaption(captionRecord, "missing"), null, "missing
 assert.equal(getConfiguredImageCaption(captionRecord, "nested"), null, "structured values are not rendered as captions");
 assert.equal(getConfiguredImageCaption(captionRecord, ["obje_titl"]), null, "caption configuration is one field name");
 
+// Display-field templates support explicit left-to-right fallback alternatives.
+const displayHelperStart = viewerAppSourceForHelper.indexOf("function displayFieldValue(");
+const displayHelperEnd = viewerAppSourceForHelper.indexOf("\n}\n\n// Relationship suggestions", displayHelperStart);
+assert.ok(displayHelperStart >= 0 && displayHelperEnd > displayHelperStart, "display-template helpers are present");
+const displayHelpers = vm.runInNewContext(
+  `${viewerAppSourceForHelper.slice(displayHelperStart, displayHelperEnd + 2)}\n({ displayFieldValue, resolveDisplayTemplate })`
+);
+const displayPeople = {
+  "@husband@": { map: { name: "Feliks" } },
+  "@wife@": { map: { name: "Anna Amerek-Karnia" } }
+};
+const firstMarriage = { map: { husband_id: "@husband@", wife_id: "@wife@", wife_name: "Anna Amerek" } };
+const secondMarriage = { map: { husband_id: "@husband@", wife_id: "@wife@", wife_name: "Anna Amerek-Karnia" } };
+const familyTemplate = "{$husband_id.name} & {wife_name || $wife_id.name}";
+assert.equal(displayHelpers.resolveDisplayTemplate(firstMarriage, familyTemplate, displayPeople), "Feliks & Anna Amerek", "family-specific wife name takes precedence");
+assert.equal(displayHelpers.resolveDisplayTemplate(secondMarriage, familyTemplate, displayPeople), "Feliks & Anna Amerek-Karnia", "a later family can retain a later name");
+assert.equal(displayHelpers.resolveDisplayTemplate({ map: { husband_id: "@husband@", wife_id: "@wife@", wife_name: "  " } }, familyTemplate, displayPeople), "Feliks & Anna Amerek-Karnia", "empty override falls back to referenced individual");
+assert.equal(displayHelpers.resolveDisplayTemplate({ map: { husband_id: "@husband@", wife_id: "@missing@" } }, "{wife_name || $wife_id.name || unknown_name}", displayPeople), "", "all unresolved alternatives contribute no text");
+assert.equal(displayHelpers.resolveDisplayTemplate({ map: { value: 0 } }, "{value || missing}", displayPeople), "0", "zero is a valid display value, not a fallback trigger");
+assert.equal(displayHelpers.resolveDisplayTemplate({ map: { wife_name: "Anna" } }, "{missing || wife_name || other}", displayPeople), "Anna", "multiple alternatives resolve left to right");
+
+// Reference labels use a field-specific display template while retaining the
+// original target record and its navigation identity.
+const referenceLabelStart = viewerAppSourceForHelper.indexOf("function getConfiguredReferenceDisplay(");
+const referenceLabelEnd = viewerAppSourceForHelper.indexOf("\n}\n\nfunction appendLinkedText", referenceLabelStart);
+assert.ok(referenceLabelStart >= 0 && referenceLabelEnd > referenceLabelStart, "generic reference-label resolver is present");
+const referenceLabelResolver = vm.runInNewContext(
+  `${viewerAppSourceForHelper.slice(referenceLabelStart, referenceLabelEnd + 2)}\ngetReferenceDisplayLabel`,
+  {
+    state: { meta: { reference_display: [{ field: "wife_id", display: "{wife_name || $wife_id.name}" }] } },
+    resolveDisplayTemplate: displayHelpers.resolveDisplayTemplate,
+    getRecordTitle: target => target.map.name
+  }
+);
+assert.equal(referenceLabelResolver(firstMarriage, "wife_id", displayPeople["@wife@"], displayPeople), "Anna Amerek", "reference link label uses family-specific override");
+assert.equal(referenceLabelResolver({ map: { wife_id: "@wife@" } }, "wife_id", displayPeople["@wife@"], displayPeople), "Anna Amerek-Karnia", "reference link label falls back to target title");
+const localizedReferenceLabelResolver = vm.runInNewContext(
+  `${viewerAppSourceForHelper.slice(referenceLabelStart, referenceLabelEnd + 2)}\ngetReferenceDisplayLabel`,
+  {
+    state: { meta: { reference_display: [{ field: "zona_id", display: "{zona_nazwisko || $zona_id.imiona}" }] } },
+    resolveDisplayTemplate: displayHelpers.resolveDisplayTemplate,
+    getRecordTitle: target => target.map.name
+  }
+);
+const localizedFamily = { map: { zona_id: "@wife@", zona_nazwisko: "Anna Amerek" } };
+assert.equal(localizedReferenceLabelResolver(localizedFamily, "zona_id", displayPeople["@wife@"], displayPeople), "Anna Amerek", "canonical reference_display config binds localized user field by field value");
+assert.equal(localizedReferenceLabelResolver({ map: { zona_id: "@wife@" } }, "zona_id", displayPeople["@wife@"], displayPeople), "Anna Amerek-Karnia", "localized reference display falls back to target title");
+const supportFieldStart = viewerAppSourceForHelper.indexOf("function isReferenceLabelSupportField(");
+const supportFieldEnd = viewerAppSourceForHelper.indexOf("\n}\n\nfunction getReferenceDisplayLabel", supportFieldStart);
+assert.ok(supportFieldStart >= 0 && supportFieldEnd > supportFieldStart, "reference label support-field helper is present");
+const isReferenceLabelSupportField = vm.runInNewContext(
+  `${viewerAppSourceForHelper.slice(supportFieldStart, supportFieldEnd + 2)}\nisReferenceLabelSupportField`,
+  { state: { meta: { reference_display: [{ field: "wife_id", display: "{wife_name || $wife_id.name}" }] } }, displayFieldValue: displayHelpers.displayFieldValue }
+);
+assert.equal(isReferenceLabelSupportField(firstMarriage, "wife_name"), true, "reference label override is not rendered as a duplicate field row");
+assert.equal(isReferenceLabelSupportField(firstMarriage, "wife_id"), false, "actual relationship reference remains visible");
+
 const meta = {
   date_approx: "About {date}",
   date_uncertain: "Possibly {date}",

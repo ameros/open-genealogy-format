@@ -43,13 +43,51 @@ individual_display_field: "{given_name} {family_name}"
 family_display_field: "{$wife.name} & {$husband.name}"
 ```
 
+Inside a placeholder, `||` expresses an explicit fallback. The first
+non-empty alternative wins:
+
+```yaml
+family_display_field: "{$husband_id.name} & {wife_name || $wife_id.name}"
+```
+
+Here `wife_name` is an optional name used only in that Family's display
+context. If it is absent or empty, the referenced wife's Individual name is
+used. The override does not change the Individual record. Alternatives are
+evaluated left to right; missing, null and whitespace-only values trigger the
+next alternative, while values such as `0` and `false` remain valid.
+
 Template values should be quoted in YAML. Reference placeholders require a
 single identifier in the referenced field and an existing target record. An
 unresolved placeholder contributes an empty string. If the configured value
 produces no usable title, the viewer uses its normal title-generation fallback.
 
-These settings belong to the shared `@meta@` document. They are not
-name-specific display flags and do not alter the source record.
+Reference-specific labels are configured through the canonical `reference_display`
+collection. Each entry declares the data field it applies to and the template to
+use for its visible label. The configuration key remains stable and semantic;
+user-defined field names appear only as values of `field`:
+
+```yaml
+reference_display:
+  - field: wife_id
+    display: "{wife_name || $wife_id.name}"
+  - field: husband_id
+    display: "{husband_id.name}"
+```
+
+The `field` value identifies the actual reference field in the record. The
+`display` template is evaluated against the record containing that reference.
+The original reference value remains the navigation target. A field used only
+as a label override is presentation data and must not be shown as a separate
+field row merely because it supplies the link label. The same resolver must be
+used in record inspectors, reverse-reference displays and relationship
+visualizations. Family Tree Family nodes continue to use `family_display_field`;
+when that template includes a family-specific override, the node title reflects
+it as well. No renderer may implement its own family-specific fallback logic.
+
+This follows the same configuration principle as `gender.field`: canonical
+configuration keys describe the OGF concept, while `field` binds that concept
+to a project's own field name. Do not construct configuration property names
+from user-defined field names.
 
 ## Preservation
 

@@ -587,6 +587,14 @@ family_display_field: "{$wife.name_given} & {$husband.name}"
 
 The reference field must contain a single record identifier. The referenced record must exist and contain the requested field. Literal text between placeholders, such as the ampersand and spaces in the example, is retained.
 
+Within a placeholder, `||` separates fallback alternatives. Alternatives are evaluated from left to right, and the first present, non-empty value is used. Each alternative may be a current-record field or a reference expression:
+
+```yaml
+family_display_field: "{$husband_id.name} & {wife_name || $wife_id.name}"
+```
+
+In this example, `wife_name` is a family-specific presentation value. If it is missing, null or an empty/whitespace-only string, the viewer uses the name on the referenced wife Individual instead. This lets a Family retain the name used in that family context without changing the Individual's preferred name. The operator tests for an absent or empty display value, not JavaScript truthiness: values such as `0` and `false` are valid values. If every alternative is empty or unresolved, the placeholder contributes an empty string. Literal text and the existing separator cleanup rules still apply.
+
 This syntax addresses one reference hop and one field on the target record; it does not define arbitrary nested object traversal or chained references.
 
 #### 7.5.3 Resolution and fallback
@@ -599,7 +607,33 @@ Applications should provide a readable fallback when a configured key, reference
 
 When a viewer renders a link to an `Individual`, it should use the resolved `individual_display_field` value as the link text. For a link to a `Family`, it should use `family_display_field`. The same target-type rule applies to reverse-reference labels. A viewer may use its normal title-generation behavior when the corresponding property is absent or cannot produce text.
 
-The `@dictionary@` is not required to contain entries for these metadata properties or for the fields they select. The dictionary describes field labels, descriptions and grouping; display metadata selects values for presentation.
+Reference-specific labels are configured through the canonical
+`reference_display` collection. Each entry has a `field` value identifying the
+record field containing the reference and a `display` template evaluated
+against the record containing that reference:
+
+```yaml
+reference_display:
+  - field: wife_id
+    display: "{wife_name || $wife_id.name}"
+  - field: husband_id
+    display: "{husband_name || $husband_id.name}"
+```
+
+The `field` value is project-defined data, not a configuration key. This keeps
+configuration stable across projects with different languages and field names.
+The template changes only the visible label; the original reference value
+remains the navigation target. The same reference-label resolver must be used
+wherever that reference is rendered, including record fields, reverse
+references and relationship visualizations. A field used only as a label
+override must not be rendered as a duplicate field row. Family Tree Family
+nodes use the resolved `family_display_field` title, including any explicit
+reference-name overrides included in that template.
+
+This follows the same configuration pattern as `gender.field`: a canonical
+semantic configuration key is paired with a `field` value that binds it to the
+project's own data. Implementations must not derive configuration property
+names from user-defined field names.
 
 #### 7.5.5 Preservation
 
