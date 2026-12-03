@@ -1389,3 +1389,91 @@ button [class^="icon-"], button [class*=" icon-"] { pointer-events:none; }
   outline:2px solid var(--action) !important;
   outline-offset:2px;
 }
+
+
+/* OGF 1.7.0 — evidence/source network */
+.source-network-overlay {
+  position:fixed; inset:0; z-index:1200; display:flex; flex-direction:column;
+  background:var(--aura); color:var(--onAura);
+}
+.source-network-overlay[hidden] { display:none !important; }
+.source-network-header {
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:14px 18px; border-bottom:1px solid var(--auraOutline);
+  background:var(--auraVariant);
+}
+.source-network-header strong { font-size:18px; }
+.source-network-subtitle { margin-top:3px; color:var(--muted); font-size:12px; }
+.source-network-actions { display:flex; align-items:center; gap:8px; }
+.source-network-workspace { display:grid; grid-template-columns:minmax(0,1fr) 300px; flex:1; min-height:0; }
+.source-network-canvas { min-width:0; min-height:0; overflow:hidden; background:var(--aura); }
+#source-network-svg { display:block; width:100%; height:100%; min-height:320px; touch-action:none; }
+.source-network-inspector {
+  overflow:auto; padding:18px; border-left:1px solid var(--auraOutline);
+  background:var(--auraVariant);
+}
+.source-network-empty { color:var(--muted); font-size:13px; line-height:1.5; }
+.source-network-node-type { color:var(--action); font-size:11px; font-weight:700; letter-spacing:.08em; }
+.source-network-inspector h3 { margin:7px 0 4px; font-size:17px; overflow-wrap:anywhere; }
+.source-network-record-id { color:var(--muted); font-size:11px; }
+.source-network-inspector p { color:var(--muted); font-size:12px; }
+.source-network-relationships { display:flex; flex-direction:column; gap:8px; margin-top:14px; }
+.source-network-relationships > div { display:flex; flex-direction:column; gap:3px; padding:9px; border:1px solid var(--auraOutline); border-radius:9px; }
+.source-network-relationships span,.source-network-relationships small { color:var(--muted); font-size:11px; }
+.source-network-relationships strong { font-size:12px; overflow-wrap:anywhere; }
+.source-network-status { padding:8px 14px; border-top:1px solid var(--auraOutline); color:var(--muted); font-size:11px; }
+.source-network-links line { stroke:var(--auraOutline); }
+.source-network-node-circle { fill:var(--auraVariant); stroke:var(--accent); stroke-width:2.5px; }
+.source-network-node--source .source-network-node-circle { stroke:var(--action); }
+.source-network-node--individual .source-network-node-circle { stroke:var(--treeMaleOutline, var(--accent)); }
+.source-network-node--family .source-network-node-circle { stroke:var(--treeFamilyOutline, var(--accent)); }
+.source-network-node.is-selected .source-network-node-circle { stroke:var(--action); stroke-width:5px; filter:drop-shadow(0 2px 5px rgba(0,0,0,.16)); }
+.source-network-node text { text-anchor:middle; pointer-events:none; fill:var(--onAura); }
+.source-network-node-type { font-size:8px; font-weight:700; letter-spacing:.06em; }
+.source-network-node-label { font-size:9px; }
+@media (max-width:760px) {
+  .source-network-header { align-items:flex-start; padding:10px 12px; }
+  .source-network-header strong { font-size:15px; }
+  .source-network-subtitle { max-width:210px; }
+  .source-network-workspace { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(240px,1fr) minmax(150px,34vh); }
+  .source-network-inspector { border-left:0; border-top:1px solid var(--auraOutline); padding:12px; }
+  .source-network-actions { gap:4px; }
+  .source-network-actions button { min-width:34px; padding:7px; }
+}
+
+
+/* OGF 1.7.0 Source Network refinements */
+.source-network-group {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin:8px 0 0;
+}
+.source-network-group > div {
+  display:grid;
+  grid-template-columns:minmax(58px, 82px) minmax(0,1fr);
+  gap:8px;
+  align-items:start;
+}
+.source-network-group dt {
+  color:var(--muted);
+  font-size:10px;
+  text-transform:capitalize;
+}
+.source-network-group dd {
+  margin:0;
+  color:var(--onAura);
+  font-size:11px;
+  overflow-wrap:anywhere;
+}
+.source-network-group-empty { overflow-wrap:anywhere; }
+.source-network-node text.source-network-node-type {
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.06em;
+}
+.source-network-node text.source-network-node-label {
+  font-size:10px;
+  text-anchor:middle;
+  pointer-events:none;
+}

@@ -1,3 +1,17 @@
+## [1.7.0] - 2026-12-02
+
+### Added
+- Introduced Source Network, a separate interactive evidence graph for Sources, Individuals and Families. Opening a Source shows the people and families that cite it; selecting a connected person or family re-roots the graph around that record and reveals its other source connections.
+- Added recursive source-reference discovery across nested and repeated event structures. Each graph edge retains the field path (including repeated occurrence position) that explains where the citation was found.
+- Added draggable graph nodes, pan/zoom, fit-to-view, a relationship inspector and an action to open the selected record in the regular record card.
+- Reused the existing Tree toolbar action for context-aware navigation: Individuals and Families open Family Tree; Sources open Source Network. No additional toolbar icon is introduced. Repository records remain outside this network feature.
+- Wrapped Source Network node labels across multiple lines and sized nodes to keep names inside their circles.
+- Added citation-group context to source relationships, showing sibling event fields such as event type, date and place when available.
+
+### Compatibility
+- Source Network is a read-only view over existing OGF references. It does not add, rewrite or infer genealogy facts, alter record identifiers, or require new YAML fields.
+- OGF format version remains 1, metadata contract version remains 3, and specification version remains 1.4.0.
+
 ## [1.6.2] - 2026-12-02
 
 ### Fixed

@@ -1441,6 +1441,8 @@ function renderInspectorDetailed() {
 // Keep the record readable even if an optional enhancement (media, map,
 // links, or a malformed field value) throws while building the rich card.
 function renderInspector() {
+  window.OGFTree?.updateAvailability?.();
+  window.OGFSourceNetwork?.updateAvailability?.();
   const container = document.getElementById("card-container");
   try {
     return renderInspectorDetailed();

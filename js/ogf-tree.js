@@ -741,6 +741,18 @@
   const treeViewButton = document.getElementById('tree-view-btn');
   const directoryPane = document.getElementById('directory-pane');
 
+  function updateAvailability() {
+    const selected = (app.getDocs?.() || []).find(doc => doc.id === app.getSelectedId?.());
+    const allowed = !!selected && ['Individual', 'Family', 'Source'].includes(selected.type);
+    if (treeViewButton) {
+      treeViewButton.hidden = !allowed;
+      treeViewButton.disabled = !allowed;
+      treeViewButton.title = selected?.type === 'Source' ? 'Open source network' : 'Open family tree';
+      treeViewButton.setAttribute('aria-label', treeViewButton.title);
+    }
+    if ((!allowed || selected?.type === 'Source') && mainElement?.classList.contains('tree-mode')) closeTreeView();
+  }
+
   // Public navigation bridge used by reference links in the details card.
   // It updates the selected record and rebuilds the tree around that record,
   // while leaving the current tree/details screen state unchanged.
@@ -1078,6 +1090,8 @@
   }
 
   function openTreeView() {
+    const selected = (app.getDocs?.() || []).find(doc => doc.id === app.getSelectedId?.());
+    if (!selected || !['Individual', 'Family'].includes(selected.type)) return;
     mainElement?.classList.add('tree-mode');
     document.body.classList.add('ogf-tree-open');
     mainElement?.classList.remove('tree-card-hidden', 'tree-details-open');
@@ -1092,6 +1106,11 @@
   }
 
   treeViewButton?.addEventListener('click', () => {
+    const selected = (app.getDocs?.() || []).find(doc => doc.id === app.getSelectedId?.());
+    if (selected?.type === 'Source') {
+      window.dispatchEvent(new CustomEvent('ogf:toggle-source-network', { detail: { recordId: selected.id } }));
+      return;
+    }
     if (mainElement?.classList.contains('tree-mode')) closeTreeView();
     else openTreeView();
   });
@@ -1111,8 +1130,12 @@
   });
 
   window.addEventListener('ogf:data-updated', () => {
+    updateAvailability();
     if (document.querySelector('main')?.classList.contains('tree-mode')) renderTree(true);
   });
+  window.OGFTree = window.OGFTree || {};
+  window.OGFTree.updateAvailability = updateAvailability;
+  updateAvailability();
   let resizeFrame = 0;
   function handleViewportChange() {
     if (!document.querySelector('main')?.classList.contains('tree-mode')) return;
