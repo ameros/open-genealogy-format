@@ -82,6 +82,14 @@ assert.ok(sidebarPositions.every((position, index) => position >= 0 && (index ==
 assert.ok(indexPage.includes("Organising genealogy files and folders"), "learning index links to the folder-organisation article");
 assert.ok(indexPage.includes('href="samples/"'), "learning index links to the sample catalogue");
 assert.ok(!indexPage.includes("sample-en.ogf.yaml"), "learning index does not duplicate the sample catalogue's file list");
+const datesSourcesArticle = fs.readFileSync(path.join(LEARN, "dates-and-sources", "index.html"), "utf8");
+for (const phrase of ["Source Network", "Individuals and Families", "event or repeated group", "read-only view"]) {
+  assert.ok(datesSourcesArticle.includes(phrase), `Dates and sources guide covers ${phrase}`);
+}
+const viewerGuide = fs.readFileSync(path.join(ROOT, "VIEWER-GUIDE.md"), "utf8");
+for (const phrase of ["Explore source connections", "Source Network", "existing tree action", "read-only"]) {
+  assert.ok(viewerGuide.includes(phrase), `Viewer guide covers ${phrase}`);
+}
 const treeTimelineArticle = fs.readFileSync(path.join(LEARN, "tree-view-and-timeline", "index.html"), "utf8");
 for (const phrase of ["Configure family relationships", "additional_dates", "event_field", "event_label", "event.date", "Show timeline"]) {
   assert.ok(treeTimelineArticle.includes(phrase), `Tree View and Person Timeline guide covers ${phrase}`);

@@ -6,6 +6,18 @@ slug: how-ogf-works
 
 # How OGF works
 
+## A toolbox, not a single genealogy application
+
+OGF is not intended to be one all-in-one genealogy application. It provides an
+open format and a set of conventions that form a **toolbox for genealogy
+enthusiasts**. The aim is to let you work with your own data using the tools
+that suit you — whether that is the OGF Viewer, another application, a script
+or an AI assistant.
+
+The Viewer is one practical tool in that toolbox. It helps you inspect, edit
+and visualize OGF data, but the data itself remains in your files and can be
+used by other tools that understand the format.
+
 ## Your information comes first
 
 In OGF, the information you enter is the heart of your project. A person, a family or a source is a record with its own fields and values. The viewer does not keep a separate copy of your family history just for display.

@@ -30,6 +30,10 @@ An Individual can store more than one name variant. The viewer uses the name-dis
 
 Open the tree view from the viewer. Select a node to focus on that record; use the ancestor, descendant and other-generation controls to change how much of the family is shown. Use zoom and pan to move around the graph. The tree displays relationships already present in Family records; it does not invent missing relationships. See [Tree view](specs/TREE-VIEW.md) for configuration details.
 
+## Explore source connections
+
+Select a Source record and open the existing tree action to view its **Source Network**. The graph connects that source to the Individuals and Families that cite it. Select a connected person or family to re-root the graph around that record and explore its other source connections. When available, the connection details show the event or repeated group in which the source is cited. The Source Network is read-only: it displays existing references and does not add, change or infer genealogy data.
+
 ## Explore a person's timeline
 
 Open an Individual card and choose **Show timeline**. The separate SVG timeline
