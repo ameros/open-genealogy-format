@@ -3,6 +3,8 @@
 :root {
   /* AURA: the environment and neutral surfaces. */
   --aura: linear-gradient(65deg, hsl(205, 100%, 95%) 0%, hsl(348, 80%, 98%) 100%);
+  /* Shared backdrop for graph canvases; resolves to a solid dark surface in dark mode. */
+  --graphCanvasBackground: var(--aura);
   --onAura: hsl(213, 13%, 14%);
   --auraVariant: hsl(0, 0%, 100%);
   --onAuraVariant: hsl(213, 13%, 14%);
@@ -290,7 +292,7 @@ main.tree-mode #tree-pane { grid-column:2; grid-row:1; min-width:0; }
 .tree-toolbar button.tree-close-btn { background:transparent; color:var(--action); border-color:transparent; }
 .tree-toolbar button.tree-close-btn:hover { background:var(--auraSoft); border-color:transparent; }
 .tree-toolbar .tree-icon-button i { pointer-events:none; width:20px; height:20px; }
-.tree-canvas { height:min(72vh,760px); min-height:420px; overflow:hidden; touch-action:none; cursor:grab; background-color:var(--auraVariant); background-image:radial-gradient(var(--auraOutline) .7px, transparent .7px); background-size:18px 18px; }
+.tree-canvas { height:min(72vh,760px); min-height:420px; overflow:hidden; touch-action:none; cursor:grab; background-color:var(--auraVariant); background-image:radial-gradient(var(--auraOutline) .7px, transparent .7px), var(--graphCanvasBackground); background-size:18px 18px, cover; background-attachment:local, fixed; }
 .tree-canvas:active { cursor:grabbing; }
 #ogf-tree-svg { display:block; width:100%; height:100%; user-select:none; }
 #ogf-tree-svg .edgePath path { fill:none; stroke:var(--muted); stroke-width:1.7px; opacity:.72; }
@@ -1425,35 +1427,63 @@ button [class^="icon-"], button [class*=" icon-"] { pointer-events:none; }
 
 /* OGF 1.7.0 — evidence/source network */
 .source-network-overlay {
-  position:fixed; inset:0; z-index:1200; display:flex; flex-direction:column;
+  position:fixed; inset:var(--ogf-app-header-bottom, 66px) 0 0; z-index:1200;
+  display:grid; grid-template-columns:minmax(300px,.85fr) minmax(0,1.35fr);
+  grid-template-rows:auto minmax(0,1fr) auto; gap:0;
   background:var(--aura); color:var(--onAura);
 }
 .source-network-overlay[hidden] { display:none !important; }
 .source-network-header {
-  display:flex; align-items:center; justify-content:space-between; gap:16px;
-  padding:14px 18px; border-bottom:1px solid var(--auraOutline);
+  grid-column:1 / -1; grid-row:1; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  min-width:0; padding:10px 14px; border:1px solid var(--auraOutline); border-radius:12px;
   background:var(--auraVariant);
 }
-.source-network-header strong { font-size:18px; }
-.source-network-subtitle { margin-top:3px; color:var(--muted); font-size:12px; }
-.source-network-actions { display:flex; align-items:center; gap:8px; }
-.source-network-workspace { display:grid; grid-template-columns:minmax(0,1fr) 300px; flex:1; min-height:0; }
-.source-network-canvas { min-width:0; min-height:0; overflow:hidden; background:var(--aura); }
+.source-network-header .tree-context-heading { display:flex; flex-direction:column; gap:3px; min-width:170px; }
+.source-network-header .tree-toolbar-title { margin:0; font-size:18px; line-height:1.2; }
+.source-network-subtitle { color:var(--muted); font-size:11px; line-height:1.35; }
+.source-network-actions { display:flex; align-items:center; gap:8px; margin-left:auto; }
+/* Match Source Network focus control to the Family Tree focus button. */
+.source-network-header button.tree-icon-button {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:40px; min-width:40px; height:40px; min-height:40px; padding:0;
+  border:1px solid transparent; border-radius:10px;
+  background:transparent; color:var(--action); font-size:17px;
+  line-height:1; flex:0 0 auto; box-shadow:none;
+  transition:color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.source-network-header button.tree-icon-button:hover { background:var(--auraSoft); color:var(--action); border-color:transparent; }
+.source-network-header button.tree-icon-button:focus-visible { background:var(--auraSoft); color:var(--action); outline:2px solid var(--action); outline-offset:2px; }
+.source-network-header .tree-icon-button i { pointer-events:none; width:20px; height:20px; }
+.source-network-workspace { display:contents; }
+.source-network-canvas { grid-column:2; grid-row:2; min-width:0; min-height:0; overflow:hidden; background:var(--graphCanvasBackground); }
 #source-network-svg { display:block; width:100%; height:100%; min-height:320px; touch-action:none; }
 .source-network-inspector {
-  overflow:auto; padding:18px; border-left:1px solid var(--auraOutline);
-  background:var(--auraVariant);
+  grid-column:1; grid-row:2; min-width:0; min-height:0; overflow:auto; padding:18px;
+  border-right:1px solid var(--auraOutline); background:var(--auraVariant);
 }
 .source-network-empty { color:var(--muted); font-size:13px; line-height:1.5; }
 .source-network-node-type { color:var(--action); font-size:11px; font-weight:700; letter-spacing:.08em; }
 .source-network-inspector h3 { margin:7px 0 4px; font-size:17px; overflow-wrap:anywhere; }
 .source-network-record-id { color:var(--muted); font-size:11px; }
 .source-network-inspector p { color:var(--muted); font-size:12px; }
-.source-network-relationships { display:flex; flex-direction:column; gap:8px; margin-top:14px; }
-.source-network-relationships > div { display:flex; flex-direction:column; gap:3px; padding:9px; border:1px solid var(--auraOutline); border-radius:9px; }
-.source-network-relationships span,.source-network-relationships small { color:var(--muted); font-size:11px; }
-.source-network-relationships strong { font-size:12px; overflow-wrap:anywhere; }
-.source-network-status { padding:8px 14px; border-top:1px solid var(--auraOutline); color:var(--muted); font-size:11px; }
+.source-network-relationships { display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+/* Relationship entries use the same soft grouped-surface treatment as record fields. */
+.source-network-relationships > div {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:12px 14px;
+  border:0;
+  border-radius:10px;
+  background:rgba(90,112,78,.065);
+}
+.source-network-relationships span { color:var(--accent); font-size:12px; font-weight:500; }
+.source-network-relationships small { color:var(--muted); font-size:11px; }
+.source-network-relationships strong { color:var(--onAuraVariant); font-size:13px; font-weight:500; overflow-wrap:anywhere; }
+@media (prefers-color-scheme: dark) {
+  .source-network-relationships > div { background:rgba(210,225,205,.055); }
+}
+.source-network-status { grid-column:2; grid-row:3; padding:8px 14px; border-top:1px solid var(--auraOutline); color:var(--muted); font-size:11px; }
 .source-network-links line { stroke:var(--auraOutline); }
 .source-network-node-circle { fill:var(--auraVariant); stroke:var(--accent); stroke-width:2.5px; }
 .source-network-node--source .source-network-node-circle { stroke:var(--action); }
@@ -1463,12 +1493,18 @@ button [class^="icon-"], button [class*=" icon-"] { pointer-events:none; }
 .source-network-node text { text-anchor:middle; pointer-events:none; fill:var(--onAura); }
 .source-network-node-type { font-size:8px; font-weight:700; letter-spacing:.06em; }
 .source-network-node-label { font-size:9px; }
+@media (max-width:1050px) {
+  .source-network-overlay { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(120px,34vh) minmax(240px,1fr) auto; }
+  .source-network-inspector { grid-column:1; grid-row:2; max-height:none; border-right:0; border-bottom:1px solid var(--auraOutline); }
+  .source-network-canvas { grid-column:1; grid-row:3; }
+  .source-network-status { grid-column:1; grid-row:4; }
+}
 @media (max-width:760px) {
-  .source-network-header { align-items:flex-start; padding:10px 12px; }
-  .source-network-header strong { font-size:15px; }
-  .source-network-subtitle { max-width:210px; }
-  .source-network-workspace { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(240px,1fr) minmax(150px,34vh); }
-  .source-network-inspector { border-left:0; border-top:1px solid var(--auraOutline); padding:12px; }
+  .source-network-header { align-items:flex-start; flex-wrap:wrap; gap:6px; padding:8px 10px; border-radius:0; }
+  .source-network-header .tree-context-heading { flex:1 1 100%; }
+  .source-network-header .tree-toolbar-title { font-size:15px; }
+  .source-network-subtitle { max-width:100%; font-size:10px; }
+  .source-network-inspector { padding:12px; }
   .source-network-actions { gap:4px; }
   .source-network-actions button { min-width:34px; padding:7px; }
 }
@@ -1508,4 +1544,192 @@ button [class^="icon-"], button [class*=" icon-"] { pointer-events:none; }
   font-size:10px;
   text-anchor:middle;
   pointer-events:none;
+}
+
+/* Shared context header: match the Source Network's full-width top bar. */
+.tree-context-toolbar { display:none; }
+main.tree-mode .tree-context-toolbar {
+  display:flex;
+  grid-column:1 / -1;
+  grid-row:1;
+  min-width:0;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:10px 14px;
+  border:1px solid var(--auraOutline);
+  border-radius:12px;
+  background:var(--auraVariant);
+}
+.tree-context-heading { display:flex; flex-direction:column; gap:3px; min-width:170px; }
+.tree-context-toolbar .tree-toolbar-title { margin:0; font-size:18px; line-height:1.2; }
+.tree-context-subtitle { color:var(--muted); font-size:11px; line-height:1.35; }
+main.tree-mode { grid-template-rows:auto minmax(0,1fr); }
+main.tree-mode #inspector-pane,
+main.tree-mode #tree-pane { grid-row:2; }
+main.tree-mode #inspector-pane { grid-column:1; }
+main.tree-mode #tree-pane { grid-column:2; }
+main.tree-mode.tree-card-hidden #tree-pane { grid-column:1 / -1; }
+main.tree-mode .tree-context-toolbar .tree-toolbar-primary { margin-left:auto; }
+main.tree-mode .tree-context-toolbar .tree-toolbar-generations { flex:0 0 auto; }
+main.tree-mode .tree-context-toolbar .tree-toolbar-close { margin-left:8px; flex:0 0 40px; }
+
+@media (max-width:1050px) {
+  main.tree-mode { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+  main.tree-mode #tree-pane { grid-column:1; grid-row:2; }
+  main.tree-mode #inspector-pane { grid-column:1; grid-row:2; }
+  main.tree-mode .tree-context-toolbar { grid-column:1; grid-row:1; }
+  main.tree-mode.tree-details-open #inspector-pane { display:block; }
+  main.tree-mode.tree-details-open #tree-pane { display:none; }
+}
+@media (max-width:760px) {
+  main.tree-mode .tree-context-toolbar { align-items:flex-start; gap:6px; padding:8px 10px; border-radius:0; }
+  main.tree-mode .tree-context-heading { flex:1 1 100%; }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-title { font-size:15px; }
+  main.tree-mode .tree-context-subtitle { font-size:10px; }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-primary { order:2; margin-left:auto; }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-generations { order:3; flex:1 1 auto; min-width:0; justify-content:space-between; }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-close { order:4; margin-left:auto; align-self:center; }
+}
+
+/* OGF 1.7.1 — unified floating diagram workspaces. The app header is hidden
+   while a diagram is active; each context uses three separated surfaces. */
+body.source-network-open > header { display:none !important; }
+body.source-network-open .source-network-overlay {
+  inset:0;
+  padding:12px;
+  grid-template-columns:minmax(280px, 300px) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr);
+  gap:12px;
+  background:var(--graphCanvasBackground);
+}
+body.source-network-open .source-network-header {
+  display:flex; /* .tree-context-toolbar is hidden by default outside Family Tree */
+  grid-column:1 / -1;
+  grid-row:1;
+  min-height:74px;
+  padding:10px 16px;
+  border:1px solid var(--auraOutline);
+  border-radius:14px;
+  background:var(--auraVariant);
+  box-shadow:0 2px 12px rgba(40,55,65,.06);
+}
+body.source-network-open .source-network-inspector {
+  grid-column:1;
+  grid-row:2;
+  min-height:0;
+  max-height:none;
+  padding:16px;
+  border:1px solid var(--auraOutline);
+  border-radius:14px;
+  background:var(--auraVariant);
+  box-shadow:0 2px 12px rgba(40,55,65,.06);
+}
+body.source-network-open .source-network-canvas {
+  position:relative;
+  grid-column:2;
+  grid-row:2;
+  min-height:0;
+  border:1px solid var(--auraOutline);
+  border-radius:14px;
+  background:var(--graphCanvasBackground);
+  overflow:hidden;
+}
+body.source-network-open #source-network-svg { min-height:0; }
+body.source-network-open .source-network-status {
+  position:absolute;
+  right:22px;
+  bottom:20px;
+  z-index:2;
+  max-width:calc(100% - 44px);
+  padding:6px 10px;
+  border:1px solid var(--auraOutline);
+  border-radius:999px;
+  background:var(--auraVariant);
+  box-shadow:0 2px 8px rgba(40,55,65,.08);
+}
+main.tree-mode {
+  gap:12px;
+  background:var(--graphCanvasBackground);
+}
+main.tree-mode .tree-context-toolbar {
+  border-radius:14px;
+  box-shadow:0 2px 12px rgba(40,55,65,.06);
+}
+main.tree-mode #inspector-pane,
+main.tree-mode #tree-pane {
+  border-radius:14px;
+  box-shadow:0 2px 12px rgba(40,55,65,.06);
+}
+@media (max-width:1050px) {
+  body.source-network-open .source-network-overlay {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(150px,34vh) minmax(240px,1fr);
+  }
+  body.source-network-open .source-network-header { grid-column:1; grid-row:1; }
+  body.source-network-open .source-network-inspector {
+    grid-column:1; grid-row:2; border:1px solid var(--auraOutline); border-radius:14px;
+  }
+  body.source-network-open .source-network-canvas { grid-column:1; grid-row:3; }
+  body.source-network-open .source-network-status { grid-column:auto; grid-row:auto; }
+}
+@media (max-width:760px) {
+  body.source-network-open .source-network-overlay { padding:8px; gap:8px; }
+  body.source-network-open .source-network-header {
+    align-items:flex-start; flex-wrap:wrap; gap:6px; padding:8px 10px; border-radius:12px;
+  }
+  body.source-network-open .source-network-header .tree-context-heading { flex:1 1 100%; }
+  body.source-network-open .source-network-header .tree-toolbar-title { font-size:15px; }
+  body.source-network-open .source-network-inspector { padding:12px; }
+  main.tree-mode { padding:8px; gap:8px; }
+  main.tree-mode .tree-context-toolbar { border-radius:12px; }
+}
+
+/* Keep record-inspector typography consistent across Family Tree and Source Network. */
+body.source-network-open .source-network-inspector h3 {
+  margin:7px 0 4px;
+  color:var(--accent);
+  font-size:clamp(22px,3vw,34px);
+  font-weight:400;
+  line-height:1.2;
+}
+main.tree-mode #inspector-pane .field-label {
+  justify-content:flex-start;
+  text-align:left;
+  font-size:11px;
+  line-height:1.45;
+  letter-spacing:0;
+}
+main.tree-mode #inspector-pane .field-val {
+  font-size:13px;
+  line-height:1.5;
+  font-weight:400;
+}
+main.tree-mode #inspector-pane .field-row {
+  grid-template-columns:minmax(100px,145px) minmax(0,1fr);
+  gap:10px;
+}
+
+
+/* OGF 1.7.1 — align diagram heading scale and balance source record title. */
+main.tree-mode .tree-context-toolbar .tree-toolbar-title {
+  font-size:18px;
+  font-weight:400;
+  line-height:1.2;
+}
+body.source-network-open .source-network-header .tree-toolbar-title {
+  font-size:18px;
+  font-weight:400;
+  line-height:1.2;
+}
+body.source-network-open .source-network-inspector h3 {
+  font-size:clamp(22px,2.5vw,29px);
+  font-weight:400;
+  line-height:1.2;
+}
+@media (max-width:760px) {
+  main.tree-mode .tree-context-toolbar .tree-toolbar-title,
+  body.source-network-open .source-network-header .tree-toolbar-title {
+    font-size:15px;
+  }
 }

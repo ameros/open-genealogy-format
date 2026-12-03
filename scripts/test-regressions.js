@@ -77,6 +77,8 @@ const viewerGuide = fs.readFileSync(path.join(__dirname, "../VIEWER-GUIDE.md"), 
 const viewerHtml = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
 const viewerApp = fs.readFileSync(path.join(__dirname, "../js/open-genealogy-format.js"), "utf8");
 const viewerCss = fs.readFileSync(path.join(__dirname, "../css/styles.css"), "utf8");
+assert.ok(viewerCss.includes("--graphCanvasBackground: var(--aura)") && viewerCss.includes("var(--graphCanvasBackground)"), "Family Tree and Source Network share the semantic graph-canvas background token");
+assert.ok(viewerCss.includes("radial-gradient(var(--auraOutline) .7px, transparent .7px), var(--graphCanvasBackground)"), "Family Tree retains its subtle dotted texture over the shared gradient");
 const licenseGuide = fs.readFileSync(path.join(__dirname, "../licensing/README.md"), "utf8");
 assert.ok(readme.includes("https://ameros.github.io/open-genealogy-format/learn/"), "README links directly to public OGF Learn");
 assert.ok(readme.includes("learn-content/"), "README identifies the Markdown source for learning pages");
@@ -244,6 +246,13 @@ assert.ok(fs.existsSync(path.join(__dirname, "../assets/lucide/lucide.woff2")), 
 // uses recursive source-reference paths, and deliberately excludes repositories.
 const networkSource = fs.readFileSync(path.join(__dirname, "../js/ogf-network.js"), "utf8");
 assert.ok(viewerHtml.includes('id="tree-view-btn"') && viewerHtml.includes('id="source-network-overlay"') && viewerHtml.includes('js/ogf-network.js'), "Source Network reuses the existing Tree toolbar action and has its own view module");
+const sourceWorkspaceMarkup = viewerHtml.slice(viewerHtml.indexOf('<div class="source-network-workspace">'), viewerHtml.indexOf('<div id="source-network-status"'));
+assert.ok(sourceWorkspaceMarkup.indexOf('id="source-network-inspector"') < sourceWorkspaceMarkup.indexOf('class="source-network-canvas"'), "Source Network inspector is placed before the graph canvas on the left");
+assert.ok(viewerCss.includes('body.source-network-open .source-network-overlay') && viewerCss.includes('grid-template-columns:minmax(280px, 300px) minmax(0,1fr)') && viewerCss.includes('body.source-network-open .source-network-inspector'), "Source Network uses an independent left inspector and right canvas in a floating workspace");
+assert.ok(viewerCss.includes("body.source-network-open .source-network-inspector h3") && viewerCss.includes("color:var(--accent)") && viewerCss.includes("font-weight:400"), "Source Network record title uses the larger, regular accent-coloured record-title treatment");
+assert.ok(viewerCss.includes("main.tree-mode #inspector-pane .field-label") && viewerCss.includes("main.tree-mode #inspector-pane .field-val"), "Family Tree inspector field typography follows the compact Source Network hierarchy");
+assert.ok(viewerCss.includes('body.source-network-open > header { display:none !important; }') && viewerCss.includes('body.source-network-open .source-network-header') && viewerCss.includes('border-radius:14px'), "diagram contexts hide the app bar and use a rounded floating context bar");
+assert.ok(viewerCss.includes('body.source-network-open .source-network-canvas') && viewerCss.includes('gap:12px') && viewerCss.includes('background:var(--graphCanvasBackground)'), "Source Network inspector, context bar and canvas remain visually separated over the shared graph background");
 assert.ok(viewerApp.includes("function buildReferenceIndex(docs)") && viewerApp.includes("byTarget") && viewerApp.includes("bySource") && networkSource.includes("app.getReferenceIndex?.()") && !networkSource.includes("function collectSourceRefs"), "Source Network consumes the shared generic reference index rather than scanning or guessing field names");
 const polishSample = fs.readFileSync(path.join(__dirname, "../samples/sample-pl.ogf.yaml"), "utf8");
 assert.ok(polishSample.includes("zrodlo_id: \"@S1@\""), "Polish sample includes a localized source reference for Source Network coverage");
@@ -257,15 +266,22 @@ assert.ok(treeSource.includes("['Individual', 'Family'].includes(selected.type)"
 
 
 // OGV 1.7.1 Family Tree toolbar: compact icon controls and labelled generation selectors.
-const treeToolbarMarkup = viewerHtml.slice(viewerHtml.indexOf('<div class="tree-toolbar"'), viewerHtml.indexOf('<div class="tree-canvas"'));
+const treeToolbarMarkup = viewerHtml.slice(viewerHtml.indexOf('<div class="tree-toolbar tree-context-toolbar"'), viewerHtml.indexOf('<div class="tree-canvas"'));
+assert.ok(viewerHtml.indexOf('class="tree-context-toolbar"') < viewerHtml.indexOf('id="tree-pane"') && viewerHtml.includes('tree-context-subtitle'), "Family Tree uses a full-width context header above the inspector and graph workspace");
 assert.ok(treeToolbarMarkup.includes('id="tree-orientation-toggle"') && treeToolbarMarkup.includes('id="tree-orientation"'), "orientation remains a functional select controlled by the icon button");
 assert.ok(treeToolbarMarkup.includes('class="tree-toolbar-generations"') && ['tree-parent-generations','tree-child-generations','tree-other-generations'].every(id => treeToolbarMarkup.includes(`id="${id}"`)), "generation controls remain separately labelled and grouped");
+assert.ok(treeToolbarMarkup.indexOf('class="tree-toolbar-generations"') < treeToolbarMarkup.indexOf('id="tree-close-btn"'), "tree close control follows generation selectors at the far end of the toolbar");
+assert.ok(treeToolbarMarkup.includes('class="tree-icon-button tree-close-btn tree-toolbar-close"'), "tree close control remains a toolbar icon button");
 assert.ok(['tree-zoom-out','tree-zoom-in','tree-reset','tree-save-export-btn','tree-show-details','tree-close-btn'].every(id => treeToolbarMarkup.includes(`id="${id}"`)), "all existing tree toolbar actions retain their original control IDs");
 assert.ok(treeToolbarMarkup.includes('icon-focus') && treeToolbarMarkup.includes('icon-download') && treeToolbarMarkup.includes('icon-panel-right') && treeToolbarMarkup.includes('icon-minus'), "icon-only tree actions use Lucide glyphs");
+const sourceNetworkToolbarMarkup = viewerHtml.slice(viewerHtml.indexOf('<header class="source-network-header'), viewerHtml.indexOf('<div class="source-network-workspace"'));
+assert.ok(sourceNetworkToolbarMarkup.includes('id="source-network-fit"') && sourceNetworkToolbarMarkup.includes('title="Focus network"') && sourceNetworkToolbarMarkup.includes('aria-label="Focus network"') && sourceNetworkToolbarMarkup.includes('icon-focus'), "Source Network uses the same labelled Focus icon as Family Tree");
+assert.ok(viewerCss.includes('.source-network-header button.tree-icon-button') && viewerCss.includes('.source-network-header button.tree-icon-button:focus-visible'), "Source Network focus control shares Family Tree button sizing and focus styling");
 const lucideCss = fs.readFileSync(path.join(__dirname, '../css/lucide-icons.css'), 'utf8');
 assert.ok(['git-branch','focus','panel-right','minus'].every(name => lucideCss.includes(`.icon-${name}::before`)), "all added tree toolbar Lucide glyphs are mapped in the local font CSS");
 assert.ok(treeSource.includes('function updateOrientationControl()') && treeSource.includes("orientation.value === 'horizontal' ? 'vertical' : 'horizontal'"), "orientation icon and tooltip track the selected layout and toggle between layouts");
 assert.ok(viewerCss.includes('.tree-toolbar-generations { display:flex;') && viewerCss.includes('main.tree-mode #tree-pane .tree-toolbar-generations { order:3; flex:1 0 100%'), "mobile tree toolbar uses a deliberate second row for generation selectors");
+assert.ok(viewerCss.includes('main.tree-mode .tree-context-toolbar .tree-toolbar-close { order:4; margin-left:auto; align-self:center; }'), "mobile tree close control shares the generation-selector row and aligns to the right");
 
 // Generic reference-index and reserved id/type regression coverage. Keep this
 // in the main regression suite so CI does not depend on an extra script being
@@ -309,5 +325,7 @@ assert.ok(viewerCss.includes('.tree-toolbar-generations { display:flex;') && vie
   assert.ok(networkSource.includes("app.getReferenceIndex?.()") && !networkSource.includes("function collectSourceRefs"), "Source Network consumes the shared index rather than scanning fields itself");
   assert.ok(spec.includes("Only `id` and `type` are reserved structural keys.") && spec.includes("`id` is the record-identifier") && spec.includes("not a record type"), "specification distinguishes the reserved id key from the extensible record type");
 }
+
+assert.ok(viewerCss.includes('body.source-network-open .source-network-header {\n  display:flex;'), "Source Network context header overrides the shared hidden-by-default tree toolbar rule");
 
 console.log("Generic reference index and reserved id/type regression checks passed.");

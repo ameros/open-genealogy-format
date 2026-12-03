@@ -219,9 +219,11 @@
     <textarea id="yaml-editor" spellcheck="false"></textarea>
   </section>
 
-  <section id="tree-pane" hidden aria-label="OGF family tree">
-    <div class="tree-toolbar" role="toolbar" aria-label="Family tree controls">
-      <div class="tree-toolbar-title">Family tree</div>
+  <div class="tree-toolbar tree-context-toolbar" role="toolbar" aria-label="Family tree context and controls">
+      <div class="tree-context-heading">
+        <div class="tree-toolbar-title">Family Tree</div>
+        <div class="tree-context-subtitle">Explore family relationships and the selected record.</div>
+      </div>
       <div class="tree-toolbar-actions tree-toolbar-primary">
         <button id="tree-orientation-toggle" class="tree-icon-button" type="button" aria-label="Layout: Horizontal. Switch to vertical" title="Layout: Horizontal · switch to vertical"><i class="icon-git-branch" aria-hidden="true"></i></button>
         <select id="tree-orientation" class="tree-orientation-state" aria-hidden="true" tabindex="-1"><option value="vertical">Vertical</option><option value="horizontal" selected>Horizontal</option></select>
@@ -230,14 +232,15 @@
         <button id="tree-reset" class="tree-icon-button" type="button" aria-label="Focus selected person and immediate family" title="Focus selected person and immediate family"><i class="icon-focus" aria-hidden="true"></i></button>
         <button id="tree-save-export-btn" class="tree-icon-button" type="button" aria-label="Export tree" title="Export the currently displayed tree as PDF / SVG"><i class="icon-download" aria-hidden="true"></i></button>
         <button id="tree-show-details" class="tree-icon-button" type="button" aria-label="Show details for the selected record" title="Show details for the selected record"><i class="icon-panel-right" aria-hidden="true"></i></button>
-        <button id="tree-close-btn" class="tree-icon-button tree-close-btn" type="button" title="Close tree view" aria-label="Close tree view"><i class="icon-x" aria-hidden="true"></i></button>
       </div>
       <div class="tree-toolbar-generations">
         <label>Ancestors <select id="tree-parent-generations"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="8">8</option></select></label>
         <label>Descendants <select id="tree-child-generations"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="8">8</option></select></label>
         <label title="Siblings and their nearby descendants">Other gens <select id="tree-other-generations"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></label>
       </div>
-    </div>
+      <button id="tree-close-btn" class="tree-icon-button tree-close-btn tree-toolbar-close" type="button" title="Close tree view" aria-label="Close tree view"><i class="icon-x" aria-hidden="true"></i></button>
+  </div>
+  <section id="tree-pane" hidden aria-label="OGF family tree">
     <div class="tree-canvas"><svg id="ogf-tree-svg" role="img" aria-label="Interactive family tree"></svg></div>
     <div id="tree-status" class="tree-status" aria-live="polite"></div>
   </section>
@@ -275,22 +278,22 @@
 
 <!-- Source Network: evidence links between Sources, Individuals and Families. -->
 <div id="source-network-overlay" class="source-network-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="source-network-title">
-  <header class="source-network-header">
-    <div>
-      <strong id="source-network-title">Source Network</strong>
-      <div class="source-network-subtitle">Explore which people and families are connected to each source.</div>
+  <header class="source-network-header tree-context-toolbar" role="toolbar" aria-label="Source network context and controls">
+    <div class="tree-context-heading">
+      <strong id="source-network-title" class="tree-toolbar-title">Source Network</strong>
+      <div class="source-network-subtitle tree-context-subtitle">Explore which people and families are connected to each source.</div>
     </div>
     <div class="source-network-actions">
-      <button id="source-network-fit" type="button" class="secondary" title="Fit network"><i class="icon-maximize" aria-hidden="true"></i></button>
+      <button id="source-network-fit" type="button" class="tree-icon-button" title="Focus network" aria-label="Focus network"><i class="icon-focus" aria-hidden="true"></i></button>
       <button id="source-network-open-record" type="button" class="secondary" disabled>Open record</button>
-      <button id="source-network-close" type="button" class="secondary" title="Close source network" aria-label="Close source network"><i class="icon-x" aria-hidden="true"></i></button>
+      <button id="source-network-close" type="button" class="tree-icon-button tree-close-btn" title="Close source network" aria-label="Close source network"><i class="icon-x" aria-hidden="true"></i></button>
     </div>
   </header>
   <div class="source-network-workspace">
-    <div class="source-network-canvas"><svg id="source-network-svg" role="img" aria-label="Interactive source reference network"></svg></div>
     <aside class="source-network-inspector" id="source-network-inspector">
       <div class="source-network-empty">Select a node to inspect its connections.</div>
     </aside>
+    <div class="source-network-canvas"><svg id="source-network-svg" role="img" aria-label="Interactive source reference network"></svg></div>
   </div>
   <div id="source-network-status" class="source-network-status" aria-live="polite"></div>
 </div>
