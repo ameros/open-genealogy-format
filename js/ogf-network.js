@@ -18,6 +18,8 @@
   let visibleLinks = [];
   let currentDocs = [];
   let docsById = new Map();
+  let cachedReferenceIndex = null;
+  let cachedGraphIndex = null;
 
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
@@ -33,83 +35,59 @@
     return s.startsWith('@') && s.endsWith('@') ? s : `@${s.replace(/^@|@$/g, '')}@`;
   };
   const labelFor = doc => app.getRecordTitle?.(doc) || doc.map?.titl || doc.map?.name || doc.id;
-  const sourceKey = key => /(^|[_.])sour(ce)?($|[_.])/i.test(String(key));
-  const isReference = value => typeof value === 'string' && /^@[^@]+@$/.test(value.trim());
-
-  // Walk nested and repeated event structures without flattening or modifying
-  // the source records. Preserve each occurrence's path for edge explanations.
-  function scalarText(value) {
-    if (value == null || typeof value === 'object') return '';
-    const text = String(value).trim();
-    return text && !/^@[^@]+@$/.test(text) ? text : '';
-  }
-
-  function groupContext(parent, key, path) {
-    const prefixMatch = String(key).match(/^(.*?)(?:_)?sour(?:ce)?$/i);
-    const isSourceField = /(?:^|_)sour(?:ce)?$/i.test(String(key));
-    const prefix = isSourceField ? (prefixMatch?.[1]?.replace(/_$/, '') || '') : null;
-    const fields = [];
-    for (const [siblingKey, siblingValue] of Object.entries(parent || {})) {
-      if (siblingKey === key) continue;
-      const isSibling = prefix === null ? false : prefix
-        ? siblingKey === prefix || siblingKey.startsWith(`${prefix}_`)
-        : !/^(?:id|type)$/i.test(siblingKey);
-      if (!isSibling) continue;
-      const values = Array.isArray(siblingValue) ? siblingValue : [siblingValue];
-      const readable = values.map(scalarText).filter(Boolean);
-      if (readable.length) {
-        const label = siblingKey.replace(new RegExp(`^${prefix}_?`, 'i'), '').replace(/_/g, ' ');
-        fields.push({ key: label || siblingKey.replace(/_/g, ' '), value: readable.join(', ') });
-      }
-    }
-    // A nested event object is itself the group. For flattened GEDCOM-derived
-    // keys, sibling fields sharing the event prefix form the corresponding group.
-    return { path, fields };
-  }
-
-  function collectSourceRefs(doc) {
-    const refs = [];
-    const walk = (value, path) => {
-      if (Array.isArray(value)) {
-        value.forEach((item, index) => walk(item, `${path}[${index + 1}]`));
-        return;
-      }
-      if (!value || typeof value !== 'object') return;
-      for (const [key, child] of Object.entries(value)) {
-        const childPath = path ? `${path}.${key}` : key;
-        if (sourceKey(key)) {
-          const values = Array.isArray(child) ? child : [child];
-          for (const item of values) {
-            const candidate = item && typeof item === 'object' && 'value' in item ? item.value : item;
-            if (isReference(candidate)) {
-              refs.push({ id: fullId(candidate), path: childPath, group: groupContext(value, key, childPath) });
-            }
-          }
-        }
-        if (child && typeof child === 'object') walk(child, childPath);
-      }
-    };
-    walk(doc.map || {}, '');
-    return refs;
-  }
-
+  // Source Network consumes the shared, cached reference index. It does not
+  // inspect field names or recursively rescan records when the graph is opened.
   function buildIndex() {
+    const referenceIndex = app.getReferenceIndex?.();
+    if (referenceIndex && referenceIndex === cachedReferenceIndex && cachedGraphIndex) {
+      docsById = referenceIndex.docsById;
+      return cachedGraphIndex;
+    }
     currentDocs = (app.getDocs?.() || []).filter(doc =>
       doc && ['Individual', 'Family', 'Source'].includes(doc.type));
-    docsById = new Map(currentDocs.map(doc => [doc.id, doc]));
+    docsById = referenceIndex?.docsById || new Map(currentDocs.map(doc => [doc.id, doc]));
     const edges = [];
     const sourceRecords = new Map();
-    for (const doc of currentDocs) {
-      if (doc.type === 'Source') continue;
-      for (const ref of collectSourceRefs(doc)) {
-        if (!docsById.has(ref.id) || docsById.get(ref.id).type !== 'Source') continue;
-        const edge = { source: ref.id, target: doc.id, label: ref.path, group: ref.group };
+    const sourceDocs = new Set(currentDocs.filter(doc => doc.type !== 'Source').map(doc => doc.id));
+
+    for (const [sourceId, occurrences] of (referenceIndex?.bySource || new Map()).entries()) {
+      if (!sourceDocs.has(sourceId)) continue;
+      for (const ref of occurrences) {
+        const target = docsById.get(ref.targetId);
+        if (target?.type !== 'Source') continue;
+        const sourceRecord = docsById.get(sourceId);
+        const edge = {
+          source: ref.targetId,
+          target: sourceId,
+          label: ref.path,
+          group: { path: ref.path, fields: [] }
+        };
+        // Preserve the graph's existing group annotations where the citation
+        // is stored in a nested object. Flattened keys remain generic and are
+        // identified by their actual field path rather than guessed names.
+        if (sourceRecord?.map && ref.path.includes('.')) {
+          const parts = ref.path.replace(/\[\d+\]/g, '').split('.');
+          let parent = sourceRecord.map;
+          for (const part of parts.slice(0, -1)) parent = parent && parent[part];
+          if (parent && typeof parent === 'object' && !Array.isArray(parent)) {
+            edge.group.fields = Object.entries(parent)
+              .filter(([key, value]) => key !== parts.at(-1) && !['id', 'type'].includes(key) && value != null)
+              .flatMap(([key, value]) => {
+                const values = Array.isArray(value) ? value : [value];
+                const readable = values.filter(item => item == null || typeof item !== 'object')
+                  .map(item => String(item ?? '').trim()).filter(Boolean);
+                return readable.length ? [{ key: key.replace(/_/g, ' '), value: readable.join(', ') }] : [];
+              });
+          }
+        }
         edges.push(edge);
-        if (!sourceRecords.has(ref.id)) sourceRecords.set(ref.id, []);
-        sourceRecords.get(ref.id).push(doc.id);
+        if (!sourceRecords.has(ref.targetId)) sourceRecords.set(ref.targetId, []);
+        sourceRecords.get(ref.targetId).push(sourceId);
       }
     }
-    return { edges, sourceRecords };
+    cachedReferenceIndex = referenceIndex || null;
+    cachedGraphIndex = { edges, sourceRecords };
+    return cachedGraphIndex;
   }
 
   function setAvailability() {

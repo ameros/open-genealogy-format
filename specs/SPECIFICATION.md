@@ -35,7 +35,9 @@ and the association between their child fields.
 
 ### 2.2 Open vocabulary
 
-Only `id` and `type` are reserved structural keys.
+Only `id` and `type` are reserved structural keys. `id` is the record-identifier
+key; it is not a record type and must not be used as a value of `type`. `type`
+identifies the kind of record, and its vocabulary is extensible.
 
 All other field names are open identifiers, conventionally written in lowercase `snake_case`.
 
@@ -68,8 +70,8 @@ A record has two required structural fields:
 
 | Field | Requirement | Meaning |
 |---|---|---|
-| `id` | Required | Unique record identifier; stored without reference delimiters for OGF-generated records |
-| `type` | Required | Record type |
+| `id` | Required | Reserved structural key containing the unique record identifier; stored without reference delimiters for OGF-generated records |
+| `type` | Required | Reserved structural key containing the record type; the type vocabulary is extensible |
 
 Example:
 

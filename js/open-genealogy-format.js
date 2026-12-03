@@ -353,6 +353,77 @@ let state = {
   editMode: false
 };
 
+// A generic, lazily-built index of record references. It is independent of
+// field names and record types: any @record-id@ token in any nested field value
+// is indexed. The cache is invalidated whenever the YAML stream is rebuilt.
+let referenceIndexCache = null;
+
+function buildReferenceIndex(docs) {
+  const docsById = new Map((docs || []).filter(doc => doc && doc.id != null)
+    .map(doc => [String(doc.id), doc]));
+  const byTarget = new Map();
+  const bySource = new Map();
+  const tokenPattern = /@([^@\s]+)@/g;
+
+  const resolveTarget = token => {
+    if (docsById.has(token)) return token;
+    const enclosed = token.startsWith("@") && token.endsWith("@")
+      ? token.slice(1, -1) : token;
+    if (docsById.has(enclosed)) return enclosed;
+    const wrapped = `@${enclosed}@`;
+    return docsById.has(wrapped) ? wrapped : null;
+  };
+
+  const addOccurrence = (sourceDoc, targetId, path, value) => {
+    const occurrence = {
+      sourceId: String(sourceDoc.id),
+      sourceType: sourceDoc.type || "",
+      targetId,
+      path,
+      value
+    };
+    if (!byTarget.has(targetId)) byTarget.set(targetId, []);
+    if (!bySource.has(occurrence.sourceId)) bySource.set(occurrence.sourceId, []);
+    byTarget.get(targetId).push(occurrence);
+    bySource.get(occurrence.sourceId).push(occurrence);
+  };
+
+  const walk = (sourceDoc, value, path, ancestors) => {
+    if (typeof value === "string") {
+      tokenPattern.lastIndex = 0;
+      let match;
+      while ((match = tokenPattern.exec(value)) !== null) {
+        const targetId = resolveTarget(match[0]);
+        if (targetId) addOccurrence(sourceDoc, targetId, path, match[0]);
+      }
+      return;
+    }
+    if (!value || typeof value !== "object") return;
+    if (ancestors.has(value)) return;
+    const nextAncestors = new Set(ancestors);
+    nextAncestors.add(value);
+    if (Array.isArray(value)) {
+      value.forEach((item, index) => walk(sourceDoc, item, `${path}[${index + 1}]`, nextAncestors));
+      return;
+    }
+    for (const [key, child] of Object.entries(value)) {
+      // id/type describe the current record, not references from that record.
+      if (!path && (key === "id" || key === "type")) continue;
+      walk(sourceDoc, child, path ? `${path}.${key}` : key, nextAncestors);
+    }
+  };
+
+  for (const doc of docs || []) {
+    if (doc && doc.id != null) walk(doc, doc.map || {}, "", new Set());
+  }
+  return { docsById, byTarget, bySource };
+}
+
+function getCachedReferenceIndex() {
+  if (!referenceIndexCache) referenceIndexCache = buildReferenceIndex(state.docs);
+  return referenceIndexCache;
+}
+
 // Per-session ID high-water marks. Existing records are scanned on demand;
 // counters remain in memory for the current session so deletions do not cause
 // immediate ID reuse. No internal state document is written to project data.
@@ -840,6 +911,7 @@ function rebuildFromEditor() {
   try {
     const docs = parseYamlStream(editor.value);
     state.docs = docs;
+    referenceIndexCache = null;
     state.meta = {};
     state.dict = {};
     state.dictGroups = [];
@@ -3244,6 +3316,8 @@ function getGenderClass(record) {
 
 window.OGFApp = {
   getDocs: () => state.docs,
+  // Read-only-by-convention shared index; consumers should not mutate its Maps.
+  getReferenceIndex: getCachedReferenceIndex,
   getMeta: () => state.meta,
   getDictionary: () => state.dict,
   getGenderClass,

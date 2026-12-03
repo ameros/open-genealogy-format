@@ -244,11 +244,13 @@ assert.ok(fs.existsSync(path.join(__dirname, "../assets/lucide/lucide.woff2")), 
 // uses recursive source-reference paths, and deliberately excludes repositories.
 const networkSource = fs.readFileSync(path.join(__dirname, "../js/ogf-network.js"), "utf8");
 assert.ok(viewerHtml.includes('id="tree-view-btn"') && viewerHtml.includes('id="source-network-overlay"') && viewerHtml.includes('js/ogf-network.js'), "Source Network reuses the existing Tree toolbar action and has its own view module");
-assert.ok(networkSource.includes("function collectSourceRefs(doc)") && networkSource.includes("const walk = (value, path) =>") && networkSource.includes("sourceKey(key)"), "Source Network discovers nested and repeated source citations recursively");
-assert.ok(networkSource.includes("`${path}[${index + 1}]`") && networkSource.includes("label: ref.path"), "Source Network preserves repeated occurrence paths as edge explanations");
+assert.ok(viewerApp.includes("function buildReferenceIndex(docs)") && viewerApp.includes("byTarget") && viewerApp.includes("bySource") && networkSource.includes("app.getReferenceIndex?.()") && !networkSource.includes("function collectSourceRefs"), "Source Network consumes the shared generic reference index rather than scanning or guessing field names");
+const polishSample = fs.readFileSync(path.join(__dirname, "../samples/sample-pl.ogf.yaml"), "utf8");
+assert.ok(polishSample.includes("zrodlo_id: \"@S1@\""), "Polish sample includes a localized source reference for Source Network coverage");
+assert.ok(viewerApp.includes("`${path}[${index + 1}]`") && networkSource.includes("label: ref.path"), "the shared reference index preserves repeated occurrence paths as edge explanations");
 assert.ok(networkSource.includes("['Individual', 'Family', 'Source'].includes(doc.type)") && !networkSource.includes("'Repository'"), "Source Network scope is limited to Individuals, Families and Sources");
 assert.ok(networkSource.includes("ogf:toggle-source-network") && treeSource.includes("ogf:toggle-source-network"), "The existing Tree button opens Source Network for Source records");
-assert.ok(networkSource.includes("groupContext(value, key, childPath)") && networkSource.includes("source-network-group"), "Source Network exposes the event/group fields surrounding each source citation");
+assert.ok(networkSource.includes("edge.group.fields") && networkSource.includes("source-network-group"), "Source Network exposes nested event/group fields surrounding each source citation without field-name assumptions");
 assert.ok(networkSource.includes("wrapLabel") && networkSource.includes("labelLines"), "Node labels are wrapped within their circles");
 assert.ok(networkSource.includes("render(d.id)") && networkSource.includes("d3.forceSimulation") && networkSource.includes("d3.zoom()"), "Source Network supports re-rooting, force layout and pan/zoom");
 assert.ok(treeSource.includes("['Individual', 'Family'].includes(selected.type)") && treeSource.includes("function updateAvailability()"), "Family Tree is restricted to Individual and Family records");
