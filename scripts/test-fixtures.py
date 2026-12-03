@@ -143,6 +143,25 @@ assert source_network_family.get("even", [])[0].get("sour") == "@S2@"
 assert source_network_by_id["@S1@"].get("type") == "Source"
 assert source_network_by_id["@S2@"].get("type") == "Source"
 
+# Marriage name-history fixture: one wife Individual is referenced by two families;
+# the first has a contextual-name override and the second exercises fallback.
+marriage_name_docs = fixture_docs["sample-en-marriage-name-history.ogf.yaml"]
+marriage_name_by_id = {doc["id"]: doc for doc in marriage_name_docs}
+marriage_meta = marriage_name_by_id["@meta@"]
+assert marriage_meta.get("family_display_field") == "{wife_name || $wife.name} & {husb_name || $husb.name}"
+assert marriage_meta.get("reference_display") == [{"field": "wife", "display": "{wife_name || $wife.name}"}, {"field": "husb", "display": "{husb_name || $husb.name}"}]
+assert marriage_meta.get("tree", {}).get("family", {}).get("partners") == ["husb", "wife"]
+assert marriage_name_by_id["@F1@"].get("wife") == marriage_name_by_id["@F2@"].get("wife") == "@I1@"
+assert marriage_name_by_id["@F1@"].get("wife_name") == "Jacqueline Kennedy"
+assert "wife_name" not in marriage_name_by_id["@F2@"], "Second marriage must fall back to the linked Individual name"
+assert marriage_name_by_id["@I1@"].get("name") == "Jacqueline Kennedy Onassis"
+# Complementary surname-adoption example: Jack White's Individual keeps his
+# known name and birth name; the Family points to that same Individual.
+assert marriage_name_by_id["@F3@"].get("husb") == "@I4@"
+assert marriage_name_by_id["@F3@"].get("husb_name") == "Jack White"
+assert marriage_name_by_id["@I4@"].get("name") == "Jack White"
+assert marriage_name_by_id["@I4@"].get("birth_name") == "John Anthony Gillis"
+
 print(f"OGF fixture checks passed ({len(fixture_docs)} sample files; {sum(map(len, fixture_docs.values()))} YAML documents).")
 
 # Starter metadata exposes editable object-shaped additional date configuration.

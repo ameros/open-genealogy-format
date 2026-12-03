@@ -17,7 +17,8 @@ const SAMPLE_FILES = {
   "en-custom": "samples/sample-en-custom-keys.ogf.yaml",
   "en-repeated": "samples/sample-en-repeated-events.ogf.yaml",
   "en-timeline": "samples/sample-en-person-timeline.ogf.yaml",
-  "en-source-network": "samples/sample-en-source-network.ogf.yaml"
+  "en-source-network": "samples/sample-en-source-network.ogf.yaml",
+  "en-marriage-names": "samples/sample-en-marriage-name-history.ogf.yaml"
 };
 let currentSampleSourcePath = null;
 function setCurrentSampleSource(path) {

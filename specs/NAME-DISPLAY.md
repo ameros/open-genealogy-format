@@ -68,10 +68,10 @@ user-defined field names appear only as values of `field`:
 
 ```yaml
 reference_display:
-  - field: wife_id
-    display: "{wife_name || $wife_id.name}"
-  - field: husband_id
-    display: "{husband_id.name}"
+  - field: zona_id
+    display: "{zona_nazwisko || $zona_id.imiona}"
+  - field: maz_id
+    display: "{maz_id.imie_nazwisko}"
 ```
 
 The `field` value identifies the actual reference field in the record. The
@@ -88,6 +88,28 @@ This follows the same configuration principle as `gender.field`: canonical
 configuration keys describe the OGF concept, while `field` binds that concept
 to a project's own field name. Do not construct configuration property names
 from user-defined field names.
+
+## Marriage name history example
+
+The Viewer sample [English — name changes through marriages](../samples/sample-en-marriage-name-history.ogf.yaml) demonstrates both sides of the contextual-name rule with one Individual referenced by two Family records:
+
+- The first Family stores `wife_name: Jacqueline Kennedy`. The Family title and wife reference use that contextual name, while the link still opens Jacqueline's single Individual record.
+- The second Family omits `wife_name`. The same display template falls back to the linked Individual's `name`, `Jacqueline Kennedy Onassis`.
+
+The relevant metadata is:
+
+```yaml
+family_display_field: "{wife_name || $wife.name} & {husb_name || $husb.name}"
+reference_display:
+  - field: wife
+    display: "{wife_name || $wife.name}"
+  - field: husb
+    display: "{husb_name || $husb.name}"
+```
+
+The same sample also contains a complementary example involving musician Jack White, who took his then-wife Meg White's surname. His Individual record preserves `birth_name: John Anthony Gillis` and uses `name: Jack White`; the Family record links to that same Individual. The `husb_name` contextual label and `reference_display` entry demonstrate that the mechanism is symmetric and does not assume that only wives change surnames.
+
+The sample is a useful regression check: an explicit family-specific value takes precedence, while an absent or empty value falls back to the referenced Individual. Neither case duplicates the person or changes the stored Individual name. The Jack White example is based on published biographies, including [PBS](https://www.pbs.org/kenburns/country-music/jack-white-biography/) and [The New Yorker](https://www.newyorker.com/magazine/2017/03/13/jack-whites-infinite-imagination).
 
 ## Preservation
 

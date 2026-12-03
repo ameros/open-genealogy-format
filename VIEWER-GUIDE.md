@@ -24,7 +24,7 @@ stored record value and is not shown in tree nodes.
 
 ## Choose which names appear
 
-An Individual can store more than one name variant. The viewer uses the name-display settings in `@meta@` to choose the title shown for a person and in references. Changing the display setting does not rewrite the recorded names. See [Name display](specs/NAME-DISPLAY.md) for examples.
+An Individual can store more than one name variant. The viewer uses the name-display settings in `@meta@` to choose the title shown for a person and in references. Changing the display setting does not rewrite the recorded names. See [Name display](specs/NAME-DISPLAY.md) for examples, including a sample with two marriages where one uses a family-specific name and the other falls back to the linked Individual name.
 
 ## Explore the family tree
 
@@ -70,7 +70,7 @@ For a clean PDF, select the same paper size and orientation in the browser print
 
 For a friendly, step-by-step introduction, visit [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/). It explains how to write people and family records, use dates and sources, add photographs, and learn from complete YAML samples.
 
-The toolbar's **Open current sample YAML** button opens the actual file behind the selected sample. The separate **YAML** menu edits or downloads the current in-memory project. You can also browse the [English sample](samples/sample-en.ogf.yaml), [GEDCOM-derived sample](samples/sample-en-from-gedcom.ogf.yaml), [Polish sample](samples/sample-pl.ogf.yaml), [repeated-groups sample](samples/sample-en-repeated-events.ogf.yaml), and [Person Timeline sample](samples/sample-en-person-timeline.ogf.yaml) directly.
+The toolbar's **Open current sample YAML** button opens the actual file behind the selected sample. The separate **YAML** menu edits or downloads the current in-memory project. You can also browse the [English sample](samples/sample-en.ogf.yaml), [GEDCOM-derived sample](samples/sample-en-from-gedcom.ogf.yaml), [Polish sample](samples/sample-pl.ogf.yaml), [repeated-groups sample](samples/sample-en-repeated-events.ogf.yaml), [Person Timeline sample](samples/sample-en-person-timeline.ogf.yaml), and [marriage name history sample](samples/sample-en-marriage-name-history.ogf.yaml) directly. This sample also demonstrates a husband taking his wife's surname (Jack White), alongside Jacqueline Kennedy Onassis using different contextual names in two marriages.
 
 ## Technical documentation
 
