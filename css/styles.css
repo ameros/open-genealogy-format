@@ -1734,3 +1734,128 @@ body.source-network-open .source-network-inspector h3 {
     font-size:15px;
   }
 }
+
+/* OGF 1.7.1 — mobile diagram toolbar containment and usable generation controls.
+   The context toolbar is a sibling of #tree-pane, so mobile rules must target
+   .tree-context-toolbar directly (not the old toolbar-inside-canvas structure). */
+@media (max-width:760px) {
+  main.tree-mode {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr);
+    width:100%;
+    max-width:100vw;
+    min-width:0;
+    box-sizing:border-box;
+    overflow:hidden;
+    padding:8px;
+    gap:8px;
+  }
+  main.tree-mode .tree-context-toolbar {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 40px;
+    grid-template-rows:auto auto auto;
+    align-items:center;
+    gap:8px 6px;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    box-sizing:border-box;
+    padding:10px;
+    border-radius:12px;
+  }
+  main.tree-mode .tree-context-heading {
+    grid-column:1 / -1;
+    grid-row:1;
+    min-width:0;
+    width:100%;
+  }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-primary {
+    grid-column:1 / -1;
+    grid-row:2;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:4px;
+    width:100%;
+    min-width:0;
+    margin:0;
+  }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-primary .tree-icon-button {
+    width:36px;
+    min-width:36px;
+    height:36px;
+    min-height:36px;
+  }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-generations {
+    grid-column:1;
+    grid-row:3;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:center;
+    gap:5px;
+    width:100%;
+    min-width:0;
+    margin:0;
+  }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-generations label {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:center;
+    gap:3px;
+    min-width:0;
+    white-space:normal;
+    font-size:10px;
+    line-height:1.2;
+  }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-generations select {
+    display:block;
+    width:100%;
+    min-width:0;
+    max-width:none;
+    box-sizing:border-box;
+    padding:5px 6px;
+    font-size:12px;
+  }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-close {
+    grid-column:2;
+    grid-row:3;
+    justify-self:end;
+    align-self:end;
+    width:36px;
+    min-width:36px;
+    height:36px;
+    min-height:36px;
+    margin:0;
+  }
+  main.tree-mode #tree-pane {
+    grid-column:1;
+    grid-row:2;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+  }
+  main.tree-mode #tree-pane .tree-canvas {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+  }
+  main.tree-mode #tree-pane #ogf-tree-svg {
+    display:block;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+  main.tree-mode #inspector-pane {
+    grid-column:1;
+    grid-row:2;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+}
