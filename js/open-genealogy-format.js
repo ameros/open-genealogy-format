@@ -1339,7 +1339,7 @@ function renderInspectorDetailed() {
         ? dictInfo.desc.trim()
         : "";
       if (fieldDescription) {
-        labelDiv.innerHTML = `<span class="field-label-text">${escapeHtml(labelText)}</span><button type="button" class="tip-icon" aria-label="Show description for ${escapeHtml(labelText)}" title="Show field description"><i class="icon-circle-help" aria-hidden="true"></i></button>`;
+        labelDiv.innerHTML = `<span class="field-label-text">${escapeHtml(labelText)}</span><button type="button" class="tip-icon" aria-label="Show description for ${escapeHtml(labelText)}" ><i class="icon-circle-help" aria-hidden="true"></i></button>`;
         const tipIcon = labelDiv.querySelector(".tip-icon");
         tipIcon.addEventListener("mouseenter", e => showTooltip(e, entry.key, fieldDescription));
         tipIcon.addEventListener("mousemove", moveTooltip);

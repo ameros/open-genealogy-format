@@ -335,3 +335,12 @@ assert.ok(networkSource.includes('window.OGFTree?.closeView?.();'), "Opening Sou
 assert.ok(treeSource.includes('window.OGFSourceNetwork?.close?.();'), "Opening Family Tree closes Source Network before activating its own workspace");
 
 console.log("Generic reference index and reserved id/type regression checks passed.");
+
+
+// Field-description controls must use the custom tooltip only, without the browser title tooltip.
+const tooltipControlSource = fs.readFileSync(path.join(__dirname, "../js/open-genealogy-format.js"), "utf8");
+const tooltipControlCss = fs.readFileSync(path.join(__dirname, "../css/styles.css"), "utf8");
+assert(tooltipControlSource.includes('class="tip-icon" aria-label="Show description for ${escapeHtml(labelText)}"'), "Field description icon should retain an accessible label");
+assert(!tooltipControlSource.includes('title="Show field description"'), "Field description icon must not trigger a competing native title tooltip");
+assert(tooltipControlCss.includes('.tip-icon{display:inline-flex') && tooltipControlCss.includes('min-height:15px'), "Field description icon should remain a compact circle, not stretch to the global button minimum height");
+assert(tooltipControlCss.includes('.tip-icon:hover:not(:disabled)'), "Field description icon hover must override the global filled-button hover style");
