@@ -262,11 +262,34 @@ main.tree-mode { grid-template-columns:minmax(300px, .85fr) minmax(0, 1.35fr); a
 /* Match gedcom-svg-tree: the selected record card stays to the left of the tree. */
 main.tree-mode #inspector-pane { grid-column:1; grid-row:1; min-width:0; min-height:min(72vh,760px); max-height:min(78vh,820px); overflow:auto; }
 main.tree-mode #tree-pane { grid-column:2; grid-row:1; min-width:0; }
-.tree-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 12px; border-bottom:1px solid var(--auraOutline); }
-.tree-toolbar-title { margin-right:auto; font-size:13px; font-weight:600; }
-.tree-toolbar label { display:flex; align-items:center; gap:5px; color:var(--muted); font-size:11px; }
-.tree-toolbar select { width:auto; min-width:64px; padding:5px 7px; font-size:11px; }
-.tree-toolbar button { min-width:30px; min-height:30px; }
+.tree-toolbar {
+  display:flex; align-items:center; flex-wrap:nowrap; gap:10px;
+  padding:8px 12px; border-bottom:1px solid var(--auraOutline);
+}
+.tree-toolbar-title { flex:0 0 auto; margin-right:4px; font-size:13px; font-weight:600; white-space:nowrap; }
+.tree-toolbar-primary { display:flex; align-items:center; gap:6px; margin-left:auto; }
+.tree-toolbar-generations { display:flex; align-items:center; gap:8px; }
+.tree-toolbar label { display:flex; align-items:center; gap:5px; color:var(--muted); font-size:11px; white-space:nowrap; }
+.tree-toolbar select { width:auto; min-width:52px; padding:5px 7px; font-size:11px; }
+.tree-toolbar .tree-orientation-state { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.tree-toolbar button.tree-icon-button {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:40px; min-width:40px; height:40px; min-height:40px; padding:0;
+  border:1px solid transparent; border-radius:10px;
+  background:transparent; color:var(--action); font-size:17px;
+  line-height:1; flex:0 0 auto; box-shadow:none;
+  transition:color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.tree-toolbar button.tree-icon-button:hover {
+  background:var(--auraSoft); color:var(--action); border-color:transparent;
+}
+.tree-toolbar button.tree-icon-button:focus-visible {
+  background:var(--auraSoft); color:var(--action);
+  outline:2px solid var(--action); outline-offset:2px;
+}
+.tree-toolbar button.tree-close-btn { background:transparent; color:var(--action); border-color:transparent; }
+.tree-toolbar button.tree-close-btn:hover { background:var(--auraSoft); border-color:transparent; }
+.tree-toolbar .tree-icon-button i { pointer-events:none; width:20px; height:20px; }
 .tree-canvas { height:min(72vh,760px); min-height:420px; overflow:hidden; touch-action:none; cursor:grab; background-color:var(--auraVariant); background-image:radial-gradient(var(--auraOutline) .7px, transparent .7px); background-size:18px 18px; }
 .tree-canvas:active { cursor:grabbing; }
 #ogf-tree-svg { display:block; width:100%; height:100%; user-select:none; }
@@ -286,6 +309,15 @@ main.tree-mode #tree-pane { grid-column:2; grid-row:1; min-width:0; }
 #ogf-tree-svg .ogf-svg-family-name { fill:var(--onTreeNode); font-family:Poppins,sans-serif; font-size:10px; font-weight:600; }
 .tree-status { min-height:34px; padding:8px 12px; color:var(--muted); font-size:11px; border-top:1px solid var(--auraOutline); }
 #tree-view-btn.active { background:var(--actionSoft); outline:1px solid var(--action); }
+@media (min-width:1051px) and (max-width:1300px) {
+  main.tree-mode #tree-pane .tree-toolbar { gap:5px; padding:7px; }
+  main.tree-mode #tree-pane .tree-toolbar-primary { gap:3px; }
+  main.tree-mode #tree-pane .tree-toolbar-generations { gap:4px; }
+  main.tree-mode #tree-pane .tree-toolbar label { gap:3px; font-size:10px; }
+  main.tree-mode #tree-pane .tree-toolbar select { min-width:42px; padding:4px 3px; }
+  main.tree-mode #tree-pane .tree-toolbar .tree-icon-button { width:40px; min-width:40px; height:40px; min-height:40px; }
+}
+
 @media(max-width:1050px) {
   main.tree-mode { grid-template-columns:minmax(0,1fr); }
   /* On narrow screens, put the selected card first, followed by the tree. */
@@ -295,10 +327,6 @@ main.tree-mode #tree-pane { grid-column:2; grid-row:1; min-width:0; }
 @media(max-width:760px) {
   #tree-pane { min-height:420px; }
   .tree-canvas { height:55vh; min-height:360px; }
-  .tree-toolbar { gap:6px; }
-  .tree-toolbar-title { width:100%; }
-  .tree-toolbar label { flex:1 1 28%; }
-  .tree-toolbar select { max-width:100%; min-width:0; }
   main.tree-mode #inspector-pane { max-height:none; }
 }
 
@@ -475,8 +503,8 @@ main.tree-mode #inspector-pane .card-header { padding-left:58px; }
     gap:6px;
   }
   main.tree-mode #tree-pane { min-height:0; }
-  main.tree-mode #tree-pane .tree-toolbar { flex-wrap:wrap; padding:6px; }
-  main.tree-mode #tree-pane .tree-toolbar-title { width:auto; flex:1 1 100%; }
+  main.tree-mode #tree-pane .tree-toolbar { flex-wrap:wrap; gap:7px; padding:7px 8px; }
+  main.tree-mode #tree-pane .tree-toolbar-title { flex:1 1 auto; }
   main.tree-mode #tree-pane .tree-canvas { min-height:0; height:auto; }
   main.tree-mode #inspector-pane { max-height:none; }
 }
@@ -775,19 +803,23 @@ a:hover,
 
 /* Portrait: controls wrap naturally above the tree canvas. */
 @media (max-width: 760px) and (orientation: portrait) {
-  main.tree-mode #tree-pane .tree-toolbar-title { flex:1 1 100%; }
-  main.tree-mode #tree-pane .tree-toolbar label { flex:1 1 calc(33.333% - 8px); }
-  main.tree-mode #tree-pane .tree-toolbar select { max-width:100%; min-width:0; }
-  main.tree-mode #tree-pane .tree-toolbar button { flex:0 0 auto; }
+  main.tree-mode #tree-pane .tree-toolbar-title { flex:1 1 auto; }
+  main.tree-mode #tree-pane .tree-toolbar-primary { order:2; margin-left:auto; }
+  main.tree-mode #tree-pane .tree-toolbar-generations { order:3; flex:1 0 100%; justify-content:space-between; gap:6px; }
+  main.tree-mode #tree-pane .tree-toolbar-generations label { flex:1 1 0; min-width:0; justify-content:space-between; }
+  main.tree-mode #tree-pane .tree-toolbar-generations select { max-width:58px; min-width:44px; padding:5px 4px; }
+  main.tree-mode #tree-pane .tree-toolbar .tree-icon-button { width:40px; min-width:40px; height:40px; min-height:40px; }
 }
 
 /* Landscape: keep the toolbar in a compact strip and give height to the tree. */
 @media (max-width: 1050px) and (orientation: landscape) {
-  main.tree-mode #tree-pane .tree-toolbar { flex-wrap:nowrap; gap:5px; padding:5px 7px; }
-  main.tree-mode #tree-pane .tree-toolbar-title { flex:0 0 auto; margin-right:auto; }
-  main.tree-mode #tree-pane .tree-toolbar label { flex:0 1 auto; font-size:10px; }
-  main.tree-mode #tree-pane .tree-toolbar select { max-width:100px; padding:4px 5px; }
-  main.tree-mode #tree-pane .tree-toolbar button { min-width:28px; min-height:28px; }
+  main.tree-mode #tree-pane .tree-toolbar { flex-wrap:wrap; gap:5px; padding:5px 7px; }
+  main.tree-mode #tree-pane .tree-toolbar-title { flex:1 1 auto; }
+  main.tree-mode #tree-pane .tree-toolbar-primary { margin-left:auto; }
+  main.tree-mode #tree-pane .tree-toolbar-generations { flex:1 0 100%; justify-content:flex-start; }
+  main.tree-mode #tree-pane .tree-toolbar-generations label { font-size:10px; }
+  main.tree-mode #tree-pane .tree-toolbar-generations select { max-width:72px; padding:4px 5px; }
+  main.tree-mode #tree-pane .tree-toolbar .tree-icon-button { width:40px; min-width:40px; height:40px; min-height:40px; }
 }
 
 /* Dictionary editor ordering controls: ordering belongs to the dictionary, not records. */

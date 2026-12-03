@@ -251,3 +251,15 @@ assert.ok(networkSource.includes("groupContext(value, key, childPath)") && netwo
 assert.ok(networkSource.includes("wrapLabel") && networkSource.includes("labelLines"), "Node labels are wrapped within their circles");
 assert.ok(networkSource.includes("render(d.id)") && networkSource.includes("d3.forceSimulation") && networkSource.includes("d3.zoom()"), "Source Network supports re-rooting, force layout and pan/zoom");
 assert.ok(treeSource.includes("['Individual', 'Family'].includes(selected.type)") && treeSource.includes("function updateAvailability()"), "Family Tree is restricted to Individual and Family records");
+
+
+// OGV 1.7.1 Family Tree toolbar: compact icon controls and labelled generation selectors.
+const treeToolbarMarkup = viewerHtml.slice(viewerHtml.indexOf('<div class="tree-toolbar"'), viewerHtml.indexOf('<div class="tree-canvas"'));
+assert.ok(treeToolbarMarkup.includes('id="tree-orientation-toggle"') && treeToolbarMarkup.includes('id="tree-orientation"'), "orientation remains a functional select controlled by the icon button");
+assert.ok(treeToolbarMarkup.includes('class="tree-toolbar-generations"') && ['tree-parent-generations','tree-child-generations','tree-other-generations'].every(id => treeToolbarMarkup.includes(`id="${id}"`)), "generation controls remain separately labelled and grouped");
+assert.ok(['tree-zoom-out','tree-zoom-in','tree-reset','tree-save-export-btn','tree-show-details','tree-close-btn'].every(id => treeToolbarMarkup.includes(`id="${id}"`)), "all existing tree toolbar actions retain their original control IDs");
+assert.ok(treeToolbarMarkup.includes('icon-focus') && treeToolbarMarkup.includes('icon-download') && treeToolbarMarkup.includes('icon-panel-right') && treeToolbarMarkup.includes('icon-minus'), "icon-only tree actions use Lucide glyphs");
+const lucideCss = fs.readFileSync(path.join(__dirname, '../css/lucide-icons.css'), 'utf8');
+assert.ok(['git-branch','focus','panel-right','minus'].every(name => lucideCss.includes(`.icon-${name}::before`)), "all added tree toolbar Lucide glyphs are mapped in the local font CSS");
+assert.ok(treeSource.includes('function updateOrientationControl()') && treeSource.includes("orientation.value === 'horizontal' ? 'vertical' : 'horizontal'"), "orientation icon and tooltip track the selected layout and toggle between layouts");
+assert.ok(viewerCss.includes('.tree-toolbar-generations { display:flex;') && viewerCss.includes('main.tree-mode #tree-pane .tree-toolbar-generations { order:3; flex:1 0 100%'), "mobile tree toolbar uses a deliberate second row for generation selectors");

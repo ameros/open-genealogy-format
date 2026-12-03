@@ -48,3 +48,9 @@
 .icon-user-plus::before { content: "\e1a2"; }
 .icon-users::before { content: "\e1a4"; }
 .icon-x::before { content: "\e1b2"; }
+
+/* Additional Family Tree controls from Lucide Static 1.84.0. */
+.icon-git-branch::before { content: "\e0e2"; }
+.icon-focus::before { content: "\e29e"; }
+.icon-panel-right::before { content: "\e431"; }
+.icon-minus::before { content: "\e11c"; }

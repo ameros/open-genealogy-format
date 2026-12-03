@@ -719,9 +719,30 @@
       (adapter.unresolved.length ? ` · ${adapter.unresolved.length} unresolved references` : '');
   }
 
+  function updateOrientationControl() {
+    const button = document.getElementById('tree-orientation-toggle');
+    if (!button || !orientation) return;
+    const horizontal = orientation.value === 'horizontal';
+    const next = horizontal ? 'vertical' : 'horizontal';
+    const label = horizontal ? 'Horizontal' : 'Vertical';
+    const icon = horizontal ? 'icon-git-branch' : 'icon-network';
+    button.innerHTML = `<i class="${icon}" aria-hidden="true"></i>`;
+    button.title = `Layout: ${label} · switch to ${next}`;
+    button.setAttribute('aria-label', button.title);
+    button.setAttribute('aria-pressed', String(horizontal));
+  }
+
   function changeOrientation() {
+    updateOrientationControl();
     renderTree(true);
   }
+
+  document.getElementById('tree-orientation-toggle')?.addEventListener('click', () => {
+    if (!orientation) return;
+    orientation.value = orientation.value === 'horizontal' ? 'vertical' : 'horizontal';
+    orientation.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  updateOrientationControl();
 
   function zoomBy(factor) {
     if (!zoomBehavior) return;

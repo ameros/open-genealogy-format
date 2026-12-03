@@ -1,3 +1,15 @@
+## [1.7.1] - 2026-12-03
+
+### Changed
+- Reorganised Family Tree controls into a single aligned desktop toolbar and a deliberate two-row mobile layout.
+- Replaced text labels on orientation, zoom, focus, export and details actions with icon-only controls, tooltips and accessible names. Generation selectors remain labelled.
+- Added the missing `git-branch`, `focus`, `panel-right` and `minus` glyph mappings from the bundled Lucide Static 1.84.0 font; no CDN or runtime icon loader is introduced.
+- The orientation control now switches between horizontal and vertical layouts and updates its icon and tooltip to reflect the current orientation.
+- Matched Family Tree icon controls to the top-bar treatment: transparent buttons with green Lucide outline icons, subtle Aura hover, visible keyboard focus and 40px targets across screen sizes.
+
+### Compatibility
+- This is a viewer-only presentation update. OGF format, metadata contract and specification versions are unchanged; tree generation and genealogy data handling are unchanged.
+
 ## [1.7.0] - 2026-12-02
 
 ### Added

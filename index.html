@@ -219,18 +219,23 @@
   </section>
 
   <section id="tree-pane" hidden aria-label="OGF family tree">
-    <div class="tree-toolbar">
+    <div class="tree-toolbar" role="toolbar" aria-label="Family tree controls">
       <div class="tree-toolbar-title">Family tree</div>
-      <label>Layout <select id="tree-orientation"><option value="vertical">Vertical</option><option value="horizontal" selected>Horizontal</option></select></label>
-      <label>Ancestors <select id="tree-parent-generations"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="8">8</option></select></label>
-      <label>Descendants <select id="tree-child-generations"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="8">8</option></select></label>
-      <label title="Siblings and their nearby descendants">Other gens <select id="tree-other-generations"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></label>
-      <button id="tree-zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
-      <button id="tree-zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
-      <button id="tree-reset" type="button" title="Focus selected person and immediate family">Focus</button>
-      <button id="tree-save-export-btn" type="button" title="Export the currently displayed tree as PDF / SVG"><i class="icon-save" aria-hidden="true"></i> Export tree</button>
-      <button id="tree-show-details" type="button" title="Show details for the selected record">Show details</button>
-      <button id="tree-close-btn" class="tree-close-btn" type="button" title="Close tree view" aria-label="Close tree view"><i class="icon-x" aria-hidden="true"></i></button>
+      <div class="tree-toolbar-actions tree-toolbar-primary">
+        <button id="tree-orientation-toggle" class="tree-icon-button" type="button" aria-label="Layout: Horizontal. Switch to vertical" title="Layout: Horizontal · switch to vertical"><i class="icon-git-branch" aria-hidden="true"></i></button>
+        <select id="tree-orientation" class="tree-orientation-state" aria-hidden="true" tabindex="-1"><option value="vertical">Vertical</option><option value="horizontal" selected>Horizontal</option></select>
+        <button id="tree-zoom-out" class="tree-icon-button" type="button" aria-label="Zoom out" title="Zoom out"><i class="icon-minus" aria-hidden="true"></i></button>
+        <button id="tree-zoom-in" class="tree-icon-button" type="button" aria-label="Zoom in" title="Zoom in"><i class="icon-plus" aria-hidden="true"></i></button>
+        <button id="tree-reset" class="tree-icon-button" type="button" aria-label="Focus selected person and immediate family" title="Focus selected person and immediate family"><i class="icon-focus" aria-hidden="true"></i></button>
+        <button id="tree-save-export-btn" class="tree-icon-button" type="button" aria-label="Export tree" title="Export the currently displayed tree as PDF / SVG"><i class="icon-download" aria-hidden="true"></i></button>
+        <button id="tree-show-details" class="tree-icon-button" type="button" aria-label="Show details for the selected record" title="Show details for the selected record"><i class="icon-panel-right" aria-hidden="true"></i></button>
+        <button id="tree-close-btn" class="tree-icon-button tree-close-btn" type="button" title="Close tree view" aria-label="Close tree view"><i class="icon-x" aria-hidden="true"></i></button>
+      </div>
+      <div class="tree-toolbar-generations">
+        <label>Ancestors <select id="tree-parent-generations"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="8">8</option></select></label>
+        <label>Descendants <select id="tree-child-generations"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="8">8</option></select></label>
+        <label title="Siblings and their nearby descendants">Other gens <select id="tree-other-generations"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></label>
+      </div>
     </div>
     <div class="tree-canvas"><svg id="ogf-tree-svg" role="img" aria-label="Interactive family tree"></svg></div>
     <div id="tree-status" class="tree-status" aria-live="polite"></div>
