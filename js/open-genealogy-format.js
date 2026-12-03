@@ -356,6 +356,10 @@ function parseGedcomCoordinate(value, axis) {
   return result;
 }
 
+function googleMapsPlaceUrl(lat, lon) {
+  return `https://www.google.com/maps/place/${lat},${lon}/@${lat},${lon},18z`;
+}
+
 function findCoordinatePairs(doc) {
   const entries = Object.fromEntries((doc.entries || []).map(e => [e.key.toLowerCase(), e.value]));
   const latKeys = Object.keys(entries).filter(key => /(?:^|_)(?:lati|latitude)$/.test(key));
@@ -1347,7 +1351,7 @@ function renderInspectorDetailed() {
   const coordinatePairs = findCoordinatePairs(doc);
   const mapLinksByLongKey = new Map();
   for (const coordinates of coordinatePairs) {
-    const mapUrl = `https://www.google.com/maps/@${coordinates.lat},${coordinates.lon},15z`;
+    const mapUrl = googleMapsPlaceUrl(coordinates.lat, coordinates.lon);
     const label = coordinates.label
       ? `Open ${coordinates.label} in Google Maps`
       : "Open coordinates in Google Maps";

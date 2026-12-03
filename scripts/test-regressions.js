@@ -24,6 +24,20 @@ assert.equal(getConfiguredImageCaption(captionRecord, "missing"), null, "missing
 assert.equal(getConfiguredImageCaption(captionRecord, "nested"), null, "structured values are not rendered as captions");
 assert.equal(getConfiguredImageCaption(captionRecord, ["obje_titl"]), null, "caption configuration is one field name");
 
+// Coordinate links use the Google Maps place URL form and the same 18z zoom
+// level as the GEDCOM-to-SVG reference supplied for this behaviour.
+const mapsUrlStart = viewerAppSourceForHelper.indexOf("function googleMapsPlaceUrl(");
+const mapsUrlEnd = viewerAppSourceForHelper.indexOf("\n}", mapsUrlStart);
+assert.ok(mapsUrlStart >= 0 && mapsUrlEnd > mapsUrlStart, "Google Maps place URL helper is present");
+const googleMapsPlaceUrl = vm.runInNewContext(
+  `${viewerAppSourceForHelper.slice(mapsUrlStart, mapsUrlEnd + 2)}\ngoogleMapsPlaceUrl`
+);
+assert.equal(
+  googleMapsPlaceUrl(50.857550854488096, 20.622796707655276),
+  "https://www.google.com/maps/place/50.857550854488096,20.622796707655276/@50.857550854488096,20.622796707655276,18z",
+  "coordinate links use the Google Maps place path and 18z zoom"
+);
+
 // Display-field templates support explicit left-to-right fallback alternatives.
 const displayHelperStart = viewerAppSourceForHelper.indexOf("function displayFieldValue(");
 const displayHelperEnd = viewerAppSourceForHelper.indexOf("\n}\n\n// Relationship suggestions", displayHelperStart);
