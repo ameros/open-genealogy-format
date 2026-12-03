@@ -130,6 +130,19 @@ assert isinstance(example.get("even"), list) and len(example["even"]) == 2
 assert example["even"][0]["type"] == "Name Change"
 assert example["even"][1]["type"] == "Occupation Change"
 
+# Source Network fixture: one source is cited by a family and two individuals;
+# a second source is cited by a separate event within that same family.
+source_network_docs = fixture_docs["sample-en-source-network.ogf.yaml"]
+source_network_by_id = {doc["id"]: doc for doc in source_network_docs}
+assert len(source_network_docs) == 8, "Source Network sample must contain metadata, dictionary, 3 individuals, 1 family and 2 sources"
+assert source_network_by_id["@I1@"].get("birt_sour") == "@S1@"
+assert source_network_by_id["@I2@"].get("birt_sour") == "@S1@"
+source_network_family = source_network_by_id["@F1@"]
+assert source_network_family.get("marr_sour") == "@S1@"
+assert source_network_family.get("even", [])[0].get("sour") == "@S2@"
+assert source_network_by_id["@S1@"].get("type") == "Source"
+assert source_network_by_id["@S2@"].get("type") == "Source"
+
 print(f"OGF fixture checks passed ({len(fixture_docs)} sample files; {sum(map(len, fixture_docs.values()))} YAML documents).")
 
 # Starter metadata exposes editable object-shaped additional date configuration.

@@ -19,6 +19,7 @@ Open the [OGF viewer](../../index.html), choose a sample from **Project / sample
 - [Polish sample YAML](../../samples/sample-pl.ogf.yaml) — a compact example with Polish field names, three individuals, one family and one source record; its metadata demonstrates localized birth, marriage and child-birth timeline labels.
 - [Custom keys sample YAML](../../samples/sample-en-custom-keys.ogf.yaml) — a separate, compact Morgan family dataset showing custom field names, a matching dictionary, display settings and relationship mappings.
 - [Repeated events sample YAML](../../samples/sample-en-repeated-events.ogf.yaml) — shows how several structured occurrences keep their own details together and how repeated residence and event dates can be included in a Person Timeline.
+- [Source Network sample YAML](../../samples/sample-en-source-network.ogf.yaml) — shows one source cited by a family and two individuals, plus a second source cited by a separate event within that same family.
 
 The English sample and the GEDCOM-derived sample currently contain the same underlying individual, family and source records. The difference is in their metadata and dictionary presentation: the GEDCOM-derived version keeps GEDCOM-style field keys and simple tag-derived labels, while the English sample demonstrates more descriptive labels. The GEDCOM-derived sample has not had its people or family records removed.
 
