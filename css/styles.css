@@ -1,31 +1,38 @@
 /* OGF Action–Accent–Aura design tokens.
    Semantic roles describe purpose, not a primary/secondary/tertiary hierarchy. */
 :root {
+  /* Palette controls: themes change hue only; tonal recipes stay fixed. */
+  --_green-h: 88;
+  --_red-h: 348;
+  --_blue-h: 205;
+  --_yellow-h: 52;
+  --_gray-h: 210;
+
   /* AURA: the environment and neutral surfaces. */
-  --aura: linear-gradient(65deg, hsl(205, 100%, 95%) 0%, hsl(348, 80%, 98%) 100%);
+  --aura: linear-gradient(65deg, hsl(var(--_blue-h), 100%, 95%) 0%, hsl(var(--_red-h), 80%, 98%) 100%);
   /* Shared backdrop for graph canvases; resolves to a solid dark surface in dark mode. */
   --graphCanvasBackground: var(--aura);
   --onAura: hsl(213, 13%, 14%);
   --auraVariant: hsl(0, 0%, 100%);
   --onAuraVariant: hsl(213, 13%, 14%);
-  --auraSoft: hsl(210, 25%, 96.9%);
+  --auraSoft: hsl(var(--_gray-h), 25%, 96.9%);
   --onAuraSoft: hsl(213, 13%, 20%);
-  --auraOutline: hsl(264, 7%, 88%);
+  --auraOutline: hsl(var(--_gray-h), 7%, 88%);
 
   /* ACTION: interaction, navigation and calls to action. */
-  --action: hsl(88, 86%, 35%);
+  --action: hsl(var(--_green-h), 86%, 35%);
   --onAction: hsl(0, 0%, 100%);
-  --actionSoft: hsl(94.3, 46.7%, 94.1%);
-  --onActionSoft: hsl(88, 55%, 22%);
+  --actionSoft: hsl(var(--_green-h), 46.7%, 94.1%);
+  --onActionSoft: hsl(var(--_green-h), 55%, 22%);
 
   /* ACCENT: emphasis and visual distinction, not ordinary navigation. */
-  --accent: hsl(348, 80%, 53%);
+  --accent: hsl(var(--_red-h), 80%, 53%);
   --onAccent: hsl(0, 0%, 100%);
-  --accentSoft: hsl(348, 100%, 96%);
-  --onAccentSoft: hsl(348, 45%, 28%);
+  --accentSoft: hsl(var(--_red-h), 100%, 96%);
+  --onAccentSoft: hsl(var(--_red-h), 45%, 28%);
 
   /* Supporting semantic states and visualization colours. */
-  --muted: hsl(213, 8%, 52%);
+  --muted: hsl(var(--_gray-h), 8%, 52%);
   --danger: hsl(4.2, 76.5%, 40%);
   --dangerSoft: hsl(5.5, 100%, 97.8%);
   --onDangerSoft: hsl(4.4, 75.5%, 32%);
@@ -35,15 +42,15 @@
   /* Tree visualization: identity is conveyed by outlines, not node fills. */
   --treeNodeFace: hsl(0, 0%, 100%);
   --onTreeNode: hsl(0, 0%, 0%);
-  --treeNeutralOutline: hsl(210, 10%, 70%);
-  --treeMaleOutline: hsl(205, 100%, 80%);
-  --treeFemaleOutline: hsl(348, 100%, 83%);
-  --treeFamilyOutline: hsl(52, 100%, 49%);
-  --treePlaceholderOutline: hsl(210, 13%, 80%);
-  --treePlaceholderMark: hsl(210, 15%, 72%);
-  --treeFamilyText: hsl(52, 58.8%, 20%);
-  --treeMaleMark: hsl(205, 100%, 80%);
-  --treeFemaleMark: hsl(348, 100%, 83%);
+  --treeNeutralOutline: hsl(var(--_gray-h), 10%, 70%);
+  --treeMaleOutline: hsl(var(--_blue-h), 100%, 80%);
+  --treeFemaleOutline: hsl(var(--_red-h), 100%, 83%);
+  --treeFamilyOutline: hsl(var(--_yellow-h), 100%, 49%);
+  --treePlaceholderOutline: hsl(var(--_gray-h), 13%, 80%);
+  --treePlaceholderMark: hsl(var(--_gray-h), 15%, 72%);
+  --treeFamilyText: hsl(var(--_yellow-h), 58.8%, 20%);
+  --treeMaleMark: hsl(var(--_blue-h), 100%, 80%);
+  --treeFemaleMark: hsl(var(--_red-h), 100%, 83%);
 
   /* Timeline event cards stay light for legibility in both themes. */
   --timelineNodeFace: hsl(0, 0%, 100%);
@@ -68,8 +75,7 @@ header{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:
 main{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:18px;padding:18px;align-items:start;max-width:1800px;margin:0 auto}#directory-pane,#inspector-pane,#yaml-pane{min-width:0;background:rgba(255,255,255,.94);border:1px solid var(--auraOutline);border-radius:16px;box-shadow:0 2px 12px rgba(40,55,65,.06)}#directory-pane{overflow:hidden}.dir-controls{padding:14px;border-bottom:1px solid var(--auraOutline);display:grid;gap:10px}.tabs{display:flex;flex-wrap:wrap;gap:5px}.tabs button{padding:6px 10px;font-size:11px;background:var(--auraVariant);color:var(--muted);border-color:var(--auraOutline)}.tabs button.active{background:var(--action);color:var(--onAction);border-color:var(--action)}.dir-row input,#sort-select,input[type=text],input[type=number],textarea,select{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--auraOutline);border-radius:9px;color:var(--onAuraVariant);background:var(--auraVariant);font-size:12px}#sort-select{cursor:pointer}#record-list{max-height:calc(100vh - 230px);overflow:auto;padding:7px}.record-item{padding:10px 12px;margin:3px 0;border:1px solid transparent;border-radius:11px;cursor:pointer}.record-item:hover,.record-item.selected{background:var(--actionSoft);border-color:var(--auraOutline)}.record-item.selected{border-color:var(--action)}.record-item:hover{background:var(--action);border-color:var(--action)}.record-item:hover .record-title,.record-item:hover .record-id,.record-item:hover .record-sub,.record-item:hover .record-item-meta{color:var(--onAction)}.record-title{display:flex;justify-content:space-between;gap:8px;color:var(--onAuraVariant);font-weight:500;font-size:13px}.record-id{color:var(--muted);font-size:10px;font-weight:300;white-space:nowrap}.record-sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;color:var(--muted);font-size:10px;font-weight:300}.record-item-meta,.card-meta{color:var(--muted);font-size:10px;font-weight:300;letter-spacing:.02em}
 #inspector-pane{min-height:60vh;padding:0;overflow:hidden}.card{background:transparent}.card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 22px 14px;border-bottom:1px solid var(--auraOutline)}.card-title{font-size:22px;line-height:1.25;font-weight:400;color:var(--accent)}.card-header button{font-size:11px}.card-body{padding:18px 22px}.card-content-layout{display:flex;align-items:flex-start;gap:22px;padding:16px 22px}.card-portrait-column{flex:0 0 240px;width:240px}.record-portrait{display:block;width:100%;max-width:240px;max-height:340px;object-fit:contain;object-position:top left;border-radius:10px;margin:0}#card-fields{display:block;flex:1 1 0;min-width:0;width:auto;padding:0;margin:0}.field-group{position:relative;margin-bottom:18px}.field-group:last-child{margin-bottom:0}.field-row{position:relative;display:grid;grid-template-columns:minmax(110px,175px) minmax(0,1fr);gap:12px;padding:5px 0;border-bottom:1px solid rgba(220,225,230,.45)}.field-row:last-child{border-bottom:0}.field-label{display:flex;align-items:flex-start;justify-content:flex-end;text-align:right;gap:5px;color:var(--muted);font-size:11px;line-height:1.45;font-weight:400;letter-spacing:.015em;padding-top:3px}.field-label-text{color:var(--muted)}.field-val{min-width:0;color:var(--onAuraVariant);font-size:15px;font-weight:400;line-height:1.6;overflow-wrap:anywhere}.field-val .link-pill{cursor:pointer;font-weight:500}.field-val .link-pill:hover{text-decoration:underline}.field-val a{overflow-wrap:anywhere}.card-meta{margin-top:4px}.media-load-hint{margin:0 0 12px;color:var(--muted);font-size:11px}.map-link{display:inline-block;margin:6px 0 2px;padding:5px 10px;border:1px solid var(--auraOutline);border-radius:999px;color:var(--action);font-size:11px;font-weight:500}.map-link:hover{background:var(--actionSoft);text-decoration:none}.map-link-wrap{display:block}.date-badge{display:inline-block;margin:3px 0 0 6px;padding:2px 7px;border-radius:999px;background:var(--actionSoft);color:var(--onActionSoft);font-size:10px;font-weight:300}.field-image-preview{display:block;max-width:min(320px,100%);max-height:280px;object-fit:contain;margin:8px 0 4px;border-radius:8px}.field-group-toolbar{position:absolute;top:-9px;right:4px;z-index:5;display:flex;align-items:center;gap:4px;padding:3px 5px;border:1px solid var(--auraOutline);border-radius:999px;background:var(--auraVariant);box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .14s,visibility .14s}.field-group-toolbar button{min-width:25px;padding:3px 7px;font-size:10px}.field-group:hover>.field-group-toolbar,.field-group:focus-within>.field-group-toolbar{opacity:1;visibility:visible;pointer-events:auto}.split-field-btn{position:absolute;right:-8px;top:50%;transform:translateY(-50%);z-index:4;width:24px;min-width:24px;height:24px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:13px;opacity:0;visibility:hidden;pointer-events:none}.field-row:hover .split-field-btn,.field-row:focus-within .split-field-btn{opacity:1;visibility:visible;pointer-events:auto}.tip-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 15px;width:15px;min-width:15px;height:15px;min-height:15px;padding:0;border:1px solid var(--muted);border-radius:50%;background:transparent;color:var(--muted);font:500 9px/1 var(--font-body);cursor:help;box-shadow:none;filter:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease,visibility .12s ease}.tip-icon [class^="icon-"],.tip-icon [class*=" icon-"]{display:block;width:11px;height:11px;font-size:11px;line-height:1}.tip-icon:hover:not(:disabled),.tip-icon:focus-visible{background:transparent!important;color:var(--action)!important;border-color:var(--action)!important;box-shadow:none!important;filter:none!important}.field-label:hover .tip-icon,.field-label:focus-within .tip-icon{opacity:1;visibility:visible;pointer-events:auto}
 #yaml-pane{grid-column:1/-1;padding:14px}#yaml-pane.hidden{display:none}.pane-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;color:var(--muted)}.yaml-pane-actions{display:flex;align-items:center;gap:10px}.yaml-close-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;min-width:30px;padding:0;border-radius:50%;font-size:14px;line-height:1}#yaml-editor{min-height:300px;resize:vertical;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}#tooltip{display:none;position:fixed;z-index:100;max-width:320px;padding:9px 11px;border:1px solid var(--action);border-radius:9px;background:var(--actionSoft);color:var(--onActionSoft);box-shadow:0 5px 18px rgba(0,0,0,.12);font-size:11px;pointer-events:none}.tt-key{display:block;font-weight:600;color:var(--action);margin-bottom:3px}.modal-backdrop{display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:20px;background:rgba(28,39,45,.35);backdrop-filter:blur(4px)}.modal-backdrop.open{display:flex}.modal{width:min(900px,100%);max-height:min(85vh,900px);display:flex;flex-direction:column;background:var(--auraVariant);border:1px solid var(--auraOutline);border-radius:16px;box-shadow:0 18px 60px rgba(25,40,50,.2);overflow:hidden}.modal-header,.modal-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--auraOutline)}.modal-header{font-size:15px;font-weight:500}.modal-header button{min-width:30px;padding:2px 9px;font-size:20px}.modal-footer{justify-content:flex-end;border-top:1px solid var(--auraOutline);border-bottom:0}.modal-body{padding:18px;overflow:auto}.modal-help{margin:0 0 14px;color:var(--muted);font-size:11px}.replacer-grid{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 48px;gap:9px;align-items:center;margin:7px 0;font-size:11px}.dictionary-grid,.dictionary-row{display:grid;grid-template-columns:1fr .9fr 1.1fr 1.5fr 58px 1fr 116px 28px;gap:8px;align-items:center}.dictionary-grid{color:var(--muted);font-size:10px;padding-bottom:7px}.dictionary-row{margin:7px 0}.dictionary-row input{min-width:0;width:100%}.metadata-grid,.metadata-row{display:grid;grid-template-columns:minmax(170px,.8fr) minmax(0,2fr) 32px;gap:9px;align-items:center}.metadata-head{color:var(--muted);font-size:10px;padding-bottom:7px;border-bottom:1px solid var(--auraOutline)}.metadata-row{margin:8px 0}.metadata-row input{min-width:0}.icon-button{min-width:30px;padding:4px 8px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.hidden{display:none!important}
-@media(max-width:1050px){main{grid-template-columns:minmax(230px,290px) minmax(0,1fr);padding:12px;gap:12px}header{padding:10px 12px}.brand{width:100%}}@media(max-width:760px){main{display:flex;flex-direction:column;padding:10px}#directory-pane,#inspector-pane,#yaml-pane{width:100%}#record-list{max-height:45vh}.card-content-layout{flex-direction:column}.card-portrait-column{flex-basis:auto;width:auto;max-width:100%}.record-portrait{max-width:min(100%,360px)}.field-row{grid-template-columns:105px minmax(0,1fr);gap:8px}header{position:static}.spacer{display:none}}@media(hover:none){.field-group-toolbar,.split-field-btn,.tip-icon{opacity:.8;visibility:visible;pointer-events:auto}.field-group-toolbar{position:static;margin:0 0 6px auto;box-shadow:none}.split-field-btn{position:static;transform:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media (prefers-color-scheme: dark) {
-  :root {
+@media(max-width:1050px){main{grid-template-columns:minmax(230px,290px) minmax(0,1fr);padding:12px;gap:12px}header{padding:10px 12px}.brand{width:100%}}@media(max-width:760px){main{display:flex;flex-direction:column;padding:10px}#directory-pane,#inspector-pane,#yaml-pane{width:100%}#record-list{max-height:45vh}.card-content-layout{flex-direction:column}.card-portrait-column{flex-basis:auto;width:auto;max-width:100%}.record-portrait{max-width:min(100%,360px)}.field-row{grid-template-columns:105px minmax(0,1fr);gap:8px}header{position:static}.spacer{display:none}}@media(hover:none){.field-group-toolbar,.split-field-btn,.tip-icon{opacity:.8;visibility:visible;pointer-events:auto}.field-group-toolbar{position:static;margin:0 0 6px auto;box-shadow:none}.split-field-btn{position:static;transform:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}:root[data-color-mode="dark"] {
     --aura: hsl(210, 20%, 7.8%);
     --onAura: hsl(206.7, 13.4%, 86.9%);
     --auraVariant: hsl(210, 15.8%, 14.9%);
@@ -92,7 +98,7 @@ main{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:18
     --danger: hsl(4, 72%, 61%);
     --dangerSoft: hsl(0, 18%, 19%);
     --onDangerSoft: hsl(0, 70%, 88%);
-  }header,#directory-pane,#inspector-pane,#yaml-pane,.modal{background:var(--auraVariant)}.toolbar-select,.tabs button,.dir-row input,#sort-select,input[type=text],input[type=number],textarea,select,.field-group-toolbar,button.secondary,.icon-button{background:var(--auraSoft);color:var(--onAuraVariant)}.record-item:hover,.record-item.selected{background:var(--actionSoft)}.date-badge,#tooltip{background:var(--actionSoft);color:var(--onActionSoft)}.field-row{border-color:var(--auraOutline)}.field-label,.field-label-text{color:var(--muted)}}
+  }:root[data-color-mode="dark"] header,:root[data-color-mode="dark"] #directory-pane,:root[data-color-mode="dark"] #directory-pane,:root[data-color-mode="dark"] #inspector-pane,:root[data-color-mode="dark"] #inspector-pane,:root[data-color-mode="dark"] #yaml-pane,:root[data-color-mode="dark"] #yaml-pane,:root[data-color-mode="dark"] .modal,:root[data-color-mode="dark"] .modal{background:var(--auraVariant)}:root[data-color-mode="dark"] .toolbar-select,:root[data-color-mode="dark"] .toolbar-select,:root[data-color-mode="dark"] .tabs button,:root[data-color-mode="dark"] .tabs button,:root[data-color-mode="dark"] .dir-row input,:root[data-color-mode="dark"] .dir-row input,:root[data-color-mode="dark"] #sort-select,:root[data-color-mode="dark"] #sort-select,:root[data-color-mode="dark"] input[type=text],:root[data-color-mode="dark"] input[type=text],:root[data-color-mode="dark"] input[type=number],:root[data-color-mode="dark"] input[type=number],:root[data-color-mode="dark"] textarea,:root[data-color-mode="dark"] textarea,:root[data-color-mode="dark"] select,:root[data-color-mode="dark"] select,:root[data-color-mode="dark"] .field-group-toolbar,:root[data-color-mode="dark"] .field-group-toolbar,:root[data-color-mode="dark"] button.secondary,:root[data-color-mode="dark"] button.secondary,:root[data-color-mode="dark"] .icon-button,:root[data-color-mode="dark"] .icon-button{background:var(--auraSoft);color:var(--onAuraVariant)}:root[data-color-mode="dark"] .record-item:hover,:root[data-color-mode="dark"] .record-item:hover,:root[data-color-mode="dark"] .record-item.selected,:root[data-color-mode="dark"] .record-item.selected{background:var(--actionSoft)}:root[data-color-mode="dark"] .date-badge,:root[data-color-mode="dark"] .date-badge,:root[data-color-mode="dark"] #tooltip,:root[data-color-mode="dark"] #tooltip{background:var(--actionSoft);color:var(--onActionSoft)}:root[data-color-mode="dark"] .field-row,:root[data-color-mode="dark"] .field-row{border-color:var(--auraOutline)}:root[data-color-mode="dark"] .field-label,:root[data-color-mode="dark"] .field-label,:root[data-color-mode="dark"] .field-label-text,:root[data-color-mode="dark"] .field-label-text{color:var(--muted)}
 
 /* Compact controls and Font Awesome toolbar icons */
 button {
@@ -162,10 +168,8 @@ header { gap: 6px; padding: 9px 14px; }
   transition: background .12s ease, border-color .12s ease;
 }
 .backlinks .backlink-pill:hover { background: var(--actionSoft); border-color: var(--action); text-decoration: none; }
-@media (prefers-color-scheme: dark) {
-  .backlinks .backlink-pill { background:var(--actionSoft); }
-  .backlinks .backlink-pill:hover { background:var(--actionSoft); }
-}
+:root[data-color-mode="dark"] .backlinks .backlink-pill, :root[data-color-mode="dark"] .backlinks .backlink-pill { background:var(--actionSoft); }
+:root[data-color-mode="dark"] .backlinks .backlink-pill:hover, :root[data-color-mode="dark"] .backlinks .backlink-pill:hover { background:var(--actionSoft); }
 
 
 
@@ -232,10 +236,8 @@ header { gap: 6px; padding: 9px 14px; }
     gap:6px;
   }
 }
-@media (prefers-color-scheme:dark) {
-  .edit-row { border-color:var(--auraOutline); }
-  .edit-row .delete-entry-btn:hover:not(:disabled) { background:var(--dangerSoft); }
-}
+:root[data-color-mode="dark"] .edit-row, :root[data-color-mode="dark"] .edit-row { border-color:var(--auraOutline); }
+:root[data-color-mode="dark"] .edit-row .delete-entry-btn:hover:not(:disabled), :root[data-color-mode="dark"] .edit-row .delete-entry-btn:hover:not(:disabled) { background:var(--dangerSoft); }
 
 
 /* Images open their original source in a separate browser tab. */
@@ -468,14 +470,12 @@ main.tree-mode #inspector-pane .card-header { padding-left:58px; }
 #ogf-tree-svg .node:hover .ogf-svg-family-name,
 #ogf-tree-svg .node.ogf-selected .ogf-svg-family-name,
 #ogf-tree-svg .node:focus .ogf-svg-family-name { fill:var(--ogf-tree-current-text); }
-@media(prefers-color-scheme:dark) {
-  #tree-pane {
+:root[data-color-mode="dark"] #tree-pane, :root[data-color-mode="dark"] #tree-pane {
     --ogf-tree-family-fill:hsl(52, 70%, 49%);
     --ogf-tree-family-stroke:hsl(52, 65%, 34%);
     --ogf-tree-current-fill:hsl(64, 70%, 43%);
     --ogf-tree-current-text:hsl(213, 13%, 14%);
   }
-}
 @media(max-width:1050px) {
   main.tree-mode {
     grid-template-columns:minmax(0, 1fr);
@@ -586,8 +586,8 @@ a:hover,
 #ogf-tree-svg .node:focus rect,
 #ogf-tree-svg .node:focus circle {
   fill:var(--treeNodeFace) !important;
-  stroke:var(--action) !important;
-  stroke-width:3.5px;
+  stroke-width:4px;
+  filter:drop-shadow(0 0 2px var(--action));
 }
 #ogf-tree-svg .ogf-tree-placeholder-bg {
   fill:var(--treeNodeFace);
@@ -858,9 +858,7 @@ a:hover,
   font-weight: 500;
   letter-spacing: .02em;
 }
-@media (prefers-color-scheme: dark) {
-  .field-group { background: rgba(210, 225, 205, .055); }
-}
+:root[data-color-mode="dark"] .field-group, :root[data-color-mode="dark"] .field-group { background: rgba(210, 225, 205, .055); }
 
 /* Unified project save / export dialog. */
 .save-modal { width:min(480px,100%); }
@@ -1035,9 +1033,7 @@ a:hover,
   .person-timeline-details { max-height:32vh; padding:10px 12px; }
   .timeline-detail-list { grid-template-columns:1fr; }
 }
-@media(prefers-color-scheme:dark) {
-  .timeline-event-card { filter:drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
-}
+:root[data-color-mode="dark"] .timeline-event-card, :root[data-color-mode="dark"] .timeline-event-card { filter:drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
 
 
 /* Compact YAML action menu */
@@ -1074,23 +1070,25 @@ a:hover,
 
 /* Mobile dark mode: keep tree nodes as white cards against the dark canvas.
    Preserve gender/family outlines and the selected-node outline. */
-@media (max-width:760px) and (prefers-color-scheme:dark) {
-  #ogf-tree-svg .node rect,
-  #ogf-tree-svg .node circle {
+@media (max-width:760px) {
+  :root[data-color-mode="dark"] #ogf-tree-svg .node rect,
+  :root[data-color-mode="dark"] #ogf-tree-svg .node rect,
+  :root[data-color-mode="dark"] #ogf-tree-svg .node circle,
+  :root[data-color-mode="dark"] #ogf-tree-svg .node circle {
     fill:var(--treeNodeFace) !important;
   }
-  #ogf-tree-svg .node text,
-  #ogf-tree-svg .node text tspan {
+  :root[data-color-mode="dark"] #ogf-tree-svg .node text,
+  :root[data-color-mode="dark"] #ogf-tree-svg .node text,
+  :root[data-color-mode="dark"] #ogf-tree-svg .node text tspan,
+  :root[data-color-mode="dark"] #ogf-tree-svg .node text tspan {
     fill:var(--onTreeNode) !important;
     color:var(--onTreeNode) !important;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .brand-logo {
+:root[data-color-mode="dark"] .brand-logo, :root[data-color-mode="dark"] .brand-logo {
     content: url("../img/ogf-logo-inverted.png");
   }
-}
 
 /* Keep close-button hover feedback consistent across record cards, tree and timeline. */
 .tree-panel-close:hover:not(:disabled),
@@ -1302,30 +1300,34 @@ main.directory-hidden #inspector-pane { grid-column:1 / -1; }
   box-sizing:border-box;
   overflow-x:hidden;
 }
-@media (prefers-color-scheme: dark) {
-  .toolbar-menu {
+:root[data-color-mode="dark"] .toolbar-menu, :root[data-color-mode="dark"] .toolbar-menu {
     background:var(--auraVariant) !important;
     color:var(--onAuraVariant) !important;
     border-color:var(--auraOutline);
     box-shadow:0 12px 32px rgba(0,0,0,.42);
   }
-  .toolbar-menu button,
-  .toolbar-menu-label {
+:root[data-color-mode="dark"] .toolbar-menu button,
+  :root[data-color-mode="dark"] .toolbar-menu button,
+  :root[data-color-mode="dark"] .toolbar-menu-label,
+  :root[data-color-mode="dark"] .toolbar-menu-label {
     color:var(--onAuraVariant) !important;
   }
-  .toolbar-menu button [class^="icon-"] {
+:root[data-color-mode="dark"] .toolbar-menu button [class^="icon-"], :root[data-color-mode="dark"] .toolbar-menu button [class^="icon-"] {
     color:var(--muted);
   }
-  .toolbar-menu button:hover,
-  .toolbar-menu button:focus-visible {
+:root[data-color-mode="dark"] .toolbar-menu button:hover,
+  :root[data-color-mode="dark"] .toolbar-menu button:hover,
+  :root[data-color-mode="dark"] .toolbar-menu button:focus-visible,
+  :root[data-color-mode="dark"] .toolbar-menu button:focus-visible {
     color:var(--action) !important;
     background:var(--actionSoft);
   }
-  .toolbar-menu button:hover [class^="icon-"],
-  .toolbar-menu button:focus-visible [class^="icon-"] {
+:root[data-color-mode="dark"] .toolbar-menu button:hover [class^="icon-"],
+  :root[data-color-mode="dark"] .toolbar-menu button:hover [class^="icon-"],
+  :root[data-color-mode="dark"] .toolbar-menu button:focus-visible [class^="icon-"],
+  :root[data-color-mode="dark"] .toolbar-menu button:focus-visible [class^="icon-"] {
     color:var(--action);
   }
-}
 @media (max-width:760px) {
   #project-menu-wrap > #project-menu {
     left:0;
@@ -1480,9 +1482,7 @@ button [class^="icon-"], button [class*=" icon-"] { pointer-events:none; }
 .source-network-relationships span { color:var(--accent); font-size:12px; font-weight:500; }
 .source-network-relationships small { color:var(--muted); font-size:11px; }
 .source-network-relationships strong { color:var(--onAuraVariant); font-size:13px; font-weight:500; overflow-wrap:anywhere; }
-@media (prefers-color-scheme: dark) {
-  .source-network-relationships > div { background:rgba(210,225,205,.055); }
-}
+:root[data-color-mode="dark"] .source-network-relationships > div, :root[data-color-mode="dark"] .source-network-relationships > div { background:rgba(210,225,205,.055); }
 .source-network-status { flex:0 0 auto; min-height:34px; padding:8px 12px; border-top:1px solid var(--auraOutline); background:var(--auraVariant); color:var(--muted); font-size:11px; }
 .source-network-links line { stroke:var(--auraOutline); }
 .source-network-node-circle { fill:var(--auraVariant); stroke:var(--accent); stroke-width:2.5px; }
@@ -1858,4 +1858,238 @@ body.source-network-open .source-network-inspector h3 {
     max-width:100%;
     min-width:0;
   }
+}
+
+/* Arboreal changes hue values only. All tonal recipes remain shared. */
+:root[data-color-theme="arboreal"] {
+  --_green-h: 30;
+  --_red-h: 125;
+  --_blue-h: 185;
+  --_yellow-h: 45;
+  --_gray-h: 100;
+}
+
+/* Dark recipes retain the established OGF dark appearance. Only their hue
+   source changes with the selected palette; saturation/lightness stay fixed. */
+:root[data-color-mode="dark"] {
+  --aura: hsl(var(--_gray-h), 15%, 8%);
+  --graphCanvasBackground: var(--aura);
+  --onAura: hsl(var(--_gray-h), 12%, 88%);
+  --auraVariant: hsl(var(--_gray-h), 13%, 15%);
+  --onAuraVariant: hsl(var(--_gray-h), 12%, 88%);
+  --auraSoft: hsl(var(--_gray-h), 13%, 19%);
+  --onAuraSoft: hsl(var(--_gray-h), 12%, 88%);
+  --auraOutline: hsl(var(--_gray-h), 12%, 29%);
+  --action: hsl(var(--_green-h), 55%, 46%);
+  --onAction: hsl(0, 0%, 100%);
+  --actionSoft: hsl(var(--_green-h), 14%, 20%);
+  --onActionSoft: hsl(var(--_green-h), 35%, 88%);
+  --accent: hsl(var(--_red-h), 55%, 65%);
+  --onAccent: hsl(var(--_red-h), 30%, 12%);
+  --accentSoft: hsl(var(--_red-h), 14%, 21%);
+  --onAccentSoft: hsl(var(--_red-h), 45%, 91%);
+  --muted: hsl(var(--_gray-h), 10%, 65%);
+  --danger: hsl(4, 72%, 61%);
+  --dangerSoft: hsl(0, 18%, 19%);
+  --onDangerSoft: hsl(0, 70%, 88%);
+  --toolbarMenuSurface: var(--auraVariant);
+  --onToolbarMenuSurface: var(--onAuraVariant);
+  --toolbarMenuOutline: var(--auraOutline);
+  --toolbarMenuFocus: var(--auraSoft);
+}
+
+:root[data-color-mode="dark"] {
+  --aura: hsl(var(--_gray-h), 15%, 8%);
+  --graphCanvasBackground: var(--aura);
+  --onAura: hsl(var(--_gray-h), 12%, 88%);
+  --auraVariant: hsl(var(--_gray-h), 13%, 15%);
+  --onAuraVariant: hsl(var(--_gray-h), 12%, 88%);
+  --auraSoft: hsl(var(--_gray-h), 13%, 19%);
+  --onAuraSoft: hsl(var(--_gray-h), 12%, 88%);
+  --auraOutline: hsl(var(--_gray-h), 12%, 29%);
+  --action: hsl(var(--_green-h), 55%, 46%);
+  --onAction: hsl(0, 0%, 100%);
+  --actionSoft: hsl(var(--_green-h), 14%, 20%);
+  --onActionSoft: hsl(var(--_green-h), 35%, 88%);
+  --accent: hsl(var(--_red-h), 55%, 65%);
+  --onAccent: hsl(var(--_red-h), 30%, 12%);
+  --accentSoft: hsl(var(--_red-h), 14%, 21%);
+  --onAccentSoft: hsl(var(--_red-h), 45%, 91%);
+  --muted: hsl(var(--_gray-h), 10%, 65%);
+  --danger: hsl(4, 72%, 61%);
+  --dangerSoft: hsl(0, 18%, 19%);
+  --onDangerSoft: hsl(0, 70%, 88%);
+  --toolbarMenuSurface: var(--auraVariant);
+  --onToolbarMenuSurface: var(--onAuraVariant);
+  --toolbarMenuOutline: var(--auraOutline);
+  --toolbarMenuFocus: var(--auraSoft);
+}
+
+.theme-menu-controls { display:grid; gap:5px; padding:8px 9px 7px; }
+.theme-menu-controls label { color:var(--muted); font-size:10px; font-weight:600; }
+.theme-menu-controls select { width:100%; min-width:150px; padding:6px 8px; border:1px solid var(--auraOutline); border-radius:7px; background:var(--auraVariant); color:var(--onAuraVariant); font-size:11px; }
+:root[data-color-mode="dark"] .brand-logo { content:url("../img/ogf-logo-inverted.png"); }
+:root[data-color-mode="light"] .brand-logo { content:url("../img/apple-touch-icon.png"); }
+
+
+
+
+
+
+/* Arboreal palette tuning: keep the hues, but give each semantic role
+   tonal values that produce forest, bark and moss rather than neon colours. */
+:root[data-color-theme="arboreal"] {
+  /* Warm, quiet canvas instead of the original bright cyan gradient. */
+  --aura: linear-gradient(65deg,
+    hsl(var(--_gray-h), 17%, 96.5%) 0%,
+    hsl(var(--_green-h), 30%, 97.5%) 100%);
+  --onAura: hsl(var(--_gray-h), 18%, 17%);
+  --auraVariant: hsl(var(--_gray-h), 12%, 100%);
+  --onAuraVariant: hsl(var(--_gray-h), 18%, 17%);
+  --auraSoft: hsl(var(--_gray-h), 16%, 93%);
+  --onAuraSoft: hsl(var(--_gray-h), 25%, 24%);
+  --auraOutline: hsl(var(--_gray-h), 12%, 84%);
+
+  /* Action = bark brown; Accent = forest green. */
+  --action: hsl(var(--_green-h), 48%, 34%);
+  --onAction: hsl(0, 0%, 100%);
+  --actionSoft: hsl(var(--_green-h), 34%, 92%);
+  --onActionSoft: hsl(var(--_green-h), 48%, 24%);
+  --accent: hsl(var(--_red-h), 48%, 34%);
+  --onAccent: hsl(0, 0%, 100%);
+  --accentSoft: hsl(var(--_red-h), 35%, 94%);
+  --onAccentSoft: hsl(var(--_red-h), 48%, 24%);
+  --muted: hsl(var(--_gray-h), 10%, 46%);
+
+  /* Tree relationship colours: deliberately distinct forest, berry and amber. */
+  --treeMaleOutline: hsl(145, 48%, 34%);
+  --treeFemaleOutline: hsl(340, 48%, 52%);
+  --treeFamilyOutline: hsl(43, 72%, 43%);
+  --treeFamilyText: hsl(43, 72%, 24%);
+  --treeMaleMark: hsl(145, 48%, 34%);
+  --treeFemaleMark: hsl(340, 48%, 52%);
+}
+
+:root[data-color-theme="arboreal"][data-color-mode="dark"] {
+  --aura: hsl(var(--_gray-h), 13%, 9%);
+  --graphCanvasBackground: var(--aura);
+  --onAura: hsl(var(--_gray-h), 12%, 89%);
+  --auraVariant: hsl(var(--_gray-h), 12%, 15%);
+  --onAuraVariant: hsl(var(--_gray-h), 12%, 89%);
+  --auraSoft: hsl(var(--_gray-h), 12%, 20%);
+  --onAuraSoft: hsl(var(--_gray-h), 12%, 89%);
+  --auraOutline: hsl(var(--_gray-h), 12%, 29%);
+  --action: hsl(var(--_green-h), 43%, 53%);
+  --onAction: hsl(var(--_gray-h), 20%, 10%);
+  --actionSoft: hsl(var(--_green-h), 18%, 22%);
+  --onActionSoft: hsl(var(--_green-h), 35%, 88%);
+  --accent: hsl(var(--_red-h), 42%, 62%);
+  --onAccent: hsl(var(--_red-h), 30%, 12%);
+  --accentSoft: hsl(var(--_red-h), 14%, 21%);
+  --onAccentSoft: hsl(var(--_red-h), 40%, 90%);
+  --muted: hsl(var(--_gray-h), 10%, 66%);
+  /* Brighter dark-mode equivalents, preserving clear category separation. */
+  --treeMaleOutline: hsl(145, 43%, 58%);
+  --treeFemaleOutline: hsl(340, 45%, 70%);
+  --treeFamilyOutline: hsl(43, 68%, 62%);
+  --treeFamilyText: hsl(43, 60%, 82%);
+  --treeMaleMark: hsl(145, 43%, 58%);
+  --treeFemaleMark: hsl(340, 45%, 70%);
+}
+
+
+/* Meadow: a bright, lightweight palette with lively pastel identity colours.
+   Keep the page calm and nearly white; reserve green for positive states. */
+:root[data-color-theme="meadow"] {
+  --_green-h: 150;
+  --_red-h: 356;
+  --_blue-h: 218;
+  --_yellow-h: 44;
+  --_gray-h: 218;
+
+  --aura: hsl(215, 45%, 98%);
+  --graphCanvasBackground: var(--aura);
+  --onAura: hsl(220, 22%, 18%);
+  --auraVariant: hsl(0, 0%, 100%);
+  --onAuraVariant: hsl(220, 22%, 18%);
+  --auraSoft: hsl(216, 38%, 95%);
+  --onAuraSoft: hsl(220, 22%, 25%);
+  --auraOutline: hsl(216, 24%, 88%);
+
+  /* Blue carries interaction; coral is reserved for emphasis. */
+  --action: hsl(218, 55%, 49%);
+  --onAction: hsl(0, 0%, 100%);
+  --actionSoft: hsl(218, 70%, 95%);
+  --onActionSoft: hsl(218, 48%, 29%);
+  --accent: hsl(356, 65%, 65%);
+  --onAccent: hsl(0, 0%, 100%);
+  --accentSoft: hsl(356, 85%, 96%);
+  --onAccentSoft: hsl(356, 45%, 31%);
+  --muted: hsl(218, 12%, 48%);
+
+  --success: hsl(150, 43%, 48%);
+  --warning: hsl(44, 82%, 58%);
+
+  /* Family Tree: mint green / coral / sunshine yellow. */
+  --treeMaleOutline: hsl(150, 43%, 63%);
+  --treeFemaleOutline: hsl(356, 72%, 75%);
+  --treeFamilyOutline: hsl(44, 82%, 69%);
+  --treeFamilyText: hsl(42, 66%, 25%);
+  --treeMaleMark: hsl(150, 43%, 63%);
+  --treeFemaleMark: hsl(356, 72%, 75%);
+}
+
+:root[data-color-theme="meadow"][data-color-mode="dark"] {
+  --aura: hsl(220, 24%, 11%);
+  --graphCanvasBackground: var(--aura);
+  --onAura: hsl(216, 28%, 92%);
+  --auraVariant: hsl(220, 21%, 17%);
+  --onAuraVariant: hsl(216, 28%, 92%);
+  --auraSoft: hsl(220, 19%, 21%);
+  --onAuraSoft: hsl(216, 28%, 92%);
+  --auraOutline: hsl(218, 17%, 31%);
+
+  --action: hsl(218, 72%, 72%);
+  --onAction: hsl(220, 35%, 15%);
+  --actionSoft: hsl(218, 32%, 24%);
+  --onActionSoft: hsl(218, 70%, 88%);
+  --accent: hsl(356, 76%, 76%);
+  --onAccent: hsl(220, 30%, 16%);
+  --accentSoft: hsl(356, 25%, 25%);
+  --onAccentSoft: hsl(356, 78%, 89%);
+  --muted: hsl(218, 13%, 67%);
+  --success: hsl(150, 48%, 66%);
+  --warning: hsl(44, 82%, 69%);
+
+  /* White node faces and dark labels remain legible on the dark canvas. */
+  --treeNodeFace: hsl(0, 0%, 100%);
+  --onTreeNode: hsl(0, 0%, 0%);
+  --treeMaleOutline: hsl(150, 48%, 68%);
+  --treeFemaleOutline: hsl(356, 76%, 78%);
+  --treeFamilyOutline: hsl(44, 86%, 72%);
+  --treeFamilyText: hsl(42, 66%, 25%);
+  --treeMaleMark: hsl(150, 48%, 68%);
+  --treeFemaleMark: hsl(356, 76%, 78%);
+}
+
+
+/* Meadow: male identity uses the mint-green accent. Selection only increases
+   outline weight; it does not add a separate halo or change category colour. */
+:root[data-color-theme="meadow"] #ogf-tree-svg .node.ogf-selected rect,
+:root[data-color-theme="meadow"] #ogf-tree-svg .node.ogf-selected circle,
+:root[data-color-theme="meadow"] #ogf-tree-svg .node:focus rect,
+:root[data-color-theme="meadow"] #ogf-tree-svg .node:focus circle {
+  filter:none;
+}
+:root[data-color-theme="meadow"] #ogf-tree-svg .node.ogf-selected.ogf-gender-male rect,
+:root[data-color-theme="meadow"] #ogf-tree-svg .node:focus.ogf-gender-male rect {
+  stroke:var(--treeMaleOutline);
+}
+:root[data-color-theme="meadow"] #ogf-tree-svg .node.ogf-selected.ogf-gender-female rect,
+:root[data-color-theme="meadow"] #ogf-tree-svg .node:focus.ogf-gender-female rect {
+  stroke:var(--treeFemaleOutline);
+}
+:root[data-color-theme="meadow"] #ogf-tree-svg .node.ogf-selected.ogf-dagre-family circle,
+:root[data-color-theme="meadow"] #ogf-tree-svg .node:focus.ogf-dagre-family circle {
+  stroke:var(--treeFamilyOutline);
 }

@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="js/ogf-theme.js"></script>
 <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/lucide-icons.css">
 <style>
@@ -164,6 +165,15 @@
         <button id="settings-yaml-action" type="button"><i class="icon-code" aria-hidden="true"></i> Edit YAML</button>
         <button id="settings-media-action" type="button"><i class="icon-images" aria-hidden="true"></i> Indicate images folder</button>
         <button id="settings-replace-keys-action" type="button"><i class="icon-arrow-left-right" aria-hidden="true"></i> Replace keys</button>
+        <div class="toolbar-menu-divider"></div>
+        <div class="theme-menu-controls" aria-label="Colour theme">
+          <label for="ogf-color-theme">Colour theme</label>
+          <select id="ogf-color-theme" aria-label="Colour theme">
+            <option value="greens-n-roses">Greens-n-Roses</option>
+            <option value="arboreal">Arboreal</option>
+            <option value="meadow">Meadow</option>
+          </select>
+        </div>
       </div>
     </div>
     <button id="tree-view-btn" class="toolbar-icon" type="button" title="Open tree view" aria-label="Open tree view" aria-pressed="false"><i class="icon-network" aria-hidden="true"></i></button>

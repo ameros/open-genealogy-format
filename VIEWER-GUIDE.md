@@ -6,6 +6,10 @@ A short guide to working with genealogy projects in the OGF viewer.
 
 Use **Project / samples…** to start a new empty project or load an example. The samples include English and Polish field names, custom keys, and an example imported from GEDCOM.
 
+## Choose a colour theme
+
+Open **Project configuration** and use the **Colour theme** selector to choose Greens-n-Roses, Arboreal or Meadow. Meadow uses a bright, near-white interface with lively blue, coral and yellow Family Tree colours. The viewer follows your browser or operating-system light/dark preference automatically; there is no separate appearance switch. Your selected colour theme is saved in this browser.
+
 ## Work with records
 
 The viewer displays the records in your project. Select a record to inspect its details and follow links to related records. Keep each person, family and source as a separate record, and use references to connect them.

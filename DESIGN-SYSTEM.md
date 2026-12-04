@@ -4,6 +4,19 @@ OGF uses three semantic colour roles. They describe what a colour does in the
 interface; they are not a ranking and should not be translated into
 primary/secondary/tertiary terminology.
 
+## Palette primitives
+
+The palette is deliberately controlled through **hue values only**. Private
+CSS custom properties (`--_green-h`, `--_red-h`, `--_blue-h`,
+`--_yellow-h` and `--_gray-h`) define the colour identity underneath the
+semantic roles. Saturation and lightness are fixed in the light and dark
+recipes, rather than exposed as additional theme controls. This keeps the
+palette easy to tune while preserving the contrast and tonal balance designed
+for each appearance mode.
+
+`Arboreal` supplies the default hue set; `Greens-n-Roses` remains available as the original palette, and `Meadow` adds a light, lively pastel option. Each theme uses the shared semantic token vocabulary, with theme-specific tonal recipes where needed.
+Components must consume semantic tokens, not the private hue primitives.
+
 ## Semantic roles
 
 | Role | Meaning | Typical use |
@@ -68,10 +81,17 @@ actual design intent.
 
 ## Theme support
 
-Light and dark themes change token values, not token meanings. The mobile dark
-mode Tree View intentionally keeps node faces white with dark labels; those
-node faces are a specific visualization treatment rather than the general
-`auraVariant` surface.
+Light and dark palettes change token values, not token meanings. OGF follows the
+browser or operating-system `prefers-color-scheme` preference automatically;
+there is no separate Light/Dark appearance override. The selected colour theme (Greens-n-Roses, Arboreal or Meadow) selects its palette, while the browser style selects the corresponding light or dark tonal recipe. The viewer listens for
+live preference changes, including browser developer-tools emulation.
+
+The mobile dark-mode Tree View intentionally keeps node faces white with dark
+labels; those node faces are a specific visualization treatment rather than the
+general `auraVariant` surface. This treatment is retained in the browser's dark
+colour scheme.
+
+The Arboreal Family Tree uses deliberately separated forest green, berry rose and golden amber outlines. Meadow uses blue for male nodes, coral for female nodes and sunshine yellow for Family nodes; green is reserved for positive status feedback. These visualization identity colours remain separate from the Action–Accent–Aura roles.
 
 ## CSS example
 
@@ -104,3 +124,13 @@ dynamically inserted UI so cards, menus, timelines and tree controls are covered
 Application icons use the Lucide outline visual language and inherit `currentColor`
 so they follow the Action–Accent–Aura semantic colour roles. Keep icon names
 semantic and reuse an existing Lucide icon before introducing a custom graphic.
+
+
+### Arboreal tree relationship colours
+
+The Arboreal Family Tree uses deliberately separated outline colours: forest green for male individuals (`hsl(145, 48%, 34%)`), berry rose for female individuals (`hsl(340, 48%, 52%)`), and golden amber for Family nodes (`hsl(43, 72%, 43%)`). Dark mode uses brighter equivalents while retaining the same hue identities. Selection is independent of gender/family identity: selected nodes retain their category outline and receive a subtle Action-colour halo rather than having their outline replaced.
+
+
+### Meadow palette
+
+Meadow is the lightweight, bright option: near-white surfaces, crisp dark typography, gentle borders and no decorative gradient. Its accents are lively pastels rather than greyed-out or neon colours. The Family Tree uses periwinkle blue (`hsl(218, 67%, 71%)`) for male individuals, coral (`hsl(356, 72%, 75%)`) for female individuals and sunshine yellow (`hsl(44, 82%, 69%)`) for Family nodes. Mint green is reserved for positive status and success feedback. Dark mode uses deeper neutral surfaces and brighter versions of the same accent identities; Tree View node faces remain white with dark labels.

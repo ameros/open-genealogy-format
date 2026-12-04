@@ -1,5 +1,14 @@
 ## [1.8.1] - 2026-12-04
 
+### Added
+- Added the Meadow colour theme, with near-white surfaces, lively pastel accents and blue/coral/yellow Family Tree category colours.
+- Added a coordinated dark-mode Meadow palette while retaining white Tree View nodes and dark labels.
+
+### Changed
+- Updated the design-system and Viewer Guide documentation to describe all three available colour themes.
+- In Meadow, changed male Family Tree outlines from blue to mint green and removed the separate mint selection halo; selection now relies on the category outline with increased weight.
+
+
 ### Fixed
 - Submitter reference labels now inspect all scalar and nested fields for references to existing Individual records, without depending on a particular field name or language.
 - When exactly one distinct Individual is referenced, the Submitter link displays that Individual's configured `individual_display_field` value while retaining the Submitter record as the link destination.

@@ -238,7 +238,7 @@ assert.ok(viewerApp.includes("add-record-menu-btn") && viewerApp.includes("close
 assert.ok(viewerApp.includes('yaml-close-btn') && viewerApp.includes('classList.add("hidden")'), "YAML editor close control hides the editor card");
 assert.ok(viewerCss.includes(".yaml-close-btn") && viewerCss.includes("border-radius:50%"), "YAML editor close control is circular");
 assert.ok(viewerCss.includes("#project-menu-wrap > #project-menu") && viewerCss.includes("background:var(--auraVariant) !important") && viewerCss.includes("color:var(--onAuraVariant) !important"), "toolbar dropdowns stay aligned and use readable semantic surface tokens in dark mode");
-assert.ok(viewerCss.includes("@media (max-width:760px) and (prefers-color-scheme:dark)") && viewerCss.includes("#ogf-tree-svg .node rect,\n  #ogf-tree-svg .node circle") && viewerCss.includes("fill:var(--treeNodeFace) !important"), "tree nodes remain white on the dark mobile canvas through semantic tokens");
+assert.ok(viewerCss.includes("@media (max-width:760px)") && viewerCss.includes(":root[data-color-mode=\"dark\"] #ogf-tree-svg .node rect") && viewerCss.includes("fill:var(--treeNodeFace) !important"), "tree nodes remain white on the dark mobile canvas when the browser prefers dark mode");
 assert.ok(!viewerHtml.includes('id="open-yaml-btn"'), "standalone Open YAML toolbar button is removed");
 assert.ok(!viewerHtml.includes('id="toggle-yaml-btn"'), "separate YAML editor toolbar button is removed");
 const actionsGroupHtml = viewerHtml.slice(actionsGroupStart, viewerHtml.indexOf("</header>"));
@@ -251,8 +251,9 @@ assert.ok(viewerCss.includes("#project-menu-wrap > #project-menu") && viewerCss.
 assert.ok(viewerCss.includes(".toolbar-menu-label") && viewerCss.includes("background:var(--auraVariant) !important") && viewerCss.includes("color:var(--onAuraVariant) !important"), "toolbar dropdown uses readable semantic surface and foreground colours in dark mode");
 assert.ok(viewerCss.includes(".brand-name-short { display:none; }") && viewerCss.includes(".brand-name-short { display:inline;"), "mobile toolbar shortens the brand to OGV");
 const mobileToolbarLayout = viewerCss.indexOf("header .toolbar-group {", viewerCss.indexOf("/* Toolbar geometry is theme-independent"));
-const darkThemeAfterToolbar = viewerCss.indexOf("@media (prefers-color-scheme: dark)", mobileToolbarLayout);
+const darkThemeAfterToolbar = viewerCss.indexOf(":root[data-color-mode=\"dark\"]", mobileToolbarLayout);
 assert.ok(mobileToolbarLayout >= 0 && darkThemeAfterToolbar > mobileToolbarLayout, "mobile toolbar sizing and one-row group layout are defined outside dark-mode-only rules");
+assert.ok(!viewerHtml.includes('id="ogf-color-mode"') && viewerHtml.includes('id="ogf-color-theme"') && viewerCss.includes(':root[data-color-mode="dark"]'), "viewer exposes theme choice only and resolves dark mode from browser style");
 assert.ok(viewerCss.includes("header .toolbar-group--primary { margin-right:0; }") && viewerCss.includes("header .toolbar-group--navigation,") && viewerCss.includes("flex-wrap:nowrap;"), "all mobile toolbar groups remain compact and unwrapped in both colour schemes");
 
 assert.ok(viewerHtml.includes('<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/">'), "viewer root declares its canonical URL");

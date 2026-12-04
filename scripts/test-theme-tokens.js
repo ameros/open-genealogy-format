@@ -13,9 +13,41 @@ const inlineStyles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map
 const sources = `${css}\n${inlineStyles}`;
 const errors = [];
 
-// The Action green is shared by the viewer and the generated learning pages.
-if (!/--action\s*:\s*hsl\(88,\s*86%,\s*35%\)/.test(css)) {
-  errors.push('The light-theme Action token must use hsl(88, 86%, 35%)');
+// Themes expose hue-only private primitives. Tonal recipes are shared.
+const huePrimitives = ['--_green-h', '--_red-h', '--_blue-h', '--_yellow-h', '--_gray-h'];
+for (const token of huePrimitives) {
+  if (!new RegExp(`${token}\\s*:`).test(css)) errors.push(`Missing hue primitive ${token}`);
+}
+if (!/--_green-h\s*:\s*88\s*;/.test(css) ||
+    !/--action\s*:\s*hsl\(var\(--_green-h\),\s*86%,\s*35%\)/.test(css) ||
+    !/--accent\s*:\s*hsl\(var\(--_red-h\),\s*80%,\s*53%\)/.test(css)) {
+  errors.push('Greens-n-Roses must derive its semantic roles from hue-only palette primitives');
+}
+if (!/data-color-theme="arboreal"/.test(css) ||
+    !/--_green-h\s*:\s*30\s*;/.test(css) ||
+    !/--_red-h\s*:\s*125\s*;/.test(css) ||
+    !/--_blue-h\s*:\s*185\s*;/.test(css) ||
+    !/--_yellow-h\s*:\s*45\s*;/.test(css) ||
+    !/--_gray-h\s*:\s*100\s*;/.test(css)) {
+  errors.push('The Arboreal palette must use its bark, forest, teal, ochre and moss hue configuration');
+}
+if (!/data-color-theme="meadow"/.test(css) ||
+    !/--aura:\s*hsl\(215,\s*45%,\s*98%\)/.test(css) ||
+    !/--action:\s*hsl\(218,\s*55%,\s*49%\)/.test(css) ||
+    !/--treeMaleOutline:\s*hsl\(150,\s*43%,\s*63%\)/.test(css) ||
+    !/--treeFemaleOutline:\s*hsl\(356,\s*72%,\s*75%\)/.test(css) ||
+    !/--treeFamilyOutline:\s*hsl\(44,\s*82%,\s*69%\)/.test(css) ||
+    !/--success:\s*hsl\(150,\s*43%,\s*48%\)/.test(css)) {
+  errors.push('Meadow must use bright neutral surfaces, mint/coral/yellow tree categories and green success feedback');
+if (!css.includes(':root[data-color-theme="meadow"] #ogf-tree-svg .node.ogf-selected rect') ||
+    !css.includes('filter:none;') ||
+    css.includes('--treeSelection') ||
+    !css.includes('--treeMaleOutline: hsl(150, 43%, 63%);')) {
+  errors.push('Meadow male nodes must use mint green and selection must not add a separate halo');
+}
+}
+if (/--_[\w-]+-[sl]\s*:/.test(css)) {
+  errors.push('Palette customization must expose hue values only, not per-colour saturation/lightness controls');
 }
 if (!learnBuilder.includes('--action:hsl(88,86%,35%)')) {
   errors.push('The Learn site must use the same Action green as the viewer');
@@ -39,17 +71,15 @@ for (const token of requiredTokens) {
 
 // Preserve the original GEDCOM-to-SVG Tree identity palette exactly.
 const expectedTreeColours = {
-  '--treeMaleOutline': 'hsl(205, 100%, 80%)',
-  '--treeMaleMark': 'hsl(205, 100%, 80%)',
-  '--treeFemaleOutline': 'hsl(348, 100%, 83%)',
-  '--treeFemaleMark': 'hsl(348, 100%, 83%)',
-  '--treeFamilyOutline': 'hsl(52, 100%, 49%)'
+  '--treeMaleOutline': 'hsl(var(--_blue-h), 100%, 80%)',
+  '--treeMaleMark': 'hsl(var(--_blue-h), 100%, 80%)',
+  '--treeFemaleOutline': 'hsl(var(--_red-h), 100%, 83%)',
+  '--treeFemaleMark': 'hsl(var(--_red-h), 100%, 83%)',
+  '--treeFamilyOutline': 'hsl(var(--_yellow-h), 100%, 49%)'
 };
 for (const [token, expected] of Object.entries(expectedTreeColours)) {
   const match = css.match(new RegExp(`${token}\\s*:\\s*([^;]+);`));
-  if (!match || match[1].trim() !== expected) {
-    errors.push(`${token} must retain the GEDCOM-to-SVG Tree colour ${expected}`);
-  }
+  if (!match || match[1].trim() !== expected) errors.push(`${token} must derive from its hue primitive using ${expected}`);
 }
 if (!/--treeNodeFace\s*:\s*hsl\(0,\s*0%,\s*100%\)/.test(css)) {
   errors.push('Tree node faces, including Family nodes, must remain white');
@@ -78,11 +108,25 @@ for (const match of sources.matchAll(/var\(\s*(--[\w-]+)/g)) {
   }
 }
 
-if (!css.includes('@media (prefers-color-scheme: dark)')) {
-  errors.push('Dark theme token overrides are missing');
+const themeRuntime = read('js/ogf-theme.js');
+if (!css.includes(':root[data-color-mode="dark"]') || css.includes('data-system-color-scheme')) {
+  errors.push('Dark styling must use the single browser-resolved dark mode selector');
 }
-if (!css.includes('@media (max-width:760px) and (prefers-color-scheme:dark)')) {
-  errors.push('Mobile dark-mode Tree View override is missing');
+if (!themeRuntime.includes("matchMedia?.('(prefers-color-scheme: dark)')") || !themeRuntime.includes('systemScheme?.addEventListener') || !themeRuntime.includes("root.dataset.colorMode = dark ? 'dark' : 'light'")) {
+  errors.push('Light/dark appearance must follow live browser colour-scheme preferences automatically');
+}
+if (!themeRuntime.includes("return THEMES.has(theme) ? theme : 'arboreal'") || !themeRuntime.includes("return 'arboreal'")) {
+  errors.push('Arboreal must be the default palette when no valid saved selection exists');
+}
+if (!themeRuntime.includes("'meadow'") || !html.includes('<option value="meadow">Meadow</option>')) {
+  errors.push('Meadow must be selectable and recognized by the theme runtime');
+}
+
+if (!html.includes('id="ogf-color-theme"') || html.includes('id="ogf-color-mode"') || !themeRuntime.includes('ogf.viewer.appearance.v1')) {
+  errors.push('A persistent palette selector must remain, without a separate appearance selector');
+}
+if (!css.includes('@media (max-width:760px)') || !css.includes(':root[data-color-mode="dark"] #ogf-tree-svg .node rect')) {
+  errors.push('Mobile dark-mode Tree View override must preserve white nodes against the dark canvas');
 }
 if (!css.includes('fill:var(--treeNodeFace) !important;') || !css.includes('fill:var(--onTreeNode) !important;')) {
   errors.push('Mobile dark-mode Tree View must retain white node faces and black labels through semantic tokens');
