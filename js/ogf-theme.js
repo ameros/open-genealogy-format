@@ -10,8 +10,8 @@
   function normalizeTheme(theme) {
     // Migrate preferences saved by the initial two-theme preview.
     if (theme === 'classic') return 'greens-n-roses';
-    if (theme === 'botanical') return 'arboreal';
-    return THEMES.has(theme) ? theme : 'arboreal';
+    if (theme === 'botanical') return 'greens-n-roses';
+    return THEMES.has(theme) ? theme : 'greens-n-roses';
   }
 
   function readTheme() {
@@ -19,7 +19,7 @@
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       return normalizeTheme(saved.theme);
     } catch (_) {
-      return 'arboreal';
+      return 'greens-n-roses';
     }
   }
 

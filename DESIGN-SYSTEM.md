@@ -14,7 +14,7 @@ recipes, rather than exposed as additional theme controls. This keeps the
 palette easy to tune while preserving the contrast and tonal balance designed
 for each appearance mode.
 
-`Arboreal` supplies the default hue set; `Greens-n-Roses` remains available as the original palette, and `Meadow` adds a light, lively pastel option. Each theme uses the shared semantic token vocabulary, with theme-specific tonal recipes where needed.
+`Greens-n-Roses` is the default palette and preserves the original OGF identity; `Arboreal` offers a forest-inspired alternative, and `Meadow` adds a light, lively pastel option. Each theme uses the shared semantic token vocabulary, with theme-specific tonal recipes where needed.
 Components must consume semantic tokens, not the private hue primitives.
 
 ## Semantic roles

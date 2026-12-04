@@ -115,8 +115,8 @@ if (!css.includes(':root[data-color-mode="dark"]') || css.includes('data-system-
 if (!themeRuntime.includes("matchMedia?.('(prefers-color-scheme: dark)')") || !themeRuntime.includes('systemScheme?.addEventListener') || !themeRuntime.includes("root.dataset.colorMode = dark ? 'dark' : 'light'")) {
   errors.push('Light/dark appearance must follow live browser colour-scheme preferences automatically');
 }
-if (!themeRuntime.includes("return THEMES.has(theme) ? theme : 'arboreal'") || !themeRuntime.includes("return 'arboreal'")) {
-  errors.push('Arboreal must be the default palette when no valid saved selection exists');
+if (!themeRuntime.includes("return THEMES.has(theme) ? theme : 'greens-n-roses'") || !themeRuntime.includes("return 'greens-n-roses'")) {
+  errors.push('Greens-n-Roses must be the default palette when no valid saved selection exists');
 }
 if (!themeRuntime.includes("'meadow'") || !html.includes('<option value="meadow">Meadow</option>')) {
   errors.push('Meadow must be selectable and recognized by the theme runtime');
