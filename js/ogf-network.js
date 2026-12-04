@@ -136,18 +136,18 @@
       <div class="source-network-node-type">${escapeHtml(doc.type)}</div>
       <h3>${escapeHtml(labelFor(doc))}</h3>
       <div class="source-network-record-id">${escapeHtml(doc.id)}</div>
-      <p>${related.length} direct source connection${related.length === 1 ? '' : 's'} in this view.</p>
+      <p>Source connections: ${related.length}</p>
       <div class="source-network-relationships">
         ${related.map(link => {
           const otherId = link.source === node.id ? link.target : link.source;
           const other = docsById.get(otherId);
-          const relation = link.source === node.id ? 'Cited by' : 'Cites this source';
+          const relation = link.source === node.id ? 'Incoming reference' : 'Outgoing reference';
           const group = link.group?.fields || [];
           const groupMarkup = group.length
             ? `<dl class="source-network-group">${group.map(field => `<div><dt>${escapeHtml(field.key)}</dt><dd>${escapeHtml(field.value)}</dd></div>`).join('')}</dl>`
             : `<small class="source-network-group-empty">Reference field: ${escapeHtml(link.label)}</small>`;
           return `<div><span>${escapeHtml(relation)}</span><strong>${escapeHtml(other ? labelFor(other) : otherId)}</strong><small>${escapeHtml(other?.type || '')}</small>${groupMarkup}</div>`;
-        }).join('') || '<span>No source links in this view.</span>'}
+        }).join('') || '<span>Source references: none</span>'}
       </div>`;
     document.getElementById('source-network-open-record').disabled = false;
   }
@@ -181,9 +181,9 @@
       return;
     }
     if (!visibleLinks.length) {
-      status.textContent = 'No linked sources were found. Add source references to events or records to build this network.';
+      status.textContent = 'Source references: none. Add references to events or records to build this network.';
     } else {
-      status.textContent = `${visibleNodes.length} records · ${visibleLinks.length} source references. Select a node to re-centre; scroll or pinch to zoom.`;
+      status.textContent = `Records: ${visibleNodes.length} · Source references: ${visibleLinks.length}. Select a node to re-centre; scroll or pinch to zoom.`;
     }
 
     // Use a deterministic radial layout instead of a force simulation.

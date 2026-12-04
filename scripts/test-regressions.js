@@ -292,6 +292,14 @@ assert.ok(viewerApp.includes('spouse_death_event_label: \"Death of spouse\"') &&
 // are explicitly delimited and both new and imported IDs remain resolvable.
 assert.ok(viewerApp.includes('Individual: "individual"') && viewerApp.includes('Family: "family"') && viewererAppHasReferenceFallback(), "new records use descriptive IDs and reference links resolve plain-ID targets");
 assert.ok(viewerApp.includes('reference.slice(1, -1) === targetId') && viewerApp.includes('reference === targetId'), "Referenced In backlinks match @plain-id@ references and legacy exact IDs");
+assert.ok(viewerApp.includes('blDiv.innerHTML = `<h4>Incoming references</h4>') && viewerApp.includes('`${formatKeyLabel(bl.key)}: ${getRecordTitle(bl.from, docMap)}`'), "incoming reference labels use neutral colon separators rather than English prepositions");
+assert.ok(viewerApp.includes('`📍 Google Maps: ${label}`') && !viewerApp.includes('Open coordinates in Google Maps'), "coordinate links use a neutral label-value construction");
+assert.ok(viewerApp.includes('Compatibility mode: data loaded.'), "compatibility status uses a neutral label-value construction");
+const sourceNetworkModule = fs.readFileSync(path.join(__dirname, "../js/ogf-network.js"), "utf8");
+assert.ok(sourceNetworkModule.includes('Source connections: ${related.length}') && sourceNetworkModule.includes('Incoming reference') && sourceNetworkModule.includes('Outgoing reference') && sourceNetworkModule.includes('Source references: none'), "Source Network uses neutral count and directional reference labels");
+assert.ok(sourceNetworkModule.includes('Records: ${visibleNodes.length} · Source references: ${visibleLinks.length}'), "Source Network status uses label-value pairs");
+assert.ok(fs.readFileSync(path.join(__dirname, "../js/ogf-tree.js"), "utf8").includes('Tree configuration required:'), "Tree View configuration status avoids English preposition-based phrasing");
+assert.ok(fs.readFileSync(path.join(__dirname, "../js/ogf-timeline.js"), "utf8").includes('Events: ${ownCount} · Linked families:'), "Person Timeline status uses label-value pairs");
 const relationshipHelperStart = viewerApp.indexOf("function getRelationshipTargetTypes(");
 const relationshipHelperEnd = viewerApp.indexOf("\n}", relationshipHelperStart);
 assert.ok(relationshipHelperStart >= 0 && relationshipHelperEnd > relationshipHelperStart, "relationship target helper is present");

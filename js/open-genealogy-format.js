@@ -1412,10 +1412,8 @@ function renderInspectorDetailed() {
   const mapLinksByLongKey = new Map();
   for (const coordinates of coordinatePairs) {
     const mapUrl = googleMapsPlaceUrl(coordinates.lat, coordinates.lon);
-    const label = coordinates.label
-      ? `Open ${coordinates.label} in Google Maps`
-      : "Open coordinates in Google Maps";
-    const mapLink = makeExternalLink(mapUrl, "📍 " + label);
+    const label = coordinates.label || "coordinates";
+    const mapLink = makeExternalLink(mapUrl, `📍 Google Maps: ${label}`);
     mapLink.className = "map-link";
     mapLink.title = `${coordinates.lat}, ${coordinates.lon}`;
     mapLinksByLongKey.set(coordinates.longKey, mapLink);
@@ -1566,13 +1564,13 @@ function renderInspectorDetailed() {
   if (backlinks.length > 0) {
     const blDiv = document.createElement("div");
     blDiv.className = "backlinks";
-    blDiv.innerHTML = `<h4>Referenced In</h4><div class="field-val" id="bl-list"></div>`;
+    blDiv.innerHTML = `<h4>Incoming references</h4><div class="field-val" id="bl-list"></div>`;
     const blList = blDiv.querySelector("#bl-list");
 
     for (const bl of backlinks) {
       const pill = document.createElement("span");
       pill.className = "link-pill backlink-pill";
-      pill.textContent = `${formatKeyLabel(bl.key)} in ${getRecordTitle(bl.from, docMap)}`;
+      pill.textContent = `${formatKeyLabel(bl.key)}: ${getRecordTitle(bl.from, docMap)}`;
       pill.addEventListener("click", () => {
         // Keep tree navigation synchronized when following a "Referenced In" backlink.
         if (document.querySelector("main")?.classList.contains("tree-mode") &&
@@ -1700,7 +1698,7 @@ function renderInspector() {
 
     const status = document.getElementById("yaml-status");
     if (status) {
-      status.textContent = "Data loaded; this card is displayed in compatibility mode.";
+      status.textContent = "Compatibility mode: data loaded.";
       status.style.color = "var(--warning)";
     }
   }

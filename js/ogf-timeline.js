@@ -706,9 +706,9 @@
       title.textContent = `Person timeline · ${personTitle}`;
       const ownCount = result.events.length;
       drawTimeline(result.events);
-      status.textContent = `${ownCount} event${ownCount === 1 ? '' : 's'} · ${result.relatedFamilyCount || 0} linked famil${result.relatedFamilyCount === 1 ? 'y' : 'ies'}` +
-        (result.undated ? ` · ${result.undated} date value${result.undated === 1 ? '' : 's'} could not be positioned` : '') +
-        (!ownCount ? ' · No dated events are configured or available' : '');
+      status.textContent = `Events: ${ownCount} · Linked families: ${result.relatedFamilyCount || 0}` +
+        (result.undated ? ` · Unpositioned date values: ${result.undated}` : '') +
+        (!ownCount ? ' · Dated events: none configured or available' : '');
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       closeButton.focus();

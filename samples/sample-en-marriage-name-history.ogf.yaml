@@ -42,8 +42,8 @@ birt_date: Birth Date
 deat_date: Death Date
 husb: Husband
 wife: Wife
-wife_name: Wife's name in this marriage
-husb_name: Husband's name in this marriage
+wife_name: Wife's name (this marriage)
+husb_name: Husband's name (this marriage)
 marr_date: Marriage Date
 ---
 id: "@I1@"

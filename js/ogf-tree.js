@@ -656,7 +656,7 @@
     currentAdapter = adapter;
     if (!adapter.config) {
       inner.selectAll('*').remove();
-      status.textContent = 'Configure tree.family.partners and tree.family.children in @meta@ to display the tree.';
+      status.textContent = 'Tree configuration required: tree.family.partners and tree.family.children (@meta@).';
       return;
     }
 
