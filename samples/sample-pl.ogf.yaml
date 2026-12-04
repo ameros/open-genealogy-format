@@ -1,0 +1,146 @@
+---
+# OGF FILE METADATA (not family-history data)
+# METADANE PLIKU OGF (nie są to dane genealogiczne)
+# Ten dokument określa sposób interpretacji i prezentacji pliku OGF.
+# Zawiera ustawienia języka, płci i formatowania opisów dat.
+# Nie opisuje osób, zdarzeń ani relacji rodzinnych.
+id: "@meta@"
+type: Meta
+format_version: 1
+version: 3
+language: pl
+encoding: UTF-8
+individual_display_field: nazwisko
+family_display_field: tytul
+gender:
+  field: plec
+  values:
+    - M
+    - K
+    - n
+  labels:
+    M: Mężczyzna
+    K: Kobieta
+    U: nieznana
+  male: M
+  female: K
+date_approx: "Około {date}"
+date_uncertain: "Prawdopodobnie {date}"
+date_range: "Między {start} a {end}"
+date_before: "Przed {date}"
+date_after: "Po {date}"
+date_calculated: "Obliczono {date}"
+date_estimated: "Szacunkowo {date}"
+date_from: "Od {date}"
+date_to: "Do {date}"
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    birth:
+      date: urodzenie_data
+      place: urodzenie_miejsce
+      event_label: Urodzenie
+    death:
+      date: zgon_data
+      place: zgon_miejsce
+      event_label: Śmierć
+    additional_dates: []
+    children_birth_event_label: Narodziny dziecka
+    spouse_death_event_label: Śmierć współmałżonka
+    children_death_event_label: Śmierć dziecka
+    parents_death_event_label: Śmierć rodzica
+  family:
+    partners:
+      - maz_id
+      - zona_id
+    children:
+      - dziecko_id
+    marriage:
+      date: slub_data
+      place: slub_miejsce
+      event_label: Ślub
+---
+# FIELD DICTIONARY (not family-history data)
+# SŁOWNIK PÓL (nie są to dane genealogiczne)
+# Ten dokument nadaje polskie, czytelne etykiety polom używanym w rekordach.
+# Nie dodaje faktów genealogicznych ani nie zmienia wartości zapisanych w rekordach.
+id: "@dictionary@"
+type: Dictionary
+
+imie: Imię
+drugie_imie: Drugie imię
+nazwisko: Nazwisko
+nazwisko_rodowe: Nazwisko Rodowe
+plec: Płeć
+
+urodzenie_data: Data urodzenia
+urodzenie_miejsce: Miejsce urodzenia
+zgon_data: Data śmierci
+zgon_miejsce: Miejsce śmierci
+zawod: Zawód
+
+maz_id: Mąż
+zona_id: Żona
+dziecko_id: Dziecko
+slub_data: Data ślubu
+slub_miejsce: Miejsce ślubu
+
+zrodlo_id: Źródło
+notatka: Notatka
+tytul: Tytuł
+autor: Autor
+publikacja: Publikacja
+tekst: Treść
+strona_www: Strona WWW
+---
+id: "@I1@"
+type: Individual
+
+imie: Jan
+drugie_imie: Adam
+nazwisko: Kowalski
+plec: M
+urodzenie_data: 1980-03-12
+urodzenie_miejsce: Kraków, Polska
+zawod: Architekt
+zrodlo_id: "@S1@"
+notatka: Przykładowy rekord osoby z polskimi nazwami pól.
+---
+id: "@I2@"
+type: Individual
+
+imie: Anna
+nazwisko: Kowalska
+nazwisko_rodowe: Nowak
+plec: K
+urodzenie_data: 1982~
+urodzenie_miejsce: Gdańsk, Polska
+zawod: Nauczycielka
+---
+id: "@I3@"
+type: Individual
+
+imie: Piotr
+nazwisko: Kowalski
+plec: M
+urodzenie_data: 1952-07
+---
+id: "@F1@"
+type: Family
+
+tytul: Rodzina Kowalskich
+maz_id: "@I3@"
+zona_id: "@I2@"
+dziecko_id: "@I1@"
+slub_data: 1978-06-24
+slub_miejsce: Gdańsk, Polska
+---
+id: "@S1@"
+type: Source
+
+tytul: Przykładowy akt urodzenia
+autor: Urząd Stanu Cywilnego
+publikacja: Rejestr przykładowy
+tekst: Wpis dotyczący przykładowej osoby.
+strona_www: https://example.org/akt-urodzenia

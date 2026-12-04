@@ -1,0 +1,1861 @@
+/* OGF Action–Accent–Aura design tokens.
+   Semantic roles describe purpose, not a primary/secondary/tertiary hierarchy. */
+:root {
+  /* AURA: the environment and neutral surfaces. */
+  --aura: linear-gradient(65deg, hsl(205, 100%, 95%) 0%, hsl(348, 80%, 98%) 100%);
+  /* Shared backdrop for graph canvases; resolves to a solid dark surface in dark mode. */
+  --graphCanvasBackground: var(--aura);
+  --onAura: hsl(213, 13%, 14%);
+  --auraVariant: hsl(0, 0%, 100%);
+  --onAuraVariant: hsl(213, 13%, 14%);
+  --auraSoft: hsl(210, 25%, 96.9%);
+  --onAuraSoft: hsl(213, 13%, 20%);
+  --auraOutline: hsl(264, 7%, 88%);
+
+  /* ACTION: interaction, navigation and calls to action. */
+  --action: hsl(88, 86%, 35%);
+  --onAction: hsl(0, 0%, 100%);
+  --actionSoft: hsl(94.3, 46.7%, 94.1%);
+  --onActionSoft: hsl(88, 55%, 22%);
+
+  /* ACCENT: emphasis and visual distinction, not ordinary navigation. */
+  --accent: hsl(348, 80%, 53%);
+  --onAccent: hsl(0, 0%, 100%);
+  --accentSoft: hsl(348, 100%, 96%);
+  --onAccentSoft: hsl(348, 45%, 28%);
+
+  /* Supporting semantic states and visualization colours. */
+  --muted: hsl(213, 8%, 52%);
+  --danger: hsl(4.2, 76.5%, 40%);
+  --dangerSoft: hsl(5.5, 100%, 97.8%);
+  --onDangerSoft: hsl(4.4, 75.5%, 32%);
+  --success: hsl(142, 68%, 58%);
+  --warning: hsl(45, 96%, 56%);
+
+  /* Tree visualization: identity is conveyed by outlines, not node fills. */
+  --treeNodeFace: hsl(0, 0%, 100%);
+  --onTreeNode: hsl(0, 0%, 0%);
+  --treeNeutralOutline: hsl(210, 10%, 70%);
+  --treeMaleOutline: hsl(205, 100%, 80%);
+  --treeFemaleOutline: hsl(348, 100%, 83%);
+  --treeFamilyOutline: hsl(52, 100%, 49%);
+  --treePlaceholderOutline: hsl(210, 13%, 80%);
+  --treePlaceholderMark: hsl(210, 15%, 72%);
+  --treeFamilyText: hsl(52, 58.8%, 20%);
+  --treeMaleMark: hsl(205, 100%, 80%);
+  --treeFemaleMark: hsl(348, 100%, 83%);
+
+  /* Timeline event cards stay light for legibility in both themes. */
+  --timelineNodeFace: hsl(0, 0%, 100%);
+  --onTimelineNode: hsl(213, 13%, 14%);
+  --timelineNodeDetail: hsl(213, 8%, 42%);
+  --timelineNodeOutline: hsl(210, 10%, 78%);
+
+  /* Timeline event categories. */
+  --timelineMarriage: hsl(40.9, 60.5%, 44.7%);
+  --timelineChild: hsl(148.1, 34.5%, 44.9%);
+  --timelineDivorce: hsl(0, 33.3%, 56.5%);
+
+  /* Mobile toolbar menu deliberately remains a high-contrast light surface. */
+  --toolbarMenuSurface: hsl(0, 0%, 100%);
+  --onToolbarMenuSurface: hsl(200, 19.1%, 18.4%);
+  --toolbarMenuOutline: hsl(207.3, 16.4%, 86.9%);
+  --toolbarMenuFocus: hsl(200, 21.4%, 94.5%);
+  --font-body: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}html{min-height:100%}body{margin:0;min-height:100vh;color:var(--onAura);background:var(--aura);font:300 14px/1.5 var(--font-body)}button,input,textarea,select{font:inherit}button{border:1px solid var(--action);border-radius:999px;background:var(--action);color:var(--onAction);padding:8px 14px;cursor:pointer;font-weight:500;transition:background .14s,border-color .14s,color .14s}button:hover:not(:disabled){background:var(--action);border-color:var(--action);filter:brightness(.9)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.4;cursor:not-allowed}button.secondary,.field-group-toolbar button,.split-field-btn,.icon-button{background:var(--auraVariant);color:var(--action);border-color:var(--auraOutline)}button.secondary:hover,.field-group-toolbar button:hover,.split-field-btn:hover,.icon-button:hover{background:var(--actionSoft);color:var(--action);border-color:var(--action)}button.primary{background:var(--action);color:var(--onAction)}a,a:visited,.clickable,.link-pill{color:var(--action)}a{font-weight:500;text-decoration:none}a:hover{filter:brightness(.9);text-decoration:underline}
+header{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:12px 18px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--auraOutline);box-shadow:0 2px 12px rgba(40,55,65,.07);backdrop-filter:blur(10px)}.brand{display:flex;align-items:center;gap:10px;margin-right:8px;font-size:17px;font-weight:500;white-space:nowrap}.badge{color:var(--onActionSoft);background:var(--actionSoft);border:1px solid var(--auraOutline);border-radius:999px;padding:2px 8px;font-size:10px;letter-spacing:.04em}.spacer{flex:1 1 auto}.toolbar-select-wrap{display:inline-flex}.toolbar-select{min-width:150px;max-width:190px;padding:8px 30px 8px 13px;border-radius:999px;border:1px solid var(--auraOutline);background:var(--auraVariant);color:var(--action);font-size:12px;font-weight:500;cursor:pointer}.toolbar-select:hover{border-color:var(--action);background:var(--actionSoft)}
+main{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:18px;padding:18px;align-items:start;max-width:1800px;margin:0 auto}#directory-pane,#inspector-pane,#yaml-pane{min-width:0;background:rgba(255,255,255,.94);border:1px solid var(--auraOutline);border-radius:16px;box-shadow:0 2px 12px rgba(40,55,65,.06)}#directory-pane{overflow:hidden}.dir-controls{padding:14px;border-bottom:1px solid var(--auraOutline);display:grid;gap:10px}.tabs{display:flex;flex-wrap:wrap;gap:5px}.tabs button{padding:6px 10px;font-size:11px;background:var(--auraVariant);color:var(--muted);border-color:var(--auraOutline)}.tabs button.active{background:var(--action);color:var(--onAction);border-color:var(--action)}.dir-row input,#sort-select,input[type=text],input[type=number],textarea,select{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--auraOutline);border-radius:9px;color:var(--onAuraVariant);background:var(--auraVariant);font-size:12px}#sort-select{cursor:pointer}#record-list{max-height:calc(100vh - 230px);overflow:auto;padding:7px}.record-item{padding:10px 12px;margin:3px 0;border:1px solid transparent;border-radius:11px;cursor:pointer}.record-item:hover,.record-item.selected{background:var(--actionSoft);border-color:var(--auraOutline)}.record-item.selected{border-color:var(--action)}.record-item:hover{background:var(--action);border-color:var(--action)}.record-item:hover .record-title,.record-item:hover .record-id,.record-item:hover .record-sub,.record-item:hover .record-item-meta{color:var(--onAction)}.record-title{display:flex;justify-content:space-between;gap:8px;color:var(--onAuraVariant);font-weight:500;font-size:13px}.record-id{color:var(--muted);font-size:10px;font-weight:300;white-space:nowrap}.record-sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;color:var(--muted);font-size:10px;font-weight:300}.record-item-meta,.card-meta{color:var(--muted);font-size:10px;font-weight:300;letter-spacing:.02em}
+#inspector-pane{min-height:60vh;padding:0;overflow:hidden}.card{background:transparent}.card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 22px 14px;border-bottom:1px solid var(--auraOutline)}.card-title{font-size:22px;line-height:1.25;font-weight:400;color:var(--accent)}.card-header button{font-size:11px}.card-body{padding:18px 22px}.card-content-layout{display:flex;align-items:flex-start;gap:22px;padding:16px 22px}.card-portrait-column{flex:0 0 240px;width:240px}.record-portrait{display:block;width:100%;max-width:240px;max-height:340px;object-fit:contain;object-position:top left;border-radius:10px;margin:0}#card-fields{display:block;flex:1 1 0;min-width:0;width:auto;padding:0;margin:0}.field-group{position:relative;margin-bottom:18px}.field-group:last-child{margin-bottom:0}.field-row{position:relative;display:grid;grid-template-columns:minmax(110px,175px) minmax(0,1fr);gap:12px;padding:5px 0;border-bottom:1px solid rgba(220,225,230,.45)}.field-row:last-child{border-bottom:0}.field-label{display:flex;align-items:flex-start;justify-content:flex-end;text-align:right;gap:5px;color:var(--muted);font-size:11px;line-height:1.45;font-weight:400;letter-spacing:.015em;padding-top:3px}.field-label-text{color:var(--muted)}.field-val{min-width:0;color:var(--onAuraVariant);font-size:15px;font-weight:400;line-height:1.6;overflow-wrap:anywhere}.field-val .link-pill{cursor:pointer;font-weight:500}.field-val .link-pill:hover{text-decoration:underline}.field-val a{overflow-wrap:anywhere}.card-meta{margin-top:4px}.media-load-hint{margin:0 0 12px;color:var(--muted);font-size:11px}.map-link{display:inline-block;margin:6px 0 2px;padding:5px 10px;border:1px solid var(--auraOutline);border-radius:999px;color:var(--action);font-size:11px;font-weight:500}.map-link:hover{background:var(--actionSoft);text-decoration:none}.map-link-wrap{display:block}.date-badge{display:inline-block;margin:3px 0 0 6px;padding:2px 7px;border-radius:999px;background:var(--actionSoft);color:var(--onActionSoft);font-size:10px;font-weight:300}.field-image-preview{display:block;max-width:min(320px,100%);max-height:280px;object-fit:contain;margin:8px 0 4px;border-radius:8px}.field-group-toolbar{position:absolute;top:-9px;right:4px;z-index:5;display:flex;align-items:center;gap:4px;padding:3px 5px;border:1px solid var(--auraOutline);border-radius:999px;background:var(--auraVariant);box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .14s,visibility .14s}.field-group-toolbar button{min-width:25px;padding:3px 7px;font-size:10px}.field-group:hover>.field-group-toolbar,.field-group:focus-within>.field-group-toolbar{opacity:1;visibility:visible;pointer-events:auto}.split-field-btn{position:absolute;right:-8px;top:50%;transform:translateY(-50%);z-index:4;width:24px;min-width:24px;height:24px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:13px;opacity:0;visibility:hidden;pointer-events:none}.field-row:hover .split-field-btn,.field-row:focus-within .split-field-btn{opacity:1;visibility:visible;pointer-events:auto}.tip-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 15px;width:15px;min-width:15px;height:15px;min-height:15px;padding:0;border:1px solid var(--muted);border-radius:50%;background:transparent;color:var(--muted);font:500 9px/1 var(--font-body);cursor:help;box-shadow:none;filter:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease,visibility .12s ease}.tip-icon [class^="icon-"],.tip-icon [class*=" icon-"]{display:block;width:11px;height:11px;font-size:11px;line-height:1}.tip-icon:hover:not(:disabled),.tip-icon:focus-visible{background:transparent!important;color:var(--action)!important;border-color:var(--action)!important;box-shadow:none!important;filter:none!important}.field-label:hover .tip-icon,.field-label:focus-within .tip-icon{opacity:1;visibility:visible;pointer-events:auto}
+#yaml-pane{grid-column:1/-1;padding:14px}#yaml-pane.hidden{display:none}.pane-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;color:var(--muted)}.yaml-pane-actions{display:flex;align-items:center;gap:10px}.yaml-close-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;min-width:30px;padding:0;border-radius:50%;font-size:14px;line-height:1}#yaml-editor{min-height:300px;resize:vertical;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}#tooltip{display:none;position:fixed;z-index:100;max-width:320px;padding:9px 11px;border:1px solid var(--action);border-radius:9px;background:var(--actionSoft);color:var(--onActionSoft);box-shadow:0 5px 18px rgba(0,0,0,.12);font-size:11px;pointer-events:none}.tt-key{display:block;font-weight:600;color:var(--action);margin-bottom:3px}.modal-backdrop{display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:20px;background:rgba(28,39,45,.35);backdrop-filter:blur(4px)}.modal-backdrop.open{display:flex}.modal{width:min(900px,100%);max-height:min(85vh,900px);display:flex;flex-direction:column;background:var(--auraVariant);border:1px solid var(--auraOutline);border-radius:16px;box-shadow:0 18px 60px rgba(25,40,50,.2);overflow:hidden}.modal-header,.modal-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--auraOutline)}.modal-header{font-size:15px;font-weight:500}.modal-header button{min-width:30px;padding:2px 9px;font-size:20px}.modal-footer{justify-content:flex-end;border-top:1px solid var(--auraOutline);border-bottom:0}.modal-body{padding:18px;overflow:auto}.modal-help{margin:0 0 14px;color:var(--muted);font-size:11px}.replacer-grid{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 48px;gap:9px;align-items:center;margin:7px 0;font-size:11px}.dictionary-grid,.dictionary-row{display:grid;grid-template-columns:1fr .9fr 1.1fr 1.5fr 58px 1fr 116px 28px;gap:8px;align-items:center}.dictionary-grid{color:var(--muted);font-size:10px;padding-bottom:7px}.dictionary-row{margin:7px 0}.dictionary-row input{min-width:0;width:100%}.metadata-grid,.metadata-row{display:grid;grid-template-columns:minmax(170px,.8fr) minmax(0,2fr) 32px;gap:9px;align-items:center}.metadata-head{color:var(--muted);font-size:10px;padding-bottom:7px;border-bottom:1px solid var(--auraOutline)}.metadata-row{margin:8px 0}.metadata-row input{min-width:0}.icon-button{min-width:30px;padding:4px 8px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.hidden{display:none!important}
+@media(max-width:1050px){main{grid-template-columns:minmax(230px,290px) minmax(0,1fr);padding:12px;gap:12px}header{padding:10px 12px}.brand{width:100%}}@media(max-width:760px){main{display:flex;flex-direction:column;padding:10px}#directory-pane,#inspector-pane,#yaml-pane{width:100%}#record-list{max-height:45vh}.card-content-layout{flex-direction:column}.card-portrait-column{flex-basis:auto;width:auto;max-width:100%}.record-portrait{max-width:min(100%,360px)}.field-row{grid-template-columns:105px minmax(0,1fr);gap:8px}header{position:static}.spacer{display:none}}@media(hover:none){.field-group-toolbar,.split-field-btn,.tip-icon{opacity:.8;visibility:visible;pointer-events:auto}.field-group-toolbar{position:static;margin:0 0 6px auto;box-shadow:none}.split-field-btn{position:static;transform:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media (prefers-color-scheme: dark) {
+  :root {
+    --aura: hsl(210, 20%, 7.8%);
+    --onAura: hsl(206.7, 13.4%, 86.9%);
+    --auraVariant: hsl(210, 15.8%, 14.9%);
+    --onAuraVariant: hsl(206.7, 13.4%, 86.9%);
+    --auraSoft: hsl(208, 16.9%, 17.5%);
+    --onAuraSoft: hsl(206.7, 13.4%, 86.9%);
+    --auraOutline: hsl(208.4, 14.1%, 26.5%);
+
+    --action: hsl(88, 56%, 43%);
+    --onAction: hsl(0, 0%, 100%);
+    --actionSoft: hsl(106.7, 8.9%, 19.8%);
+    --onActionSoft: hsl(94.7, 33.3%, 88.8%);
+
+    --accent: hsl(348, 50%, 63%);
+    --onAccent: hsl(336.7, 32.1%, 11%);
+    --accentSoft: hsl(327.7, 12.6%, 20.2%);
+    --onAccentSoft: hsl(340, 52.2%, 91%);
+
+    --muted: hsl(205.3, 10.4%, 64.1%);
+    --danger: hsl(4, 72%, 61%);
+    --dangerSoft: hsl(0, 18%, 19%);
+    --onDangerSoft: hsl(0, 70%, 88%);
+  }header,#directory-pane,#inspector-pane,#yaml-pane,.modal{background:var(--auraVariant)}.toolbar-select,.tabs button,.dir-row input,#sort-select,input[type=text],input[type=number],textarea,select,.field-group-toolbar,button.secondary,.icon-button{background:var(--auraSoft);color:var(--onAuraVariant)}.record-item:hover,.record-item.selected{background:var(--actionSoft)}.date-badge,#tooltip{background:var(--actionSoft);color:var(--onActionSoft)}.field-row{border-color:var(--auraOutline)}.field-label,.field-label-text{color:var(--muted)}}
+
+/* Compact controls and Font Awesome toolbar icons */
+button {
+  padding: 5px 9px;
+  min-height: 28px;
+  font-size: 11px;
+  line-height: 1.2;
+  box-shadow: none;
+}
+.toolbar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  min-width: 31px;
+  height: 31px;
+  min-height: 31px;
+  padding: 0;
+  border-radius: 15px;
+  font-size: 13px;
+}
+.toolbar-icon [class^="icon-"] { line-height: 1; width:20px; height:20px; }
+.toolbar-select { min-width: 132px; max-width: 170px; padding: 6px 26px 6px 10px; font-size: 11px; }
+header { gap: 6px; padding: 9px 14px; }
+.brand { font-size: 15px; margin-right: 4px; }
+.tabs button { min-height: 25px; padding: 4px 8px; font-size: 10px; }
+.field-group-toolbar button, .split-field-btn, .icon-button {
+  min-width: 25px;
+  min-height: 25px;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border-radius: 12px;
+  font-size: 10px;
+}
+.tip-icon { width: 14px; min-width: 14px; height: 14px; font-size: 10px; }
+.modal-header button { min-width: 27px; min-height: 27px; width: 27px; height: 27px; padding: 0; }
+.modal-footer button, .modal-body > button { min-height: 29px; padding: 5px 10px; }
+
+/* Reference backlinks are compact, separated cloud-like chips. */
+.backlinks { margin: 16px 22px 20px; padding-top: 12px; border-top: 1px solid var(--auraOutline); }
+.backlinks h4 { margin: 0 0 8px; color: var(--muted); font-size: 10px; line-height: 1.3; font-weight: 500; letter-spacing: .045em; text-transform: uppercase; }
+.backlinks #bl-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 7px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+.backlinks .backlink-pill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  margin: 0;
+  padding: 3px 8px;
+  border: 1px solid var(--auraOutline);
+  border-radius: 999px;
+  background:var(--actionSoft);
+  color: var(--action);
+  font-size: 10px;
+  line-height: 1.35;
+  font-weight: 400;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background .12s ease, border-color .12s ease;
+}
+.backlinks .backlink-pill:hover { background: var(--actionSoft); border-color: var(--action); text-decoration: none; }
+@media (prefers-color-scheme: dark) {
+  .backlinks .backlink-pill { background:var(--actionSoft); }
+  .backlinks .backlink-pill:hover { background:var(--actionSoft); }
+}
+
+
+
+/* Consistent red trash controls for deleting cards and editor entries. */
+.delete-entry-btn {
+  color:var(--danger) !important;
+}
+.delete-entry-btn:hover:not(:disabled) {
+  color:var(--onDangerSoft) !important;
+  border-color:var(--danger) !important;
+  background:var(--dangerSoft) !important;
+}
+
+
+/* Card editor: keep field label and value controls on one compact row. */
+#edit-rows {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.edit-row {
+  display:grid;
+  grid-template-columns:minmax(155px, 220px) minmax(0, 1fr) 28px;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  padding:7px 0;
+  border-bottom:1px solid rgba(220,225,230,.55);
+}
+.edit-row select,
+.edit-row input {
+  width:100%;
+  min-width:0;
+  margin:0;
+}
+.edit-row select,
+.edit-row input.eval {
+  min-height:34px;
+  padding:7px 9px;
+  font-size:11px;
+}
+.edit-row .delete-entry-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  min-width:28px;
+  height:28px;
+  min-height:28px;
+  padding:0;
+  border:1px solid transparent;
+  border-radius:15px;
+  background:transparent;
+  color:var(--danger);
+}
+.edit-row .delete-entry-btn:hover:not(:disabled) {
+  color:var(--onDangerSoft);
+  border-color:var(--danger);
+  background:var(--dangerSoft);
+}
+@media (max-width:760px) {
+  .edit-row {
+    grid-template-columns:minmax(112px, 38%) minmax(0, 1fr) 28px;
+    gap:6px;
+  }
+}
+@media (prefers-color-scheme:dark) {
+  .edit-row { border-color:var(--auraOutline); }
+  .edit-row .delete-entry-btn:hover:not(:disabled) { background:var(--dangerSoft); }
+}
+
+
+/* Images open their original source in a separate browser tab. */
+.image-open-link {
+  display:inline-block;
+  max-width:100%;
+  cursor:zoom-in;
+  line-height:0;
+}
+.image-open-link:hover {
+  text-decoration:none;
+}
+.image-open-link .field-image-preview,
+.image-open-link .record-portrait {
+  cursor:zoom-in;
+}
+.portrait-open-link {
+  display:block;
+  width:100%;
+}
+
+/* OGF-native tree workspace. Kept separate from the existing directory/card UI. */
+#tree-pane { min-width:0; min-height:520px; overflow:hidden; border:1px solid var(--auraOutline); border-radius:14px; background:var(--auraVariant); }
+#tree-pane[hidden], #directory-pane[hidden] { display:none !important; }
+main.tree-mode { grid-template-columns:minmax(300px, .85fr) minmax(0, 1.35fr); align-items:stretch; }
+/* Match gedcom-svg-tree: the selected record card stays to the left of the tree. */
+main.tree-mode #inspector-pane { grid-column:1; grid-row:1; min-width:0; min-height:min(72vh,760px); max-height:min(78vh,820px); overflow:auto; }
+main.tree-mode #tree-pane { grid-column:2; grid-row:1; min-width:0; }
+.tree-toolbar {
+  display:flex; align-items:center; flex-wrap:nowrap; gap:10px;
+  padding:8px 12px; border-bottom:1px solid var(--auraOutline);
+}
+.tree-toolbar-title { flex:0 0 auto; margin-right:4px; font-size:13px; font-weight:600; white-space:nowrap; }
+.tree-toolbar-primary { display:flex; align-items:center; gap:6px; margin-left:auto; }
+.tree-toolbar-generations { display:flex; align-items:center; gap:8px; }
+.tree-toolbar label { display:flex; align-items:center; gap:5px; color:var(--muted); font-size:11px; white-space:nowrap; }
+.tree-toolbar select { width:auto; min-width:52px; padding:5px 7px; font-size:11px; }
+.tree-toolbar .tree-orientation-state { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.tree-toolbar button.tree-icon-button {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:40px; min-width:40px; height:40px; min-height:40px; padding:0;
+  border:1px solid transparent; border-radius:10px;
+  background:transparent; color:var(--action); font-size:17px;
+  line-height:1; flex:0 0 auto; box-shadow:none;
+  transition:color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.tree-toolbar button.tree-icon-button:hover {
+  background:var(--auraSoft); color:var(--action); border-color:transparent;
+}
+.tree-toolbar button.tree-icon-button:focus-visible {
+  background:var(--auraSoft); color:var(--action);
+  outline:2px solid var(--action); outline-offset:2px;
+}
+.tree-toolbar button.tree-close-btn { background:transparent; color:var(--action); border-color:transparent; }
+.tree-toolbar button.tree-close-btn:hover { background:var(--auraSoft); border-color:transparent; }
+.tree-toolbar .tree-icon-button i { pointer-events:none; width:20px; height:20px; }
+.tree-canvas { height:min(72vh,760px); min-height:420px; overflow:hidden; touch-action:none; cursor:grab; background-color:var(--auraVariant); background-image:radial-gradient(var(--auraOutline) .7px, transparent .7px), var(--graphCanvasBackground); background-size:18px 18px, cover; background-attachment:local, fixed; }
+.tree-canvas:active { cursor:grabbing; }
+#ogf-tree-svg { display:block; width:100%; height:100%; user-select:none; }
+#ogf-tree-svg .edgePath path { fill:none; stroke:var(--muted); stroke-width:1.7px; opacity:.72; }
+#ogf-tree-svg .edgePath.ogf-dimmed path { opacity:.08; }
+#ogf-tree-svg .node { cursor:pointer; transition:opacity .12s ease; }
+#ogf-tree-svg .node.ogf-dimmed { opacity:.14 !important; }
+#ogf-tree-svg .node.ogf-related { opacity:1 !important; }
+#ogf-tree-svg .node rect { fill:var(--auraVariant); stroke:var(--action); stroke-width:1.5px; rx:9px; ry:9px; filter:drop-shadow(0 2px 3px rgba(0,0,0,.10)); }
+#ogf-tree-svg .node.ogf-dagre-family circle { fill:var(--accentSoft); stroke:var(--accent); stroke-width:2px; filter:drop-shadow(0 2px 3px rgba(0,0,0,.10)); }
+#ogf-tree-svg .node.ogf-selected rect, #ogf-tree-svg .node.ogf-selected circle,
+#ogf-tree-svg .node:focus rect, #ogf-tree-svg .node:focus circle { stroke:var(--accent); stroke-width:3px; }
+/* Node labels are native SVG text, centred in node-local coordinates. */
+#ogf-tree-svg .ogf-svg-node-label { pointer-events:none; }
+#ogf-tree-svg .ogf-svg-person-name { fill:var(--onAuraVariant); font-family:Poppins,sans-serif; font-size:12px; font-weight:600; }
+#ogf-tree-svg .ogf-svg-person-detail { fill:var(--muted); font-family:Poppins,sans-serif; font-size:12px; font-weight:400; }
+#ogf-tree-svg .ogf-svg-family-name { fill:var(--onTreeNode); font-family:Poppins,sans-serif; font-size:10px; font-weight:600; }
+.tree-status { min-height:34px; padding:8px 12px; color:var(--muted); font-size:11px; border-top:1px solid var(--auraOutline); }
+#tree-view-btn.active { background:var(--actionSoft); outline:1px solid var(--action); }
+@media (min-width:1051px) and (max-width:1300px) {
+  main.tree-mode #tree-pane .tree-toolbar { gap:5px; padding:7px; }
+  main.tree-mode #tree-pane .tree-toolbar-primary { gap:3px; }
+  main.tree-mode #tree-pane .tree-toolbar-generations { gap:4px; }
+  main.tree-mode #tree-pane .tree-toolbar label { gap:3px; font-size:10px; }
+  main.tree-mode #tree-pane .tree-toolbar select { min-width:42px; padding:4px 3px; }
+  main.tree-mode #tree-pane .tree-toolbar .tree-icon-button { width:40px; min-width:40px; height:40px; min-height:40px; }
+}
+
+@media(max-width:1050px) {
+  main.tree-mode { grid-template-columns:minmax(0,1fr); }
+  /* On narrow screens, put the selected card first, followed by the tree. */
+  main.tree-mode #inspector-pane { grid-column:1; grid-row:1; min-height:0; max-height:none; overflow:visible; }
+  main.tree-mode #tree-pane { grid-column:1; grid-row:2; }
+}
+@media(max-width:760px) {
+  #tree-pane { min-height:420px; }
+  .tree-canvas { height:55vh; min-height:360px; }
+  main.tree-mode #inspector-pane { max-height:none; }
+}
+
+/* Desktop uses node selection to reveal details; the explicit button is
+   retained only for the mobile tree-only state. */
+@media (min-width: 1051px) {
+  #tree-show-details { display:none !important; }
+}
+
+/* Full-window OGF tree workspace with independently closable record card. */
+#tree-pane {
+  --ogf-tree-family-fill: hsl(52, 100%, 49%);
+  --ogf-tree-family-stroke: hsl(52, 82%, 34%);
+  --ogf-tree-current-fill: hsl(64, 100%, 42%);
+  --ogf-tree-current-text: hsl(213, 13%, 14%);
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  min-height:0;
+  border-radius:12px;
+}
+#tree-pane[hidden] { display:none !important; }
+main.tree-mode {
+  position:fixed;
+  inset:0;
+  z-index:40;
+  width:100%;
+  max-width:none;
+  height:100vh;
+  height:100dvh;
+  min-height:0;
+  margin:0;
+  padding:12px;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:minmax(300px, .85fr) minmax(0, 1.35fr);
+  grid-template-rows:minmax(0, 1fr);
+  gap:12px;
+  align-items:stretch;
+  background:var(--aura);
+}
+main.tree-mode #inspector-pane {
+  position:relative;
+  grid-column:1;
+  grid-row:1;
+  min-width:0;
+  min-height:0;
+  height:100%;
+  max-height:none;
+  overflow:auto;
+  border-radius:12px;
+  padding:0;
+}
+main.tree-mode #tree-pane {
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+  min-height:0;
+  height:100%;
+  max-height:none;
+  overflow:hidden;
+}
+main.tree-mode #tree-pane .tree-canvas {
+  flex:1 1 auto;
+  min-height:0;
+  height:auto;
+}
+main.tree-mode #tree-pane .tree-status { flex:0 0 auto; }
+main.tree-mode.tree-card-hidden { grid-template-columns:minmax(0, 1fr); }
+main.tree-mode.tree-card-hidden #inspector-pane { display:none; }
+main.tree-mode.tree-card-hidden #tree-pane { grid-column:1; }
+.tree-panel-close {
+  position:absolute;
+  top:10px;
+  left:10px;
+  z-index:12;
+  display:none;
+  width:34px;
+  min-width:34px;
+  height:34px;
+  padding:0;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--auraOutline);
+  border-radius:50%;
+  background:var(--auraVariant);
+  color:var(--muted);
+  font-size:16px;
+  box-shadow:0 2px 8px rgba(0,0,0,.10);
+}
+main.tree-mode .tree-panel-close { display:inline-flex; }
+main.tree-mode #inspector-pane .card-header { padding-left:58px; }
+.tree-close-btn {
+  width:34px;
+  min-width:34px !important;
+  height:34px;
+  padding:0 !important;
+  margin-left:4px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:var(--auraVariant) !important;
+  border:1px solid var(--auraOutline) !important;
+  color:var(--muted) !important;
+  font-size:17px !important;
+}
+.tree-close-btn:hover { background:var(--actionSoft) !important; color:var(--action) !important; }
+
+/* Match gedcom-svg-tree's yellow Family nodes and green current/hover node. */
+#ogf-tree-svg .node rect {
+  fill:var(--auraVariant);
+  stroke:var(--auraOutline);
+  stroke-width:1.5px;
+}
+#ogf-tree-svg .node.ogf-dagre-family circle {
+  fill:var(--ogf-tree-family-fill);
+  stroke:var(--ogf-tree-family-stroke);
+  stroke-width:1.8px;
+}
+#ogf-tree-svg .node:hover rect,
+#ogf-tree-svg .node.ogf-selected rect,
+#ogf-tree-svg .node:focus rect,
+#ogf-tree-svg .node:hover circle,
+#ogf-tree-svg .node.ogf-selected circle,
+#ogf-tree-svg .node:focus circle {
+  fill:var(--ogf-tree-current-fill);
+  stroke:var(--action);
+  stroke-width:2.6px;
+}
+#ogf-tree-svg .node:hover .ogf-svg-person-name,
+#ogf-tree-svg .node.ogf-selected .ogf-svg-person-name,
+#ogf-tree-svg .node:focus .ogf-svg-person-name,
+#ogf-tree-svg .node:hover .ogf-svg-person-detail,
+#ogf-tree-svg .node.ogf-selected .ogf-svg-person-detail,
+#ogf-tree-svg .node:focus .ogf-svg-person-detail { fill:var(--ogf-tree-current-text); }
+#ogf-tree-svg .node:hover .ogf-svg-family-name,
+#ogf-tree-svg .node.ogf-selected .ogf-svg-family-name,
+#ogf-tree-svg .node:focus .ogf-svg-family-name { fill:var(--ogf-tree-current-text); }
+@media(prefers-color-scheme:dark) {
+  #tree-pane {
+    --ogf-tree-family-fill:hsl(52, 70%, 49%);
+    --ogf-tree-family-stroke:hsl(52, 65%, 34%);
+    --ogf-tree-current-fill:hsl(64, 70%, 43%);
+    --ogf-tree-current-text:hsl(213, 13%, 14%);
+  }
+}
+@media(max-width:1050px) {
+  main.tree-mode {
+    grid-template-columns:minmax(0, 1fr);
+    grid-template-rows:minmax(0, .78fr) minmax(0, 1.22fr);
+    gap:8px;
+    padding:8px;
+  }
+  main.tree-mode #inspector-pane {
+    grid-column:1;
+    grid-row:1;
+    min-height:0;
+    max-height:none;
+    height:100%;
+    overflow:auto;
+  }
+  main.tree-mode #tree-pane {
+    grid-column:1;
+    grid-row:2;
+    height:100%;
+  }
+  main.tree-mode #inspector-pane .card-header { padding-top:14px; padding-bottom:10px; }
+}
+@media(max-width:760px) {
+  main.tree-mode {
+    grid-template-rows:minmax(0, .85fr) minmax(0, 1.15fr);
+    padding:6px;
+    gap:6px;
+  }
+  main.tree-mode #tree-pane { min-height:0; }
+  main.tree-mode #tree-pane .tree-toolbar { flex-wrap:wrap; gap:7px; padding:7px 8px; }
+  main.tree-mode #tree-pane .tree-toolbar-title { flex:1 1 auto; }
+  main.tree-mode #tree-pane .tree-canvas { min-height:0; height:auto; }
+  main.tree-mode #inspector-pane { max-height:none; }
+}
+body.ogf-tree-open { overflow:hidden; }
+
+
+/* Links use Action consistently; their hover background uses actionSoft. */
+a:link,
+a:visited,
+a:active,
+a:hover,
+a:focus,
+a:focus-visible,
+.clickable,
+.link-pill,
+.field-val a,
+.field-val a:link,
+.field-val a:visited,
+.map-link,
+.map-link:link,
+.map-link:visited,
+.backlinks .backlink-pill,
+.backlinks .backlink-pill:link,
+.backlinks .backlink-pill:visited {
+  color: var(--action) !important;
+}
+a:hover,
+a:active,
+a:focus-visible,
+.field-val a:hover,
+.map-link:hover,
+.backlinks .backlink-pill:hover {
+  color: var(--action) !important;
+  filter: brightness(.9);
+}
+a:hover,
+.field-val a:hover {
+  text-decoration: underline;
+}
+.map-link:hover,
+.backlinks .backlink-pill:hover {
+  background: var(--actionSoft) !important;
+  border-color: var(--action) !important;
+  text-decoration: none;
+}
+
+
+/* Tree node palette aligned with GEDCOM SVG Tree.
+   Gender/family identity is communicated by the outline only; node faces stay white. */
+#ogf-tree-svg .node.ogf-dagre-individual rect {
+  fill:var(--treeNodeFace) !important;
+  stroke:var(--treeNeutralOutline);
+  stroke-width:2px;
+}
+#ogf-tree-svg .node.ogf-gender-male rect {
+  fill:var(--treeNodeFace) !important;
+  stroke:var(--treeMaleOutline);
+  stroke-width:2.5px;
+}
+#ogf-tree-svg .node.ogf-gender-female rect {
+  fill:var(--treeNodeFace) !important;
+  stroke:var(--treeFemaleOutline);
+  stroke-width:2.5px;
+}
+#ogf-tree-svg .node.ogf-gender-unknown rect {
+  fill:var(--treeNodeFace) !important;
+  stroke:url(#ogf-unknown-gender-gradient);
+  stroke-width:3px;
+}
+#ogf-tree-svg .node.ogf-dagre-family circle {
+  fill:var(--treeNodeFace) !important;
+  stroke:var(--treeFamilyOutline);
+  stroke-width:3px;
+}
+#ogf-tree-svg .node.ogf-selected rect,
+#ogf-tree-svg .node.ogf-selected circle,
+#ogf-tree-svg .node:focus rect,
+#ogf-tree-svg .node:focus circle {
+  fill:var(--treeNodeFace) !important;
+  stroke:var(--action) !important;
+  stroke-width:3.5px;
+}
+#ogf-tree-svg .ogf-tree-placeholder-bg {
+  fill:var(--treeNodeFace);
+  stroke:var(--treeNeutralOutline);
+}
+#ogf-tree-svg .ogf-tree-placeholder circle,
+#ogf-tree-svg .ogf-tree-placeholder path {
+  fill:var(--treePlaceholderMark);
+}
+
+
+/* Event and gender symbols belong to the SVG tree nodes (not record detail cards).
+   Use the text font for portable Unicode symbols; no external icon font is needed. */
+#ogf-tree-svg .ogf-tree-event-icon {
+  font-family:Poppins,sans-serif;
+  font-weight:400;
+}
+#ogf-tree-svg .ogf-gender-female { fill:var(--treeFemaleMark); }
+#ogf-tree-svg .ogf-gender-male { fill:var(--treeMaleMark); }
+#ogf-tree-svg .ogf-tree-birth-icon { fill:var(--onTreeNode); }
+#ogf-tree-svg .ogf-tree-death-icon { fill:var(--onTreeNode); }
+#ogf-tree-svg .ogf-tree-burial-icon { fill:var(--onTreeNode); }
+
+/* Final tree-node typography: keep names as-is, enlarge event data. */
+#ogf-tree-svg .ogf-svg-person-detail {
+  font-size:12px;
+  line-height:1.35;
+}
+#ogf-tree-svg .ogf-tree-event-icon {
+  font-family:Poppins,sans-serif;
+  font-weight:400;
+}
+/* The requested burial mark is a Unicode symbol, not a Font Awesome glyph. */
+#ogf-tree-svg .ogf-tree-event-icon.ogf-tree-burial-icon {
+  font-family:Poppins,sans-serif;
+  font-weight:400;
+}
+
+/* Gender symbols follow GEDCOM SVG Tree 1.3.5: standard Unicode signs,
+   deliberately rendered with the normal text font, not Font Awesome. */
+#ogf-tree-svg .ogf-tree-gender-symbol {
+  font-family:Poppins,sans-serif;
+  font-weight:400;
+}
+
+
+/* Refined OGF tree node typography and gender symbols.
+   Gender signs are standard Unicode, matching GEDCOM SVG Tree's approach. */
+#ogf-tree-svg .ogf-tree-gender-symbol {
+  font-family:Poppins,sans-serif;
+  font-size:1em;
+  font-weight:400;
+}
+#ogf-tree-svg .ogf-svg-person-detail { font-size:14px; font-weight:400; }
+#ogf-tree-svg .ogf-svg-family-name { font-size:12px; }
+#ogf-tree-svg .ogf-svg-family-detail { font-size:11px; }
+
+
+/* Equal type scale for person and family node names and event details. */
+#ogf-tree-svg .ogf-svg-person-name,
+#ogf-tree-svg .ogf-svg-person-detail,
+#ogf-tree-svg .ogf-svg-family-name,
+#ogf-tree-svg .ogf-svg-family-detail {
+  font-size:14px;
+  line-height:1.35;
+}
+#ogf-tree-svg .ogf-svg-family-name { font-weight:600; }
+#ogf-tree-svg .ogf-svg-family-detail { font-weight:400; }
+#ogf-tree-svg .ogf-tree-marriage-icon,
+#ogf-tree-svg .ogf-tree-divorce-icon {
+  font-family:Poppins,sans-serif;
+  font-weight:400;
+}
+
+
+/* Family node content: centered, regular-weight text contained in its circle. */
+#ogf-tree-svg .ogf-svg-family-name,
+#ogf-tree-svg .ogf-svg-family-detail {
+  font-size:14px;
+  font-weight:400;
+  text-anchor:middle;
+}
+#ogf-tree-svg .ogf-svg-family-name { fill:var(--onAuraVariant); }
+#ogf-tree-svg .ogf-svg-family-detail { fill:var(--treeFamilyText); }
+
+
+/* Tree node typography follows OGF data-card typography and GEDCOM SVG Tree:
+   Poppins, 14px, light/regular weight, with a shared scale across all labels. */
+#ogf-tree-svg .ogf-svg-person-name,
+#ogf-tree-svg .ogf-svg-person-detail,
+#ogf-tree-svg .ogf-svg-family-name,
+#ogf-tree-svg .ogf-svg-family-detail {
+  font-family:"Poppins",sans-serif;
+  font-size:14px;
+  font-weight:400;
+}
+#ogf-tree-svg .ogf-svg-family-name { font-weight:400; }
+#ogf-tree-svg .ogf-svg-person-name,
+#ogf-tree-svg .ogf-svg-family-name { fill:var(--onAuraVariant); }
+#ogf-tree-svg .ogf-svg-person-detail { fill:var(--muted); }
+#ogf-tree-svg .ogf-svg-family-detail { fill:var(--treeFamilyText); }
+
+
+/* Tree node contrast and consistent typography:
+   all node text and event/gender symbols use black and the same weight. */
+#ogf-tree-svg .node text,
+#ogf-tree-svg .node text tspan,
+#ogf-tree-svg .node .ogf-svg-person-name,
+#ogf-tree-svg .node .ogf-svg-person-detail,
+#ogf-tree-svg .node .ogf-svg-family-name,
+#ogf-tree-svg .node .ogf-svg-family-detail,
+#ogf-tree-svg .node .ogf-tree-event-icon,
+#ogf-tree-svg .node .ogf-tree-gender-symbol {
+  fill:var(--onTreeNode) !important;
+  color:var(--onTreeNode) !important;
+  font-weight:400 !important;
+}
+
+
+/* GEDCOM SVG Tree-inspired node typography:
+   Poppins 300 throughout, with event symbols in the same portable text font. */
+#ogf-tree-svg .node text,
+#ogf-tree-svg .node text tspan,
+#ogf-tree-svg .node .ogf-svg-person-name,
+#ogf-tree-svg .node .ogf-svg-person-detail,
+#ogf-tree-svg .node .ogf-svg-family-name,
+#ogf-tree-svg .node .ogf-svg-family-detail,
+#ogf-tree-svg .node .ogf-tree-gender-symbol {
+  font-family:"Poppins",sans-serif !important;
+  font-size:14px !important;
+  font-weight:300 !important;
+  fill:var(--onTreeNode) !important;
+  color:var(--onTreeNode) !important;
+}
+#ogf-tree-svg .node .ogf-tree-event-icon {
+  font-family:Poppins,sans-serif !important;
+  font-size:1em !important;
+  font-weight:400 !important;
+  fill:var(--onTreeNode) !important;
+  color:var(--onTreeNode) !important;
+}
+#ogf-tree-svg .node .ogf-tree-marriage-icon,
+#ogf-tree-svg .node .ogf-tree-divorce-icon {
+  font-family:"Poppins",sans-serif !important;
+  font-weight:300 !important;
+  font-size:14px !important;
+  fill:var(--onTreeNode) !important;
+}
+
+/* Mobile tree workspace: show exactly one full-screen surface at a time. */
+@media (max-width: 1050px) {
+  main.tree-mode {
+    display:grid;
+    grid-template-columns:minmax(0, 1fr);
+    grid-template-rows:minmax(0, 1fr);
+    gap:0;
+    padding:0;
+    height:100vh;
+    height:100dvh;
+    overflow:hidden;
+  }
+  main.tree-mode #tree-pane {
+    grid-column:1;
+    grid-row:1;
+    display:flex;
+    width:100%;
+    height:100%;
+    min-height:0;
+    border:0;
+    border-radius:0;
+  }
+  main.tree-mode #inspector-pane {
+    display:none;
+    grid-column:1;
+    grid-row:1;
+    width:100%;
+    height:100%;
+    min-height:0;
+    max-height:none;
+    overflow:auto;
+    border:0;
+    border-radius:0;
+  }
+  main.tree-mode.tree-details-open #tree-pane { display:none; }
+  main.tree-mode.tree-details-open #inspector-pane {
+    display:block;
+    height:100%;
+    overflow:auto;
+    padding:0;
+  }
+  main.tree-mode #tree-pane .tree-canvas {
+    flex:1 1 auto;
+    width:100%;
+    height:auto;
+    min-height:0;
+  }
+  main.tree-mode #tree-pane .tree-toolbar {
+    flex:0 0 auto;
+    flex-wrap:wrap;
+    gap:6px;
+    padding:8px;
+  }
+  main.tree-mode #tree-pane .tree-toolbar-title {
+    flex:1 1 auto;
+    width:auto;
+  }
+  main.tree-mode #tree-pane .tree-toolbar label { flex:0 1 auto; }
+  main.tree-mode #tree-pane .tree-toolbar select { width:auto; }
+  main.tree-mode #tree-pane .tree-status { flex:0 0 auto; }
+  main.tree-mode .tree-panel-close { display:inline-flex; }
+  main.tree-mode.tree-details-open .tree-panel-close { display:inline-flex; }
+  main.tree-mode.tree-card-hidden { grid-template-columns:minmax(0, 1fr); }
+  main.tree-mode.tree-card-hidden #inspector-pane { display:none; }
+}
+
+/* Portrait: controls wrap naturally above the tree canvas. */
+@media (max-width: 760px) and (orientation: portrait) {
+  main.tree-mode #tree-pane .tree-toolbar-title { flex:1 1 auto; }
+  main.tree-mode #tree-pane .tree-toolbar-primary { order:2; margin-left:auto; }
+  main.tree-mode #tree-pane .tree-toolbar-generations { order:3; flex:1 0 100%; justify-content:space-between; gap:6px; }
+  main.tree-mode #tree-pane .tree-toolbar-generations label { flex:1 1 0; min-width:0; justify-content:space-between; }
+  main.tree-mode #tree-pane .tree-toolbar-generations select { max-width:58px; min-width:44px; padding:5px 4px; }
+  main.tree-mode #tree-pane .tree-toolbar .tree-icon-button { width:40px; min-width:40px; height:40px; min-height:40px; }
+}
+
+/* Landscape: keep the toolbar in a compact strip and give height to the tree. */
+@media (max-width: 1050px) and (orientation: landscape) {
+  main.tree-mode #tree-pane .tree-toolbar { flex-wrap:wrap; gap:5px; padding:5px 7px; }
+  main.tree-mode #tree-pane .tree-toolbar-title { flex:1 1 auto; }
+  main.tree-mode #tree-pane .tree-toolbar-primary { margin-left:auto; }
+  main.tree-mode #tree-pane .tree-toolbar-generations { flex:1 0 100%; justify-content:flex-start; }
+  main.tree-mode #tree-pane .tree-toolbar-generations label { font-size:10px; }
+  main.tree-mode #tree-pane .tree-toolbar-generations select { max-width:72px; padding:4px 5px; }
+  main.tree-mode #tree-pane .tree-toolbar .tree-icon-button { width:40px; min-width:40px; height:40px; min-height:40px; }
+}
+
+/* Dictionary editor ordering controls: ordering belongs to the dictionary, not records. */
+.dict-order-controls{display:flex;gap:2px;align-items:center}
+.dict-order-controls .icon-button{min-width:25px;padding:3px 5px}
+.dictionary-row .dict-group{max-width:58px}
+@media(max-width:760px){
+  .dictionary-row{grid-template-columns:1fr 1fr}
+  .dictionary-row .dict-desc,.dictionary-row .dict-choices{grid-column:1/-1}
+  .dictionary-row .dict-order-controls{grid-column:1/-1}
+}
+
+.field-group-heading{margin:0 0 7px;padding:0 0 5px;border-bottom:1px solid var(--auraOutline);color:var(--accent);font-size:12px;font-weight:500;letter-spacing:.02em}
+
+/* Record cards: make dictionary groups read as distinct, softly tinted sections. */
+.field-group {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(90, 112, 78, .065);
+}
+.field-group:last-child { margin-bottom: 0; }
+.field-row,
+.field-row:last-child {
+  border-bottom: 0;
+}
+.field-group-heading {
+  margin: 0 0 8px;
+  padding: 0 0 2px;
+  border: 0;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+@media (prefers-color-scheme: dark) {
+  .field-group { background: rgba(210, 225, 205, .055); }
+}
+
+/* Unified project save / export dialog. */
+.save-modal { width:min(480px,100%); }
+.save-form-field { display:flex; flex-direction:column; gap:6px; margin:0 0 16px; }
+.save-form-field[hidden] { display:none !important; }
+.advanced-export { margin:12px 0 16px; padding:10px 12px; border:1px solid var(--auraOutline); border-radius:10px; }
+.advanced-export summary { cursor:pointer; color:var(--onAuraVariant); font-size:13px; font-weight:600; }
+.advanced-export button { margin-top:12px; }
+.field-help { margin:4px 0 0; color:var(--muted); font-size:11px; line-height:1.45; }
+.save-form-field label { color:var(--muted); font-size:12px; font-weight:500; }
+.save-form-field input, .save-form-field select {
+  width:100%; min-width:0; padding:10px 11px; border:1px solid var(--auraOutline);
+  border-radius:9px; background:var(--auraVariant); color:var(--onAuraVariant); font:inherit; font-size:13px;
+}
+.save-format-help { margin:2px 0 0; color:var(--muted); font-size:12px; line-height:1.5; }
+
+/* Repeated structured source occurrences (for example, multiple residences)
+   are rendered as independent, ordered groups rather than merged field rows. */
+.nested-occurrence-group {
+  border:1px solid var(--auraOutline);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 6px 0;
+  background: var(--auraSoft, rgba(127, 127, 127, 0.045));
+}
+.nested-occurrence-heading {
+  font-weight: 650;
+  margin-bottom: 6px;
+  color: var(--onAuraVariant, inherit);
+}
+.nested-occurrence-row {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.8fr) minmax(0, 2fr);
+  gap: 10px;
+  padding: 3px 0;
+}
+.nested-occurrence-row + .nested-occurrence-row {
+  border-top:1px solid var(--auraOutline);
+}
+.structured-json-input {
+  width: 100%;
+  min-height: 150px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre;
+}
+@media (max-width: 640px) {
+  .nested-occurrence-row { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* Structured occurrence editor: edit each repeated item through ordinary fields,
+   never through a raw JSON/object textarea. */
+.structured-editor-root { display:block; width:100%; min-width:0; }
+.structured-editor-node { min-width:0; }
+.structured-object { display:flex; flex-direction:column; gap:8px; }
+.structured-editor-field { display:grid; grid-template-columns:minmax(100px,.8fr) minmax(0,2fr); gap:10px; align-items:center; }
+.structured-editor-field > label { color:var(--muted); font-size:12px; }
+.structured-scalar { width:100%; min-width:0; padding:8px 10px; border:1px solid var(--auraOutline); border-radius:8px; background:var(--auraVariant); color:var(--onAuraVariant); font:inherit; font-size:13px; }
+.structured-array { display:flex; flex-direction:column; gap:8px; }
+.structured-array-items { display:flex; flex-direction:column; gap:8px; }
+.structured-array-item { display:flex; gap:8px; align-items:flex-start; padding:10px; border:1px solid var(--auraOutline); border-radius:9px; background:var(--auraSoft); }
+.structured-array-item > .structured-editor-node { flex:1; min-width:0; }
+.structured-add-item { align-self:flex-start; }
+.structured-editor-root > .structured-array > .structured-array-items > .structured-array-item > .structured-object { width:100%; }
+@media(max-width:640px) {
+  .structured-editor-field { grid-template-columns:1fr; gap:3px; }
+}
+
+/* Structured metadata editor */
+#metadata-rows{display:flex;flex-direction:column;gap:10px}
+.meta-node{min-width:0;border:1px solid var(--auraOutline);border-radius:9px;padding:9px;background:var(--auraVariant,transparent)}
+.meta-top-node{background:var(--aura,transparent)}
+.meta-node-head{display:flex;align-items:center;gap:8px;min-width:0;margin-bottom:7px}
+.meta-node-key{flex:1;min-width:0;font-weight:600}
+.meta-node-key[readonly]{background:transparent;border-color:transparent;box-shadow:none;color:var(--onAuraVariant,inherit);cursor:default;padding-left:0;padding-right:0}
+.meta-node-key[readonly]:focus{outline:none;border-color:transparent;box-shadow:none}
+.meta-node-kind,.meta-array-item-label{font-size:11px;color:var(--muted);white-space:nowrap}
+.meta-node-value{width:100%;min-width:0}
+.meta-node-children{display:flex;flex-direction:column;gap:7px;margin:8px 0 0 14px;padding-left:12px;border-left:2px solid var(--auraOutline)}
+.meta-node-children>.meta-node{background:transparent}
+.meta-node-children>.meta-add-child{align-self:flex-start;margin-top:2px}
+.meta-node-remove{flex:0 0 auto}
+#metadata-modal .modal-body{max-height:min(72vh,800px);overflow:auto}
+
+.metadata-editor-intro{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+
+.record-image-caption { margin:8px 0 0; color:var(--muted); font-size:13px; line-height:1.45; font-style:italic; text-align:center; overflow-wrap:anywhere; }
+
+
+/* Toolbar groups follow the user's workflow: project, view, then other actions. */
+.toolbar-group { display:contents; }
+/* On desktop, keep project branding at the left and push all controls to the right. */
+@media (min-width:761px) {
+  header .brand { order:0; margin-left:0; margin-right:auto; width:auto; }
+}
+@media (max-width:760px) {
+  header { align-items:stretch; gap:8px; padding:10px 12px; }
+  header .toolbar-group { display:flex; align-items:center; gap:7px; width:100%; min-width:0; }
+  header .toolbar-group--project {
+    display:grid;
+    grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);
+    gap:7px;
+    align-items:center;
+  }
+  header .toolbar-group--project .brand { display:flex; width:34px; min-width:34px; height:34px; margin:0; }
+  header .toolbar-group--project .brand-logo { width:32px; height:32px; flex:0 0 32px; }
+  header .toolbar-group--project .brand > span { display:none; }
+  header .toolbar-group--project .toolbar-select-wrap { min-width:0; width:100%; }
+  header .toolbar-group--project .toolbar-select { width:100%; min-width:0; max-width:none; padding:7px 20px 7px 8px; font-size:11px; }
+  header .toolbar-group--view { justify-content:flex-start; padding:7px 0; border-top:1px solid var(--auraOutline); border-bottom:1px solid var(--auraOutline); }
+  header .toolbar-group--view .toolbar-icon { flex:0 0 36px; width:36px; min-width:36px; height:36px; padding:0; }
+  header .toolbar-group--actions { justify-content:flex-start; flex-wrap:wrap; gap:6px; }
+  header .toolbar-group--actions .toolbar-icon { flex:0 0 32px; width:32px; min-width:32px; height:32px; padding:0; }
+  header .toolbar-group--actions #viewer-help-btn { margin-left:auto; }
+}
+
+/* Interactive person timeline: an independent, closable SVG view. */
+.person-timeline-backdrop { z-index:80; padding:2vh 2vw; }
+.person-timeline-modal { width:min(1500px,96vw); height:min(94vh,1100px); max-height:94vh; }
+.person-timeline-header { flex:0 0 auto; gap:14px; }
+.person-timeline-controls { display:flex; align-items:center; gap:6px; margin-left:auto; }
+.person-timeline-controls button { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; min-width:0; min-height:0; padding:0; line-height:1; }
+.person-timeline-controls #person-timeline-zoom-out,
+.person-timeline-controls #person-timeline-zoom-in,
+.person-timeline-controls #close-person-timeline-btn { width:34px !important; height:34px !important; min-width:34px !important; min-height:34px !important; padding:0 !important; border-radius:50% !important; aspect-ratio:1 / 1; }
+.person-timeline-controls #person-timeline-fit { width:34px; height:34px; min-width:34px; border-radius:50%; padding:0; font-size:13px; line-height:1; }
+.person-timeline-controls #close-person-timeline-btn { font-size:14px; }
+.person-timeline-controls #close-person-timeline-btn i { font-size:14px; line-height:1; }
+.person-timeline-main { display:flex; flex:1 1 auto; flex-direction:column; min-height:0; overflow:hidden; }
+.person-timeline-canvas { flex:1 1 auto; min-height:280px; overflow:hidden; touch-action:none; cursor:grab; background-color:var(--auraVariant); background-image:radial-gradient(var(--auraOutline) .7px, transparent .7px); background-size:18px 18px; }
+.person-timeline-canvas:active { cursor:grabbing; }
+#person-timeline-svg { display:block; width:100%; height:100%; min-height:280px; user-select:none; }
+.timeline-axis line { stroke:var(--muted); stroke-width:1.5; }
+.timeline-axis text { fill:var(--muted); font:11px Poppins,sans-serif; }
+.timeline-event { cursor:pointer; outline:none; }
+.timeline-event-connector { stroke:var(--auraOutline); stroke-width:1.5; }
+.timeline-event-point { fill:var(--action); stroke:var(--timelineNodeFace); stroke-width:3; }
+.timeline-event-card { fill:var(--timelineNodeFace); stroke:var(--timelineNodeOutline); stroke-width:1.5; filter:drop-shadow(0 2px 4px rgba(0,0,0,.10)); }
+.timeline-event-title { fill:var(--accent); font:600 12px Poppins,sans-serif; pointer-events:none; }
+.timeline-event-date { fill:var(--onTimelineNode); font:500 11px Poppins,sans-serif; pointer-events:none; }
+.timeline-event-detail { fill:var(--timelineNodeDetail); font:10px Poppins,sans-serif; pointer-events:none; }
+.timeline-event-marriage .timeline-event-point { fill:var(--timelineMarriage); }
+.timeline-event-child .timeline-event-point { fill:var(--timelineChild); }
+.timeline-event-divorce .timeline-event-point { fill:var(--timelineDivorce); }
+.timeline-event:hover .timeline-event-card,
+.timeline-event:focus .timeline-event-card,
+.timeline-event.selected .timeline-event-card { stroke:var(--action); stroke-width:2.5; }
+.timeline-event.selected .timeline-event-point { stroke:var(--accent); stroke-width:4; }
+.timeline-empty-text { fill:var(--muted); font:14px Poppins,sans-serif; }
+.person-timeline-details { flex:0 0 auto; max-height:210px; overflow:auto; padding:12px 16px; border-top:1px solid var(--auraOutline); background:var(--auraVariant); }
+.person-timeline-details[hidden] { display:none; }
+.timeline-detail-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.timeline-detail-heading > div { display:flex; flex-direction:column; gap:3px; }
+.timeline-detail-heading strong { color:var(--accent); font-size:14px; }
+.timeline-detail-heading span { color:var(--muted); font-size:12px; }
+.timeline-detail-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:5px 18px; margin:10px 0 0; }
+.timeline-detail-list > div { display:grid; grid-template-columns:minmax(75px,.4fr) minmax(0,1fr); gap:8px; font-size:11px; }
+.timeline-detail-list dt { color:var(--muted); }
+.timeline-detail-list dd { margin:0; color:var(--onAuraVariant); overflow-wrap:anywhere; }
+.timeline-related-links { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+.timeline-related-links button { font-size:11px; }
+.person-timeline-status { flex:0 0 auto; min-height:32px; padding:8px 14px; border-top:1px solid var(--auraOutline); color:var(--muted); font-size:11px; }
+@media(max-width:760px) {
+  .person-timeline-backdrop { padding:0; }
+  .person-timeline-modal { width:100%; height:100%; max-height:100%; border-radius:0; }
+  .person-timeline-header { align-items:flex-start; padding:11px 12px; }
+  .person-timeline-controls { flex-wrap:wrap; justify-content:flex-end; }
+  .person-timeline-controls #person-timeline-zoom-out,
+  .person-timeline-controls #person-timeline-zoom-in,
+  .person-timeline-controls #close-person-timeline-btn { width:32px !important; height:32px !important; min-width:32px !important; min-height:32px !important; }
+  .person-timeline-controls #person-timeline-fit { width:32px; height:32px; min-width:32px; font-size:12px; }
+  .person-timeline-canvas { min-height:260px; }
+  .person-timeline-details { max-height:32vh; padding:10px 12px; }
+  .timeline-detail-list { grid-template-columns:1fr; }
+}
+@media(prefers-color-scheme:dark) {
+  .timeline-event-card { filter:drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
+}
+
+
+/* Compact YAML action menu */
+.toolbar-menu-wrap { position:relative; display:inline-flex; align-items:center; }
+.toolbar-menu-caret { font-size:10px; margin-left:3px; }
+.toolbar-menu { position:absolute; z-index:1200; top:calc(100% + 7px); right:0; min-width:164px; padding:5px; background:var(--auraVariant); border:1px solid var(--auraOutline); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.16); }
+.toolbar-menu[hidden] { display:none !important; }
+.toolbar-menu button { display:flex; align-items:center; gap:9px; width:100%; padding:9px 10px; border:0; border-radius:7px; background:transparent; color:inherit; text-align:left; white-space:nowrap; cursor:pointer; }
+.toolbar-menu button:hover, .toolbar-menu button:focus-visible { background:var(--auraSoft); outline:none; }
+
+/* Record reference helpers (OGF 1.5.0). */
+.record-title { display: flex; align-items: center; gap: 6px; }
+.record-title > span:first-child { min-width: 0; flex: 1 1 auto; }
+.record-copy-id {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--auraOutline);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.record-copy-id:hover, .record-copy-id:focus-visible {
+  background: var(--auraSoft);
+  color: var(--onAuraVariant);
+}
+.relationship-input-wrap { display: contents; }
+.relationship-input-wrap input { min-width: 0; }
+
+/* Mobile dark mode: keep tree nodes as white cards against the dark canvas.
+   Preserve gender/family outlines and the selected-node outline. */
+@media (max-width:760px) and (prefers-color-scheme:dark) {
+  #ogf-tree-svg .node rect,
+  #ogf-tree-svg .node circle {
+    fill:var(--treeNodeFace) !important;
+  }
+  #ogf-tree-svg .node text,
+  #ogf-tree-svg .node text tspan {
+    fill:var(--onTreeNode) !important;
+    color:var(--onTreeNode) !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .brand-logo {
+    content: url("../img/ogf-logo-inverted.png");
+  }
+}
+
+/* Keep close-button hover feedback consistent across record cards, tree and timeline. */
+.tree-panel-close:hover:not(:disabled),
+.tree-close-btn:hover:not(:disabled),
+.person-timeline-controls #close-person-timeline-btn:hover:not(:disabled) {
+  background:var(--actionSoft) !important;
+  border-color:var(--action) !important;
+  color:var(--action) !important;
+  filter:none !important;
+}
+
+
+/* OGV 1.6.1 — compact, icon-first toolbar */
+header {
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:clamp(8px,1.35vw,20px);
+  min-height:62px;
+  padding:8px clamp(10px,2vw,24px);
+}
+.brand { flex:0 0 auto; width:auto; display:flex; align-items:center; gap:9px; margin:0 clamp(4px,1vw,12px) 0 0; white-space:nowrap; }
+.brand-name-short { display:none; }
+.toolbar-group { display:flex; align-items:center; gap:clamp(6px,1.1vw,16px); min-width:0; }
+.toolbar-group--primary { margin-right:0; }
+.toolbar-group--navigation, .toolbar-group--actions { flex:0 0 auto; }
+.toolbar-icon {
+  width:38px; min-width:38px; height:38px; min-height:38px;
+  padding:0; border:1px solid transparent; border-radius:10px;
+  background:transparent !important; color:var(--muted) !important;
+  box-shadow:none !important; font-size:17px;
+  transition:color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.toolbar-icon:hover, .toolbar-icon:focus-visible {
+  color:var(--action) !important; background:var(--actionSoft) !important;
+  border-color:transparent !important;
+}
+.toolbar-icon--primary { color:var(--action) !important; }
+.toolbar-icon--primary:hover, .toolbar-icon--primary:focus-visible {
+  color:var(--action) !important; background:var(--actionSoft) !important;
+}
+.toolbar-menu-wrap { position:relative; display:flex; align-items:center; }
+.toolbar-menu[hidden] { display:none !important; }
+.toolbar-menu {
+  position:absolute; z-index:1200; top:calc(100% + 9px); left:0; right:auto;
+  width:max-content; min-width:220px; max-width:calc(100vw - 16px);
+  padding:6px; border:1px solid var(--auraOutline); border-radius:12px;
+  background:var(--auraVariant); color:var(--onAuraVariant);
+  box-shadow:0 12px 32px rgba(30,40,50,.16);
+}
+.toolbar-menu button {
+  display:flex; align-items:center; gap:10px; width:100%; min-height:36px;
+  padding:7px 10px; border:0; border-radius:8px; background:transparent;
+  color:var(--onAuraVariant); text-align:left; font-size:13px;
+}
+.toolbar-menu button [class^="icon-"] { width:16px; height:16px; flex:0 0 16px; color:var(--muted); }
+.toolbar-menu button:hover, .toolbar-menu button:focus-visible {
+  color:var(--action); background:var(--actionSoft);
+}
+.toolbar-menu button:hover [class^="icon-"], .toolbar-menu button:focus-visible [class^="icon-"] { color:var(--action); }
+.toolbar-menu-divider { height:1px; margin:5px 4px; background:var(--auraOutline); }
+.toolbar-menu-label { padding:5px 10px 3px; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+.toolbar-hidden-controls { display:none !important; }
+main.directory-hidden { grid-template-columns:minmax(0,1fr); }
+main.directory-hidden #directory-pane { display:none !important; }
+main.directory-hidden #inspector-pane { grid-column:1 / -1; }
+.record-card-header {
+  display:grid; grid-template-columns:minmax(74px,1fr) minmax(0,2fr) minmax(74px,1fr);
+  align-items:start; gap:8px; padding:16px 18px 12px;
+}
+.record-card-heading { grid-column:2; grid-row:1; text-align:center; min-width:0; }
+.record-card-heading .card-title { text-align:center; }
+.record-card-tools { display:flex; align-items:flex-start; gap:7px; }
+.record-card-tools--left { grid-column:1; grid-row:1; justify-content:flex-start; }
+.record-card-tools--right { grid-column:3; grid-row:1; justify-content:flex-end; }
+.record-card-tool {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:30px; min-width:30px; height:30px; min-height:30px;
+  padding:0; border:0; border-radius:8px; background:transparent;
+  color:var(--action); font-size:15px; box-shadow:none;
+}
+.record-card-tool:hover:not(:disabled),
+.record-card-tool:focus-visible {
+  color:var(--action);
+  background:var(--actionSoft);
+  border-color:transparent;
+  filter:none;
+}
+.record-card-tool [class^="icon-"],
+.record-card-tool [class*=" icon-"] { font-size:15px; line-height:1; }
+.record-card-delete { color:var(--danger); }
+.record-card-delete:hover:not(:disabled), .record-card-delete:focus-visible { color:var(--danger); background:var(--dangerSoft); border-color:transparent; filter:none; }
+.record-card-header--person .record-card-heading .card-title { font-size:clamp(22px,3vw,34px); line-height:1.2; }
+.record-card-header--person + .card-content-layout { align-items:flex-start; }
+.record-card-header--person ~ .card-body .record-portrait { display:block; margin-inline:auto; }
+.card-portrait-column { text-align:center; }
+.card-portrait-column .record-portrait { margin-inline:auto; }
+@media (max-width:760px) {
+  header { gap:4px; padding:6px 8px; min-height:54px; }
+  .brand { gap:5px; margin-right:2px; }
+  .brand-logo { width:30px; height:30px; }
+  .brand-name-full { display:none; }
+  .brand-name-short { display:inline; font-size:17px; font-weight:600; }
+  .toolbar-group { gap:2px; }
+  .toolbar-icon { width:34px; min-width:34px; height:34px; min-height:34px; font-size:15px; }
+  .toolbar-menu { left:auto; right:0; }
+  .record-card-header { grid-template-columns:58px minmax(0,1fr) 58px; gap:4px; padding:13px 10px 10px; }
+  .record-card-tools { gap:1px; }
+  .record-card-tool { width:27px; min-width:27px; height:27px; min-height:27px; font-size:14px; }
+}
+@media (max-width:380px) {
+  header { gap:1px; padding-inline:5px; }
+  .brand-name-short { font-size:15px; }
+  .brand-logo { width:27px; height:27px; }
+  .toolbar-icon { width:30px; min-width:30px; height:32px; min-height:32px; }
+  .toolbar-group { gap:0; }
+}
+
+.card--person .card-content-layout {
+  flex-direction:column;
+  align-items:stretch;
+  gap:14px;
+}
+.card--person .card-portrait-column {
+  flex:0 1 auto;
+  width:100%;
+  max-width:460px;
+  margin:0 auto;
+}
+.card--person .record-portrait {
+  width:auto;
+  max-width:min(100%, 440px);
+  max-height:520px;
+  margin:0 auto;
+  object-position:center top;
+}
+.card--person #card-fields { width:100%; }
+
+/* Toolbar geometry is theme-independent: every action stays on one mobile row. */
+@media (max-width:760px) {
+  header {
+    display:flex;
+    flex-wrap:nowrap;
+    align-items:center;
+    justify-content:flex-start;
+    gap:clamp(2px,0.7vw,6px);
+    padding:6px 8px;
+    min-height:54px;
+    overflow:visible;
+  }
+  header .brand {
+    display:flex;
+    flex:0 0 auto;
+    width:auto;
+    min-width:0;
+    height:auto;
+    gap:4px;
+    margin:0 auto 0 0;
+  }
+  header .brand-logo { width:28px; height:28px; flex:0 0 28px; }
+  header .brand .brand-name-full { display:none; }
+  header .brand .brand-name-short { display:inline; font-size:16px; }
+  header .brand .badge { padding:3px 6px; font-size:10px; }
+  header .toolbar-group {
+    display:flex;
+    flex:0 0 auto;
+    width:auto;
+    min-width:0;
+    align-items:center;
+    gap:1px;
+  }
+  header .toolbar-group--primary { margin-right:0; }
+  header .toolbar-group--navigation,
+  header .toolbar-group--actions { flex:0 0 auto; flex-wrap:nowrap; }
+  header .toolbar-icon {
+    flex:0 0 30px;
+    width:30px;
+    min-width:30px;
+    height:32px;
+    min-height:32px;
+    padding:0;
+    font-size:14px;
+  }
+  header .toolbar-group--actions #viewer-help-btn { margin-left:0; }
+}
+@media (max-width:380px) {
+  header { gap:1px; padding-inline:5px; }
+  header .brand-logo { width:25px; height:25px; flex-basis:25px; }
+  header .brand-name-short { font-size:14px; }
+  header .brand .badge { padding:2px 4px; font-size:9px; }
+  header .toolbar-icon { flex-basis:27px; width:27px; min-width:27px; height:30px; min-height:30px; }
+  header .toolbar-group { gap:0; }
+}
+@media (max-width:760px) {
+  header .brand .brand-name-full { display:none; }
+  header .brand .brand-name-short { display:inline; }
+}
+@media (max-width:380px) {
+  header .toolbar-group--actions .toolbar-icon { flex-basis:30px; width:30px; min-width:30px; height:32px; min-height:32px; }
+}
+
+/* OGV 1.6.1 follow-up: dropdowns stay attached to their trigger and readable in dark mode. */
+#project-menu-wrap > #project-menu {
+  left:0;
+  right:auto;
+  transform:none;
+}
+.toolbar-menu {
+  box-sizing:border-box;
+  overflow-x:hidden;
+}
+@media (prefers-color-scheme: dark) {
+  .toolbar-menu {
+    background:var(--auraVariant) !important;
+    color:var(--onAuraVariant) !important;
+    border-color:var(--auraOutline);
+    box-shadow:0 12px 32px rgba(0,0,0,.42);
+  }
+  .toolbar-menu button,
+  .toolbar-menu-label {
+    color:var(--onAuraVariant) !important;
+  }
+  .toolbar-menu button [class^="icon-"] {
+    color:var(--muted);
+  }
+  .toolbar-menu button:hover,
+  .toolbar-menu button:focus-visible {
+    color:var(--action) !important;
+    background:var(--actionSoft);
+  }
+  .toolbar-menu button:hover [class^="icon-"],
+  .toolbar-menu button:focus-visible [class^="icon-"] {
+    color:var(--action);
+  }
+}
+@media (max-width:760px) {
+  #project-menu-wrap > #project-menu {
+    left:0;
+    right:auto;
+    max-width:calc(100vw - 16px);
+  }
+}
+
+/* Keep the primary Folder action with the rest of the toolbar controls. */
+@media (min-width:761px) {
+  header .toolbar-group--primary {
+    margin-right:0;
+  }
+  header .toolbar-group--navigation,
+  header .toolbar-group--actions {
+    margin-left:0;
+  }
+}
+
+
+/* Unified close control: one compact green X across cards, tree and timeline. */
+.tree-panel-close {
+  display:none !important;
+}
+main.tree-mode #inspector-pane .card-header {
+  padding-left:0;
+}
+.tree-close-btn,
+.person-timeline-controls #close-person-timeline-btn,
+.record-card-tool#close-record-card-btn {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  width:30px !important;
+  min-width:30px !important;
+  height:30px !important;
+  min-height:30px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:8px !important;
+  background:transparent !important;
+  color:var(--action) !important;
+  box-shadow:none !important;
+  font-size:15px !important;
+}
+.tree-close-btn:hover:not(:disabled),
+.person-timeline-controls #close-person-timeline-btn:hover:not(:disabled),
+.record-card-tool#close-record-card-btn:hover:not(:disabled),
+.tree-close-btn:focus-visible,
+.person-timeline-controls #close-person-timeline-btn:focus-visible,
+.record-card-tool#close-record-card-btn:focus-visible {
+  background:var(--actionSoft) !important;
+  border-color:transparent !important;
+  color:var(--action) !important;
+  filter:none !important;
+  outline:2px solid var(--action);
+  outline-offset:2px;
+}
+.tree-close-btn i,
+.person-timeline-controls #close-person-timeline-btn i,
+.record-card-tool#close-record-card-btn i {
+  color:inherit !important;
+}
+
+/* Static Lucide icon font (no runtime SVG conversion). */
+.icon-folder-open, [class^="icon-"], [class*=" icon-"] { display:inline-block; vertical-align:-0.12em; }
+button [class^="icon-"], button [class*=" icon-"] { pointer-events:none; }
+.toolbar-icon [class^="icon-"] { font-size:20px; }
+.toolbar-menu button [class^="icon-"] { font-size:16px; }
+
+
+/* OGV 1.6.1 follow-up: consistent tab and record-card tool hover states. */
+.tabs button:not(.active):hover:not(:disabled) {
+  background:var(--action) !important;
+  border-color:var(--action) !important;
+  color:var(--onAction) !important;
+  filter:none !important;
+}
+
+.record-card-tool:hover:not(:disabled),
+.record-card-tool#close-record-card-btn:hover:not(:disabled),
+.tree-close-btn:hover:not(:disabled),
+.person-timeline-controls #close-person-timeline-btn:hover:not(:disabled) {
+  background:var(--actionSoft) !important;
+  border-color:transparent !important;
+  color:var(--action) !important;
+  filter:none !important;
+  outline:none !important;
+  box-shadow:none !important;
+}
+
+.record-card-tool:focus-visible,
+.tree-close-btn:focus-visible,
+.person-timeline-controls #close-person-timeline-btn:focus-visible {
+  outline:2px solid var(--action) !important;
+  outline-offset:2px;
+}
+
+
+/* OGF 1.7.0 — evidence/source network */
+.source-network-overlay {
+  position:fixed; inset:var(--ogf-app-header-bottom, 66px) 0 0; z-index:1200;
+  display:grid; grid-template-columns:minmax(300px,.85fr) minmax(0,1.35fr);
+  grid-template-rows:auto minmax(0,1fr) auto; gap:0;
+  background:var(--aura); color:var(--onAura);
+}
+.source-network-overlay[hidden] { display:none !important; }
+.source-network-header {
+  grid-column:1 / -1; grid-row:1; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  min-width:0; padding:10px 14px; border:1px solid var(--auraOutline); border-radius:12px;
+  background:var(--auraVariant);
+}
+.source-network-header .tree-context-heading { display:flex; flex-direction:column; gap:3px; min-width:170px; }
+.source-network-header .tree-toolbar-title { margin:0; font-size:18px; line-height:1.2; }
+.source-network-subtitle { color:var(--muted); font-size:11px; line-height:1.35; }
+.source-network-actions { display:flex; align-items:center; gap:8px; margin-left:auto; }
+/* Match Source Network focus control to the Family Tree focus button. */
+.source-network-header button.tree-icon-button {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:40px; min-width:40px; height:40px; min-height:40px; padding:0;
+  border:1px solid transparent; border-radius:10px;
+  background:transparent; color:var(--action); font-size:17px;
+  line-height:1; flex:0 0 auto; box-shadow:none;
+  transition:color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.source-network-header button.tree-icon-button:hover { background:var(--auraSoft); color:var(--action); border-color:transparent; }
+.source-network-header button.tree-icon-button:focus-visible { background:var(--auraSoft); color:var(--action); outline:2px solid var(--action); outline-offset:2px; }
+.source-network-header .tree-icon-button i { pointer-events:none; width:20px; height:20px; }
+.source-network-workspace { display:contents; }
+.source-network-canvas { grid-column:2; grid-row:2; min-width:0; min-height:0; overflow:hidden; display:flex; flex-direction:column; background:var(--graphCanvasBackground); }
+#source-network-svg { display:block; flex:1 1 auto; width:100%; height:100%; min-height:0; touch-action:none; }
+.source-network-inspector {
+  grid-column:1; grid-row:2; min-width:0; min-height:0; overflow:auto; padding:18px;
+  border-right:1px solid var(--auraOutline); background:var(--auraVariant);
+}
+.source-network-empty { color:var(--muted); font-size:13px; line-height:1.5; }
+.source-network-node-type { color:var(--action); font-size:11px; font-weight:700; letter-spacing:.08em; }
+.source-network-inspector h3 { margin:7px 0 4px; font-size:17px; overflow-wrap:anywhere; }
+.source-network-record-id { color:var(--muted); font-size:11px; }
+.source-network-inspector p { color:var(--muted); font-size:12px; }
+.source-network-relationships { display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+/* Relationship entries use the same soft grouped-surface treatment as record fields. */
+.source-network-relationships > div {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:12px 14px;
+  border:0;
+  border-radius:10px;
+  background:rgba(90,112,78,.065);
+}
+.source-network-relationships span { color:var(--accent); font-size:12px; font-weight:500; }
+.source-network-relationships small { color:var(--muted); font-size:11px; }
+.source-network-relationships strong { color:var(--onAuraVariant); font-size:13px; font-weight:500; overflow-wrap:anywhere; }
+@media (prefers-color-scheme: dark) {
+  .source-network-relationships > div { background:rgba(210,225,205,.055); }
+}
+.source-network-status { flex:0 0 auto; min-height:34px; padding:8px 12px; border-top:1px solid var(--auraOutline); background:var(--auraVariant); color:var(--muted); font-size:11px; }
+.source-network-links line { stroke:var(--auraOutline); }
+.source-network-node-circle { fill:var(--auraVariant); stroke:var(--accent); stroke-width:2.5px; }
+.source-network-node--source .source-network-node-circle { stroke:var(--action); }
+.source-network-node--individual .source-network-node-circle { stroke:var(--treeMaleOutline, var(--accent)); }
+.source-network-node--family .source-network-node-circle { stroke:var(--treeFamilyOutline, var(--accent)); }
+.source-network-node.is-selected .source-network-node-circle { stroke:var(--action); stroke-width:5px; filter:drop-shadow(0 2px 5px rgba(0,0,0,.16)); }
+.source-network-node text { text-anchor:middle; pointer-events:none; fill:var(--onAura); }
+.source-network-node-type { font-size:8px; font-weight:700; letter-spacing:.06em; }
+.source-network-node-label { font-size:9px; }
+@media (max-width:1050px) {
+  .source-network-overlay { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(120px,34vh) minmax(240px,1fr); }
+  .source-network-inspector { grid-column:1; grid-row:2; max-height:none; border-right:0; border-bottom:1px solid var(--auraOutline); }
+  .source-network-canvas { grid-column:1; grid-row:3; }
+}
+@media (max-width:760px) {
+  .source-network-header { align-items:flex-start; flex-wrap:wrap; gap:6px; padding:8px 10px; border-radius:0; }
+  .source-network-header .tree-context-heading { flex:1 1 100%; }
+  .source-network-header .tree-toolbar-title { font-size:15px; }
+  .source-network-subtitle { max-width:100%; font-size:10px; }
+  .source-network-inspector { padding:12px; }
+  .source-network-actions { gap:4px; }
+  .source-network-actions button { min-width:34px; padding:7px; }
+}
+
+
+/* OGF 1.7.0 Source Network refinements */
+.source-network-group {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin:8px 0 0;
+}
+.source-network-group > div {
+  display:grid;
+  grid-template-columns:minmax(58px, 82px) minmax(0,1fr);
+  gap:8px;
+  align-items:start;
+}
+.source-network-group dt {
+  color:var(--muted);
+  font-size:10px;
+  text-transform:capitalize;
+}
+.source-network-group dd {
+  margin:0;
+  color:var(--onAura);
+  font-size:11px;
+  overflow-wrap:anywhere;
+}
+.source-network-group-empty { overflow-wrap:anywhere; }
+.source-network-node text.source-network-node-type {
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.06em;
+}
+.source-network-node text.source-network-node-label {
+  font-size:10px;
+  text-anchor:middle;
+  pointer-events:none;
+}
+
+/* Shared context header: match the Source Network's full-width top bar. */
+.tree-context-toolbar { display:none; }
+main.tree-mode .tree-context-toolbar {
+  display:flex;
+  grid-column:1 / -1;
+  grid-row:1;
+  min-width:0;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:10px 14px;
+  border:1px solid var(--auraOutline);
+  border-radius:12px;
+  background:var(--auraVariant);
+}
+.tree-context-heading { display:flex; flex-direction:column; gap:3px; min-width:170px; }
+.tree-context-toolbar .tree-toolbar-title { margin:0; font-size:18px; line-height:1.2; }
+.tree-context-subtitle { color:var(--muted); font-size:11px; line-height:1.35; }
+main.tree-mode { grid-template-rows:auto minmax(0,1fr); }
+main.tree-mode #inspector-pane,
+main.tree-mode #tree-pane { grid-row:2; }
+main.tree-mode #inspector-pane { grid-column:1; }
+main.tree-mode #tree-pane { grid-column:2; }
+main.tree-mode.tree-card-hidden #tree-pane { grid-column:1 / -1; }
+main.tree-mode .tree-context-toolbar .tree-toolbar-primary { margin-left:auto; }
+main.tree-mode .tree-context-toolbar .tree-toolbar-generations { flex:0 0 auto; }
+main.tree-mode .tree-context-toolbar .tree-toolbar-close { margin-left:8px; flex:0 0 40px; }
+
+@media (max-width:1050px) {
+  main.tree-mode { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+  main.tree-mode #tree-pane { grid-column:1; grid-row:2; }
+  main.tree-mode #inspector-pane { grid-column:1; grid-row:2; }
+  main.tree-mode .tree-context-toolbar { grid-column:1; grid-row:1; }
+  main.tree-mode.tree-details-open #inspector-pane { display:block; }
+  main.tree-mode.tree-details-open #tree-pane { display:none; }
+}
+@media (max-width:760px) {
+  main.tree-mode .tree-context-toolbar { align-items:flex-start; gap:6px; padding:8px 10px; border-radius:0; }
+  main.tree-mode .tree-context-heading { flex:1 1 100%; }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-title { font-size:15px; }
+  main.tree-mode .tree-context-subtitle { font-size:10px; }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-primary { order:2; margin-left:auto; }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-generations { order:3; flex:1 1 auto; min-width:0; justify-content:space-between; }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-close { order:4; margin-left:auto; align-self:center; }
+}
+
+/* OGF 1.7.1 — unified floating diagram workspaces. The app header is hidden
+   while a diagram is active; each context uses three separated surfaces. */
+body.source-network-open > header { display:none !important; }
+body.source-network-open .source-network-overlay {
+  inset:0;
+  padding:12px;
+  grid-template-columns:minmax(280px, 300px) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr);
+  gap:12px;
+  background:var(--graphCanvasBackground);
+}
+body.source-network-open .source-network-header {
+  display:flex; /* .tree-context-toolbar is hidden by default outside Family Tree */
+  grid-column:1 / -1;
+  grid-row:1;
+  min-height:74px;
+  padding:10px 16px;
+  border:1px solid var(--auraOutline);
+  border-radius:14px;
+  background:var(--auraVariant);
+  box-shadow:0 2px 12px rgba(40,55,65,.06);
+}
+body.source-network-open .source-network-inspector {
+  grid-column:1;
+  grid-row:2;
+  min-height:0;
+  max-height:none;
+  padding:16px;
+  border:1px solid var(--auraOutline);
+  border-radius:14px;
+  background:var(--auraVariant);
+  box-shadow:0 2px 12px rgba(40,55,65,.06);
+}
+body.source-network-open .source-network-canvas {
+  position:relative;
+  grid-column:2;
+  grid-row:2;
+  min-height:0;
+  border:1px solid var(--auraOutline);
+  border-radius:14px;
+  background:var(--graphCanvasBackground);
+  overflow:hidden;
+}
+body.source-network-open #source-network-svg { min-height:0; }
+body.source-network-open .source-network-status {
+  position:static;
+  z-index:auto;
+  max-width:none;
+  width:100%;
+  padding:8px 12px;
+  border:0;
+  border-top:1px solid var(--auraOutline);
+  border-radius:0;
+  background:var(--auraVariant);
+  box-shadow:none;
+}
+main.tree-mode {
+  /* Keep the record inspector and tree canvas at their intended proportions
+     even after returning from another diagram context. */
+  grid-template-columns:minmax(300px, .85fr) minmax(0, 1.35fr);
+  gap:12px;
+  background:var(--graphCanvasBackground);
+}
+main.tree-mode .tree-context-toolbar {
+  border-radius:14px;
+  box-shadow:0 2px 12px rgba(40,55,65,.06);
+}
+main.tree-mode #inspector-pane,
+main.tree-mode #tree-pane {
+  border-radius:14px;
+  box-shadow:0 2px 12px rgba(40,55,65,.06);
+}
+@media (max-width:1050px) {
+  body.source-network-open .source-network-overlay {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(150px,34vh) minmax(240px,1fr);
+  }
+  body.source-network-open .source-network-header { grid-column:1; grid-row:1; }
+  body.source-network-open .source-network-inspector {
+    grid-column:1; grid-row:2; border:1px solid var(--auraOutline); border-radius:14px;
+  }
+  body.source-network-open .source-network-canvas { grid-column:1; grid-row:3; }
+}
+@media (max-width:760px) {
+  body.source-network-open .source-network-overlay { padding:8px; gap:8px; }
+  body.source-network-open .source-network-header {
+    align-items:flex-start; flex-wrap:wrap; gap:6px; padding:8px 10px; border-radius:12px;
+  }
+  body.source-network-open .source-network-header .tree-context-heading { flex:1 1 100%; }
+  body.source-network-open .source-network-header .tree-toolbar-title { font-size:15px; }
+  body.source-network-open .source-network-inspector { padding:12px; }
+  main.tree-mode { padding:8px; gap:8px; }
+  main.tree-mode .tree-context-toolbar { border-radius:12px; }
+}
+
+/* Keep record-inspector typography consistent across Family Tree and Source Network. */
+body.source-network-open .source-network-inspector h3 {
+  margin:7px 0 4px;
+  color:var(--accent);
+  font-size:clamp(22px,3vw,34px);
+  font-weight:400;
+  line-height:1.2;
+}
+main.tree-mode #inspector-pane .field-label {
+  justify-content:flex-start;
+  text-align:left;
+  font-size:11px;
+  line-height:1.45;
+  letter-spacing:0;
+}
+main.tree-mode #inspector-pane .field-val {
+  font-size:13px;
+  line-height:1.5;
+  font-weight:400;
+}
+main.tree-mode #inspector-pane .field-row {
+  grid-template-columns:minmax(100px,145px) minmax(0,1fr);
+  gap:10px;
+}
+
+
+/* OGF 1.7.1 — align diagram heading scale and balance source record title. */
+main.tree-mode .tree-context-toolbar .tree-toolbar-title {
+  font-size:18px;
+  font-weight:400;
+  line-height:1.2;
+}
+body.source-network-open .source-network-header .tree-toolbar-title {
+  font-size:18px;
+  font-weight:400;
+  line-height:1.2;
+}
+body.source-network-open .source-network-inspector h3 {
+  font-size:clamp(22px,2.5vw,29px);
+  font-weight:400;
+  line-height:1.2;
+}
+@media (max-width:760px) {
+  main.tree-mode .tree-context-toolbar .tree-toolbar-title,
+  body.source-network-open .source-network-header .tree-toolbar-title {
+    font-size:15px;
+  }
+}
+
+/* OGF 1.7.1 — mobile diagram toolbar containment and usable generation controls.
+   The context toolbar is a sibling of #tree-pane, so mobile rules must target
+   .tree-context-toolbar directly (not the old toolbar-inside-canvas structure). */
+@media (max-width:760px) {
+  main.tree-mode {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr);
+    width:100%;
+    max-width:100vw;
+    min-width:0;
+    box-sizing:border-box;
+    overflow:hidden;
+    padding:8px;
+    gap:8px;
+  }
+  main.tree-mode .tree-context-toolbar {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 40px;
+    grid-template-rows:auto auto auto;
+    align-items:center;
+    gap:8px 6px;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    box-sizing:border-box;
+    padding:10px;
+    border-radius:12px;
+  }
+  main.tree-mode .tree-context-heading {
+    grid-column:1 / -1;
+    grid-row:1;
+    min-width:0;
+    width:100%;
+  }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-primary {
+    grid-column:1 / -1;
+    grid-row:2;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:4px;
+    width:100%;
+    min-width:0;
+    margin:0;
+  }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-primary .tree-icon-button {
+    width:36px;
+    min-width:36px;
+    height:36px;
+    min-height:36px;
+  }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-generations {
+    grid-column:1;
+    grid-row:3;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:center;
+    gap:5px;
+    width:100%;
+    min-width:0;
+    margin:0;
+  }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-generations label {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:center;
+    gap:3px;
+    min-width:0;
+    white-space:normal;
+    font-size:10px;
+    line-height:1.2;
+  }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-generations select {
+    display:block;
+    width:100%;
+    min-width:0;
+    max-width:none;
+    box-sizing:border-box;
+    padding:5px 6px;
+    font-size:12px;
+  }
+  main.tree-mode .tree-context-toolbar .tree-toolbar-close {
+    grid-column:2;
+    grid-row:3;
+    justify-self:end;
+    align-self:end;
+    width:36px;
+    min-width:36px;
+    height:36px;
+    min-height:36px;
+    margin:0;
+  }
+  main.tree-mode #tree-pane {
+    grid-column:1;
+    grid-row:2;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+  }
+  main.tree-mode #tree-pane .tree-canvas {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+  }
+  main.tree-mode #tree-pane #ogf-tree-svg {
+    display:block;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+  main.tree-mode #inspector-pane {
+    grid-column:1;
+    grid-row:2;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+}

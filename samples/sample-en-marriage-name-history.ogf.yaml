@@ -1,0 +1,101 @@
+---
+# OGF FILE METADATA (not family-history data)
+# This sample demonstrates contextual names on a spouse reference.
+# Jacqueline is one Individual in both Family records; each marriage stores
+# the name used in that family without creating a second person. The first
+# marriage has an explicit wife_name override; the second omits it to
+# demonstrate fallback to the linked Individual name.
+# Jack White provides the complementary example: a husband who took his
+# wife's surname. His Family reference uses the same generic display rule.
+id: "@meta@"
+type: Meta
+format_version: 1
+version: 3
+language: en
+encoding: UTF-8
+family_display_field: "{wife_name || $wife.name} & {husb_name || $husb.name}"
+reference_display:
+  - field: wife
+    display: "{wife_name || $wife.name}"
+  - field: husb
+    display: "{husb_name || $husb.name}"
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    birth: { date: birt_date, event_label: Birth }
+    death: { date: deat_date, event_label: Death }
+    additional_dates: []
+  family:
+    partners: [husb, wife]
+    children: [chil]
+    marriage: { date: marr_date, event_label: Marriage }
+---
+# FIELD DICTIONARY (not family-history data)
+# Labels for the fields used in this example.
+id: "@dictionary@"
+type: Dictionary
+name: Name
+birth_name: Birth Name
+sex: Sex
+birt_date: Birth Date
+deat_date: Death Date
+husb: Husband
+wife: Wife
+wife_name: Wife's name in this marriage
+husb_name: Husband's name in this marriage
+marr_date: Marriage Date
+---
+id: "@I1@"
+type: Individual
+name: Jacqueline Kennedy Onassis
+birth_name: Jacqueline Lee Bouvier
+sex: F
+birt_date: 28 JUL 1929
+deat_date: 19 MAY 1994
+---
+id: "@I2@"
+type: Individual
+name: John F. Kennedy
+sex: M
+birt_date: 29 MAY 1917
+deat_date: 22 NOV 1963
+---
+id: "@I3@"
+type: Individual
+name: Aristotle Onassis
+sex: M
+birt_date: 15 JAN 1906
+deat_date: 15 MAR 1975
+---
+id: "@F1@"
+type: Family
+husb: "@I2@"
+wife: "@I1@"
+wife_name: Jacqueline Kennedy
+marr_date: 12 SEP 1953
+---
+id: "@F2@"
+type: Family
+husb: "@I3@"
+wife: "@I1@"
+marr_date: 20 OCT 1968
+---
+id: "@I4@"
+type: Individual
+name: Jack White
+birth_name: John Anthony Gillis
+sex: M
+---
+id: "@I5@"
+type: Individual
+name: Meg White
+birth_name: Megan Martha White
+sex: F
+---
+id: "@F3@"
+type: Family
+husb: "@I4@"
+wife: "@I5@"
+husb_name: Jack White
+marr_date: 1996

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first OGF file · OGF Learn</title>
+<meta name="description" content="Create a small genealogy file by hand and open it in the OGF viewer.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/learn/first-steps/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Your first OGF file · OGF Learn">
+<meta property="og:description" content="Create a small genealogy file by hand and open it in the OGF viewer.">
+<meta property="og:url" content="https://ameros.github.io/open-genealogy-format/learn/first-steps/">
+<style>
+:root{color-scheme:light;--aura:hsl(0,0%,100%);--onAura:hsl(211.4,24.7%,16.7%);--muted:hsl(210,12.1%,42%);--auraOutline:hsl(207.7,22.8%,88.8%);--auraSoft:hsl(204,33.3%,97.1%);--action:hsl(88,86%,35%);--accent:hsl(348,80%,53%)}*{box-sizing:border-box}body{margin:0;background:var(--aura);color:var(--onAura);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.site-header{border-bottom:1px solid var(--auraOutline);background:var(--aura)}.header-inner{max-width:1120px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:700;font-size:18px;color:var(--onAura);text-decoration:none}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500}.header-links{display:flex;gap:18px;flex-wrap:wrap}.header-links a,.article-nav a{color:var(--action);text-decoration:none}.header-links a:hover,.article-nav a:hover{text-decoration:underline}.layout{max-width:1120px;margin:34px auto;padding:0 24px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:54px}.layout.home-layout{grid-template-columns:minmax(0,1fr)}.article-nav{align-self:start;position:sticky;top:24px;border-right:1px solid var(--auraOutline);padding-right:22px}.article-nav strong{display:block;margin-bottom:10px}.article-nav a{display:block;padding:6px 0;font-size:14px}.article-nav a[aria-current=page]{font-weight:700;color:var(--onAura)}main{min-width:0;max-width:760px}h1{font-size:clamp(30px,4vw,42px);line-height:1.2;letter-spacing:-.025em;margin:0 0 16px}h2{font-size:24px;line-height:1.3;margin:36px 0 12px}h3{font-size:19px;margin:28px 0 8px}h1{color:var(--accent)}h2,h3{color:var(--onAura)}p{margin:0 0 18px}ul{padding-left:24px;margin:0 0 20px}li{margin:6px 0}a{color:var(--action)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--auraSoft);padding:2px 5px;border-radius:4px}pre{overflow:auto;background:var(--auraSoft);border:1px solid var(--auraOutline);border-radius:9px;padding:16px 18px;margin:18px 0 24px;line-height:1.55}pre code{background:none;padding:0;font-size:14px}blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid var(--auraOutline);background:var(--auraSoft)}.site-footer{border-top:1px solid var(--auraOutline);margin-top:60px;padding:24px;color:var(--muted);font-size:13px}.footer-inner{max-width:1120px;margin:auto}.back-link{display:inline-block;margin-bottom:22px;font-size:14px}.intro{font-size:19px;color:var(--muted)}.article-list{list-style:none;padding:0}.article-list li{padding:12px 0;border-bottom:1px solid var(--auraOutline)}.article-list a{font-weight:650}.article-list p{font-size:14px;color:var(--muted);margin:3px 0 0}@media(max-width:760px){.header-inner{align-items:flex-start;flex-direction:column}.layout{display:block;margin:22px auto}.article-nav{position:static;border:1px solid var(--auraOutline);border-radius:9px;padding:12px 16px;margin-bottom:28px}.article-nav strong{margin-bottom:4px}.article-nav a{display:inline-block;margin-right:12px}.site-footer{margin-top:40px}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../../index.html">Open Genealogy Format <small>Learn · Read it, write it</small></a><nav class="header-links" aria-label="Main navigation"><a href="../../index.html">OGF viewer</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
+<div class="layout"><nav class="article-nav" aria-label="Learning articles"><strong>Learn OGF</strong><a href="../how-ogf-works/">How OGF works</a>
+<a href="#" aria-current="page">Your first OGF file</a>
+<a href="../people-and-families/">People and families</a>
+<a href="../repeated-groups/">Repeated events and groups</a>
+<a href="../dates-and-sources/">Dates and sources</a>
+<a href="../images/">Photographs and other images</a>
+<a href="../tree-view-and-timeline/">Tree View and Person Timeline</a>
+<a href="../organising-files/">Organising genealogy files and folders</a>
+<a href="../samples/">Learn from the samples</a></nav><main><a class="back-link" href="../">← All learning articles</a><article><h1 id="your-first-ogf-file">Your first OGF file</h1>
+<p>An OGF file is a plain text file. You can create one in a text editor and save it with a name such as <code>my-family.ogf.yaml</code>.</p>
+<p>OGF uses YAML. YAML is a way to write information with simple names, colons and indentation. You do not need to learn every YAML feature to get started.</p>
+<h2 id="a-file-contains-separate-documents">A file contains separate documents</h2>
+<p>Each document begins with three dashes (<code>---</code>). A project usually has a settings document, a dictionary, and then one document for each person, family or source.</p>
+<pre><code>---
+id: &quot;@meta@&quot;
+type: Meta
+format_version: 1
+version: 3
+language: en
+
+---
+id: &quot;@dictionary@&quot;
+type: Dictionary
+name: Name
+birth_date: Date of birth
+birth_place: Place of birth
+
+---
+id: &quot;@I1@&quot;
+type: Individual
+name: Alex Smith
+birth_date: &quot;25 NOV 1976&quot;
+birth_place: London</code></pre>
+<p>The first document contains settings for the viewer. The second gives friendly labels to the field names. The last document describes one person.</p>
+<h2 id="a-few-simple-rules">A few simple rules</h2>
+<ul><li>Put a colon after a field name, then write its value.</li><li>Use spaces to indent nested information. Do not use tabs for indentation.</li><li>Put quotation marks around values that could be mistaken for numbers, dates or special YAML values. Quoting dates is a safe habit.</li><li>Give every person, family and source a unique <code>id</code>.</li><li>Start every new document with <code>---</code>.</li></ul>
+<h2 id="add-another-person">Add another person</h2>
+<p>Add another document with a different identifier:</p>
+<pre><code>---
+id: &quot;@I2@&quot;
+type: Individual
+name: Jamie Taylor
+birth_date: &quot;about 1900&quot;</code></pre>
+<p>The identifier is how other records refer to this person. It does not have to be their name.</p>
+<h2 id="open-your-file-in-the-viewer">Open your file in the viewer</h2>
+<p>Open the <a href="../../index.html">OGF viewer</a>, choose <strong>Open YAML file</strong>, and select your file. You can also begin with the <a href="../../samples/sample-en-custom-keys.ogf.yaml">small English sample</a> and save a copy under a new name.</p>
+<h2 id="keep-your-original-information">Keep your original information</h2>
+<p>OGF is designed to keep the values you enter. The viewer may make dates easier to read or turn references into links, but it should not silently replace your original facts.</p>
+<p>Next: <a href="../people-and-families/">People and families</a>.</p></article></main></div>
+<footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
+</body></html>
