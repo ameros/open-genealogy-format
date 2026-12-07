@@ -93,6 +93,58 @@ const meta = {
     }
   }
 };
+// Undated life anchors are visible without fabricating a date or year.
+const lifeAnchorMeta = {
+  tree: {
+    individual_type: 'Individual',
+    individual: {
+      birth: { date: 'birth_date', event_label: 'Urodzenie' },
+      death: { date: 'death_date', event_label: 'Śmierć', deceased_field: 'smierc' }
+    }
+  }
+};
+const undatedLife = buildPersonTimeline({
+  docs: [{ id: '@L1@', type: 'Individual', map: { name: 'Stanisław Example', smierc: null } }],
+  meta: lifeAnchorMeta, dictionary: {}, personId: '@L1@'
+});
+assert.deepEqual(undatedLife.events.map(event => event.label), ['Urodzenie', 'Śmierć'], 'undated birth and explicit death markers create both anchors');
+assert.ok(undatedLife.events.every(event => event.showDate === false && event.date === ''), 'undated life anchors contain no placeholder date');
+const livingLife = buildPersonTimeline({
+  docs: [{ id: '@L2@', type: 'Individual', map: { name: 'Living Example', smierc: false } }],
+  meta: lifeAnchorMeta, dictionary: {}, personId: '@L2@'
+});
+assert.deepEqual(livingLife.events.map(event => event.label), ['Urodzenie'], 'false is not treated as a deceased marker');
+const localizedDeathMeta = {
+  tree: {
+    individual_type: 'Individual',
+    individual: {
+      birth: { date: 'birth_date', event_label: 'Urodzenie' },
+      death: { date: 'death_date', event_label: 'Śmierć', deceased_field: 'smierc', deceased_value: 'tak' }
+    }
+  }
+};
+const localizedDeceased = buildPersonTimeline({
+  docs: [{ id: '@L4@', type: 'Individual', map: { name: 'Deceased Example', smierc: 'tak' } }],
+  meta: localizedDeathMeta, dictionary: {}, personId: '@L4@'
+});
+assert.deepEqual(localizedDeceased.events.map(event => event.label), ['Urodzenie', 'Śmierć'], 'configured localized marker value creates a death anchor');
+const localizedNotDeceased = buildPersonTimeline({
+  docs: [{ id: '@L5@', type: 'Individual', map: { name: 'Living Example', smierc: 'nie' } }],
+  meta: localizedDeathMeta, dictionary: {}, personId: '@L5@'
+});
+assert.deepEqual(localizedNotDeceased.events.map(event => event.label), ['Urodzenie'], 'non-matching localized marker value does not create a death anchor');
+const explicitDeath = buildPersonTimeline({
+  docs: [{ id: '@L3@', type: 'Individual', map: { name: 'Death group', death_date: null } }],
+  meta: lifeAnchorMeta, dictionary: {}, personId: '@L3@'
+});
+assert.deepEqual(explicitDeath.events.map(event => event.label), ['Urodzenie', 'Śmierć'], 'an explicit but undated death field creates a death anchor');
+
+const appSource = fs.readFileSync(path.join(__dirname, '../js/open-genealogy-format.js'), 'utf8');
+assert.match(appSource, /reviewUnknownLifeStatuses\(\);/, 'file imports invoke the living-status review');
+assert.match(appSource, /valueInput\.readOnly = configuredValue !== ""/, 'review reuses the configured deceased value as read-only metadata when available');
+assert.match(appSource, /const cutoffYear = new Date\(\)\.getFullYear\(\) - 110/, '110-year threshold only filters review candidates');
+assert.match(appSource, /entries\.push\(\{ key: "deceased", value: null, group \}\)/, "GEDCOM DEAT creates a presence-only marker");
+
 const before = JSON.stringify(docs);
 const result = buildPersonTimeline({ docs, meta, dictionary, personId: '@I-T1@' });
 assert.equal(JSON.stringify(docs), before, 'building a timeline must not mutate stored records');
@@ -132,7 +184,8 @@ const unknownDateResult = buildPersonTimeline({
   meta: { tree: { individual_type: 'Individual', individual: { birth: { date: 'birt_date', event_label: 'Birth' } } } },
   dictionary: {}, personId: '@I-X@'
 });
-assert.equal(unknownDateResult.events.length, 0, 'dates without a recognizable year are not assigned invented positions');
+assert.deepEqual(unknownDateResult.events.map(event => event.label), ['Birth'], 'an undated birth anchor is shown without assigning a date to the source value');
+assert.equal(unknownDateResult.events[0].showDate, false, 'undated birth anchors do not display a placeholder date');
 assert.equal(unknownDateResult.undated, 1, 'unplaceable date values are reported');
 
 const unlabeledResult = buildPersonTimeline({
@@ -140,11 +193,12 @@ const unlabeledResult = buildPersonTimeline({
   meta: { tree: { individual_type: 'Individual', individual: { additional_dates: [{ date: 'resi.date' }] } } },
   dictionary: { 'resi.plac': 'Place', 'resi.addr': 'Address' }, personId: '@I-UL@'
 });
-assert.equal(unlabeledResult.events.length, 1, 'unlabeled dated groups remain available for their group details');
-assert.equal(unlabeledResult.events[0].label, '', 'an absent event label is not replaced with a generic label');
-assert.equal(unlabeledResult.events[0].showDate, true, 'date remains visible when its event label is absent');
-assert.equal(unlabeledResult.events[0].showLabel, false, 'an absent event label does not produce a title');
-assert.deepEqual(unlabeledResult.events[0].details.map(item => item.value), ['Bristol', '7 King Street'], 'unlabeled timeline entries retain their group fields');
+const unlabeledEvent = unlabeledResult.events.find(event => event.date === '1912');
+assert.ok(unlabeledEvent, 'unlabeled dated groups remain available for their group details');
+assert.equal(unlabeledEvent.label, '', 'an absent event label is not replaced with a generic label');
+assert.equal(unlabeledEvent.showDate, true, 'date remains visible when its event label is absent');
+assert.equal(unlabeledEvent.showLabel, false, 'an absent event label does not produce a title');
+assert.deepEqual(unlabeledEvent.details.map(item => item.value), ['Bristol', '7 King Street'], 'unlabeled timeline entries retain their group fields');
 
 // A child's timeline includes parent deaths only when they fall within the child's lifetime.
 const parentTimelineDocs = [

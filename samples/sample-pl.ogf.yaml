@@ -45,6 +45,8 @@ tree:
       date: zgon_data
       place: zgon_miejsce
       event_label: Śmierć
+      deceased_field: zgon
+      deceased_value: tak
     additional_dates: []
     children_birth_event_label: Narodziny dziecka
     spouse_death_event_label: Śmierć współmałżonka

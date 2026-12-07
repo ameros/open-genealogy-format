@@ -2093,3 +2093,21 @@ body.source-network-open .source-network-inspector h3 {
 :root[data-color-theme="meadow"] #ogf-tree-svg .node:focus.ogf-dagre-family circle {
   stroke:var(--treeFamilyOutline);
 }
+
+/* One-at-a-time living-status review shown immediately after imports. */
+.life-status-modal [data-answer][aria-pressed="true"] {
+  border-color: var(--action);
+  background: var(--actionSoft);
+  color: var(--onActionSoft);
+  box-shadow: 0 0 0 1px var(--action);
+}
+.life-status-modal #life-status-next:disabled,
+.life-status-modal [data-life-next]:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+@media (max-width: 600px) {
+  .life-status-modal { max-height: 92vh; }
+  .life-status-modal .modal-body { padding: 14px; }
+  .life-status-modal .modal-footer { padding: 12px; }
+}

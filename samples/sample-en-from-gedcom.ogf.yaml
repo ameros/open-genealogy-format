@@ -38,6 +38,8 @@ tree:
       date: deat_date
       place: deat_plac
       event_label: Death
+      deceased_field: deat
+      deceased_value: Y
     burial:
       date: buri_date
       place: buri_plac

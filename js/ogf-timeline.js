@@ -286,8 +286,60 @@
     let undated = 0;
     const add = result => { events.push(...result.events); undated += result.undated; };
 
+    const configuredEvents = {};
     for (const key of ['birth', 'death', 'burial']) {
-      if (individualConfig[key]) add(collectConfiguredEvents(person, individualConfig[key], '', dictionary, 'person'));
+      if (individualConfig[key]) {
+        configuredEvents[key] = collectConfiguredEvents(person, individualConfig[key], '', dictionary, 'person');
+        add(configuredEvents[key]);
+      } else {
+        configuredEvents[key] = { events: [], undated: 0 };
+      }
+    }
+    const hasConfiguredPath = (record, path) => {
+      if (!record || !record.map || typeof path !== 'string' || !path.trim()) return false;
+      return path.split('.').reduce((value, part) =>
+        value && typeof value === 'object' && Object.prototype.hasOwnProperty.call(value, part)
+          ? value[part] : undefined, record.map) !== undefined;
+    };
+    const isPresentMarker = value => value !== false && value !== 'false' && value !== 0 && value !== '0';
+    const deathConfig = individualConfig.death || {};
+    const deceasedField = typeof deathConfig.deceased_field === 'string' ? deathConfig.deceased_field.trim() : '';
+    const deceasedValue = deathConfig.deceased_value === undefined || deathConfig.deceased_value === null
+      ? '' : String(deathConfig.deceased_value);
+    const markerValue = deceasedField
+      ? deceasedField.split('.').reduce((value, part) => value && value[part], person.map)
+      : undefined;
+    const deceasedMarkerPresent = deceasedField && hasConfiguredPath(person, deceasedField) &&
+      (deceasedValue !== ''
+        ? markerValue !== null && markerValue !== undefined &&
+          String(markerValue).trim().toLocaleLowerCase() === deceasedValue.trim().toLocaleLowerCase()
+        : isPresentMarker(markerValue));
+    const explicitDeathGroup = typeof deathConfig.date === 'string' && hasConfiguredPath(person, deathConfig.date);
+    const addUndatedAnchor = (key, fallbackLabel, position) => {
+      const eventConfig = individualConfig[key] || {};
+      const label = scalarText(eventConfig.event_label) || fallbackLabel;
+      events.push({
+        year: Math.floor(position),
+        position,
+        date: '',
+        label,
+        showDate: false,
+        showLabel: Boolean(label),
+        details: [],
+        kind: 'person',
+        sourceRecordId: person.id,
+        relatedRecords: [],
+        undatedAnchor: true
+      });
+    };
+    const datedBirthEvents = (configuredEvents.birth.events || []).filter(event => event.showDate !== false);
+    const datedDeathEvents = (configuredEvents.death.events || []).filter(event => event.showDate !== false);
+    const datedPositions = events.filter(event => event.showDate !== false).map(event => event.position);
+    const firstPosition = datedPositions.length ? Math.min(...datedPositions) : 0;
+    const lastPosition = datedPositions.length ? Math.max(...datedPositions) : 1;
+    if (!datedBirthEvents.length) addUndatedAnchor('birth', 'Birth', datedPositions.length ? firstPosition - 1 : 0);
+    if (!datedDeathEvents.length && (deceasedMarkerPresent || explicitDeathGroup)) {
+      addUndatedAnchor('death', 'Death', datedPositions.length ? lastPosition + 1 : 1);
     }
     const additionalDates = Array.isArray(individualConfig.additional_dates) ? individualConfig.additional_dates : [];
     additionalDates.forEach(item => add(collectConfiguredEvents(person, item, '', dictionary, 'person')));
@@ -568,8 +620,9 @@
         return;
       }
 
-      const minYear = Math.min(...events.map(event => event.year));
-      const maxYear = Math.max(...events.map(event => event.year));
+      const datedEvents = events.filter(event => event.showDate !== false);
+      const minYear = datedEvents.length ? Math.min(...datedEvents.map(event => event.year)) : 0;
+      const maxYear = datedEvents.length ? Math.max(...datedEvents.map(event => event.year)) : 0;
       const minPosition = Math.min(...events.map(event => event.position));
       const maxPosition = Math.max(...events.map(event => event.position));
       const span = Math.max(1, maxPosition - minPosition);
@@ -630,11 +683,11 @@
       const step = span <= 12 ? 1 : span <= 80 ? 10 : span <= 250 ? 25 : 50;
       const tickStart = Math.ceil(minYear / step) * step;
       const positionsByYear = new Map();
-      events.forEach(event => {
+      datedEvents.forEach(event => {
         if (!positionsByYear.has(event.year)) positionsByYear.set(event.year, []);
         positionsByYear.get(event.year).push(event.position);
       });
-      for (let year = tickStart; year <= maxYear; year += step) {
+      for (let year = tickStart; datedEvents.length && year <= maxYear; year += step) {
         const yearPositions = positionsByYear.get(year) || [];
         const representativePosition = yearPositions.length
           ? yearPositions.reduce((sum, value) => sum + value, 0) / yearPositions.length
@@ -678,9 +731,11 @@
           group.append('text').attr('class', 'timeline-event-title')
             .attr('x', cardX + 10).attr('y', cardY + 20).text(event.label.length > 23 ? `${event.label.slice(0, 21)}…` : event.label);
         }
-        group.append('text').attr('class', 'timeline-event-date')
-          .attr('x', cardX + 10).attr('y', cardY + (event.showLabel && event.label ? 39 : 20))
-          .text(event.date.length > 23 ? `${event.date.slice(0, 21)}…` : event.date);
+        if (event.showDate !== false && event.date) {
+          group.append('text').attr('class', 'timeline-event-date')
+            .attr('x', cardX + 10).attr('y', cardY + (event.showLabel && event.label ? 39 : 20))
+            .text(event.date.length > 23 ? `${event.date.slice(0, 21)}…` : event.date);
+        }
         // Keep compact cards readable: show values only, one per line.
         // Field names remain available in the expanded event-details panel.
         const detailStartY = cardY + (event.showLabel && event.label ? 59 : 40);

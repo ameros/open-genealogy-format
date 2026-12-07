@@ -1,3 +1,15 @@
+## [1.9.0] - 2026-12-07
+
+### Added
+- Added a one-person-at-a-time living-status review after YAML and GEDCOM file imports for Individuals with recognizable birth years more than 110 years ago and no explicit death evidence. The age threshold only selects review candidates and never infers death.
+- Added configurable `tree.individual.death.deceased_field` and optional `deceased_value` support, allowing datasets to use localized markers such as `smierc: tak`.
+
+### Changed
+- Person Timeline always includes a Birth anchor, and includes a Death anchor when an explicit death event or deceased marker is present, even when no usable date is available.
+- Undated Birth and Death anchors display their event labels without a placeholder date or invented year.
+- GEDCOM `DEAT` structures import as deceased markers using the configured field/value convention (the default GEDCOM mapping uses field presence).
+- Bare YAML keys such as `smierc:` remain supported when no `deceased_value` is configured.
+
 ## [1.8.1] - 2026-12-04
 
 ### Added

@@ -63,11 +63,16 @@ children:
       date: death_date
       place: death_place
       event_label: Death
+      deceased_field: deceased
+      deceased_value: yes
     burial:
       date: burial_date
       place: burial_place
       event_label: Burial</code></pre>
 <p>These mappings are also used when the viewer collects related events. For example, a child&#39;s birth is read from the child&#39;s configured birth date. The timeline can also include configured marriages and divorces from linked Family records.</p>
+<p><code>deceased_field</code> names the Individual field used for deceased status. <code>deceased_value</code> optionally specifies the value that field must contain to mean deceased. In the example above, an Individual is marked deceased with <code>deceased: yes</code>. A Polish dataset could instead use <code>deceased_field: zmarły</code> and <code>deceased_value: tak</code>, with <code>zmarły: tak</code> in the Individual record. When <code>deceased_value</code> is configured, only a matching value (case-insensitively) marks the person as deceased. If <code>deceased_value</code> is omitted, field presence is used, except for explicit false-like values. GEDCOM <code>DEAT</code> records are imported as presence-only markers.</p>
+<p>The Person Timeline always shows a Birth anchor, even when no birth date is recorded. It shows a Death anchor when a death event or deceased marker exists, even when no death date is available. Undated anchors show only their event labels; OGF does not invent a date or display a “Date unknown” placeholder.</p>
+<p>When a YAML or GEDCOM file is imported, OGF may ask about Individuals with a recognizable birth year more than 110 years ago if neither a death event nor a deceased marker is present. This threshold only selects people to review; it never marks anyone deceased automatically. The review is one person at a time. “Yes, living” and “Not sure” leave the record unchanged; “No, deceased” writes the configured <code>deceased_value</code>; if no value is configured, it creates a presence-only marker.</p>
 <h2 id="treat-a-dated-group-as-a-timeline-event">Treat a dated group as a timeline event</h2>
 <p>A useful pattern is to keep each event&#39;s date and related details together in one repeated group:</p>
 <pre><code>event:
