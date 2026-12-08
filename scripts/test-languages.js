@@ -46,6 +46,6 @@ if (!viewerScript.includes('ogf:language-changed')) throw new Error('Viewer lang
 if (!appScript.includes('function refreshRecordTypeTabLabels()') || !appScript.includes('document.addEventListener("ogf:language-changed", refreshRecordTypeTabLabels)')) throw new Error('Record-type tabs are not refreshed after Viewer language changes');
 if (!styles.includes('.viewer-language-switcher')) throw new Error('Viewer language switcher styles are missing');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'VERSION.json'), 'utf8'));
-if (manifest.projectVersion !== '1.10.0') throw new Error('Project version must be 1.10.0');
+if (manifest.projectVersion !== '1.10.1') throw new Error('Project version must be 1.10.1');
 if (manifest.formatVersion !== 1 || manifest.metadataContractVersion !== 3) throw new Error('Data contract versions unexpectedly changed');
 console.log(`Language files OK (${codes.join(', ')}); project ${manifest.projectVersion}; data contracts unchanged.`);
