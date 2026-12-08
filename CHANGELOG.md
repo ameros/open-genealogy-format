@@ -1,3 +1,11 @@
+## [1.10.1] - 2026-12-08
+
+### Added
+- The Viewer recognizes matching latitude and longitude fields in OGF records and adds a Google Maps link for valid coordinate pairs. It supports decimal degrees and common degrees/minutes/seconds notation, including GEDCOM-style values.
+
+### Compatibility
+- OGF format version remains 1, metadata contract version remains 3, and specification version remains 1.4.0. Coordinates are interpreted for display only; original stored values are preserved.
+
 ## [1.10.0] - 2026-12-08
 
 ### Added
