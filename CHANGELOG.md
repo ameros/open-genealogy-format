@@ -425,3 +425,11 @@ First stable release of Open Genealogy Format (OGF).
 - Added localized standard-field descriptions to the dictionary editor while preserving the original project description when an unchanged translated display value is saved.
 - Localized the Metadata editor interface, including its help text, object/list/value labels, add/remove controls, placeholders and metadata-key guidance. Metadata keys and stored values remain unchanged.
 - Extended the language resources with separate dictionary-description maps so field labels and descriptions are presented in the selected Viewer language without rewriting project dictionaries.
+
+
+## 1.10.0 — Date sorting correction
+
+- Fixed directory sorting by date to interpret GEDCOM-style dates and common EDTF/ISO date values chronologically instead of comparing their text alphabetically.
+- Added support for year, month and day precision; GEDCOM month names; approximate and boundary qualifiers; GEDCOM date ranges; and EDTF intervals.
+- Records without a usable date remain at the end in both ascending and descending order. Equal dates retain their original file order.
+- Sorting derives temporary comparison values only and never rewrites stored date expressions.

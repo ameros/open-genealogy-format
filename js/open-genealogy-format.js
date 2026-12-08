@@ -1181,10 +1181,22 @@ function renderDirectory({ autoSelect = true } = {}) {
     filtered.sort((a, b) => getRecordTitle(a, docMap).localeCompare(getRecordTitle(b, docMap)));
   } else if (sortMode === "name_desc") {
     filtered.sort((a, b) => getRecordTitle(b, docMap).localeCompare(getRecordTitle(a, docMap)));
-  } else if (sortMode === "date_asc") {
-    filtered.sort((a, b) => (getRecordDate(a) || "9999").localeCompare(getRecordDate(b) || "9999"));
-  } else if (sortMode === "date_desc") {
-    filtered.sort((a, b) => (getRecordDate(b) || "0000").localeCompare(getRecordDate(a) || "0000"));
+  } else if (sortMode === "date_asc" || sortMode === "date_desc") {
+    const direction = sortMode === "date_asc" ? 1 : -1;
+    // Keep records without a parseable date at the end in either direction.
+    // Date strings are interpreted for sorting only; their stored values stay untouched.
+    const dated = filtered.map((record, index) => ({
+      record,
+      index,
+      sortValue: window.OGFDateSort?.toSortValue(getRecordDate(record)) ?? null
+    }));
+    dated.sort((a, b) => {
+      if (a.sortValue === null && b.sortValue === null) return a.index - b.index;
+      if (a.sortValue === null) return 1;
+      if (b.sortValue === null) return -1;
+      return direction * (a.sortValue - b.sortValue) || a.index - b.index;
+    });
+    filtered = dated.map(item => item.record);
   }
 
   if (autoSelect && !state.selectedId && filtered.length > 0) {
