@@ -19,6 +19,7 @@ const expectedArticles = [
   "tree-view-and-timeline.md",
   "repeated-groups.md",
   "dates-and-sources.md",
+  "places-and-coordinates.md",
   "images.md",
   "organising-files.md",
   "samples.md"

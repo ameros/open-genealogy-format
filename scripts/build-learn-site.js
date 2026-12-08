@@ -15,7 +15,7 @@ const SITE_URL = "https://ameros.github.io/open-genealogy-format";
 // Keep the learning navigation in a deliberate reading order, independent of filenames.
 const ARTICLE_GROUPS = [
   { title: "Getting started", slugs: ["how-ogf-works", "first-steps", "people-and-families"] },
-  { title: "Building your project", slugs: ["dates-and-sources", "repeated-groups", "dictionary", "metadata", "data-format"] },
+  { title: "Building your project", slugs: ["dates-and-sources", "repeated-groups", "places-and-coordinates", "dictionary", "metadata", "data-format"] },
   { title: "Exploring and organising", slugs: ["images", "tree-view-and-timeline", "organising-files", "samples"] }
 ];
 const ARTICLE_ORDER = ARTICLE_GROUPS.flatMap(group => group.slugs);

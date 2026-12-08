@@ -53,3 +53,6 @@ To explore which people and families cite a source in the OGF Viewer, see [Using
 Keep a distinction between what a document says and what you believe happened. If the record gives an approximate year, keep it approximate. If two sources disagree, preserve both pieces of evidence and explain the difference in notes rather than silently choosing one.
 
 For more examples, open the [GEDCOM-derived sample](../../samples/sample-en-from-gedcom.ogf.yaml). It contains imported date expressions preserved in the OGF data. For guidance on using configured date fields and dated groups in the Person Timeline, see [Tree View and Person Timeline](../tree-view-and-timeline/).
+
+
+For recording the geographic position of a place, see [Places and map coordinates](../places-and-coordinates/).

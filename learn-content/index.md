@@ -26,6 +26,7 @@ Learn to record evidence and organise the information so that it remains clear a
 
 - [Dates and sources](dates-and-sources/) — keep the wording and uncertainty found in your sources, and connect facts to evidence.
 - [Repeated events and groups](repeated-groups/) — keep the details for each event or occurrence together.
+- [Places and map coordinates](places-and-coordinates/) — find coordinates, add them to your records, and open locations in the OGF Viewer.
 - [The field dictionary](dictionary/) — give your field names clear labels and descriptions.
 - [Project settings (metadata)](metadata/) — tell a viewer how to interpret and present the fields in your project.
 - [Understanding the OGF data format](data-format/) — bring together documents, records, IDs, references and groups.
