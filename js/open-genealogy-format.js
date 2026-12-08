@@ -32,15 +32,25 @@ function setCurrentSampleSource(path) {
 // ordered groups. The dictionary supplies OGF fields users may choose to adopt
 // or rename imported fields to.
 
-async function loadDefaultProjectDocs() {
-  const files = ["defaults/meta.yaml", "defaults/dictionary.yaml"];
-  const loaded = await Promise.all(files.map(async filename => {
-    const response = await fetch(new URL(filename, document.baseURI), { cache: "no-store" });
+async function loadDefaultProjectDocs(language = "en") {
+  const supported = (window.OGF_I18N?.languages || []).some(item => item.code === language);
+  const code = supported ? language : "en";
+  const suffix = code === "en" ? ".en" : `.${code}`;
+  const files = [`defaults/meta${suffix}.yaml`, `defaults/dictionary${suffix}.yaml`];
+  let loaded;
+  try {
+    loaded = await Promise.all(files.map(async filename => {
+      const response = await fetch(new URL(filename, document.baseURI), { cache: "no-store" });
     if (!response.ok) throw new Error(`Could not load ${filename} (${response.status})`);
     const docs = parseYamlStream(await response.text());
     if (docs.length !== 1) throw new Error(`${filename} must contain exactly one YAML document`);
-    return docs[0];
-  }));
+      return docs[0];
+    }));
+  } catch (error) {
+    if (code === "en") throw error;
+    // Older deployments may only contain the original unsuffixed English defaults.
+    return loadDefaultProjectDocs("en");
+  }
   const byId = new Map(loaded.map(doc => [doc.id, doc]));
   const meta = byId.get("@meta@");
   const dictionary = byId.get("@dictionary@");
@@ -508,10 +518,7 @@ function getCachedReferenceIndex() {
   return referenceIndexCache;
 }
 
-// Per-session ID high-water marks. Existing records are scanned on demand;
-// counters remain in memory for the current session so deletions do not cause
-// immediate ID reuse. No internal state document is written to project data.
-const idCounters = Object.create(null);
+const allocatedSequences = Object.create(null);
 
 function unquote(val) {
   if (typeof val !== "string") return val;
@@ -1082,6 +1089,20 @@ function rebuildFromEditor() {
   }
 }
 
+// Apply @meta@.language only when a YAML project is opened. Keeping this
+// separate from rebuildFromEditor() prevents ordinary edits from repeatedly
+// overriding a language the user selected manually in the Viewer toolbar.
+async function applyProjectViewerLanguage() {
+  const projectLanguage = state.meta?.language;
+  if (!projectLanguage || !window.OGF_I18N?.setProjectLanguage) return false;
+  try {
+    return await window.OGF_I18N.setProjectLanguage(projectLanguage);
+  } catch (error) {
+    console.warn("Could not apply the Viewer language configured by the project.", error);
+    return false;
+  }
+}
+
 function formatKeyLabel(key) {
   if (state.dict[key]) return state.dict[key].label;
   return key.replace(/_ids?$/, "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
@@ -1108,6 +1129,24 @@ async function copyRecordReference(recordId, button) {
   }
 }
 
+function refreshRecordTypeTabLabels() {
+  const allDisplay = getDisplayDocs();
+  const counts = {
+    "tab-ind": ["Individuals", allDisplay.filter(d => d.type === "Individual").length],
+    "tab-fam": ["Families", allDisplay.filter(d => d.type === "Family").length],
+    "tab-source": ["Sources", allDisplay.filter(d => d.type === "Source").length],
+    "tab-repository": ["Repositories", allDisplay.filter(d => d.type === "Repository").length],
+    "tab-submitter": ["Submitters", allDisplay.filter(d => d.type === "Submitter").length],
+    "tab-all": ["All", allDisplay.length]
+  };
+  for (const [id, [key, count]] of Object.entries(counts)) {
+    const tab = document.getElementById(id);
+    if (tab) tab.textContent = `${window.OGF_I18N?.translate(key) || key} (${count})`;
+  }
+}
+
+document.addEventListener("ogf:language-changed", refreshRecordTypeTabLabels);
+
 function renderDirectory({ autoSelect = true } = {}) {
   const allDisplay = getDisplayDocs();
   const docMap = Object.fromEntries(state.docs.map(d => [d.id, d]));
@@ -1118,15 +1157,7 @@ function renderDirectory({ autoSelect = true } = {}) {
   const repositories = allDisplay.filter(d => d.type === "Repository");
   const submitters = allDisplay.filter(d => d.type === "Submitter");
 
-  document.getElementById("tab-ind").textContent = `Individuals (${inds.length})`;
-  document.getElementById("tab-fam").textContent = `Families (${fams.length})`;
-  const sourceTab = document.getElementById("tab-source");
-  if (sourceTab) sourceTab.textContent = `Sources (${sources.length})`;
-  const repositoryTab = document.getElementById("tab-repository");
-  if (repositoryTab) repositoryTab.textContent = `Repositories (${repositories.length})`;
-  const submitterTab = document.getElementById("tab-submitter");
-  if (submitterTab) submitterTab.textContent = `Submitters (${submitters.length})`;
-  document.getElementById("tab-all").textContent = `All (${allDisplay.length})`;
+  refreshRecordTypeTabLabels();
 
   let filtered = allDisplay;
   if (state.activeTab === "Individual") filtered = inds;
@@ -1237,11 +1268,8 @@ function renderInspectorDetailed() {
   if (!doc) {
     container.innerHTML = `
                             <div class="empty-state" style="text-align:center">
-                              <h2>Start building your family history</h2>
-                              <p>
-                                Add your first person or family, or explore sample data
-                                to see how Open Genealogy Format works.
-                              </p>
+                              <h2>${window.OGF_I18N?.translate("Start building your family history") || "Start building your family history"}</h2>
+                              <p>${window.OGF_I18N?.translate("Add your first person or family, or explore sample data to see how Open Genealogy Format works.") || "Add your first person or family, or explore sample data to see how Open Genealogy Format works."}</p>
                             </div>
                           `;
     return;
@@ -1442,7 +1470,7 @@ function renderInspectorDetailed() {
 
       const labelDiv = document.createElement("div");
       labelDiv.className = "field-label";
-      const labelText = formatKeyLabel(entry.key);
+      const labelText = window.OGF_I18N?.dictionaryLabel(entry.key, formatKeyLabel(entry.key)) || formatKeyLabel(entry.key);
       const dictInfo = state.dict[entry.key];
 
       const fieldDescription = dictInfo && typeof dictInfo.desc === "string"
@@ -1481,7 +1509,7 @@ function renderInspectorDetailed() {
           const appendOccurrenceField = (target, childKey, childValue, parentPath = entry.key) => {
             const childPath = `${parentPath}.${childKey}`;
             const childInfo = getNestedDictionaryInfo(parentPath, childKey);
-            const childLabelText = childInfo?.label || formatKeyLabel(childKey);
+            const childLabelText = window.OGF_I18N?.dictionaryLabel(childPath, childInfo?.label || formatKeyLabel(childKey)) || childInfo?.label || formatKeyLabel(childKey);
             const isScalarList = Array.isArray(childValue) && childValue.every(item =>
               item === null || item === undefined || typeof item !== "object"
             );
@@ -1642,7 +1670,7 @@ function renderInspector() {
     container.innerHTML = "";
 
     if (!doc) {
-      container.textContent = "Your genealogy starts here. Add your first person or family, or explore sample data to see how Open Genealogy Format works.";;
+      container.textContent = "Your genealogy starts here. Add your first person or family, or explore sample data to see how Open Genealogy Format works.";
       return;
     }
 
@@ -1755,7 +1783,7 @@ function renderEditorCard(container, doc) {
     keySelect.appendChild(new Option("Select a dictionary field…", ""));
     for (const dictionaryKey of dictionaryOptions) {
       const info = state.dict[dictionaryKey];
-      keySelect.appendChild(new Option(`${info.label} (${dictionaryKey})`, dictionaryKey));
+      keySelect.appendChild(new Option(`${window.OGF_I18N?.dictionaryLabel(dictionaryKey, info.label) || info.label} (${dictionaryKey})`, dictionaryKey));
     }
     if (key && !dictionaryOptions.includes(key)) {
       keySelect.appendChild(new Option(`${formatKeyLabel(key)} (${key}) — existing field`, key));
@@ -1799,7 +1827,7 @@ function renderEditorCard(container, doc) {
           field.className = "structured-editor-field";
           const label = document.createElement("label");
           const childPath = fullPath ? `${fullPath}.${childKey}` : childKey;
-          label.textContent = state.dict[childPath]?.label || formatKeyLabel(childKey);
+          label.textContent = window.OGF_I18N?.dictionaryLabel(childPath, state.dict[childPath]?.label || formatKeyLabel(childKey)) || state.dict[childPath]?.label || formatKeyLabel(childKey);
           const child = createStructuredNode(childValue, childKey, fullPath);
           field.append(label, child);
           node.appendChild(field);
@@ -2141,7 +2169,7 @@ function convertGedcomToOgf(gedText) {
           family_type: "Family",
           individual: {
             birth: { date: "birt_date", place: "birt_plac", event_label: "Birth" },
-            death: { date: "deat_date", place: "deat_plac", event_label: "Death", deceased_field: "deceased" },
+            death: { date: "deat_date", place: "deat_plac", event_label: "Death", deceased_field: "deat", deceased_value: "Y" },
             burial: { date: "buri_date", place: "buri_plac", event_label: "Burial" },
             additional_dates: [],
             children_birth_event_label: "Child born",
@@ -2333,11 +2361,13 @@ function convertGedcomToOgf(gedText) {
       }
     }
 
-    // Any explicit GEDCOM DEAT structure is evidence of death, even when it
-    // has no DATE child. Store a presence-only OGF marker; do not infer a date.
-    if (rec.tag === "INDI" && (rec.children || []).some(node => node.tag === "DEAT") &&
-        !entries.some(entry => entry.key === "deceased")) {
-      entries.push({ key: "deceased", value: null, group });
+    // Preserve GEDCOM's own DEAT marker as `deat: Y`, including when the
+    // source contains a bare DEAT tag without a value. Its date/place details
+    // remain in their normal flattened fields.
+    if (rec.tag === "INDI" && (rec.children || []).some(node => node.tag === "DEAT")) {
+      const deathMarker = entries.find(entry => entry.key === "deat");
+      if (deathMarker) deathMarker.value = "Y";
+      else entries.push({ key: "deat", value: "Y", group });
     }
 
     const recordDoc = {
@@ -2578,6 +2608,14 @@ function addDictionaryEditorRow(key = "", label = "", desc = "", group = 1, choi
     </div>
     <button type="button" class="icon-button delete-entry-btn" title="Remove dictionary entry" aria-label="Remove dictionary entry"><i class="icon-trash-2" aria-hidden="true"></i></button>
   `;
+  const labelInput = row.querySelector(".dict-label");
+  labelInput.dataset.originalLabel = label;
+  labelInput.dataset.displayLabel = window.OGF_I18N?.dictionaryLabel(key, label) || label;
+  labelInput.value = labelInput.dataset.displayLabel;
+  const descInput = row.querySelector(".dict-desc");
+  descInput.dataset.originalDescription = desc;
+  descInput.dataset.displayDescription = window.OGF_I18N?.dictionaryDescription(key, desc) || desc;
+  descInput.value = descInput.dataset.displayDescription;
   row.querySelector(".delete-entry-btn").addEventListener("click", () => row.remove());
   row.querySelector(".dict-move-up").addEventListener("click", () => {
     const previous = row.previousElementSibling;
@@ -2653,8 +2691,16 @@ document.getElementById("save-dictionary-btn").addEventListener("click", () => {
   let error = "";
   dictionaryRowsEl.querySelectorAll(".dictionary-row").forEach(row => {
     const key = row.querySelector(".dict-key").value.trim();
-    const label = row.querySelector(".dict-label").value.trim();
-    const desc = row.querySelector(".dict-desc").value.trim();
+    const labelInput = row.querySelector(".dict-label");
+    const enteredLabel = labelInput.value.trim();
+    const label = enteredLabel === (labelInput.dataset.displayLabel || "")
+      ? (labelInput.dataset.originalLabel ?? enteredLabel)
+      : enteredLabel;
+    const descInput = row.querySelector(".dict-desc");
+    const enteredDescription = descInput.value.trim();
+    const desc = enteredDescription === (descInput.dataset.displayDescription || "")
+      ? (descInput.dataset.originalDescription ?? enteredDescription)
+      : enteredDescription;
     const choicesRaw = row.querySelector(".dict-choices").value.trim();
     const group = Math.max(1, Number(row.querySelector(".dict-group").value) || 1);
     const groupLabel = row.querySelector(".dict-group-label").value.trim();
@@ -2957,6 +3003,7 @@ function setupToolbarMenu(buttonId, menuId, wrapId) {
 const closeProjectMenu = setupToolbarMenu("project-menu-btn", "project-menu", "project-menu-wrap");
 const closeSettingsMenu = setupToolbarMenu("settings-menu-btn", "settings-menu", "settings-menu-wrap");
 const closeExportMenu = setupToolbarMenu("export-menu-btn", "export-menu", "export-menu-wrap");
+const closeLanguageMenu = setupToolbarMenu("viewer-language-menu-btn", "viewer-language-menu", "viewer-language-menu-wrap");
 
 document.getElementById("project-open-yaml-action")?.addEventListener("click", () => {
   closeProjectMenu?.(); document.getElementById("yaml-input")?.click();
@@ -3001,7 +3048,7 @@ document.getElementById("export-yaml-action")?.addEventListener("click", () => {
 // born more than 110 years ago whose records contain no explicit death event
 // or configured deceased marker. Age only selects review candidates; it
 // never changes a person's status automatically.
-function reviewUnknownLifeStatuses() {
+function reviewUnknownLifeStatuses(importFormat = "yaml") {
   const tree = state.meta?.tree || {};
   const individualConfig = tree.individual || {};
   const birthPath = typeof individualConfig.birth?.date === "string" ? individualConfig.birth.date.trim() : "";
@@ -3010,7 +3057,9 @@ function reviewUnknownLifeStatuses() {
   const configuredMarker = typeof deathConfig.deceased_field === "string" ? deathConfig.deceased_field.trim() : "";
   const configuredValue = deathConfig.deceased_value === undefined || deathConfig.deceased_value === null
     ? "" : String(deathConfig.deceased_value); 
-  const markerInputDefault = configuredMarker || "deceased";
+  const markerInputDefault = configuredMarker;
+  const markerConfigurationExists = Boolean(configuredMarker);
+  const showMarkerConfiguration = importFormat !== "gedcom" && !markerConfigurationExists;
   const getPath = (object, path) => {
     if (!object || !path) return { exists: false, value: undefined };
     const parts = path.split(".");
@@ -3073,7 +3122,7 @@ function reviewUnknownLifeStatuses() {
           <button type="button" data-answer="no" aria-pressed="false">No, deceased</button>
           <button type="button" data-answer="unsure" aria-pressed="false">Not sure</button>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px">
+        <div id="life-status-marker-settings" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px">
           <label style="font-size:12px">Deceased marker field
             <input id="life-status-field" type="text" style="display:block;width:100%;margin-top:5px" />
           </label>
@@ -3081,7 +3130,7 @@ function reviewUnknownLifeStatuses() {
             <input id="life-status-value" type="text" style="display:block;width:100%;margin-top:5px" />
           </label>
         </div>
-        <p style="font-size:11px;color:var(--muted);margin-top:6px">Leave the value empty to use field presence only.</p>
+        <p id="life-status-marker-help" style="font-size:11px;color:var(--muted);margin-top:6px">Leave the value empty to use field presence only.</p>
       </div>
       <footer class="modal-footer" style="gap:8px;flex-wrap:wrap">
         <button type="button" data-life-skip>Skip this person</button>
@@ -3100,6 +3149,12 @@ function reviewUnknownLifeStatuses() {
   const choices = [...overlay.querySelectorAll("[data-answer]")];
   fieldInput.value = markerInputDefault;
   valueInput.value = configuredValue;
+  const markerSettings = overlay.querySelector("#life-status-marker-settings");
+  const markerHelp = overlay.querySelector("#life-status-marker-help");
+  if (!showMarkerConfiguration) {
+    markerSettings.style.display = "none";
+    markerHelp.style.display = "none";
+  }
   // Reuse the imported metadata's localized marker value. When one is
   // configured, keep it read-only so the review cannot silently diverge
   // from the dataset's convention; allow entry only when none is configured.
@@ -3167,6 +3222,12 @@ function reviewUnknownLifeStatuses() {
     choices.forEach(button => button.setAttribute("aria-pressed", "false"));
     nextButton.disabled = true;
     nextButton.textContent = index === candidates.length - 1 ? "Finish review" : "Next person";
+    // When YAML has no marker convention, ask for it only alongside the
+    // first person. The chosen definition is then reused for the sequence.
+    if (showMarkerConfiguration && index > 0) {
+      markerSettings.style.display = "none";
+      markerHelp.style.display = "none";
+    }
   };
   const advance = answer => {
     if (answer) answers.set(candidates[index], answer);
@@ -3288,7 +3349,7 @@ async function loadNewProject() {
   status.textContent = "Loading reusable default configuration…";
   status.style.color = "";
   try {
-    const docs = await loadDefaultProjectDocs();
+    const docs = await loadDefaultProjectDocs(window.OGF_I18N?.language || "en");
     const editor = document.getElementById("yaml-editor");
     editor.value = serializeYamlStream(docs);
     state.selectedId = null;
@@ -3296,7 +3357,7 @@ async function loadNewProject() {
     state.activeTab = "Individual";
     updateTabUI();
     rebuildFromEditor();
-    status.textContent = "New empty project · defaults loaded from defaults/meta.yaml and defaults/dictionary.yaml";
+    status.textContent = `New empty project · ${window.OGF_I18N?.language || "en"} defaults loaded`;
     status.style.color = "var(--success)";
     document.getElementById("sample-select").value = "";
     setCurrentSampleSource(null);
@@ -3343,6 +3404,7 @@ async function loadSample(language) {
     state.activeTab = "Individual";
     updateTabUI();
     rebuildFromEditor();
+    await applyProjectViewerLanguage();
 
     status.textContent = `Loaded ${filename} (${docs.length} docs)`;
     status.style.color = "var(--success)";
@@ -3381,13 +3443,13 @@ function nextRecordId(type) {
   const prefix = prefixes[type] || String(type || "record").toLowerCase();
   const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const pattern = new RegExp("^" + escaped + "-(\\d+)$");
-  let highest = Number(idCounters[type] || 0);
+  let highest = Number(allocatedSequences[type] || 0);
   for (const doc of state.docs) {
     const match = String(doc.id || "").match(pattern);
     if (match) highest = Math.max(highest, Number(match[1]));
   }
   const id = `${prefix}-${highest + 1}`;
-  idCounters[type] = highest + 1;
+  allocatedSequences[type] = highest + 1;
   return id;
 }
 
@@ -3500,7 +3562,7 @@ document.getElementById("ged-input").addEventListener("change", e => {
     state.editMode = false;
     document.getElementById("yaml-editor").value = convertGedcomToOgf(ev.target.result);
     rebuildFromEditor();
-    reviewUnknownLifeStatuses();
+    reviewUnknownLifeStatuses("gedcom");
   };
   reader.readAsText(file);
   e.target.value = "";
@@ -3531,11 +3593,12 @@ document.getElementById("yaml-input").addEventListener("change", e => {
   const file = e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = ev => {
+  reader.onload = async ev => {
     state.selectedId = null;
     state.editMode = false;
     document.getElementById("yaml-editor").value = ev.target.result;
     rebuildFromEditor();
+    await applyProjectViewerLanguage();
     reviewUnknownLifeStatuses();
   };
   reader.readAsText(file);

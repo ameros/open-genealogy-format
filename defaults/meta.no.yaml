@@ -1,0 +1,76 @@
+---
+# OGF FILE METADATA (not family-history data)
+# This document configures how an OGF file is interpreted and presented by a viewer.
+# It defines the versioned data-to-renderer contract, including shared
+# interpretation mappings and renderer-specific settings.
+# These settings do not describe people, events, or relationships themselves.
+id: "@meta@"
+type: Meta
+format_version: 1
+version: 3
+language: "no"
+encoding: UTF-8
+individual_display_field: name
+family_display_field: "{$wife.name} & {$husband.name}"
+gender:
+  field: sex
+  values:
+    - M
+    - F
+    - U
+  labels:
+    M: Mann
+    F: Kvinne
+    U: Ukjent
+  male: M
+  female: F
+image_field: image_file
+image_caption: image_title
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    birth:
+      date: birth_date
+      place: birth_place
+      event_label: Fødsel
+    death:
+      date: death_date
+      place: death_place
+      event_label: Død
+    burial:
+      date: burial_date
+      place: burial_place
+      event_label: Begravelse
+    additional_dates: []
+    children_birth_event_label: Barn født
+    spouse_death_event_label: Ektefelles død
+    children_death_event_label: Barns død
+    parents_death_event_label: Forelders død
+  family:
+    partners:
+      - husband
+      - wife
+    children:
+      - children
+    marriage:
+      date: marriage_date
+      place: marriage_place
+      event_label: Ekteskap
+    divorce:
+      date: divorce_date
+      event_label: Skilsmisse
+
+date_approx: "Omtrent {date}"
+
+date_uncertain: "Muligens {date}"
+
+date_range: "Mellom {start} og {end}"
+
+date_before: "På eller før {date}"
+
+date_after: "På eller etter {date}"
+date_calculated: "Beregnet {date}"
+date_estimated: "Estimert {date}"
+date_from: "Fra {date}"
+date_to: "Til {date}"

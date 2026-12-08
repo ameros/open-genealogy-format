@@ -215,17 +215,11 @@ An importer must preserve source identifiers exactly when importing them.
 
 It must not strip delimiters, renumber records or derive identifiers from names or dates.
 
-New records created by an OGF application should use readable, type-prefixed
-identifiers: `I-1`, `I-2`, ... for Individuals; `F-1`, `F-2`, ... for Families;
-`S-1`, `S-2`, ... for Sources; `R-1`, `R-2`, ... for Repositories; and `submitter-1`, `submitter-2`, ... for Submitters. Counters
-are independent per record type. Applications should initialize counters from the highest matching identifier
-already present. Implementations may keep allocation counters in memory while
-the project is open; counters are application runtime bookkeeping and are not
-part of the OGF project data or user-configurable `@meta@` configuration.
-Existing identifiers, including GEDCOM xrefs and identifiers that do not
-follow this convention, must never be rewritten. When importing data,
-applications must preserve imported identifiers and references exactly and
-advance the relevant counter past any matching OGF-style identifiers.
+Applications may create readable identifiers for new records. Whatever
+identifier style is used, each identifier must be unique within the project.
+Existing identifiers—including imported GEDCOM identifiers—must be preserved
+exactly. When importing data, applications must not rename records or rewrite
+the references that point to them.
 
 
 ### 5.2 References

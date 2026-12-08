@@ -176,6 +176,12 @@
         </div>
       </div>
     </div>
+    <div class="toolbar-menu-wrap" id="viewer-language-menu-wrap">
+      <button id="viewer-language-menu-btn" class="toolbar-icon viewer-language-menu-btn" type="button" title="Viewer language" aria-label="Viewer language" aria-haspopup="true" aria-expanded="false"><span id="viewer-language-current-flag" aria-hidden="true">🇬🇧</span></button>
+      <div class="toolbar-menu viewer-language-menu" id="viewer-language-menu" hidden>
+        <div id="viewer-language-switcher" class="viewer-language-switcher" role="group" aria-label="Viewer language" data-ogf-no-i18n></div>
+      </div>
+    </div>
     <button id="tree-view-btn" class="toolbar-icon" type="button" title="Open tree view" aria-label="Open tree view" aria-pressed="false"><i class="icon-network" aria-hidden="true"></i></button>
   </div>
 
@@ -469,6 +475,7 @@
 <!-- Same layout stack used by gedcom-svg-tree: D3 v5 + dagre-d3. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/5.16.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dagre-d3/0.6.4/dagre-d3.min.js"></script>
+<script src="js/ogf-i18n.js"></script>
 <script src="js/date-phrasing.js"></script>
 <script src="js/open-genealogy-format.js"></script>
 <script src="js/ogf-tree.js"></script><script src="js/ogf-network.js"></script>

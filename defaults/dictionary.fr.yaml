@@ -1,0 +1,47 @@
+---
+# FIELD DICTIONARY (not family-history data)
+# This document provides human-readable labels and optional value choices for
+# fields used in the records below. It helps OGF viewers display and edit fields
+# consistently; it does not contain genealogical facts or add data to records.
+id: "@dictionary@"
+type: Dictionary
+name: "Nom complet — Nom tel qu’enregistré"
+given_name: "Prénom — Prénom(s)"
+surname: "Nom — Nom de famille"
+nickname: "Surnom — Nom informel ou alternatif"
+sex: "Sexe — Valeur enregistrée"
+birth_date: "Date de naissance — Date associée à la naissance"
+birth_place: "Lieu de naissance — Lieu associé à la naissance"
+death_date: "Date de décès — Date associée au décès"
+death_place: "Lieu de décès — Lieu associé au décès"
+burial_date: "Date d’inhumation — Date associée à l’inhumation"
+burial_place: "Lieu d’inhumation — Lieu associé à l’inhumation"
+occupation: "Profession — Profession enregistrée"
+education: "Formation — Études ou qualification enregistrées"
+title: "Titre personnel — Titre personnel ou officiel enregistré"
+cause_of_death: "Cause du décès — Cause du décès enregistrée"
+source_reference: "Référence de source — Référence vers une source"
+image_file: "Fichier image — Champ média partagé pour les personnes, familles et sources"
+image_title: "Légende de l’image — Légende ou crédit sous le portrait"
+
+husband: "Mari — Personne enregistrée comme mari"
+wife: "Épouse — Personne enregistrée comme épouse"
+children: "Enfants — Enfants de la famille"
+marriage_date: "Date de mariage — Date associée au mariage"
+marriage_place: "Lieu du mariage — Lieu associé au mariage"
+divorce: "Divorcé — Événement de divorce enregistré"
+divorce_date: "Date de divorce — Date associée au divorce"
+
+source_title: "Titre de la source — Titre d’une source"
+source_text: "Texte de la source — Texte transcrit ou associé à une source"
+
+repository_name: "Nom du dépôt — Nom de l’institution conservant une source"
+repository_website: "Site du dépôt — Site web du dépôt"
+
+event_type: "Type d’événement — Type d’un événement général"
+event_date: "Date de l’événement — Date associée à un événement général"
+event_place: "Lieu de l’événement — Lieu associé à un événement général"
+event_description: "Description de l’événement — Description ou note d’un événement général"
+
+
+individual: "Personne liée — Personne associée à ce déclarant, le cas échéant"

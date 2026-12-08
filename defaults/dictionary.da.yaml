@@ -1,0 +1,47 @@
+---
+# FIELD DICTIONARY (not family-history data)
+# This document provides human-readable labels and optional value choices for
+# fields used in the records below. It helps OGF viewers display and edit fields
+# consistently; it does not contain genealogical facts or add data to records.
+id: "@dictionary@"
+type: Dictionary
+name: "Fulde navn — Navn som registreret"
+given_name: "Fornavn — Fornavn"
+surname: "Efternavn — Familienavn"
+nickname: "Kælenavn — Uformelt eller alternativt navn"
+sex: "Køn — Registreret værdi"
+birth_date: "Fødselsdato — Dato knyttet til fødselshændelsen"
+birth_place: "Fødested — Sted knyttet til fødselshændelsen"
+death_date: "Dødsdato — Dato knyttet til dødsfaldet"
+death_place: "Dødssted — Sted knyttet til dødsfaldet"
+burial_date: "Begravelsesdato — Dato knyttet til begravelsen"
+burial_place: "Begravelsessted — Sted knyttet til begravelsen"
+occupation: "Beskæftigelse — Registreret erhverv"
+education: "Uddannelse — Registreret uddannelse eller kvalifikation"
+title: "Personlig titel — Registreret personlig eller formel titel"
+cause_of_death: "Dødsårsag — Registreret dødsårsag"
+source_reference: "Kildehenvisning — Henvisning til en kildepost"
+image_file: "Billedfil — Delt mediefelt for personer, familier og kilder"
+image_title: "Billedtekst — Billedtekst eller kreditering under portrættet"
+
+husband: "Mand"
+wife: "Hustru"
+children: "Børn"
+marriage_date: "Vielsesdato — Dato knyttet til vielsen"
+marriage_place: "Vielsessted — Sted knyttet til vielsen"
+divorce: "Skilt — Registreret skilsmissebegivenhed"
+divorce_date: "Skilsmissedato — Dato knyttet til skilsmissen"
+
+source_title: "Kildetitel — Titel på en kildepost"
+source_text: "Kildetekst — Transskriberet tekst eller tekst knyttet til en kilde"
+
+repository_name: "Arkivnavn — Navn på institutionen, der opbevarer en kilde"
+repository_website: "Arkivwebsted — Arkivets websted"
+
+event_type: "Begivenhedstype — Type af generel begivenhed"
+event_date: "Begivenhedsdato — Dato knyttet til en generel begivenhed"
+event_place: "Begivenhedssted — Sted knyttet til en generel begivenhed"
+event_description: "Begivenhedsbeskrivelse — Beskrivelse eller note om en generel begivenhed"
+
+
+individual: "Tilknyttet person — Person knyttet til denne indsender, hvis relevant"

@@ -95,9 +95,8 @@ hint if the dependency is missing.
 ## Documentation
 
 - [Action–Accent–Aura design system](DESIGN-SYSTEM.md) — semantic colour roles, light/dark tokens and usage rules.
-- [Viewer guide](VIEWER-GUIDE.md) — a short guide to using the OGF viewer.
-- [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/) — the public, beginner-friendly guide to writing genealogy data, with separate pages for people, families, dates, sources, images, examples and general folder organisation.
-- [How OGF works](https://ameros.github.io/open-genealogy-format/learn/how-ogf-works/) — a short introduction to OGF’s data-first approach and its different views.
+- [Viewer Guide](VIEWER-GUIDE.md) — application controls and practical workflows.
+- [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/) — the single step-by-step guide to creating, understanding and organising genealogy data.
 - Markdown source for the learning pages is kept in `learn-content/`; generated HTML is in `learn/`.
 
 The [OGF specification](specs/SPECIFICATION.md) is the authoritative
@@ -109,38 +108,6 @@ description of the format.
 | [GEDCOM import](specs/GEDCOM-IMPORT.md) | How GEDCOM 5.5.1 hierarchy and repeated occurrences are preserved during import |
 | [Tree view](specs/TREE-VIEW.md) | Tree relationships and tree-specific behavior |
 | [Name display](specs/NAME-DISPLAY.md) | Viewer settings for choosing and displaying name variants |
-
-## Using the OGF viewer
-
-## Editing and downloading YAML
-
-Use the **YAML** toolbar menu to choose **Edit YAML** (opens the in-viewer
-editor) or **Download YAML** (downloads the current project stream, including
-records, dictionary and metadata). The **Open current sample YAML** control
-opens the original sample file separately for inspection.
-
-## Exporting the family tree
-
-Use **Export tree** to open the PDF print workflow. **SVG** remains available
-under **Advanced export formats**. SVG exports the currently rendered tree as
-clean vector artwork without photographs and follows the active generation
-controls. PDF opens a dedicated print layout containing the rendered tree and
-its photographs. Use the browser print dialog and choose **Save as PDF**.
-
-SVG and PDF support A4, A3, A2, A1 and A0 paper sizes, in landscape or portrait
-orientation. The PDF route uses the browser's native print pipeline; it does
-not create a PDF download directly. The export dialog is also available from
-the tree toolbar while the full-screen tree workspace is open.
-
-
-### Printing large family trees
-
-Use **Export tree → PDF** to open the print layout. Choose a paper size (A4–A0), orientation, and one of two scaling modes:
-
-- **Fit to one page** scales the complete currently rendered tree to a single sheet.
-- **Actual size** preserves the tree's native SVG scale (96 CSS pixels per inch). If the tree is larger than the selected sheet, the output is tiled across multiple pages with 10 mm margins. Assemble the sheets after printing.
-
-Choose **Print → Save as PDF** in the browser. For reliable dimensions, use the same paper size and orientation in the print dialog and disable browser headers and footers. SVG export remains available under **Advanced export formats**; it omits photographs and is intended for vector editing or web publishing.
 
 ## Development workflow
 

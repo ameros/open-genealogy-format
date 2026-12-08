@@ -10,7 +10,7 @@ const viewerAppPath = path.join(__dirname, "../js/open-genealogy-format.js");
 const viewerAppSourceForHelper = fs.readFileSync(viewerAppPath, "utf8");
 assert.match(viewerAppSourceForHelper, /entries\.push\(\{ key, value: null, group: groupIndex \}\)/, "bare YAML keys are parsed as present null-valued fields");
 assert.match(viewerAppSourceForHelper, /out\.push\(entry\.key \+ ":"\)/, "null-valued fields serialize as bare YAML keys");
-assert.match(viewerAppSourceForHelper, /entries\.push\(\{ key: "deceased", value: null, group \}\)/, "GEDCOM DEAT imports as a presence-only marker");
+assert.match(viewerAppSourceForHelper, /entries\.push\(\{ key: "deat", value: "Y", group \}\)/, "GEDCOM DEAT imports as deat: Y");
 const captionHelperStart = viewerAppSourceForHelper.indexOf("function getConfiguredImageCaption(");
 assert.ok(captionHelperStart >= 0, "image-caption helper is part of the main viewer script");
 const captionHelperEnd = viewerAppSourceForHelper.indexOf("\n}\n", captionHelperStart);
@@ -212,7 +212,8 @@ const licenseGuide = fs.readFileSync(path.join(__dirname, "../licensing/README.m
 assert.ok(readme.includes("https://ameros.github.io/open-genealogy-format/learn/"), "README links directly to public OGF Learn");
 assert.ok(readme.includes("learn-content/"), "README identifies the Markdown source for learning pages");
 assert.ok(viewerGuide.includes("https://ameros.github.io/open-genealogy-format/learn/"), "viewer help links to public OGF Learn");
-assert.ok(viewerGuide.includes("samples/sample-en-repeated-events.ogf.yaml"), "viewer guide links to the repeated-groups YAML sample");
+const learnSamples = fs.readFileSync(path.join(__dirname, "../learn-content/samples.md"), "utf8");
+assert.ok(learnSamples.includes("sample-en-repeated-events.ogf.yaml"), "OGF Learn sample catalogue links to the repeated-groups YAML sample");
 assert.ok(viewerHtml.includes('href="./learn/"'), "viewer Help has a direct link to public OGF Learn");
 assert.ok(!viewerHtml.includes("open-sample-yaml-btn"), "viewer has no separate current-sample YAML toolbar icon");
 assert.ok(viewerApp.includes("setCurrentSampleSource(filename)"), "loading a sample enables its YAML source link");
@@ -325,7 +326,7 @@ const idGeneratorStart = viewerApp.indexOf("function nextRecordId(type) {");
 const idGeneratorEnd = viewerApp.indexOf("\n}", idGeneratorStart);
 assert.ok(idGeneratorStart >= 0 && idGeneratorEnd > idGeneratorStart, "record ID generator is present");
 const nextRecordId = vm.runInNewContext(
-  `const idCounters = Object.create(null); const state = { docs: [{id: "individual-2"}, {id: "@I3@"}, {id: "family-4"}] }; ${viewerApp.slice(idGeneratorStart, idGeneratorEnd + 2)}; nextRecordId`,
+  `const allocatedSequences = Object.create(null); const state = { docs: [{id: "individual-2"}, {id: "@I3@"}, {id: "family-4"}] }; ${viewerApp.slice(idGeneratorStart, idGeneratorEnd + 2)}; nextRecordId`,
 );
 assert.equal(nextRecordId("Individual"), "individual-3", "Individual sequence scans existing plain IDs without confusing GEDCOM IDs");
 assert.equal(nextRecordId("Family"), "family-5", "Family sequence is independent");
@@ -489,3 +490,11 @@ assert(tooltipControlSource.includes('class="tip-icon" aria-label="Show descript
 assert(!tooltipControlSource.includes('title="Show field description"'), "Field description icon must not trigger a competing native title tooltip");
 assert(tooltipControlCss.includes('.tip-icon{display:inline-flex') && tooltipControlCss.includes('min-height:15px'), "Field description icon should remain a compact circle, not stretch to the global button minimum height");
 assert(tooltipControlCss.includes('.tip-icon:hover:not(:disabled)'), "Field description icon hover must override the global filled-button hover style");
+
+const gedcomSampleMeta = gedcomSample.slice(0, gedcomSample.indexOf('---\n', 1));
+assert.ok(gedcomSampleMeta.includes('deceased_field: deat\n      deceased_value: Y'), "GEDCOM sample configures the original deat: Y marker");
+assert.ok(gedcomSample.includes('deat: Y'), "GEDCOM sample contains the original deat: Y marker");
+assert.ok(!gedcomSample.includes('deceased:'), "GEDCOM sample does not introduce a separate deceased field");
+
+const gedcomImportDefaults = viewerAppSourceForHelper.match(/death: \{ date: "deat_date", place: "deat_plac", event_label: "Death", deceased_field: "deat", deceased_value: "Y" \}/);
+assert.ok(gedcomImportDefaults, "new GEDCOM imports configure the original deat: Y marker before the review dialog opens");

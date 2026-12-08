@@ -1,6 +1,6 @@
 ---
 title: Learn OGF
-description: A friendly guide to writing, reading and organizing family history with Open Genealogy Format.
+description: A friendly, step-by-step guide to creating, understanding and organising family-history data with Open Genealogy Format.
 slug: index
 ---
 
@@ -8,28 +8,41 @@ slug: index
 
 ## You can read it. You can write it.
 
-Open Genealogy Format is made to be understandable by people, not just by software. You can open an OGF file, read the family-history information, and write or edit it yourself in a text editor.
+Open Genealogy Format is made to be understandable by people, not just by software. You can open an OGF file, read the family-history information, and write or edit it yourself. You do not need to know programming.
 
-This guide starts with simple examples. You do not need to know programming. You only need a text editor and a little patience. Each page shows examples you can copy and adapt.
+You can start with a [complete sample](samples/) and explore it, or follow the path below. The pages move from a first small file to a more complete genealogy project.
 
-## Start here
+## Getting started
 
-- [How OGF works](how-ogf-works/) — learn why your information comes first and how cards, trees and timelines use the same records.
-- [Your first OGF file](first-steps/) — understand the file and create a small project.
-- [People and families](people-and-families/) — describe people and connect them without copying names.
-- [Repeated events and groups](repeated-groups/) — keep details that belong together in one occurrence.
-- [Dates and sources](dates-and-sources/) — record what you know, including uncertainty, and keep track of evidence.
-- [Photographs and other images](images/) — use images stored on your computer or available online.
-- [Tree View and Person Timeline](tree-view-and-timeline/) — use family relationships and dated events from your records to explore connections and a person’s life.
-- [Organising genealogy files and folders](organising-files/) — arrange people, family records, sources, documents and research notes in a durable folder structure.
-- [Learn from the samples](samples/) — open real OGF examples and inspect their YAML.
+Start with the idea behind OGF, create a small file, and learn how people and families are connected.
 
-## A good way to learn
+- [How OGF works](how-ogf-works/) — understand why the information stays in your files and different tools can work with it.
+- [Your first OGF file](first-steps/) — create a small project or make a copy of a sample. [Open the sample collection](samples/) whenever you want a complete example to explore.
+- [People and families](people-and-families/) — describe each person once and connect people through family records.
 
-Open the [OGF viewer](../index.html), choose a sample, and use the **Open current sample YAML** button to inspect the original sample file. Use the **YAML** toolbar menu to edit the current project or download its current YAML. Try changing a copy of the sample, then open your own file in the viewer.
+## Building your project
 
-Browse the [sample files](samples/) for complete English, GEDCOM-derived, Polish, custom-key and repeated-group examples.
+Learn to record evidence and organise the information so that it remains clear as your project grows.
 
-## Looking for the technical rules?
+- [Dates and sources](dates-and-sources/) — keep the wording and uncertainty found in your sources, and connect facts to evidence.
+- [Repeated events and groups](repeated-groups/) — keep the details for each event or occurrence together.
+- [The field dictionary](dictionary/) — give your field names clear labels and descriptions.
+- [Project settings (metadata)](metadata/) — tell a viewer how to interpret and present the fields in your project.
+- [Understanding the OGF data format](data-format/) — bring together documents, records, IDs, references and groups.
 
-This learning guide explains how to work with your data in everyday language. The [OGF specification](https://github.com/ameros/open-genealogy-format/blob/main/specs/SPECIFICATION.md) describes the format rules in detail. The [GEDCOM import guide](https://github.com/ameros/open-genealogy-format/blob/main/specs/GEDCOM-IMPORT.md) explains how imported information is preserved.
+## Exploring and organising
+
+Add supporting material, explore the information you have recorded, and keep the project easy to maintain.
+
+- [Photographs and other images](images/) — use pictures stored with your project or available online.
+- [Tree View and Person Timeline](tree-view-and-timeline/) — configure ways to explore relationships and events already present in your records.
+- [Organising genealogy files and folders](organising-files/) — arrange records, photographs, documents and research notes in a durable structure.
+- [Learn from the samples](samples/) — browse complete examples and see how the pieces work together.
+
+## Use the OGF Viewer
+
+The [OGF Viewer](../index.html) can open a sample or your own YAML file, display records and relationships, and help you explore or edit a project. For instructions on its controls, see the [OGF Viewer Guide](https://github.com/ameros/open-genealogy-format/blob/main/VIEWER-GUIDE.md).
+
+## Looking for the formal rules?
+
+This guide uses everyday language and practical examples. The [OGF specification](https://github.com/ameros/open-genealogy-format/blob/main/specs/SPECIFICATION.md) describes the format rules in detail. The [GEDCOM import guide](https://github.com/ameros/open-genealogy-format/blob/main/specs/GEDCOM-IMPORT.md) explains how imported information is preserved.

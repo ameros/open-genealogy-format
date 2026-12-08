@@ -46,9 +46,7 @@ birth_source: "@S1@"
 
 The reference is the source's identifier. The dictionary can give `birth_source` a clear label such as “Birth source”.
 
-## Explore where a source is used
-
-In the OGF viewer, select a Source record and open the existing tree action to see its **Source Network**. The graph shows the Individuals and Families that cite that source. Select a connected person or family to explore the other sources linked to that record. When the citation belongs to an event or repeated group, the connection details show that context when it is available. This is a read-only view of references already in your data; it does not create or change citations or genealogy facts.
+To explore which people and families cite a source in the OGF Viewer, see [Using the OGF Viewer](https://github.com/ameros/open-genealogy-format/blob/main/VIEWER-GUIDE.md#source-network).
 
 ## Record what the source says
 

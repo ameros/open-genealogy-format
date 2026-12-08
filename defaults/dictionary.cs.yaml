@@ -1,0 +1,47 @@
+---
+# FIELD DICTIONARY (not family-history data)
+# This document provides human-readable labels and optional value choices for
+# fields used in the records below. It helps OGF viewers display and edit fields
+# consistently; it does not contain genealogical facts or add data to records.
+id: "@dictionary@"
+type: Dictionary
+name: "Celé jméno — Zaznamenané jméno"
+given_name: "Jméno — Křestní nebo osobní jména"
+surname: "Příjmení — Rodinné příjmení"
+nickname: "Přezdívka — Neformální nebo alternativní jméno"
+sex: "Pohlaví — Zaznamenaná hodnota"
+birth_date: "Datum narození — Datum události narození"
+birth_place: "Místo narození — Místo události narození"
+death_date: "Datum úmrtí — Datum události úmrtí"
+death_place: "Místo úmrtí — Místo události úmrtí"
+burial_date: "Datum pohřbu — Datum pohřbu"
+burial_place: "Místo pohřbu — Místo pohřbu"
+occupation: "Povolání — Zaznamenané povolání"
+education: "Vzdělání — Zaznamenané vzdělání nebo kvalifikace"
+title: "Osobní titul — Zaznamenaný osobní nebo formální titul"
+cause_of_death: "Příčina úmrtí — Zaznamenaná příčina úmrtí"
+source_reference: "Odkaz na pramen — Odkaz na záznam pramene"
+image_file: "Soubor obrázku — Sdílené mediální pole pro osoby, rodiny a prameny"
+image_title: "Popisek obrázku — Popisek nebo kredit pod portrétem"
+
+husband: "Manžel"
+wife: "Manželka"
+children: "Děti"
+marriage_date: "Datum sňatku — Datum události sňatku"
+marriage_place: "Místo sňatku — Místo události sňatku"
+divorce: "Rozvedený/á — Zaznamenaná událost rozvodu"
+divorce_date: "Datum rozvodu — Datum události rozvodu"
+
+source_title: "Název pramene — Název záznamu pramene"
+source_text: "Text pramene — Přepsaný text nebo text spojený s pramenem"
+
+repository_name: "Název archivu — Název instituce uchovávající pramen"
+repository_website: "Web archivu — Webová stránka archivu"
+
+event_type: "Typ události — Typ obecné události"
+event_date: "Datum události — Datum obecné události"
+event_place: "Místo události — Místo obecné události"
+event_description: "Popis události — Popis nebo poznámka k obecné události"
+
+
+individual: "Propojená osoba — Osoba spojená s tímto předkladatelem, pokud existuje"

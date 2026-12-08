@@ -1,0 +1,76 @@
+---
+# OGF FILE METADATA (not family-history data)
+# This document configures how an OGF file is interpreted and presented by a viewer.
+# It defines the versioned data-to-renderer contract, including shared
+# interpretation mappings and renderer-specific settings.
+# These settings do not describe people, events, or relationships themselves.
+id: "@meta@"
+type: Meta
+format_version: 1
+version: 3
+language: "fr"
+encoding: UTF-8
+individual_display_field: name
+family_display_field: "{$wife.name} & {$husband.name}"
+gender:
+  field: sex
+  values:
+    - M
+    - F
+    - U
+  labels:
+    M: Homme
+    F: Femme
+    U: Inconnu
+  male: M
+  female: F
+image_field: image_file
+image_caption: image_title
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    birth:
+      date: birth_date
+      place: birth_place
+      event_label: Naissance
+    death:
+      date: death_date
+      place: death_place
+      event_label: Décès
+    burial:
+      date: burial_date
+      place: burial_place
+      event_label: Inhumation
+    additional_dates: []
+    children_birth_event_label: Naissance d’un enfant
+    spouse_death_event_label: Décès du conjoint
+    children_death_event_label: Décès d’un enfant
+    parents_death_event_label: Décès d’un parent
+  family:
+    partners:
+      - husband
+      - wife
+    children:
+      - children
+    marriage:
+      date: marriage_date
+      place: marriage_place
+      event_label: Mariage
+    divorce:
+      date: divorce_date
+      event_label: Divorce
+
+date_approx: "Vers {date}"
+
+date_uncertain: "Peut-être {date}"
+
+date_range: "Entre {start} et {end}"
+
+date_before: "Le {date} ou avant"
+
+date_after: "Le {date} ou après"
+date_calculated: "Calculé : {date}"
+date_estimated: "Estimé : {date}"
+date_from: "À partir du {date}"
+date_to: "Jusqu’au {date}"

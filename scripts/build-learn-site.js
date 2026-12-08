@@ -13,17 +13,12 @@ const OUTPUT_DIR = path.join(ROOT, "learn");
 const SITE_URL = "https://ameros.github.io/open-genealogy-format";
 
 // Keep the learning navigation in a deliberate reading order, independent of filenames.
-const ARTICLE_ORDER = [
-  "how-ogf-works",
-  "first-steps",
-  "people-and-families",
-  "repeated-groups",
-  "dates-and-sources",
-  "images",
-  "tree-view-and-timeline",
-  "organising-files",
-  "samples"
+const ARTICLE_GROUPS = [
+  { title: "Getting started", slugs: ["how-ogf-works", "first-steps", "people-and-families"] },
+  { title: "Building your project", slugs: ["dates-and-sources", "repeated-groups", "dictionary", "metadata", "data-format"] },
+  { title: "Exploring and organising", slugs: ["images", "tree-view-and-timeline", "organising-files", "samples"] }
 ];
+const ARTICLE_ORDER = ARTICLE_GROUPS.flatMap(group => group.slugs);
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, ch => ({
@@ -123,10 +118,23 @@ function pageTemplate(article, articles, bodyHtml) {
   const currentUrl = article.slug === "index"
     ? `${SITE_URL}/learn/`
     : `${SITE_URL}/learn/${article.slug}/`;
-  const nav = article.slug === "index" ? "" : `<nav class="article-nav" aria-label="Learning articles"><strong>Learn OGF</strong>${articles.filter(item => item.slug !== "index").map(item =>
-    `<a href="${item.slug === article.slug ? "#" : `../${item.slug}/`}"${item.slug === article.slug ? ' aria-current="page"' : ""}>${escapeHtml(item.title)}</a>`
+  const learningArticles = articles.filter(item => item.slug !== "index");
+  const currentIndex = learningArticles.findIndex(item => item.slug === article.slug);
+  const nav = article.slug === "index" ? "" : `<nav class="article-nav" aria-label="Learning articles"><strong>Learn OGF</strong>${ARTICLE_GROUPS.map(group =>
+    `<section class="article-nav-group"><span>${escapeHtml(group.title)}</span>${group.slugs.map(slug => {
+      const item = learningArticles.find(candidate => candidate.slug === slug);
+      if (!item) return "";
+      return `<a href="${item.slug === article.slug ? "#" : `../${item.slug}/`}"${item.slug === article.slug ? ' aria-current="page"' : ""}>${escapeHtml(item.title)}</a>`;
+    }).join("\n")}</section>`
   ).join("\n")}</nav>`;
   const homeHref = article.slug === "index" ? "../index.html" : "../../index.html";
+  const nextArticle = article.slug === "index" ? learningArticles[0] : learningArticles[currentIndex + 1];
+  const previousArticle = article.slug === "index" ? null : learningArticles[currentIndex - 1];
+  const pagination = `<nav class="article-pagination" aria-label="Learning page navigation">${previousArticle
+    ? `<a class="previous" href="../${previousArticle.slug}/"><span>Previous</span><strong>${escapeHtml(previousArticle.title)}</strong></a>`
+    : `<span></span>`}${nextArticle
+    ? `<a class="next" href="${article.slug === "index" ? nextArticle.slug + "/" : "../" + nextArticle.slug + "/"}"><span>Next</span><strong>${escapeHtml(nextArticle.title)} →</strong></a>`
+    : `<a class="next" href="../"><span>Next</span><strong>Learning overview →</strong></a>`}</nav>`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -141,12 +149,12 @@ function pageTemplate(article, articles, bodyHtml) {
 <meta property="og:description" content="${escapeHtml(article.description)}">
 <meta property="og:url" content="${currentUrl}">
 <style>
-:root{color-scheme:light;--aura:hsl(0,0%,100%);--onAura:hsl(211.4,24.7%,16.7%);--muted:hsl(210,12.1%,42%);--auraOutline:hsl(207.7,22.8%,88.8%);--auraSoft:hsl(204,33.3%,97.1%);--action:hsl(88,86%,35%);--accent:hsl(348,80%,53%)}*{box-sizing:border-box}body{margin:0;background:var(--aura);color:var(--onAura);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.site-header{border-bottom:1px solid var(--auraOutline);background:var(--aura)}.header-inner{max-width:1120px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:700;font-size:18px;color:var(--onAura);text-decoration:none}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500}.header-links{display:flex;gap:18px;flex-wrap:wrap}.header-links a,.article-nav a{color:var(--action);text-decoration:none}.header-links a:hover,.article-nav a:hover{text-decoration:underline}.layout{max-width:1120px;margin:34px auto;padding:0 24px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:54px}.layout.home-layout{grid-template-columns:minmax(0,1fr)}.article-nav{align-self:start;position:sticky;top:24px;border-right:1px solid var(--auraOutline);padding-right:22px}.article-nav strong{display:block;margin-bottom:10px}.article-nav a{display:block;padding:6px 0;font-size:14px}.article-nav a[aria-current=page]{font-weight:700;color:var(--onAura)}main{min-width:0;max-width:760px}h1{font-size:clamp(30px,4vw,42px);line-height:1.2;letter-spacing:-.025em;margin:0 0 16px}h2{font-size:24px;line-height:1.3;margin:36px 0 12px}h3{font-size:19px;margin:28px 0 8px}h1{color:var(--accent)}h2,h3{color:var(--onAura)}p{margin:0 0 18px}ul{padding-left:24px;margin:0 0 20px}li{margin:6px 0}a{color:var(--action)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--auraSoft);padding:2px 5px;border-radius:4px}pre{overflow:auto;background:var(--auraSoft);border:1px solid var(--auraOutline);border-radius:9px;padding:16px 18px;margin:18px 0 24px;line-height:1.55}pre code{background:none;padding:0;font-size:14px}blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid var(--auraOutline);background:var(--auraSoft)}.site-footer{border-top:1px solid var(--auraOutline);margin-top:60px;padding:24px;color:var(--muted);font-size:13px}.footer-inner{max-width:1120px;margin:auto}.back-link{display:inline-block;margin-bottom:22px;font-size:14px}.intro{font-size:19px;color:var(--muted)}.article-list{list-style:none;padding:0}.article-list li{padding:12px 0;border-bottom:1px solid var(--auraOutline)}.article-list a{font-weight:650}.article-list p{font-size:14px;color:var(--muted);margin:3px 0 0}@media(max-width:760px){.header-inner{align-items:flex-start;flex-direction:column}.layout{display:block;margin:22px auto}.article-nav{position:static;border:1px solid var(--auraOutline);border-radius:9px;padding:12px 16px;margin-bottom:28px}.article-nav strong{margin-bottom:4px}.article-nav a{display:inline-block;margin-right:12px}.site-footer{margin-top:40px}}
+:root{color-scheme:light;--aura:hsl(0,0%,100%);--onAura:hsl(211.4,24.7%,16.7%);--muted:hsl(210,12.1%,42%);--auraOutline:hsl(207.7,22.8%,88.8%);--auraSoft:hsl(204,33.3%,97.1%);--action:hsl(88,86%,35%);--accent:hsl(348,80%,53%)}*{box-sizing:border-box}body{margin:0;background:var(--aura);color:var(--onAura);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.site-header{border-bottom:1px solid var(--auraOutline);background:var(--aura)}.header-inner{max-width:1120px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:700;font-size:18px;color:var(--onAura);text-decoration:none}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500}.header-links{display:flex;gap:18px;flex-wrap:wrap}.header-links a,.article-nav a{color:var(--action);text-decoration:none}.header-links a:hover,.article-nav a:hover{text-decoration:underline}.layout{max-width:1120px;margin:34px auto;padding:0 24px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:54px}.layout.home-layout{grid-template-columns:minmax(0,1fr)}.article-nav{align-self:start;position:sticky;top:24px;border-right:1px solid var(--auraOutline);padding-right:22px}.article-nav strong{display:block;margin-bottom:10px}.article-nav-group{margin-top:14px}.article-nav-group:first-of-type{margin-top:0}.article-nav-group>span{display:block;margin:8px 0 3px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.article-nav a{display:block;padding:4px 0;font-size:14px}.article-nav a[aria-current=page]{font-weight:700;color:var(--onAura)}main{min-width:0;max-width:760px}h1{font-size:clamp(30px,4vw,42px);line-height:1.2;letter-spacing:-.025em;margin:0 0 16px}h2{font-size:24px;line-height:1.3;margin:36px 0 12px}h3{font-size:19px;margin:28px 0 8px}h1{color:var(--accent)}h2,h3{color:var(--onAura)}p{margin:0 0 18px}ul{padding-left:24px;margin:0 0 20px}li{margin:6px 0}a{color:var(--action)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--auraSoft);padding:2px 5px;border-radius:4px}pre{overflow:auto;background:var(--auraSoft);border:1px solid var(--auraOutline);border-radius:9px;padding:16px 18px;margin:18px 0 24px;line-height:1.55}pre code{background:none;padding:0;font-size:14px}blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid var(--auraOutline);background:var(--auraSoft)}.site-footer{border-top:1px solid var(--auraOutline);margin-top:60px;padding:24px;color:var(--muted);font-size:13px}.footer-inner{max-width:1120px;margin:auto}.back-link{display:inline-block;margin-bottom:22px;font-size:14px}.intro{font-size:19px;color:var(--muted)}.article-list{list-style:none;padding:0}.article-list li{padding:12px 0;border-bottom:1px solid var(--auraOutline)}.article-list a{font-weight:650}.article-list p{font-size:14px;color:var(--muted);margin:3px 0 0}.article-pagination{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--auraOutline);margin-top:48px;padding-top:22px}.article-pagination a{display:flex;flex-direction:column;gap:3px;text-decoration:none;max-width:48%}.article-pagination a:hover strong{text-decoration:underline}.article-pagination span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.article-pagination .next{text-align:right;margin-left:auto}@media(max-width:760px){.header-inner{align-items:flex-start;flex-direction:column}.layout{display:block;margin:22px auto}.article-nav{position:static;border:1px solid var(--auraOutline);border-radius:9px;padding:12px 16px;margin-bottom:28px}.article-nav strong{margin-bottom:4px}.article-nav-group{display:inline-block;vertical-align:top;margin:8px 18px 0 0}.article-nav-group>span{margin:0 0 3px}.article-nav a{display:block;margin-right:12px}.site-footer{margin-top:40px}}
 </style>
 </head>
 <body>
 <header class="site-header"><div class="header-inner"><a class="brand" href="${homeHref}">Open Genealogy Format <small>Learn · Read it, write it</small></a><nav class="header-links" aria-label="Main navigation"><a href="${homeHref}">OGF viewer</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
-<div class="layout${article.slug === "index" ? " home-layout" : ""}">${nav}<main>${article.slug === "index" ? "" : '<a class="back-link" href="../">← All learning articles</a>'}<article>${bodyHtml}</article></main></div>
+<div class="layout${article.slug === "index" ? " home-layout" : ""}">${nav}<main>${article.slug === "index" ? "" : '<a class="back-link" href="../">← All learning articles</a>'}<article>${bodyHtml}${pagination}</article></main></div>
 <footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
 </body></html>`;
 }

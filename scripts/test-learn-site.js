@@ -12,6 +12,9 @@ const expectedArticles = [
   "index.md",
   "how-ogf-works.md",
   "first-steps.md",
+  "metadata.md",
+  "dictionary.md",
+  "data-format.md",
   "people-and-families.md",
   "tree-view-and-timeline.md",
   "repeated-groups.md",
@@ -44,6 +47,8 @@ for (const page of pages) {
   assert.doesNotMatch(html, /<script\b/i, "learning content is present without client-side rendering");
   assert.equal((html.match(/<article>/g) || []).length, 1, `${path.relative(ROOT, page)} has one article body`);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${path.relative(ROOT, page)} has one main heading`);
+  assert.match(html, /class="article-pagination"/, `${path.relative(ROOT, page)} has bottom next-page navigation`);
+  assert.match(html, /<a class="next" href=/, `${path.relative(ROOT, page)} has a next link at the bottom`);
   if (path.resolve(page) === path.join(LEARN, "index.html")) {
     assert.doesNotMatch(html, /class="back-link"/, "Learn landing page must not link back to itself");
     assert.doesNotMatch(html, /class="article-nav"/, "Learn landing page must not duplicate its article list in a sidebar");
@@ -71,34 +76,57 @@ for (const phrase of ["image_field", "Select media folder", "relative path", "di
 }
 const indexPage = fs.readFileSync(path.join(LEARN, "index.html"), "utf8");
 assert.ok(indexPage.includes("Your first OGF file"), "learning index links to the first-steps page");
+assert.ok(indexPage.includes("Getting started") && indexPage.includes("Building your project") && indexPage.includes("Exploring and organising"), "learning index groups the path into clear stages");
+assert.ok(indexPage.indexOf("people-and-families/") < indexPage.indexOf("dates-and-sources/"), "learning path introduces people and families before evidence");
+assert.ok(indexPage.includes("Open the sample collection") && indexPage.indexOf("samples/") < indexPage.indexOf("People and families"), "samples are discoverable from the first practical step");
 assert.ok(indexPage.includes("Tree View and Person Timeline") && indexPage.includes("tree-view-and-timeline/"), "learning index links to the Tree View and Person Timeline guide");
 assert.ok(indexPage.includes("How OGF works"), "learning index links to the OGF philosophy article");
+for (const slug of ["metadata", "dictionary", "data-format"]) assert.ok(indexPage.includes(`${slug}/`), `learning index links to ${slug}`);
+const defaultMetadata = fs.readFileSync(path.join(ROOT, "defaults", "meta.yaml"), "utf8");
+const obsoleteMetadataKey = ["id", "counters"].join("_");
+assert.ok(!defaultMetadata.includes(obsoleteMetadataKey), "starter metadata contains no obsolete setting");
+for (const name of fs.readdirSync(path.join(ROOT, "samples")).filter(name => name.endsWith(".yaml"))) {
+  assert.ok(!fs.readFileSync(path.join(ROOT, "samples", name), "utf8").includes(obsoleteMetadataKey), `${name} contains no obsolete setting`);
+}
+const metadataArticle = fs.readFileSync(path.join(LEARN, "metadata", "index.html"), "utf8");
+for (const phrase of ["individual_display_field", "gender", "tree", "deceased_field", "deceased_value", "additional_dates", "date_approx", "image_field"]) assert.ok(metadataArticle.includes(phrase), `metadata guide covers ${phrase}`);
+const dictionaryArticle = fs.readFileSync(path.join(LEARN, "dictionary", "index.html"), "utf8");
+for (const phrase of ["_values", "event.date", "Add Field", "friendly labels"]) assert.ok(dictionaryArticle.includes(phrase), `dictionary guide covers ${phrase}`);
+const dataFormatArticle = fs.readFileSync(path.join(LEARN, "data-format", "index.html"), "utf8");
+for (const phrase of ["---", "id", "type", "references", "repeated", "@meta@", "@dictionary@"]) assert.ok(dataFormatArticle.includes(phrase), `data format guide covers ${phrase}`);
 const sidebarPage = fs.readFileSync(path.join(LEARN, "how-ogf-works", "index.html"), "utf8");
-const sidebarOrder = ["how-ogf-works", "first-steps", "people-and-families", "repeated-groups", "dates-and-sources", "images", "tree-view-and-timeline", "organising-files", "samples"];
+const sidebarOrder = ["how-ogf-works", "first-steps", "people-and-families", "dates-and-sources", "repeated-groups", "dictionary", "metadata", "data-format", "images", "tree-view-and-timeline", "organising-files", "samples"];
 const sidebarNav = (sidebarPage.match(/<nav class="article-nav"[\s\S]*?<\/nav>/) || [""])[0];
-const sidebarTitles = ["How OGF works", "Your first OGF file", "People and families", "Repeated events and groups", "Dates and sources", "Photographs and other images", "Tree View and Person Timeline", "Organising genealogy files and folders", "Learn from the samples"];
+const sidebarTitles = ["How OGF works", "Your first OGF file", "People and families", "Dates and sources", "Repeated events and groups", "The field dictionary", "Project settings (metadata)", "Understanding the OGF data format", "Photographs and other images", "Tree View and Person Timeline", "Organising genealogy files and folders", "Learn from the samples"];
 const sidebarPositions = sidebarTitles.map(title => sidebarNav.indexOf(`>${title}</a>`));
 assert.ok(sidebarPositions.every((position, index) => position >= 0 && (index === 0 || position > sidebarPositions[index - 1])), "sidebar articles follow the intended learning order");
+for (const heading of ["Getting started", "Building your project", "Exploring and organising"]) assert.ok(sidebarNav.includes(heading), `sidebar groups articles under ${heading}`);
+for (const page of pages.filter(page => !page.endsWith("learn/index.html"))) {
+  const html = fs.readFileSync(page, "utf8");
+  const nav = (html.match(/<nav class="article-nav"[\s\S]*?<\/nav>/) || [""])[0];
+  assert.ok(nav.includes("Learn from the samples") && nav.includes("Getting started") && nav.includes("Building your project") && nav.includes("Exploring and organising"), `${path.relative(ROOT, page)} has the complete grouped learning navigation`);
+}
 assert.ok(indexPage.includes("Organising genealogy files and folders"), "learning index links to the folder-organisation article");
 assert.ok(indexPage.includes('href="samples/"'), "learning index links to the sample catalogue");
 assert.ok(!indexPage.includes("sample-en.ogf.yaml"), "learning index does not duplicate the sample catalogue's file list");
 const datesSourcesArticle = fs.readFileSync(path.join(LEARN, "dates-and-sources", "index.html"), "utf8");
-for (const phrase of ["Source Network", "Individuals and Families", "event or repeated group", "read-only view"]) {
+for (const phrase of ["Source", "evidence", "ABT", "preserve both pieces of evidence"]) {
   assert.ok(datesSourcesArticle.includes(phrase), `Dates and sources guide covers ${phrase}`);
 }
+assert.ok(datesSourcesArticle.includes("Using the OGF Viewer") && !datesSourcesArticle.includes("The graph shows the Individuals"), "dates guide links to the Viewer Guide instead of duplicating Source Network operation");
 const viewerGuide = fs.readFileSync(path.join(ROOT, "VIEWER-GUIDE.md"), "utf8");
-for (const phrase of ["Explore source connections", "Source Network", "existing tree action", "read-only"]) {
+for (const phrase of ["Source Network", "existing tree action", "read-only", "YAML", "Colour theme", "Export tree"]) {
   assert.ok(viewerGuide.includes(phrase), `Viewer guide covers ${phrase}`);
 }
 const treeTimelineArticle = fs.readFileSync(path.join(LEARN, "tree-view-and-timeline", "index.html"), "utf8");
-for (const phrase of ["Configure family relationships", "additional_dates", "event_field", "event_label", "event.date", "Show timeline"]) {
+for (const phrase of ["Configure family relationships", "additional_dates", "event_field", "event_label", "event.date", "Viewer Guide"]) {
   assert.ok(treeTimelineArticle.includes(phrase), `Tree View and Person Timeline guide covers ${phrase}`);
 }
 const philosophyArticle = fs.readFileSync(path.join(LEARN, "how-ogf-works", "index.html"), "utf8");
-for (const phrase of ["WYWIWYG", "WYSIWYG", "Naked Objects", "same information", "Family trees", "Person Timelines"]) {
+for (const phrase of ["same information", "records", "metadata", "dictionary", "family tree", "timeline"]) {
   assert.ok(philosophyArticle.includes(phrase), `OGF philosophy guide covers ${phrase}`);
 }
-assert.ok(fs.readFileSync(path.join(ROOT, "README.md"), "utf8").includes("learn/how-ogf-works/"), "README links to the OGF philosophy article");
+assert.ok(fs.readFileSync(path.join(ROOT, "README.md"), "utf8").includes("OGF Learn") && fs.readFileSync(path.join(ROOT, "README.md"), "utf8").includes("Viewer Guide"), "README distinguishes the learning path from the application manual");
 const folderArticle = fs.readFileSync(path.join(LEARN, "organising-files", "index.html"), "utf8");
 for (const phrase of ["individuals/", "families/", "sources/", "P0001", "F0001", "S0001", "photos/", "one canonical copy", "relative paths", "living people", "backup"]) {
   assert.ok(folderArticle.toLowerCase().includes(phrase.toLowerCase()), `folder-organisation guide covers ${phrase}`);

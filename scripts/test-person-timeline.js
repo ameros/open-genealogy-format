@@ -143,7 +143,7 @@ const appSource = fs.readFileSync(path.join(__dirname, '../js/open-genealogy-for
 assert.match(appSource, /reviewUnknownLifeStatuses\(\);/, 'file imports invoke the living-status review');
 assert.match(appSource, /valueInput\.readOnly = configuredValue !== ""/, 'review reuses the configured deceased value as read-only metadata when available');
 assert.match(appSource, /const cutoffYear = new Date\(\)\.getFullYear\(\) - 110/, '110-year threshold only filters review candidates');
-assert.match(appSource, /entries\.push\(\{ key: "deceased", value: null, group \}\)/, "GEDCOM DEAT creates a presence-only marker");
+assert.match(appSource, /entries\.push\(\{ key: "deat", value: "Y", group \}\)/, "GEDCOM DEAT creates the original deat: Y marker");
 
 const before = JSON.stringify(docs);
 const result = buildPersonTimeline({ docs, meta, dictionary, personId: '@I-T1@' });
@@ -187,6 +187,38 @@ const unknownDateResult = buildPersonTimeline({
 assert.deepEqual(unknownDateResult.events.map(event => event.label), ['Birth'], 'an undated birth anchor is shown without assigning a date to the source value');
 assert.equal(unknownDateResult.events[0].showDate, false, 'undated birth anchors do not display a placeholder date');
 assert.equal(unknownDateResult.undated, 1, 'unplaceable date values are reported');
+
+
+// An undated death marker is a terminal life-span anchor, after related
+// children events collected later in the build (not immediately after Birth).
+const anchorMeta = {
+  tree: {
+    individual_type: 'Individual', family_type: 'Family',
+    individual: {
+      birth: { date: 'urodzenie_data', event_label: 'Narodziny' },
+      death: { date: 'smierc_data', event_label: 'Śmierć', deceased_field: 'smierc', deceased_value: 'tak' },
+      children_birth_event_label: 'Narodziny dziecka'
+    },
+    family: { partners: ['rodzic_id'], children: ['dziecko_id'] }
+  }
+};
+const anchorResult = buildPersonTimeline({
+  docs: [
+    { id: '@I32@', type: 'Individual', map: { imie_nazwisko: 'Katarzyna Amerek', urodzenie_data: '1845~', smierc: 'tak' } },
+    { id: '@I33@', type: 'Individual', map: { imie_nazwisko: 'Child', urodzenie_data: '1870' } },
+    { id: '@F32@', type: 'Family', map: { rodzic_id: '@I32@', dziecko_id: '@I33@' } }
+  ], meta: anchorMeta, dictionary: {}, personId: '@I32@'
+});
+const anchorBirth = anchorResult.events.find(event => event.label === 'Narodziny');
+const anchorChildBirth = anchorResult.events.find(event => event.label === 'Narodziny dziecka');
+const anchorDeath = anchorResult.events.find(event => event.anchorType === 'death');
+assert.ok(anchorBirth.position < anchorChildBirth.position, 'undated Birth anchor precedes dated child events');
+assert.ok(anchorDeath.position > anchorChildBirth.position, 'undated Death anchor follows dated child events');
+assert.deepEqual(anchorResult.events.map(event => event.label), ['Narodziny', 'Narodziny dziecka', 'Śmierć'], 'life-span anchors bracket related dated events');
+
+const datePhrasing = require('../js/date-phrasing.js');
+assert.equal(datePhrasing.explainDate('1845~', { date_approx: 'Około {date}' }), 'Około 1845', 'timeline date phrases can reuse the card date templates');
+assert.equal(datePhrasing.explainDate('BEF 1845', { date_before: 'Przed {date}' }), 'Przed 1845', 'timeline supports localized GEDCOM date phrases');
 
 const unlabeledResult = buildPersonTimeline({
   docs: [{ id: '@I-UL@', type: 'Individual', map: { name: 'Unlabeled event', resi: [{ date: '1912', plac: 'Bristol', addr: '7 King Street' }] } }],
@@ -256,5 +288,7 @@ console.log(`Person Timeline regression tests passed (${yearCases.length} date c
 // Timeline card details wrap onto additional SVG lines instead of being cut off.
 const timelineRenderer = fs.readFileSync(path.join(__dirname, '../js/ogf-timeline.js'), 'utf8');
 assert.ok(timelineRenderer.includes('const wrapDetail = value =>'), 'timeline renderer wraps long detail values');
+assert.ok(timelineRenderer.includes('formatTimelineDate(event.date, meta)'), 'timeline cards and detail panel use shared date phrase formatting');
+assert.ok(timelineRenderer.includes('timelineLastPosition + 1'), 'undated death anchors are recalculated after related events are collected');
 assert.ok(timelineRenderer.includes("event.detailLines.forEach((line, lineIndex) =>"), 'wrapped detail lines are all rendered');
 assert.ok(timelineRenderer.includes(".attr('height', event.cardHeight)"), 'timeline cards grow to fit wrapped detail lines');

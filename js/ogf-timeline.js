@@ -329,7 +329,8 @@
         kind: 'person',
         sourceRecordId: person.id,
         relatedRecords: [],
-        undatedAnchor: true
+        undatedAnchor: true,
+        anchorType: key
       });
     };
     const datedBirthEvents = (configuredEvents.birth.events || []).filter(event => event.showDate !== false);
@@ -496,6 +497,19 @@
       }
     }
 
+    // Reposition undated life-span anchors only after every related event has
+    // been collected. In particular, an undated death belongs after dated
+    // events for children/partners shown on this timeline, not beside Birth.
+    const timelineDatedPositions = events
+      .filter(event => !event.undatedAnchor && event.showDate !== false && Number.isFinite(event.position))
+      .map(event => event.position);
+    const timelineFirstPosition = timelineDatedPositions.length ? Math.min(...timelineDatedPositions) : 0;
+    const timelineLastPosition = timelineDatedPositions.length ? Math.max(...timelineDatedPositions) : 1;
+    events.filter(event => event.undatedAnchor && event.anchorType === 'birth')
+      .forEach(event => { event.position = timelineDatedPositions.length ? timelineFirstPosition - 1 : 0; event.year = Math.floor(event.position); });
+    events.filter(event => event.undatedAnchor && event.anchorType === 'death')
+      .forEach(event => { event.position = timelineDatedPositions.length ? timelineLastPosition + 1 : 1; event.year = Math.floor(event.position); });
+
     // Stable sorting preserves configured/document order when dates have the
     // same year-level precision and no month/day component.
     events.sort((a, b) => a.position - b.position);
@@ -536,7 +550,16 @@
       if (opener && typeof opener.focus === 'function') opener.focus();
     }
 
-    function showEventDetails(event) {
+    function formatTimelineDate(value, meta) {
+      if (!value) return '';
+      const phrasing = root.OGFDatePhrasing;
+      if (phrasing && typeof phrasing.explainDate === 'function') {
+        return phrasing.explainDate(value, meta || {}) || value;
+      }
+      return value;
+    }
+
+    function showEventDetails(event, meta) {
       details.replaceChildren();
       details.hidden = false;
       const heading = document.createElement('div');
@@ -545,8 +568,9 @@
       const name = document.createElement('strong');
       name.textContent = event.label;
       const date = document.createElement('span');
-      date.textContent = event.date;
-      headingText.append(name, date);
+      date.textContent = event.showDate && event.date ? formatTimelineDate(event.date, meta) : '';
+      headingText.append(name);
+      if (date.textContent) headingText.append(date);
       const closeDetails = document.createElement('button');
       closeDetails.type = 'button';
       closeDetails.className = 'icon-button';
@@ -607,7 +631,7 @@
       svg.transition().duration(220).call(zoom.transform, d3.zoomIdentity.translate(x, y).scale(Math.max(0.02, scale)));
     }
 
-    function drawTimeline(events) {
+    function drawTimeline(events, meta) {
       svg.selectAll('*').remove();
       details.hidden = true;
       currentEvents = events;
@@ -714,7 +738,7 @@
           .on('click', () => {
             svg.selectAll('.timeline-event').classed('selected', false);
             group.classed('selected', true);
-            showEventDetails(event);
+            showEventDetails(event, meta);
           })
           .on('keydown', function () {
             if (d3.event.key === 'Enter' || d3.event.key === ' ') {
@@ -732,9 +756,10 @@
             .attr('x', cardX + 10).attr('y', cardY + 20).text(event.label.length > 23 ? `${event.label.slice(0, 21)}…` : event.label);
         }
         if (event.showDate !== false && event.date) {
+          const displayDate = formatTimelineDate(event.date, meta);
           group.append('text').attr('class', 'timeline-event-date')
             .attr('x', cardX + 10).attr('y', cardY + (event.showLabel && event.label ? 39 : 20))
-            .text(event.date.length > 23 ? `${event.date.slice(0, 21)}…` : event.date);
+            .text(displayDate.length > 23 ? `${displayDate.slice(0, 21)}…` : displayDate);
         }
         // Keep compact cards readable: show values only, one per line.
         // Field names remain available in the expanded event-details panel.
@@ -760,7 +785,7 @@
       const personTitle = app.getRecordTitle(result.person) || personId;
       title.textContent = `Person timeline · ${personTitle}`;
       const ownCount = result.events.length;
-      drawTimeline(result.events);
+      drawTimeline(result.events, app.getMeta());
       status.textContent = `Events: ${ownCount} · Linked families: ${result.relatedFamilyCount || 0}` +
         (result.undated ? ` · Unpositioned date values: ${result.undated}` : '') +
         (!ownCount ? ' · Dated events: none configured or available' : '');

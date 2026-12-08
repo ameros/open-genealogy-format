@@ -1,56 +1,45 @@
 ---
 title: How OGF works
-description: A simple introduction to OGF's data-first approach, its WYWIWYG idea and its inspiration from Naked Objects.
+description: A simple introduction to OGF's data-first approach and the freedom to use different tools.
 slug: how-ogf-works
 ---
 
 # How OGF works
 
-## A toolbox, not a single genealogy application
+## Your family history stays yours
 
-OGF is not intended to be one all-in-one genealogy application. It provides an
-open format and a set of conventions that form a **toolbox for genealogy
-enthusiasts**. The aim is to let you work with your own data using the tools
-that suit you — whether that is the OGF Viewer, another application, a script
-or an AI assistant.
+Open Genealogy Format (OGF) is a way to keep family-history information in a file you can read and edit. It is not tied to one genealogy application. You can use the OGF Viewer, another compatible tool, a text editor or your own scripts.
 
-The Viewer is one practical tool in that toolbox. It helps you inspect, edit
-and visualize OGF data, but the data itself remains in your files and can be
-used by other tools that understand the format.
+The file is the important part. The Viewer helps you inspect, edit and explore it, but it does not keep a separate copy of your family history just for display.
 
-## Your information comes first
+## One set of information, many ways to explore it
 
-In OGF, the information you enter is the heart of your project. A person, a family or a source is a record with its own fields and values. The viewer does not keep a separate copy of your family history just for display.
+The same person can appear on a record card, in a family tree and on a timeline. These are different ways of looking at the same information. If you correct a person's name in their record, the other views use that updated information too.
 
-You can work with the same information in different ways. A person can appear on a record card, in a family tree and on a timeline. These are different views of the same data, not separate versions of it.
+OGF follows a simple idea: **What You Write Is What You Get**. The information you enter remains the information the tools work with. A viewer may make it easier to read, show links or display a date in familiar wording, but it should not silently replace the original facts.
 
-## What you write is what you get
+## Three parts, three different jobs
 
-You may sometimes see the phrase **WYWIWYG** — “What You Write Is What You Get”. It describes a simple idea: the information you write into your OGF project is the information the application works with. You can read and edit the YAML directly, or use the viewer. Either way, you are working with the same records.
+A typical OGF project brings together three kinds of documents:
 
-This is related to, but different from, **WYSIWYG** (“What You See Is What You Get”), which usually describes an editor where the page looks much like the finished result. OGF is more focused on the information than on designing a page.
+- **Records** contain the family-history information: people, families, sources and other things you want to describe.
+- **Metadata** tells a viewer which fields to use for things such as names, family relationships, dates and images.
+- **The dictionary** gives your field names friendly labels and descriptions.
 
-## Records, not fixed forms
+Keeping these jobs separate means you can use the field names that suit your project without losing the ability to present them clearly. The next pages explain each part with examples.
 
-OGF takes inspiration from an idea called **Naked Objects**: let people work with the actual things their information describes, rather than hiding everything behind fixed forms.
+## Records describe things, not fixed forms
 
-In OGF, those things are records with distinct roles. The main record types used by the Viewer are:
+The Viewer recognises several common record types:
 
 - **Individual** — a person in the family history.
 - **Family** — a family or partnership record that connects people through relationships such as partners and children.
-- **Source** — a record describing evidence used to support genealogical information.
-- **Repository** — an institution or other place that holds a source, such as an archive or library.
-- **Submitter** — a contributor/contact record describing someone who supplied or contributed information to the genealogy project. A Submitter is not automatically an Individual; when the same person is also represented by an Individual record, the Submitter can refer to that record.
+- **Source** — evidence used to support genealogical information.
+- **Repository** — an institution or place that holds a source, such as an archive or library.
+- **Submitter** — a contributor or contact who supplied information to the project.
 
-These record types are not fixed forms. Their fields can vary between projects, and references connect records without merging their separate identities. You can inspect and edit their information, and see how they connect.
+These records can have different fields in different projects. They are connected by references, so you do not need to copy a person's details into every family or source that mentions them.
 
-This is an inspiration, not a requirement to learn a technical method. The practical point is simple: your records and their information stay at the centre, while the viewer gives you useful ways to work with them.
+## Learn by making a small file
 
-## One set of information, many views
-
-- **Cards** help you read and edit a record.
-- **Family trees** help you explore relationships.
-- **Person Timelines** help you follow dated events in a person's life.
-- **YAML** lets you inspect, edit and move the information directly.
-
-Changing a record changes the information used by its other views too. You do not need to maintain a separate copy for each view.
+Continue with [Your first OGF file](../first-steps/). After that, learn about [metadata](../metadata/), [the field dictionary](../dictionary/) and [the data format](../data-format/).

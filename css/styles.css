@@ -2111,3 +2111,19 @@ body.source-network-open .source-network-inspector h3 {
   .life-status-modal .modal-body { padding: 14px; }
   .life-status-modal .modal-footer { padding: 12px; }
 }
+
+.viewer-language-control select {
+  width: 100%;
+  min-width: 150px;
+}
+
+/* Compact language picker inside the toolbar menu. */
+.viewer-language-menu-btn { min-width:38px; }
+.viewer-language-menu-btn #viewer-language-current-flag { font-size:18px; line-height:1; }
+.viewer-language-menu { min-width:190px; max-height:min(70vh,520px); overflow:auto; }
+.viewer-language-switcher { display:flex; flex-direction:column; gap:2px; padding:2px; }
+.viewer-language-flag { display:flex; align-items:center; justify-content:flex-start; gap:10px; width:100%; min-height:34px; padding:5px 9px; border:1px solid transparent; border-radius:7px; background:transparent; color:var(--onAura); font-size:13px; line-height:1.2; text-align:left; box-shadow:none; }
+.viewer-language-flag:hover { background:var(--actionSoft)!important; border-color:var(--auraOutline)!important; filter:none!important; }
+.viewer-language-flag.active { background:var(--actionSoft); border-color:var(--action); box-shadow:inset 0 0 0 1px var(--action); }
+.viewer-language-flag .language-flag-icon { font-size:17px; width:22px; text-align:center; }
+.viewer-language-flag .language-check { margin-left:auto; color:var(--action); }

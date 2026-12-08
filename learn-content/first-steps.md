@@ -37,7 +37,9 @@ birth_date: "25 NOV 1976"
 birth_place: London
 ```
 
-The first document contains settings for the viewer. The second gives friendly labels to the field names. The last document describes one person.
+The first document contains project settings. The second gives friendly labels to field names. The last document describes one person. These parts have separate jobs: the records hold your information, while settings and labels help the viewer present it. You can learn about them in [Project settings (metadata)](../metadata/) and [The field dictionary](../dictionary/).
+
+This is only a small starting example. The [data format guide](../data-format/) explains the document structure, identifiers, references and groups in more detail.
 
 ## A few simple rules
 
@@ -59,11 +61,11 @@ name: Jamie Taylor
 birth_date: "about 1900"
 ```
 
-The identifier is how other records refer to this person. It does not have to be their name.
+The identifier is how other records refer to this person. It should be unique and stable, and it does not have to be their name.
 
 ## Open your file in the viewer
 
-Open the [OGF viewer](../../index.html), choose **Open YAML file**, and select your file. You can also begin with the [small English sample](../../samples/sample-en-custom-keys.ogf.yaml) and save a copy under a new name.
+Open the [OGF viewer](../../index.html), choose **Open YAML file**, and select your file. If you would rather start from a complete example, open the [sample collection](../samples/) and choose one to save as your own copy. The [small custom-keys sample](../../samples/sample-en-custom-keys.ogf.yaml) is a compact starting point.
 
 ## Keep your original information
 

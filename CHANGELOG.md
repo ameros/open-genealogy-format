@@ -1,3 +1,44 @@
+## [1.10.0] - 2026-12-08
+
+### Added
+- Opening a YAML project or sample now selects the Viewer interface language specified by `@meta@.language` when that language is supported; missing or unsupported values leave the current Viewer language unchanged.
+- Added a compact flag dropdown in the top toolbar for switching the Viewer interface language.
+- Added selectable Viewer interface languages using project-maintained language property files; no runtime machine translation is used.
+- Added localized starter metadata and field dictionaries for English, French, Spanish, Italian, German, Dutch, Norwegian, Danish, Swedish and Czech.
+- Added language discovery from the matching `meta.<code>.yaml` and `dictionary.<code>.yaml` defaults, with a language index for static hosting.
+
+### Fixed
+- Viewer language switching now reapplies translations from the original interface strings, so switching between languages works repeatedly without requiring a reload.
+- Added translations for the empty-project welcome heading and description in all 11 Viewer languages, including direct translation when the empty state is rendered dynamically.
+- Record-type tabs now translate their labels while preserving live record counts (for example, “Individuals (3)”).
+- Record-type tabs are now refreshed whenever the Viewer language changes, including automatic language selection from a project’s `@meta@.language`, so labels cannot remain in the previously selected language.
+- Translated the Polish Field Dictionary editor, including its introduction, column headings, controls, placeholders and validation messages.
+- The Field Dictionary editor now displays Polish labels for recognized standard fields while preserving the original project labels when saving unchanged entries.
+
+### Compatibility
+- OGF format version remains 1, metadata contract version remains 3, and specification version remains 1.4.0.
+
+## [1.9.1] - 2026-12-08
+
+### Fixed
+- Living-status review hides marker configuration for GEDCOM imports and for YAML projects that already define it; otherwise, YAML asks for the marker convention once at the start of the review.
+
+### Fixed
+- GEDCOM living-status review now proposes the original `deat` field with value `Y`, rather than introducing a separate `deceased` field. GEDCOM imports and the GEDCOM sample use the same convention.
+
+
+### Added
+- Expanded the Learn guide with separate, practical introductions to metadata, the field dictionary and the OGF data format.
+- Added a grouped metadata reference based on the actual starter configuration, with examples and explanations in everyday language.
+
+### Changed
+- Simplified and reordered the learning path to explain the project, first file, metadata, dictionary and data structure without repeating the same explanations across pages.
+- Cleaned up the starter metadata and learning guide so they describe the settings and concepts used by current OGF projects.
+- Clarified that identifiers must be unique and preserved, without prescribing application-specific ID generation details.
+
+### Compatibility
+- OGF format version remains 1, metadata contract version remains 3, and specification version remains 1.4.0. This release removes an obsolete, unused starter setting and improves documentation; it does not require data migration.
+
 ## [1.9.0] - 2026-12-07
 
 ### Added
@@ -7,8 +48,12 @@
 ### Changed
 - Person Timeline always includes a Birth anchor, and includes a Death anchor when an explicit death event or deceased marker is present, even when no usable date is available.
 - Undated Birth and Death anchors display their event labels without a placeholder date or invented year.
-- GEDCOM `DEAT` structures import as deceased markers using the configured field/value convention (the default GEDCOM mapping uses field presence).
+- GEDCOM `DEAT` structures are preserved as `deat: Y` markers and configured as the deceased field/value pair.
 - Bare YAML keys such as `smierc:` remain supported when no `deceased_value` is configured.
+
+### Fixed
+- The living-status review is a centered modal popup shown during file import, not when selecting an Individual.
+- Existing explicit death events and deceased markers are excluded from the review.
 
 ## [1.8.1] - 2026-12-04
 
@@ -291,7 +336,7 @@
 
 ### Added
 - Added unified `@meta@.gender` configuration with an explicit field, allowed values, and male/female classifications. Legacy `gender_mapping` remains readable.
-- Added readable type-prefixed identifiers for newly created records: `I-`, `F-`, `S-` and `R-`, with independent counters and persisted high-water marks.
+- Added readable type-prefixed identifiers for newly created records while preserving existing identifiers.
 - Existing identifiers and imported GEDCOM xrefs remain unchanged.
 
 ### Versioning
@@ -373,3 +418,10 @@ First stable release of Open Genealogy Format (OGF).
    responsive to screen orientation, with synchronized navigation between
    tree nodes and record references.
 
+
+## 1.10.0 — Viewer language editor coverage follow-up
+
+- Completed localization of the Field Dictionary editor headings, instructions, controls, placeholders, tooltips and validation messages across the supported Viewer languages.
+- Added localized standard-field descriptions to the dictionary editor while preserving the original project description when an unchanged translated display value is saved.
+- Localized the Metadata editor interface, including its help text, object/list/value labels, add/remove controls, placeholders and metadata-key guidance. Metadata keys and stored values remain unchanged.
+- Extended the language resources with separate dictionary-description maps so field labels and descriptions are presented in the selected Viewer language without rewriting project dictionaries.

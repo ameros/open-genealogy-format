@@ -1,0 +1,47 @@
+---
+# FIELD DICTIONARY (not family-history data)
+# This document provides human-readable labels and optional value choices for
+# fields used in the records below. It helps OGF viewers display and edit fields
+# consistently; it does not contain genealogical facts or add data to records.
+id: "@dictionary@"
+type: Dictionary
+name: "Vollständiger Name — Erfasster Name"
+given_name: "Vorname — Vor- oder Rufname"
+surname: "Nachname — Familienname"
+nickname: "Spitzname — Informeller oder alternativer Name"
+sex: "Geschlecht — Erfasster Wert"
+birth_date: "Geburtsdatum — Datum des Geburtsereignisses"
+birth_place: "Geburtsort — Ort des Geburtsereignisses"
+death_date: "Sterbedatum — Datum des Todesereignisses"
+death_place: "Sterbeort — Ort des Todesereignisses"
+burial_date: "Bestattungsdatum — Datum der Bestattung"
+burial_place: "Bestattungsort — Ort der Bestattung"
+occupation: "Beruf — Erfasster Beruf"
+education: "Ausbildung — Erfasste Ausbildung oder Qualifikation"
+title: "Persönlicher Titel — Erfasster persönlicher oder formeller Titel"
+cause_of_death: "Todesursache — Erfasste Todesursache"
+source_reference: "Quellenverweis — Verweis auf einen Quellendatensatz"
+image_file: "Bilddatei — Gemeinsames Medienfeld für Personen, Familien und Quellen"
+image_title: "Bildunterschrift — Bildunterschrift oder Quellenangabe unter dem Porträt"
+
+husband: "Ehemann"
+wife: "Ehefrau"
+children: "Kinder"
+marriage_date: "Heiratsdatum — Datum des Heiratsereignisses"
+marriage_place: "Heiratsort — Ort des Heiratsereignisses"
+divorce: "Geschieden — Erfasstes Scheidungsereignis"
+divorce_date: "Scheidungsdatum — Datum des Scheidungsereignisses"
+
+source_title: "Quellentitel — Titel eines Quelldatensatzes"
+source_text: "Quellentext — Transkribierter oder zugeordneter Quellentext"
+
+repository_name: "Archivname — Name der Institution, die eine Quelle verwahrt"
+repository_website: "Archivwebsite — Website des Archivs"
+
+event_type: "Ereignistyp — Typ eines allgemeinen Ereignisses"
+event_date: "Ereignisdatum — Datum eines allgemeinen Ereignisses"
+event_place: "Ereignisort — Ort eines allgemeinen Ereignisses"
+event_description: "Ereignisbeschreibung — Beschreibung oder Notiz zu einem allgemeinen Ereignis"
+
+
+individual: "Zugeordnete Person — Zugeordnete Person dieses Einreichers, falls zutreffend"

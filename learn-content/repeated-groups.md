@@ -41,31 +41,9 @@ event.note: Note
 
 The dictionary controls where the group appears among other sections in the viewer. The dotted entries give labels to the nested fields; they are not separate top-level fields.
 
-## Make dated groups available in Person Timeline
+## Use a group in the Person Timeline
 
-A group does not need a special event type or a separate timeline record. If each occurrence has a date field, you can configure that date path in `@meta@.tree.individual.additional_dates`. The viewer then treats every dated occurrence as a separate Person Timeline event and keeps its sibling values—such as type, place and note—with that occurrence.
-
-For the example above, the configuration is:
-
-```yaml
-tree:
-  individual:
-    additional_dates:
-      - date: event.date
-        event_field: type
-```
-
-Here, `event.date` is the dotted path to the date inside each `event` item. `type` is relative to that same item, so its value becomes the event's label. If you prefer a fixed label for every occurrence, use `event_label` instead:
-
-```yaml
-tree:
-  individual:
-    additional_dates:
-      - date: event.date
-        event_label: Personal event
-```
-
-A dated occurrence can appear in the timeline even if it has no `type`. An occurrence without a usable date cannot be placed on the dated timeline. The original group and its values remain in the record; the timeline is a view assembled from them.
+If you want dated occurrences to appear in a Person Timeline, the viewer needs to know which field inside the group contains the date. This is configured in `@meta@`, not in the dictionary. See [Tree View and Person Timeline](../tree-view-and-timeline/) for the short configuration example and explanation.
 
 ## When should you use a group?
 

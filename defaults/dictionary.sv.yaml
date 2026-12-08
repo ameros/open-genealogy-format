@@ -1,0 +1,47 @@
+---
+# FIELD DICTIONARY (not family-history data)
+# This document provides human-readable labels and optional value choices for
+# fields used in the records below. It helps OGF viewers display and edit fields
+# consistently; it does not contain genealogical facts or add data to records.
+id: "@dictionary@"
+type: Dictionary
+name: "Fullständigt namn — Namn som registrerat"
+given_name: "Förnamn — För- eller personnamn"
+surname: "Efternamn — Familjenamn"
+nickname: "Smeknamn — Informellt eller alternativt namn"
+sex: "Kön — Registrerat värde"
+birth_date: "Födelsedatum — Datum för födelsehändelsen"
+birth_place: "Födelseort — Plats för födelsehändelsen"
+death_date: "Dödsdatum — Datum för dödshändelsen"
+death_place: "Dödsort — Plats för dödshändelsen"
+burial_date: "Begravningsdatum — Datum för begravningen"
+burial_place: "Begravningsplats — Plats för begravningen"
+occupation: "Yrke — Registrerat yrke"
+education: "Utbildning — Registrerad utbildning eller kvalifikation"
+title: "Personlig titel — Registrerad personlig eller formell titel"
+cause_of_death: "Dödsorsak — Registrerad dödsorsak"
+source_reference: "Källreferens — Referens till en källpost"
+image_file: "Bildfil — Delat mediafält för personer, familjer och källor"
+image_title: "Bildtext — Bildtext eller kreditering under porträttet"
+
+husband: "Make"
+wife: "Maka"
+children: "Barn"
+marriage_date: "Vigsel datum — Datum för vigselhändelsen"
+marriage_place: "Vigselplats — Plats för vigselhändelsen"
+divorce: "Skild — Registrerad skilsmässohändelse"
+divorce_date: "Skilsmässodatum — Datum för skilsmässan"
+
+source_title: "Källtitel — Titel på en källpost"
+source_text: "Källtext — Transkriberad eller tillhörande källtext"
+
+repository_name: "Arkivnamn — Namn på institutionen som förvarar en källa"
+repository_website: "Arkivwebbplats — Arkivets webbplats"
+
+event_type: "Händelsetyp — Typ av allmän händelse"
+event_date: "Händelsedatum — Datum för en allmän händelse"
+event_place: "Händelseplats — Plats för en allmän händelse"
+event_description: "Händelsebeskrivning — Beskrivning eller anteckning om en allmän händelse"
+
+
+individual: "Relaterad person — Person kopplad till denna uppgiftslämnare, om tillämpligt"

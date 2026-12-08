@@ -50,7 +50,7 @@ children:
 
 The values `@individual-1@`, `@individual-2@` and `@individual-3@` are references. The `@` delimiters identify a reference; the actual record IDs are the plain values `individual-1`, `individual-2` and `individual-3`. They must match the IDs of the records they point to. The viewer can show a person's name while keeping the reference unchanged in the data.
 
-OGF-generated IDs use the full record type followed by a sequence number: `individual-1`, `family-1`, `source-1` and `repository-1`. Counters are independent by type. IDs remain stable when names or other facts change, and deleted IDs are not reused. Imported IDs such as `@I1@` are preserved exactly; OGF does not rename existing records or rewrite their references. When you copy an ID for a relationship, use the complete reference form, including `@` delimiters.
+An ID is a stable label for a record. It should be unique within the project and should not depend on a person's name, because names can change as you learn more. Imported IDs such as `@I1@` are preserved exactly. When you copy an ID for a relationship, use the complete reference form, including the `@` delimiters.
 
 ## Why not copy names into the family?
 
@@ -64,12 +64,6 @@ Try the [English sample](../../samples/sample-en.ogf.yaml) or the [Polish sample
 
 ## Explore a person's timeline
 
-The OGF viewer can assemble a read-only timeline from the dates already stored in a person's record and related Family and child records. Open an Individual card and choose **Show timeline**. The timeline can include marriages, children's births and deaths of spouses and children, as well as additional configured events such as baptism or residence. A spouse's birth belongs on that spouse's own timeline and is not copied here. A child's death is included only when it falls within the selected parent's known lifetime, inclusive; if the parent's birth or death date is unknown, that boundary remains open. Repeated groups remain separate, and each event keeps the details from its own occurrence.
+The Viewer can bring together dated events from a person's record and connected Family records. The [Tree View and Person Timeline guide](../tree-view-and-timeline/) explains how to connect your field names to those views and what events can appear.
 
-Try the [Person Timeline sample](../../samples/sample-en-person-timeline.ogf.yaml) to see how the records and configuration fit together. The [tree-view configuration guide](../../specs/TREE-VIEW.md#person-timeline) explains how to configure additional date fields.
-
-### Selecting and copying relationship references
-
-Relationship suggestions are controlled by the existing tree configuration in `@meta@`. The fields listed under `tree.family.partners` and `tree.family.children` are treated as references to records of the configured `tree.individual_type`. The field names themselves are arbitrary: a project can use `husband`, `wife` and `children`, or `partner_a`, `partner_b` and `offspring`, without changing the viewer code. Fields that are not listed in this configuration are not guessed to be relationships based on their names or an `_id` suffix.
-
-When editing a configured single-value Family relationship field, the viewer offers suggestions from existing Individual records. Choose a suggestion to insert its complete `@record-id@` reference; manual entry remains possible. The record directory also has a copy action beside each record ID. It copies the complete reference, including the `@` delimiters. Imported IDs such as `@I1@` are copied without changing their original identifier.
+When editing Family records in the OGF Viewer, configured relationship fields offer suggestions from existing Individual records. The [Viewer Guide](https://github.com/ameros/open-genealogy-format/blob/main/VIEWER-GUIDE.md#find-and-inspect-records) explains how to use those controls.

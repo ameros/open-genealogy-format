@@ -24,12 +24,6 @@ gender:
     U: Unknown
   male: M
   female: F
-id_counters:
-  Individual: 0
-  Family: 0
-  Source: 0
-  Repository: 0
-  Submitter: 0
 image_field: image_file
 image_caption: image_title
 tree:
