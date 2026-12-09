@@ -68,7 +68,7 @@
   --onToolbarMenuSurface: hsl(200, 19.1%, 18.4%);
   --toolbarMenuOutline: hsl(207.3, 16.4%, 86.9%);
   --toolbarMenuFocus: hsl(200, 21.4%, 94.5%);
-  --font-body: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Poppins", "Outfit", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 *{box-sizing:border-box}html{min-height:100%}body{margin:0;min-height:100vh;color:var(--onAura);background:var(--aura);font:300 14px/1.5 var(--font-body)}button,input,textarea,select{font:inherit}button{border:1px solid var(--action);border-radius:999px;background:var(--action);color:var(--onAction);padding:8px 14px;cursor:pointer;font-weight:500;transition:background .14s,border-color .14s,color .14s}button:hover:not(:disabled){background:var(--action);border-color:var(--action);filter:brightness(.9)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.4;cursor:not-allowed}button.secondary,.field-group-toolbar button,.split-field-btn,.icon-button{background:var(--auraVariant);color:var(--action);border-color:var(--auraOutline)}button.secondary:hover,.field-group-toolbar button:hover,.split-field-btn:hover,.icon-button:hover{background:var(--actionSoft);color:var(--action);border-color:var(--action)}button.primary{background:var(--action);color:var(--onAction)}a,a:visited,.clickable,.link-pill{color:var(--action)}a{font-weight:500;text-decoration:none}a:hover{filter:brightness(.9);text-decoration:underline}
 header{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:12px 18px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--auraOutline);box-shadow:0 2px 12px rgba(40,55,65,.07);backdrop-filter:blur(10px)}.brand{display:flex;align-items:center;gap:10px;margin-right:8px;font-size:17px;font-weight:500;white-space:nowrap}.badge{color:var(--onActionSoft);background:var(--actionSoft);border:1px solid var(--auraOutline);border-radius:999px;padding:2px 8px;font-size:10px;letter-spacing:.04em}.spacer{flex:1 1 auto}.toolbar-select-wrap{display:inline-flex}.toolbar-select{min-width:150px;max-width:190px;padding:8px 30px 8px 13px;border-radius:999px;border:1px solid var(--auraOutline);background:var(--auraVariant);color:var(--action);font-size:12px;font-weight:500;cursor:pointer}.toolbar-select:hover{border-color:var(--action);background:var(--actionSoft)}
@@ -308,9 +308,9 @@ main.tree-mode #tree-pane { grid-column:2; grid-row:1; min-width:0; }
 #ogf-tree-svg .node:focus rect, #ogf-tree-svg .node:focus circle { stroke:var(--accent); stroke-width:3px; }
 /* Node labels are native SVG text, centred in node-local coordinates. */
 #ogf-tree-svg .ogf-svg-node-label { pointer-events:none; }
-#ogf-tree-svg .ogf-svg-person-name { fill:var(--onAuraVariant); font-family:Poppins,sans-serif; font-size:12px; font-weight:600; }
-#ogf-tree-svg .ogf-svg-person-detail { fill:var(--muted); font-family:Poppins,sans-serif; font-size:12px; font-weight:400; }
-#ogf-tree-svg .ogf-svg-family-name { fill:var(--onTreeNode); font-family:Poppins,sans-serif; font-size:10px; font-weight:600; }
+#ogf-tree-svg .ogf-svg-person-name { fill:var(--onAuraVariant); font-family:"Poppins","Outfit",sans-serif; font-size:12px; font-weight:600; }
+#ogf-tree-svg .ogf-svg-person-detail { fill:var(--muted); font-family:"Poppins","Outfit",sans-serif; font-size:12px; font-weight:400; }
+#ogf-tree-svg .ogf-svg-family-name { fill:var(--onTreeNode); font-family:"Poppins","Outfit",sans-serif; font-size:10px; font-weight:600; }
 .tree-status { min-height:34px; padding:8px 12px; color:var(--muted); font-size:11px; border-top:1px solid var(--auraOutline); }
 #tree-view-btn.active { background:var(--actionSoft); outline:1px solid var(--action); }
 @media (min-width:1051px) and (max-width:1300px) {
@@ -602,7 +602,7 @@ a:hover,
 /* Event and gender symbols belong to the SVG tree nodes (not record detail cards).
    Use the text font for portable Unicode symbols; no external icon font is needed. */
 #ogf-tree-svg .ogf-tree-event-icon {
-  font-family:Poppins,sans-serif;
+  font-family:"Poppins","Outfit",sans-serif;
   font-weight:400;
 }
 #ogf-tree-svg .ogf-gender-female { fill:var(--treeFemaleMark); }
@@ -617,19 +617,19 @@ a:hover,
   line-height:1.35;
 }
 #ogf-tree-svg .ogf-tree-event-icon {
-  font-family:Poppins,sans-serif;
+  font-family:"Poppins","Outfit",sans-serif;
   font-weight:400;
 }
 /* The requested burial mark is a Unicode symbol, not a Font Awesome glyph. */
 #ogf-tree-svg .ogf-tree-event-icon.ogf-tree-burial-icon {
-  font-family:Poppins,sans-serif;
+  font-family:"Poppins","Outfit",sans-serif;
   font-weight:400;
 }
 
 /* Gender symbols follow GEDCOM SVG Tree 1.3.5: standard Unicode signs,
    deliberately rendered with the normal text font, not Font Awesome. */
 #ogf-tree-svg .ogf-tree-gender-symbol {
-  font-family:Poppins,sans-serif;
+  font-family:"Poppins","Outfit",sans-serif;
   font-weight:400;
 }
 
@@ -637,7 +637,7 @@ a:hover,
 /* Refined OGF tree node typography and gender symbols.
    Gender signs are standard Unicode, matching GEDCOM SVG Tree's approach. */
 #ogf-tree-svg .ogf-tree-gender-symbol {
-  font-family:Poppins,sans-serif;
+  font-family:"Poppins","Outfit",sans-serif;
   font-size:1em;
   font-weight:400;
 }
@@ -658,7 +658,7 @@ a:hover,
 #ogf-tree-svg .ogf-svg-family-detail { font-weight:400; }
 #ogf-tree-svg .ogf-tree-marriage-icon,
 #ogf-tree-svg .ogf-tree-divorce-icon {
-  font-family:Poppins,sans-serif;
+  font-family:"Poppins","Outfit",sans-serif;
   font-weight:400;
 }
 
@@ -675,12 +675,12 @@ a:hover,
 
 
 /* Tree node typography follows OGF data-card typography and GEDCOM SVG Tree:
-   Poppins, 14px, light/regular weight, with a shared scale across all labels. */
+   Poppins with Outfit glyph fallback, 14px, light/regular weight, with a shared scale across all labels. */
 #ogf-tree-svg .ogf-svg-person-name,
 #ogf-tree-svg .ogf-svg-person-detail,
 #ogf-tree-svg .ogf-svg-family-name,
 #ogf-tree-svg .ogf-svg-family-detail {
-  font-family:"Poppins",sans-serif;
+  font-family:"Poppins","Outfit",sans-serif;
   font-size:14px;
   font-weight:400;
 }
@@ -708,7 +708,7 @@ a:hover,
 
 
 /* GEDCOM SVG Tree-inspired node typography:
-   Poppins 300 throughout, with event symbols in the same portable text font. */
+   Poppins 300 throughout, with Outfit as a missing-glyph fallback, with event symbols in the same portable text font. */
 #ogf-tree-svg .node text,
 #ogf-tree-svg .node text tspan,
 #ogf-tree-svg .node .ogf-svg-person-name,
@@ -716,14 +716,14 @@ a:hover,
 #ogf-tree-svg .node .ogf-svg-family-name,
 #ogf-tree-svg .node .ogf-svg-family-detail,
 #ogf-tree-svg .node .ogf-tree-gender-symbol {
-  font-family:"Poppins",sans-serif !important;
+  font-family:"Poppins","Outfit",sans-serif !important;
   font-size:14px !important;
   font-weight:300 !important;
   fill:var(--onTreeNode) !important;
   color:var(--onTreeNode) !important;
 }
 #ogf-tree-svg .node .ogf-tree-event-icon {
-  font-family:Poppins,sans-serif !important;
+  font-family:"Poppins","Outfit",sans-serif !important;
   font-size:1em !important;
   font-weight:400 !important;
   fill:var(--onTreeNode) !important;
@@ -731,7 +731,7 @@ a:hover,
 }
 #ogf-tree-svg .node .ogf-tree-marriage-icon,
 #ogf-tree-svg .node .ogf-tree-divorce-icon {
-  font-family:"Poppins",sans-serif !important;
+  font-family:"Poppins","Outfit",sans-serif !important;
   font-weight:300 !important;
   font-size:14px !important;
   fill:var(--onTreeNode) !important;
@@ -991,14 +991,14 @@ a:hover,
 .person-timeline-canvas:active { cursor:grabbing; }
 #person-timeline-svg { display:block; width:100%; height:100%; min-height:280px; user-select:none; }
 .timeline-axis line { stroke:var(--muted); stroke-width:1.5; }
-.timeline-axis text { fill:var(--muted); font:11px Poppins,sans-serif; }
+.timeline-axis text { fill:var(--muted); font:11px "Poppins","Outfit",sans-serif; }
 .timeline-event { cursor:pointer; outline:none; }
 .timeline-event-connector { stroke:var(--auraOutline); stroke-width:1.5; }
 .timeline-event-point { fill:var(--action); stroke:var(--timelineNodeFace); stroke-width:3; }
 .timeline-event-card { fill:var(--timelineNodeFace); stroke:var(--timelineNodeOutline); stroke-width:1.5; filter:drop-shadow(0 2px 4px rgba(0,0,0,.10)); }
-.timeline-event-title { fill:var(--accent); font:600 12px Poppins,sans-serif; pointer-events:none; }
-.timeline-event-date { fill:var(--onTimelineNode); font:500 11px Poppins,sans-serif; pointer-events:none; }
-.timeline-event-detail { fill:var(--timelineNodeDetail); font:10px Poppins,sans-serif; pointer-events:none; }
+.timeline-event-title { fill:var(--accent); font:600 12px "Poppins","Outfit",sans-serif; pointer-events:none; }
+.timeline-event-date { fill:var(--onTimelineNode); font:500 11px "Poppins","Outfit",sans-serif; pointer-events:none; }
+.timeline-event-detail { fill:var(--timelineNodeDetail); font:10px "Poppins","Outfit",sans-serif; pointer-events:none; }
 .timeline-event-marriage .timeline-event-point { fill:var(--timelineMarriage); }
 .timeline-event-child .timeline-event-point { fill:var(--timelineChild); }
 .timeline-event-divorce .timeline-event-point { fill:var(--timelineDivorce); }
@@ -1006,7 +1006,7 @@ a:hover,
 .timeline-event:focus .timeline-event-card,
 .timeline-event.selected .timeline-event-card { stroke:var(--action); stroke-width:2.5; }
 .timeline-event.selected .timeline-event-point { stroke:var(--accent); stroke-width:4; }
-.timeline-empty-text { fill:var(--muted); font:14px Poppins,sans-serif; }
+.timeline-empty-text { fill:var(--muted); font:14px "Poppins","Outfit",sans-serif; }
 .person-timeline-details { flex:0 0 auto; max-height:210px; overflow:auto; padding:12px 16px; border-top:1px solid var(--auraOutline); background:var(--auraVariant); }
 .person-timeline-details[hidden] { display:none; }
 .timeline-detail-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }

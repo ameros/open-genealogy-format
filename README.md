@@ -7,7 +7,7 @@ shared conventions and a **toolbox for genealogy enthusiasts** — so people can
 work with their own data using the tools that suit them. The OGF Viewer is one
 such tool, not the boundary of what can be built with OGF.
 
-[ _>> You can read it - you can write it <<_ ](https://ameros.github.io/open-genealogy-format/learn/)
+[ _>> You can read it - you can write it <<_ ](https://ameros.github.io/open-genealogy-format/learn/) · [OGF Journal](https://ameros.github.io/open-genealogy-format/journal/)
 
 It uses YAML multi-document files and keeps records, metadata and presentation separate.
 
@@ -66,7 +66,10 @@ record field shown in italic beneath the portrait on details cards. See
 - `samples/` — example OGF files, also used as regression-test fixtures.
 - `learn-content/` — Markdown source for the public, beginner-friendly learning pages.
 - `learn/` — generated static HTML pages published on the project website.
-- `scripts/build-learn-site.js` — builds the public learning pages from Markdown.
+- `journal-content/` — Markdown source for public editorial Journal articles; drafts are excluded from publication.
+- `journal/` — generated static HTML pages for the Journal.
+- `css/editorial.css` — shared Greens-n-Roses stylesheet for the Learning Guide and Journal.
+- `scripts/build-learn-site.js` and `scripts/build-journal-site.js` — build the two editorial sections from Markdown.
 - `scripts/test-all.sh` — checks theme tokens, learning pages, date phrasing, application regressions and sample fixtures.
 - `defaults/meta.yaml` — reusable starter `@meta@` configuration.
 - `defaults/dictionary.yaml` — reusable starter `@dictionary@` vocabulary and labels.
@@ -78,7 +81,7 @@ record field shown in italic beneath the portrait on details cards. See
 
 Run `node scripts/check-versions.js` before a release to check that the
 manifest, specification, viewer, importer defaults and sample declarations agree.
-Run `node scripts/build-learn-site.js` after editing a file in `learn-content/` to rebuild the public learning pages. The generated HTML is static and can be indexed without JavaScript. Run `scripts/test-all.sh` during development to validate the sample YAML fixtures, learning pages and date phrasing. The checks require Node.js, Python 3, and the PyYAML test dependency. On macOS,
+Run `node scripts/build-learn-site.js` after editing `learn-content/`, and `node scripts/build-journal-site.js` after editing `journal-content/`. Both sections generate static HTML that can be indexed without JavaScript; the Journal builder excludes articles marked as drafts. Both use `css/editorial.css` so their Greens-n-Roses presentation stays consistent. Run `scripts/test-all.sh` during development to validate the sample YAML fixtures, learning pages and date phrasing. The checks require Node.js, Python 3, and the PyYAML test dependency. On macOS,
 create a virtual environment rather than installing packages into the system
 Python:
 
@@ -96,8 +99,9 @@ hint if the dependency is missing.
 
 - [Action–Accent–Aura design system](DESIGN-SYSTEM.md) — semantic colour roles, light/dark tokens and usage rules.
 - [Viewer Guide](VIEWER-GUIDE.md) — application controls and practical workflows.
-- [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/) — the single step-by-step guide to creating, understanding and organising genealogy data.
-- Markdown source for the learning pages is kept in `learn-content/`; generated HTML is in `learn/`.
+- [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/) — the step-by-step guide to creating, understanding and organising genealogy data.
+- [OGF Journal](https://ameros.github.io/open-genealogy-format/journal/) — accessible editorial articles about genealogy, data and research practice.
+- Markdown sources are kept separately in `learn-content/` and `journal-content/`; generated HTML is in `learn/` and `journal/`.
 
 The [OGF specification](specs/SPECIFICATION.md) is the authoritative
 description of the format.

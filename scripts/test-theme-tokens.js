@@ -9,6 +9,7 @@ const html = read('index.html');
 const appJs = read('js/open-genealogy-format.js');
 const treeJs = read('js/ogf-tree.js');
 const learnBuilder = read('scripts/build-learn-site.js');
+const editorialCss = read('css/editorial.css');
 const inlineStyles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(match => match[1]).join('\n');
 const sources = `${css}\n${inlineStyles}`;
 const errors = [];
@@ -49,8 +50,11 @@ if (!css.includes(':root[data-color-theme="meadow"] #ogf-tree-svg .node.ogf-sele
 if (/--_[\w-]+-[sl]\s*:/.test(css)) {
   errors.push('Palette customization must expose hue values only, not per-colour saturation/lightness controls');
 }
-if (!learnBuilder.includes('--action:hsl(88,86%,35%)')) {
-  errors.push('The Learn site must use the same Action green as the viewer');
+if (!editorialCss.includes('--action:hsl(88,86%,35%)') || !editorialCss.includes('--accent:hsl(348,80%,53%)')) {
+  errors.push('The Learn site and Journal must share the Greens-n-Roses Action and rose Accent colours');
+}
+if (!learnBuilder.includes('/css/editorial.css')) {
+  errors.push('The Learn site must load the shared editorial stylesheet');
 }
 
 const requiredTokens = [
@@ -164,8 +168,8 @@ if (hexColourDeclaration.test(appJs) || hexColourDeclaration.test(treeJs)) {
   errors.push('Hardcoded hex colour remains in JavaScript-generated inline styling');
 }
 
-if (/#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})\b/i.test(learnBuilder)) {
-  errors.push('Hardcoded hex colour remains in the generated Learn stylesheet template');
+if (/#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})\b/i.test(editorialCss)) {
+  errors.push('Hardcoded hex colour remains in the shared editorial stylesheet');
 }
 
 

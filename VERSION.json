@@ -1,7 +1,7 @@
 {
-  "projectVersion": "1.11.0",
+  "projectVersion": "1.12.0",
   "specificationVersion": "1.4.0",
   "formatVersion": 1,
   "metadataContractVersion": 3,
-  "releaseStatus": "stable"
+  "releaseStatus": "development"
 }
