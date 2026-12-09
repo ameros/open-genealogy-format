@@ -4,49 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How OGF works · OGF Learn</title>
-<meta name="description" content="A simple introduction to OGF&#39;s data-first approach and the freedom to use different tools.">
+<meta name="description" content="Learn how OGF keeps your family-history data separate from the tools that display it.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ameros.github.io/open-genealogy-format/learn/how-ogf-works/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How OGF works · OGF Learn">
-<meta property="og:description" content="A simple introduction to OGF&#39;s data-first approach and the freedom to use different tools.">
+<meta property="og:description" content="Learn how OGF keeps your family-history data separate from the tools that display it.">
 <meta property="og:url" content="https://ameros.github.io/open-genealogy-format/learn/how-ogf-works/">
 <style>
 :root{color-scheme:light;--aura:hsl(0,0%,100%);--onAura:hsl(211.4,24.7%,16.7%);--muted:hsl(210,12.1%,42%);--auraOutline:hsl(207.7,22.8%,88.8%);--auraSoft:hsl(204,33.3%,97.1%);--action:hsl(88,86%,35%);--accent:hsl(348,80%,53%)}*{box-sizing:border-box}body{margin:0;background:var(--aura);color:var(--onAura);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.site-header{border-bottom:1px solid var(--auraOutline);background:var(--aura)}.header-inner{max-width:1120px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:700;font-size:18px;color:var(--onAura);text-decoration:none}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500}.header-links{display:flex;gap:18px;flex-wrap:wrap}.header-links a,.article-nav a{color:var(--action);text-decoration:none}.header-links a:hover,.article-nav a:hover{text-decoration:underline}.layout{max-width:1120px;margin:34px auto;padding:0 24px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:54px}.layout.home-layout{grid-template-columns:minmax(0,1fr)}.article-nav{align-self:start;position:sticky;top:24px;border-right:1px solid var(--auraOutline);padding-right:22px}.article-nav strong{display:block;margin-bottom:10px}.article-nav-group{margin-top:14px}.article-nav-group:first-of-type{margin-top:0}.article-nav-group>span{display:block;margin:8px 0 3px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.article-nav a{display:block;padding:4px 0;font-size:14px}.article-nav a[aria-current=page]{font-weight:700;color:var(--onAura)}main{min-width:0;max-width:760px}h1{font-size:clamp(30px,4vw,42px);line-height:1.2;letter-spacing:-.025em;margin:0 0 16px}h2{font-size:24px;line-height:1.3;margin:36px 0 12px}h3{font-size:19px;margin:28px 0 8px}h1{color:var(--accent)}h2,h3{color:var(--onAura)}p{margin:0 0 18px}ul{padding-left:24px;margin:0 0 20px}li{margin:6px 0}a{color:var(--action)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--auraSoft);padding:2px 5px;border-radius:4px}pre{overflow:auto;background:var(--auraSoft);border:1px solid var(--auraOutline);border-radius:9px;padding:16px 18px;margin:18px 0 24px;line-height:1.55}pre code{background:none;padding:0;font-size:14px}blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid var(--auraOutline);background:var(--auraSoft)}.site-footer{border-top:1px solid var(--auraOutline);margin-top:60px;padding:24px;color:var(--muted);font-size:13px}.footer-inner{max-width:1120px;margin:auto}.back-link{display:inline-block;margin-bottom:22px;font-size:14px}.intro{font-size:19px;color:var(--muted)}.article-list{list-style:none;padding:0}.article-list li{padding:12px 0;border-bottom:1px solid var(--auraOutline)}.article-list a{font-weight:650}.article-list p{font-size:14px;color:var(--muted);margin:3px 0 0}.article-pagination{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--auraOutline);margin-top:48px;padding-top:22px}.article-pagination a{display:flex;flex-direction:column;gap:3px;text-decoration:none;max-width:48%}.article-pagination a:hover strong{text-decoration:underline}.article-pagination span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.article-pagination .next{text-align:right;margin-left:auto}@media(max-width:760px){.header-inner{align-items:flex-start;flex-direction:column}.layout{display:block;margin:22px auto}.article-nav{position:static;border:1px solid var(--auraOutline);border-radius:9px;padding:12px 16px;margin-bottom:28px}.article-nav strong{margin-bottom:4px}.article-nav-group{display:inline-block;vertical-align:top;margin:8px 18px 0 0}.article-nav-group>span{margin:0 0 3px}.article-nav a{display:block;margin-right:12px}.site-footer{margin-top:40px}}
 </style>
 </head>
 <body>
-<header class="site-header"><div class="header-inner"><a class="brand" href="../../index.html">Open Genealogy Format <small>Learn · Read it, write it</small></a><nav class="header-links" aria-label="Main navigation"><a href="../../index.html">OGF viewer</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
-<div class="layout"><nav class="article-nav" aria-label="Learning articles"><strong>Learn OGF</strong><section class="article-nav-group"><span>Getting started</span><a href="#" aria-current="page">How OGF works</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../../index.html">Open Genealogy Format <small>Learn · Practical guide</small></a><nav class="header-links" aria-label="Main navigation"><a href="../../index.html">OGF viewer</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
+<div class="layout"><nav class="article-nav" aria-label="Guide pages"><strong>Learn OGF</strong><section class="article-nav-group"><span>Start with OGF</span><a href="#" aria-current="page">How OGF works</a>
 <a href="../first-steps/">Your first OGF file</a>
 <a href="../people-and-families/">People and families</a></section>
-<section class="article-nav-group"><span>Building your project</span><a href="../dates-and-sources/">Dates and sources</a>
+<section class="article-nav-group"><span>Record your research</span><a href="../dates-and-sources/">Dates and sources</a>
 <a href="../repeated-groups/">Repeated events and groups</a>
 <a href="../places-and-coordinates/">Places and map coordinates</a>
-<a href="../dictionary/">The field dictionary</a>
+<a href="../images/">Photographs and other images</a></section>
+<section class="article-nav-group"><span>Organise your project</span><a href="../dictionary/">The field dictionary</a>
 <a href="../metadata/">Project settings (metadata)</a>
 <a href="../data-format/">Understanding the OGF data format</a></section>
-<section class="article-nav-group"><span>Exploring and organising</span><a href="../images/">Photographs and other images</a>
-<a href="../tree-view-and-timeline/">Tree View and Person Timeline</a>
-<a href="../organising-files/">Organising genealogy files and folders</a>
-<a href="../samples/">Learn from the samples</a></section></nav><main><a class="back-link" href="../">← All learning articles</a><article><h1 id="how-ogf-works">How OGF works</h1>
-<h2 id="your-family-history-stays-yours">Your family history stays yours</h2>
-<p>Open Genealogy Format (OGF) is a way to keep family-history information in a file you can read and edit. It is not tied to one genealogy application. You can use the OGF Viewer, another compatible tool, a text editor or your own scripts.</p>
-<p>The file is the important part. The Viewer helps you inspect, edit and explore it, but it does not keep a separate copy of your family history just for display.</p>
-<h2 id="one-set-of-information-many-ways-to-explore-it">One set of information, many ways to explore it</h2>
-<p>The same person can appear on a record card, in a family tree and on a timeline. These are different ways of looking at the same information. If you correct a person&#39;s name in their record, the other views use that updated information too.</p>
-<p>OGF follows a simple idea: <strong>What You Write Is What You Get</strong>. The information you enter remains the information the tools work with. A viewer may make it easier to read, show links or display a date in familiar wording, but it should not silently replace the original facts.</p>
-<h2 id="three-parts-three-different-jobs">Three parts, three different jobs</h2>
-<p>A typical OGF project brings together three kinds of documents:</p>
-<ul><li><strong>Records</strong> contain the family-history information: people, families, sources and other things you want to describe.</li><li><strong>Metadata</strong> tells a viewer which fields to use for things such as names, family relationships, dates and images.</li><li><strong>The dictionary</strong> gives your field names friendly labels and descriptions.</li></ul>
-<p>Keeping these jobs separate means you can use the field names that suit your project without losing the ability to present them clearly. The next pages explain each part with examples.</p>
-<h2 id="records-describe-things-not-fixed-forms">Records describe things, not fixed forms</h2>
-<p>The Viewer recognises several common record types:</p>
-<ul><li><strong>Individual</strong> — a person in the family history.</li><li><strong>Family</strong> — a family or partnership record that connects people through relationships such as partners and children.</li><li><strong>Source</strong> — evidence used to support genealogical information.</li><li><strong>Repository</strong> — an institution or place that holds a source, such as an archive or library.</li><li><strong>Submitter</strong> — a contributor or contact who supplied information to the project.</li></ul>
-<p>These records can have different fields in different projects. They are connected by references, so you do not need to copy a person&#39;s details into every family or source that mentions them.</p>
-<h2 id="learn-by-making-a-small-file">Learn by making a small file</h2>
-<p>Continue with <a href="../first-steps/">Your first OGF file</a>. After that, learn about <a href="../metadata/">metadata</a>, <a href="../dictionary/">the field dictionary</a> and <a href="../data-format/">the data format</a>.</p>
-<h2 id="see-it-in-practice">See it in practice</h2>
-<p>Open the English GEDCOM example in the <a href="../../index.html?sample=en-gedcom">OGF Viewer</a>, or <a href="../../samples/sample-en-from-gedcom.ogf.yaml">inspect its YAML</a>. The separate <a href="../../samples/sample-en.ogf.yaml">English sample</a> shows the same underlying people, families and sources with more descriptive field names.</p><nav class="article-pagination" aria-label="Learning page navigation"><span></span><a class="next" href="../first-steps/"><span>Next</span><strong>Your first OGF file →</strong></a></nav></article></main></div>
+<section class="article-nav-group"><span>Explore your data</span><a href="../explore-your-data/">Three ways to explore your data</a>
+<a href="../samples/">Learn from the samples</a></section></nav><main><a class="back-link" href="../">← Guide overview</a><article><h1 id="how-ogf-works">How OGF works</h1>
+<p>Open Genealogy Format (OGF) stores family-history information in a text file. You can read and edit the file yourself, and different compatible tools can work with the same data.</p>
+<p>The OGF Viewer is one of those tools. It helps you read records, edit information and explore it in different ways. Your data stays in the OGF file, not in a separate Viewer-only copy.</p>
+<h2 id="one-set-of-data-different-views">One set of data, different views</h2>
+<p>The same person can appear on a record card, in a family tree and on a timeline. These are different views of the same records. Correct a person&#39;s name once, and the Viewer uses the updated value wherever that person appears.</p>
+<p>OGF is designed to keep the values you enter. A tool may make a date easier to read or turn a reference into a link, but it should not silently change the information stored in your file.</p>
+<h2 id="three-parts-of-a-project">Three parts of a project</h2>
+<p>An OGF project usually contains three kinds of information:</p>
+<ul><li><strong>Records</strong> describe people, families, sources and other things in your research.</li><li><strong>Metadata</strong> tells the Viewer which fields to use for features such as names, relationships, dates and images.</li><li><strong>The dictionary</strong> gives your field names clear labels and descriptions.</li></ul>
+<p>Each part has a different job. Your records hold the information; metadata and the dictionary help the Viewer present it. Common record types include <code>Individual</code> (a person), <code>Family</code>, <code>Source</code>, <code>Repository</code> (where a source is held) and <code>Submitter</code> (who supplied information).</p>
+<h2 id="keep-control-of-your-files">Keep control of your files</h2>
+<p>An OGF file is not tied to one genealogy application. You can keep it with your research files, make backups and share it with someone who has a compatible tool. If your project uses separate photographs or documents, include those files too and keep their folder paths intact.</p>
+<h2 id="try-an-example">Try an example</h2>
+<p>Open the <a href="../../index.html?sample=en-gedcom">English example in the OGF Viewer</a>, or <a href="../../samples/sample-en-from-gedcom.ogf.yaml">read its YAML file</a>. The <a href="../../samples/sample-en.ogf.yaml">English sample</a> uses the same underlying people, families and sources with more descriptive field names.</p>
+<p>Next: <a href="../first-steps/">Your first OGF file</a>.</p><nav class="article-pagination" aria-label="Learning page navigation"><span></span><a class="next" href="../first-steps/"><span>Next</span><strong>Your first OGF file →</strong></a></nav></article></main></div>
 <footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
 </body></html>

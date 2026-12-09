@@ -4,67 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Places and map coordinates · OGF Learn</title>
-<meta name="description" content="Use precise coordinates to record graves, monuments and other places you may want to find again or visit.">
+<meta name="description" content="Record place names and add coordinates when you need to find an exact location.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ameros.github.io/open-genealogy-format/learn/places-and-coordinates/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Places and map coordinates · OGF Learn">
-<meta property="og:description" content="Use precise coordinates to record graves, monuments and other places you may want to find again or visit.">
+<meta property="og:description" content="Record place names and add coordinates when you need to find an exact location.">
 <meta property="og:url" content="https://ameros.github.io/open-genealogy-format/learn/places-and-coordinates/">
 <style>
 :root{color-scheme:light;--aura:hsl(0,0%,100%);--onAura:hsl(211.4,24.7%,16.7%);--muted:hsl(210,12.1%,42%);--auraOutline:hsl(207.7,22.8%,88.8%);--auraSoft:hsl(204,33.3%,97.1%);--action:hsl(88,86%,35%);--accent:hsl(348,80%,53%)}*{box-sizing:border-box}body{margin:0;background:var(--aura);color:var(--onAura);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.site-header{border-bottom:1px solid var(--auraOutline);background:var(--aura)}.header-inner{max-width:1120px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:700;font-size:18px;color:var(--onAura);text-decoration:none}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500}.header-links{display:flex;gap:18px;flex-wrap:wrap}.header-links a,.article-nav a{color:var(--action);text-decoration:none}.header-links a:hover,.article-nav a:hover{text-decoration:underline}.layout{max-width:1120px;margin:34px auto;padding:0 24px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:54px}.layout.home-layout{grid-template-columns:minmax(0,1fr)}.article-nav{align-self:start;position:sticky;top:24px;border-right:1px solid var(--auraOutline);padding-right:22px}.article-nav strong{display:block;margin-bottom:10px}.article-nav-group{margin-top:14px}.article-nav-group:first-of-type{margin-top:0}.article-nav-group>span{display:block;margin:8px 0 3px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.article-nav a{display:block;padding:4px 0;font-size:14px}.article-nav a[aria-current=page]{font-weight:700;color:var(--onAura)}main{min-width:0;max-width:760px}h1{font-size:clamp(30px,4vw,42px);line-height:1.2;letter-spacing:-.025em;margin:0 0 16px}h2{font-size:24px;line-height:1.3;margin:36px 0 12px}h3{font-size:19px;margin:28px 0 8px}h1{color:var(--accent)}h2,h3{color:var(--onAura)}p{margin:0 0 18px}ul{padding-left:24px;margin:0 0 20px}li{margin:6px 0}a{color:var(--action)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--auraSoft);padding:2px 5px;border-radius:4px}pre{overflow:auto;background:var(--auraSoft);border:1px solid var(--auraOutline);border-radius:9px;padding:16px 18px;margin:18px 0 24px;line-height:1.55}pre code{background:none;padding:0;font-size:14px}blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid var(--auraOutline);background:var(--auraSoft)}.site-footer{border-top:1px solid var(--auraOutline);margin-top:60px;padding:24px;color:var(--muted);font-size:13px}.footer-inner{max-width:1120px;margin:auto}.back-link{display:inline-block;margin-bottom:22px;font-size:14px}.intro{font-size:19px;color:var(--muted)}.article-list{list-style:none;padding:0}.article-list li{padding:12px 0;border-bottom:1px solid var(--auraOutline)}.article-list a{font-weight:650}.article-list p{font-size:14px;color:var(--muted);margin:3px 0 0}.article-pagination{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--auraOutline);margin-top:48px;padding-top:22px}.article-pagination a{display:flex;flex-direction:column;gap:3px;text-decoration:none;max-width:48%}.article-pagination a:hover strong{text-decoration:underline}.article-pagination span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.article-pagination .next{text-align:right;margin-left:auto}@media(max-width:760px){.header-inner{align-items:flex-start;flex-direction:column}.layout{display:block;margin:22px auto}.article-nav{position:static;border:1px solid var(--auraOutline);border-radius:9px;padding:12px 16px;margin-bottom:28px}.article-nav strong{margin-bottom:4px}.article-nav-group{display:inline-block;vertical-align:top;margin:8px 18px 0 0}.article-nav-group>span{margin:0 0 3px}.article-nav a{display:block;margin-right:12px}.site-footer{margin-top:40px}}
 </style>
 </head>
 <body>
-<header class="site-header"><div class="header-inner"><a class="brand" href="../../index.html">Open Genealogy Format <small>Learn · Read it, write it</small></a><nav class="header-links" aria-label="Main navigation"><a href="../../index.html">OGF viewer</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
-<div class="layout"><nav class="article-nav" aria-label="Learning articles"><strong>Learn OGF</strong><section class="article-nav-group"><span>Getting started</span><a href="../how-ogf-works/">How OGF works</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../../index.html">Open Genealogy Format <small>Learn · Practical guide</small></a><nav class="header-links" aria-label="Main navigation"><a href="../../index.html">OGF viewer</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
+<div class="layout"><nav class="article-nav" aria-label="Guide pages"><strong>Learn OGF</strong><section class="article-nav-group"><span>Start with OGF</span><a href="../how-ogf-works/">How OGF works</a>
 <a href="../first-steps/">Your first OGF file</a>
 <a href="../people-and-families/">People and families</a></section>
-<section class="article-nav-group"><span>Building your project</span><a href="../dates-and-sources/">Dates and sources</a>
+<section class="article-nav-group"><span>Record your research</span><a href="../dates-and-sources/">Dates and sources</a>
 <a href="../repeated-groups/">Repeated events and groups</a>
 <a href="#" aria-current="page">Places and map coordinates</a>
-<a href="../dictionary/">The field dictionary</a>
+<a href="../images/">Photographs and other images</a></section>
+<section class="article-nav-group"><span>Organise your project</span><a href="../dictionary/">The field dictionary</a>
 <a href="../metadata/">Project settings (metadata)</a>
 <a href="../data-format/">Understanding the OGF data format</a></section>
-<section class="article-nav-group"><span>Exploring and organising</span><a href="../images/">Photographs and other images</a>
-<a href="../tree-view-and-timeline/">Tree View and Person Timeline</a>
-<a href="../organising-files/">Organising genealogy files and folders</a>
-<a href="../samples/">Learn from the samples</a></section></nav><main><a class="back-link" href="../">← All learning articles</a><article><h1 id="places-and-map-coordinates">Places and map coordinates</h1>
-<p>A place name tells you where something happened. Coordinates can take you to the exact point you mean.</p>
-<p>For genealogy, this is especially useful when the location is somewhere you may want to find again or visit. A town or city can cover a large area. A particular grave, cemetery plot, monument, church entrance or family home is much more specific. Coordinates can help you identify that precise place rather than just the town around it.</p>
-<p>They are also useful when a historical place name has changed, or when a location is not clearly labelled on a modern map.</p>
-<h2 id="what-are-map-coordinates">What are map coordinates?</h2>
-<p>Most map applications use two numbers to identify a point on the Earth&#39;s surface:</p>
-<ul><li><strong>Latitude</strong> tells you how far north or south the point is.</li><li><strong>Longitude</strong> tells you how far east or west the point is.</li></ul>
-<p>Together, they identify a geographic position. A common format is decimal degrees, with latitude first and longitude second:</p>
-<pre><code>38.879167, -77.072222</code></pre>
-<p>Positive latitude means north of the Equator; negative latitude means south. Positive longitude means east of the Greenwich meridian; negative longitude means west.</p>
-<h2 id="how-to-get-coordinates-from-google-maps">How to get coordinates from Google Maps</h2>
-<p>You can find coordinates for a named place or select a precise point yourself. The second approach is often more useful for a grave or monument: zoom in until you can identify the exact location, then select that point rather than relying on a broad cemetery or town label.</p>
-<h3 id="on-a-computer">On a computer</h3>
-<p>1. Open <a href="https://maps.google.com/" target="_blank" rel="noopener noreferrer">Google Maps</a>. 2. Search for the cemetery, monument or other place to visit. 3. Zoom in until you can identify the exact point. 4. Right-click that point on the map. 5. The coordinates appear at the top of the menu. Click them to copy.</p>
-<h3 id="on-a-phone-or-tablet">On a phone or tablet</h3>
-<p>1. Open the Google Maps app. 2. Find the area you want to locate. 3. Touch and hold an unlabelled point on the map until a pin appears. 4. Open the location details and look for the coordinate pair. Its position can vary with the device and app version.</p>
-<p>A tap on a named landmark may open its general place information. To mark a particular grave or monument, zoom in and press the point you actually want to reach.</p>
-<p>Google&#39;s official instructions explain how to enter coordinates into Maps and use different coordinate formats: <a href="https://support.google.com/maps/answer/18539" target="_blank" rel="noopener noreferrer">Search by latitude and longitude in Google Maps</a>.</p>
-<h2 id="check-the-coordinates-before-saving-them">Check the coordinates before saving them</h2>
-<p>A coordinate pair is only useful if the two numbers are in the right order and refer to the intended point.</p>
-<ul><li>Put latitude first and longitude second when using a combined coordinate pair.</li><li>Use a decimal point, not a decimal comma, in decimal-degree values.</li><li>Latitude must be between -90 and 90.</li><li>Longitude must be between -180 and 180.</li><li>Keep the minus sign if a coordinate is west or south.</li></ul>
-<p>For example, the pair below identifies a point in Arlington, Virginia, rather than the centre of Washington, D.C.:</p>
-<pre><code>38.879167
--77.072222</code></pre>
-<p>Always check the pin on the map. A coordinate copied from Google Maps identifies the point selected on Google&#39;s map; it does not prove that a historical event happened there.</p>
-<h2 id="add-coordinates-to-an-ogf-record">Add coordinates to an OGF record</h2>
-<p>Coordinates can be stored as ordinary fields in the record they describe. For example, a person&#39;s burial place can have its own latitude and longitude:</p>
+<section class="article-nav-group"><span>Explore your data</span><a href="../explore-your-data/">Three ways to explore your data</a>
+<a href="../samples/">Learn from the samples</a></section></nav><main><a class="back-link" href="../">← Guide overview</a><article><h1 id="places-and-map-coordinates">Places and map coordinates</h1>
+<p>A place name tells you where something happened. Coordinates can identify the exact point, which is useful for a grave, church, monument or family home.</p>
+<h2 id="what-coordinates-mean">What coordinates mean</h2>
+<p>Coordinates use two numbers:</p>
+<ul><li><strong>Latitude</strong> tells you how far north or south a place is.</li><li><strong>Longitude</strong> tells you how far east or west it is.</li></ul>
+<p>For example, <code>38.879167, -77.072222</code> is a point at Arlington National Cemetery in Virginia. Latitude comes first, then longitude.</p>
+<h2 id="find-and-check-a-point">Find and check a point</h2>
+<p>In Google Maps, search for the place and zoom in. For a specific grave or monument, select the exact point rather than the general cemetery or town label. Check the pin before saving the coordinates. They identify the point on the map; they do not prove that an event happened there.</p>
+<p>Google explains this in <a href="https://support.google.com/maps/answer/18539" target="_blank" rel="noopener noreferrer">Search by latitude and longitude in Google Maps</a>.</p>
+<h2 id="add-coordinates-to-a-record">Add coordinates to a record</h2>
+<p>Keep the place name as well as its coordinates:</p>
 <pre><code>buri_plac: Arlington National Cemetery
 buri_plac_map_lati: 38.879167
 buri_plac_map_long: -77.072222</code></pre>
-<p>The place name remains useful when reading the record. The coordinate fields identify the map point. The shared <code>buri_plac_map_</code> part pairs the latitude with its corresponding longitude.</p>
-<p>You can use the same pattern for other locations, such as a birth place, residence, church or monument. Give each pair a matching prefix so that the Viewer can recognise which latitude and longitude belong together.</p>
-<p>The OGF Viewer recognises coordinate field names ending in <code>latitude</code> or <code>lati</code>, and matching longitude fields ending in <code>longitude</code>, <code>longi</code> or <code>long</code>. It accepts decimal-degree coordinates as well as common degrees/minutes/seconds forms, including GEDCOM-style coordinate values. The original values remain stored in your record.</p>
-<h2 id="try-it-john-f-kennedy-s-burial-place">Try it: John F. Kennedy&#39;s burial place</h2>
-<p>The GEDCOM-derived sample includes John F. Kennedy&#39;s record and coordinates for his burial place at Arlington National Cemetery. Open the sample directly in the Viewer to select Kennedy&#39;s record and open the marked location in Google Maps.</p>
-<p><a href="../../index.html?sample=en-gedcom&amp;individual=I1604&amp;view=map">Open John F. Kennedy&#39;s burial place in the OGF Viewer</a>, or <a href="../../samples/sample-en-from-gedcom.ogf.yaml">inspect the GEDCOM-derived sample YAML</a>.</p>
-<p>This is the kind of location where precise coordinates are useful: not simply finding the city, but finding the particular place you may want to visit.</p><nav class="article-pagination" aria-label="Learning page navigation"><a class="previous" href="../repeated-groups/"><span>Previous</span><strong>Repeated events and groups</strong></a><a class="next" href="../dictionary/"><span>Next</span><strong>The field dictionary →</strong></a></nav></article></main></div>
+<p>The place name is easy to read. The matching latitude and longitude fields identify the map point. Use a matching prefix for each coordinate pair so the Viewer can tell which place they belong to.</p>
+<p>The Viewer recognises common latitude and longitude field endings, including GEDCOM-style coordinate fields. It can open the selected location in Google Maps.</p>
+<h2 id="see-a-real-example">See a real example</h2>
+<p>The GEDCOM-derived sample includes John F. Kennedy&#39;s burial place and its coordinates. <a href="../../index.html?sample=en-gedcom&amp;individual=I1604&amp;view=map">Open his burial location in the Viewer</a>, or <a href="../../samples/sample-en-from-gedcom.ogf.yaml">inspect the sample YAML</a>.</p><nav class="article-pagination" aria-label="Learning page navigation"><a class="previous" href="../repeated-groups/"><span>Previous</span><strong>Repeated events and groups</strong></a><a class="next" href="../images/"><span>Next</span><strong>Photographs and other images →</strong></a></nav></article></main></div>
 <footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
 </body></html>

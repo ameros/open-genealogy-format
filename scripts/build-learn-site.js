@@ -14,9 +14,10 @@ const SITE_URL = "https://ameros.github.io/open-genealogy-format";
 
 // Keep the learning navigation in a deliberate reading order, independent of filenames.
 const ARTICLE_GROUPS = [
-  { title: "Getting started", slugs: ["how-ogf-works", "first-steps", "people-and-families"] },
-  { title: "Building your project", slugs: ["dates-and-sources", "repeated-groups", "places-and-coordinates", "dictionary", "metadata", "data-format"] },
-  { title: "Exploring and organising", slugs: ["images", "tree-view-and-timeline", "organising-files", "samples"] }
+  { title: "Start with OGF", slugs: ["how-ogf-works", "first-steps", "people-and-families"] },
+  { title: "Record your research", slugs: ["dates-and-sources", "repeated-groups", "places-and-coordinates", "images"] },
+  { title: "Organise your project", slugs: ["dictionary", "metadata", "data-format"] },
+  { title: "Explore your data", slugs: ["explore-your-data", "samples"] }
 ];
 const ARTICLE_ORDER = ARTICLE_GROUPS.flatMap(group => group.slugs);
 
@@ -123,7 +124,7 @@ function pageTemplate(article, articles, bodyHtml) {
     : `${SITE_URL}/learn/${article.slug}/`;
   const learningArticles = articles.filter(item => item.slug !== "index");
   const currentIndex = learningArticles.findIndex(item => item.slug === article.slug);
-  const nav = article.slug === "index" ? "" : `<nav class="article-nav" aria-label="Learning articles"><strong>Learn OGF</strong>${ARTICLE_GROUPS.map(group =>
+  const nav = article.slug === "index" ? "" : `<nav class="article-nav" aria-label="Guide pages"><strong>Learn OGF</strong>${ARTICLE_GROUPS.map(group =>
     `<section class="article-nav-group"><span>${escapeHtml(group.title)}</span>${group.slugs.map(slug => {
       const item = learningArticles.find(candidate => candidate.slug === slug);
       if (!item) return "";
@@ -156,8 +157,8 @@ function pageTemplate(article, articles, bodyHtml) {
 </style>
 </head>
 <body>
-<header class="site-header"><div class="header-inner"><a class="brand" href="${homeHref}">Open Genealogy Format <small>Learn · Read it, write it</small></a><nav class="header-links" aria-label="Main navigation"><a href="${homeHref}">OGF viewer</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
-<div class="layout${article.slug === "index" ? " home-layout" : ""}">${nav}<main>${article.slug === "index" ? "" : '<a class="back-link" href="../">← All learning articles</a>'}<article>${bodyHtml}${pagination}</article></main></div>
+<header class="site-header"><div class="header-inner"><a class="brand" href="${homeHref}">Open Genealogy Format <small>Learn · Practical guide</small></a><nav class="header-links" aria-label="Main navigation"><a href="${homeHref}">OGF viewer</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
+<div class="layout${article.slug === "index" ? " home-layout" : ""}">${nav}<main>${article.slug === "index" ? "" : '<a class="back-link" href="../">← Guide overview</a>'}<article>${bodyHtml}${pagination}</article></main></div>
 <footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
 </body></html>`;
 }
