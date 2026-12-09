@@ -50,3 +50,7 @@ If you want dated occurrences to appear in a Person Timeline, the viewer needs t
 Use a nested group when several details belong to the same occurrence and you want to keep their connection clear. This is especially useful for repeated information. Simple single values can remain ordinary fields.
 
 Try the [repeated-events sample](../../samples/sample-en-repeated-events.ogf.yaml). Its metadata also configures repeated residence and event dates for the Person Timeline, where each occurrence remains a separate dated entry with its own details. For the complete configuration—including family relationship fields and labels—see [Tree View and Person Timeline](../tree-view-and-timeline/).
+
+## See it in practice
+
+Open Alex Example's [Person Timeline in the OGF Viewer](../../index.html?sample=en-repeated&individual=I-1&view=timeline) to see each repeated residence and event occurrence as its own dated entry, or [inspect the Repeated Events sample YAML](../../samples/sample-en-repeated-events.ogf.yaml).

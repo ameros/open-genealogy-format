@@ -151,3 +151,7 @@ The aim is that you—or someone who inherits your research—can open a person,
 - [The Kennedy family example in the genyaml project](https://github.com/ameros/genyaml/tree/main/examples/kennedy/families) — the folder-based family example that inspired this approach.
 - [Genealogy 101: Organizing Your Family Research](https://cms-z-assets.familysearch.org/dc/66/4c701c5d4be9b2ec7ceff81c0823/genealogy-101-01-organizing.pdf) — FamilySearch's practical guide to research organisation and naming downloaded records.
 - [6 Tips for Organizing Your Digital Genealogy Files](https://familytreemagazine.com/organization/organizing-digital-genealogy-files/) — additional suggestions for naming and finding digital genealogy files.
+
+## See it in practice
+
+The [English sample YAML](../../samples/sample-en.ogf.yaml) gives you a larger set of Individual, Family and Source records to relate to the folder structure described above. You can also [open the corresponding English GEDCOM example in the OGF Viewer](../../index.html?sample=en-gedcom&individual=I1).

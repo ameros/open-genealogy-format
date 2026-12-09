@@ -6,10 +6,22 @@ const fs = require("node:fs");
 const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const app = fs.readFileSync(path.join(root, "js/open-genealogy-format.js"), "utf8");
-const article = fs.readFileSync(path.join(root, "learn-content/places-and-coordinates.md"), "utf8");
-const sample = fs.readFileSync(path.join(root, "samples/sample-en-from-gedcom.ogf.yaml"), "utf8");
-const timelineSample = fs.readFileSync(path.join(root, "samples/sample-en-person-timeline.ogf.yaml"), "utf8");
-const networkSample = fs.readFileSync(path.join(root, "samples/sample-en-source-network.ogf.yaml"), "utf8");
+const articleNames = [
+  "how-ogf-works", "first-steps", "people-and-families", "dates-and-sources",
+  "repeated-groups", "metadata", "dictionary", "data-format", "images",
+  "organising-files", "tree-view-and-timeline", "places-and-coordinates", "samples"
+];
+const articles = Object.fromEntries(articleNames.map(name => [
+  name, fs.readFileSync(path.join(root, `learn-content/${name}.md`), "utf8")
+]));
+const samples = {
+  gedcom: fs.readFileSync(path.join(root, "samples/sample-en-from-gedcom.ogf.yaml"), "utf8"),
+  custom: fs.readFileSync(path.join(root, "samples/sample-en-custom-keys.ogf.yaml"), "utf8"),
+  polish: fs.readFileSync(path.join(root, "samples/sample-pl.ogf.yaml"), "utf8"),
+  repeated: fs.readFileSync(path.join(root, "samples/sample-en-repeated-events.ogf.yaml"), "utf8"),
+  timeline: fs.readFileSync(path.join(root, "samples/sample-en-person-timeline.ogf.yaml"), "utf8"),
+  network: fs.readFileSync(path.join(root, "samples/sample-en-source-network.ogf.yaml"), "utf8")
+};
 
 assert.match(app, /new URLSearchParams\(window\.location\.search\)/, "Viewer reads URL query parameters");
 for (const key of ["sample", "individual", "family", "source", "view"]) {
@@ -25,12 +37,60 @@ assert.match(app, /window\.OGFTimeline\.open\(record\.id\)/, "Timeline links cal
 assert.match(app, /window\.OGFSourceNetwork\.open\(record\.id\)/, "Source Network links call the real network API");
 assert.match(app, /tree-view-btn.*click/s, "Tree links use the existing Family Tree control");
 assert.match(app, /Supported views: tree, timeline, source-network, map/, "Unknown views report valid values");
+assert.match(app, /if \(view === "map"\)/, "Map deep links use the supported map action");
+assert.match(app, /link\.click\(\)/, "Map deep links activate the selected record's Google Maps link");
 assert.match(app, /requestedDeepLink/, "Sample loading applies view links after data loading");
 assert.match(app, /function readViewerDeepLink/, "URL parameters are normalised centrally");
 assert.match(app, /pendingDeepLinkWaitingForFile/, "Record/view links without a sample remain pending until the user loads a YAML project");
 assert.match(app, /if \(pendingDeepLinkWaitingForFile\) return false/, "Empty-project initialization does not consume a shared-file deep link");
-assert.match(sample, /id: "@I1604@"[\s\S]*?name: John F\. Kennedy[\s\S]*?buri_plac: Arlington National Cemetery[\s\S]*?buri_plac_map_lati: 38\.879167[\s\S]*?buri_plac_map_long: -77\.072222/, "GEDCOM sample retains JFK coordinate fixture");
-assert.match(timelineSample, /id: "@I-T1@"/, "Timeline sample includes its documented Individual ID");
-assert.match(networkSample, /id: "@S1@"/, "Source Network sample includes its documented Source ID");
-assert.match(article, /index\.html\?sample=en-gedcom&individual=I1604/, "Learning article links to JFK in Viewer");
-console.log("Viewer deep-link checks passed for samples, typed record selection and requested views.");
+
+const expectedLearningLinks = [
+  ["how-ogf-works", "sample=en-gedcom", "How OGF works opens the English example"],
+  ["first-steps", "sample=en-custom&individual=I1", "First steps opens the Custom Keys sample"],
+  ["people-and-families", "sample=pl&family=F1&view=tree", "People and families opens the Polish Family Tree"],
+  ["dates-and-sources", "sample=en-gedcom&individual=I1604", "Dates and sources opens the GEDCOM-derived example"],
+  ["dates-and-sources", "sample=en-source-network&source=S1&view=source-network", "Dates and sources opens the Source Network"],
+  ["repeated-groups", "sample=en-repeated&individual=I-1&view=timeline", "Repeated groups opens its Person Timeline"],
+  ["metadata", "sample=en-repeated&individual=I-1&view=timeline", "Metadata opens the repeated-event timeline configuration"],
+  ["dictionary", "sample=en-custom&individual=I1", "Dictionary opens the Custom Keys sample"],
+  ["data-format", "sample=en-source-network&source=S1&view=source-network", "Data format opens the Source Network sample"],
+  ["images", "sample=en-gedcom&individual=I1", "Images opens a record with an image reference"],
+  ["organising-files", "sample=en-gedcom&individual=I1", "File organisation opens the larger English example"],
+  ["tree-view-and-timeline", "sample=en-timeline&individual=I-T1&view=timeline", "Tree and Timeline guide opens the Person Timeline"],
+  ["tree-view-and-timeline", "family=F-T1&sample=en-timeline&view=tree", "Tree and Timeline guide opens the Family Tree"],
+  ["places-and-coordinates", "sample=en-gedcom&individual=I1604&view=map", "Places guide opens JFK's burial-place map"],
+  ["samples", "sample=en-source-network&source=S1&view=source-network", "Sample catalogue opens the Source Network"]
+];
+for (const [page, query, message] of expectedLearningLinks) {
+  assert.ok(articles[page].includes(`index.html?${query}`), message);
+}
+for (const [key, file] of [
+  ["en-gedcom", "sample-en-from-gedcom.ogf.yaml"],
+  ["pl", "sample-pl.ogf.yaml"],
+  ["en-custom", "sample-en-custom-keys.ogf.yaml"],
+  ["en-repeated", "sample-en-repeated-events.ogf.yaml"],
+  ["en-timeline", "sample-en-person-timeline.ogf.yaml"],
+  ["en-source-network", "sample-en-source-network.ogf.yaml"]
+]) {
+  assert.ok(app.includes(`"${key}": "samples/${file}"`) || app.includes(`${key}: "samples/${file}"`), `Learning deep link uses an available Viewer sample: ${key}`);
+}
+
+function sampleHasRecord(yaml, id, type) {
+  const escapedId = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return yaml.split(/^---\s*$/m).some(document =>
+    new RegExp(`^id: ["']?@${escapedId}@["']?\\s*$`, "m").test(document) &&
+    new RegExp(`^type: ${type}\\s*$`, "m").test(document)
+  );
+}
+
+assert.match(samples.gedcom, /id: "@I1604@"[\s\S]*?name: John F\. Kennedy[\s\S]*?buri_plac: Arlington National Cemetery[\s\S]*?buri_plac_map_lati: 38\.879167[\s\S]*?buri_plac_map_long: -77\.072222/, "GEDCOM sample retains JFK coordinate fixture");
+assert.ok(sampleHasRecord(samples.gedcom, "I1604", "Individual"), "Map deep link targets an Individual");
+assert.ok(sampleHasRecord(samples.gedcom, "I1", "Individual"), "Image deep link targets an Individual");
+assert.ok(sampleHasRecord(samples.custom, "I1", "Individual"), "Custom Keys deep link targets an Individual");
+assert.ok(sampleHasRecord(samples.polish, "F1", "Family"), "Polish tree deep link targets a Family");
+assert.ok(sampleHasRecord(samples.repeated, "I-1", "Individual"), "Repeated Events deep link targets an Individual");
+assert.ok(sampleHasRecord(samples.timeline, "I-T1", "Individual"), "Timeline deep link targets an Individual");
+assert.ok(sampleHasRecord(samples.timeline, "F-T1", "Family"), "Tree deep link targets a Family");
+assert.ok(sampleHasRecord(samples.network, "S1", "Source"), "Source Network deep link targets a Source");
+
+console.log(`Viewer deep-link checks passed (${expectedLearningLinks.length} Learning links; samples and typed records verified).`);

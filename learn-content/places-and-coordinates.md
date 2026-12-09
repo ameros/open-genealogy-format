@@ -87,8 +87,8 @@ The OGF Viewer recognises coordinate field names ending in `latitude` or `lati`,
 
 ## Try it: John F. Kennedy's burial place
 
-The GEDCOM-derived sample includes John F. Kennedy's record and coordinates for his burial place at Arlington National Cemetery. Open the sample directly in the Viewer: it will load the GEDCOM example and select Kennedy's record, where you can follow the map link to the marked location.
+The GEDCOM-derived sample includes John F. Kennedy's record and coordinates for his burial place at Arlington National Cemetery. Open the sample directly in the Viewer to select Kennedy's record and open the marked location in Google Maps.
 
-[Open John F. Kennedy's record in the OGF Viewer](../../index.html?sample=en-gedcom&individual=I1604).
+[Open John F. Kennedy's burial place in the OGF Viewer](../../index.html?sample=en-gedcom&individual=I1604&view=map), or [inspect the GEDCOM-derived sample YAML](../../samples/sample-en-from-gedcom.ogf.yaml).
 
 This is the kind of location where precise coordinates are useful: not simply finding the city, but finding the particular place you may want to visit.

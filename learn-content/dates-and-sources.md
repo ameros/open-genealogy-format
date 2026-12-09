@@ -56,3 +56,8 @@ For more examples, open the [GEDCOM-derived sample](../../samples/sample-en-from
 
 
 For recording the geographic position of a place, see [Places and map coordinates](../places-and-coordinates/).
+
+## See it in practice
+
+- Open the [GEDCOM-derived example in the OGF Viewer](../../index.html?sample=en-gedcom&individual=I1604) to inspect imported date expressions and the preserved source fields, or [inspect its YAML](../../samples/sample-en-from-gedcom.ogf.yaml).
+- Open the [Source Network example in the OGF Viewer](../../index.html?sample=en-source-network&source=S1&view=source-network) to see a source cited by multiple people and a family, a separate event citation, and the Submitter-to-Individual link, or [inspect its YAML](../../samples/sample-en-source-network.ogf.yaml).

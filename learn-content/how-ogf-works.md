@@ -43,3 +43,7 @@ These records can have different fields in different projects. They are connecte
 ## Learn by making a small file
 
 Continue with [Your first OGF file](../first-steps/). After that, learn about [metadata](../metadata/), [the field dictionary](../dictionary/) and [the data format](../data-format/).
+
+## See it in practice
+
+Open the English GEDCOM example in the [OGF Viewer](../../index.html?sample=en-gedcom), or [inspect its YAML](../../samples/sample-en-from-gedcom.ogf.yaml). The separate [English sample](../../samples/sample-en.ogf.yaml) shows the same underlying people, families and sources with more descriptive field names.

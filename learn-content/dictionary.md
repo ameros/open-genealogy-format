@@ -73,3 +73,7 @@ The dictionary does not create facts, translate stored values or decide what a f
 - The `@meta@` settings tell the viewer which fields to use for particular purposes, such as birth dates and family relationships.
 
 See [Project settings (metadata)](../metadata/) for the settings that connect your field names to the viewer, and [Repeated events and groups](../repeated-groups/) for more on nested fields.
+
+## See it in practice
+
+Open the [Custom Keys sample in the OGF Viewer](../../index.html?sample=en-custom&individual=I1) to compare its descriptive field names with the labels and choices in its dictionary, or [inspect the sample YAML](../../samples/sample-en-custom-keys.ogf.yaml).

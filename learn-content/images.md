@@ -82,3 +82,7 @@ A public image address may make the photograph visible to anyone who can access 
 If an image cannot be found or loaded, the genealogy record remains usable. Check the spelling and folder path, make sure you selected the correct media folder, or test whether the online address opens the image directly.
 
 See the [English sample](../../samples/sample-en.ogf.yaml) for examples of both local and online image references.
+
+## See it in practice
+
+Open William Clinton's [record in the OGF Viewer](../../index.html?sample=en-gedcom&individual=I1) to see an image reference on an Individual record, or [inspect the English sample YAML](../../samples/sample-en.ogf.yaml) for descriptive field names and image references. The English and GEDCOM-derived examples share the same underlying people, families and sources; their field names and dictionary presentation differ.
