@@ -2276,7 +2276,7 @@ function convertGedcomToOgf(gedText) {
           family_type: "Family",
           individual: {
             birth: { date: "birt_date", place: "birt_plac", event_label: "Birth" },
-            death: { date: "deat_date", place: "deat_plac", event_label: "Death" },
+            death: { date: "deat_date", place: "deat_plac", event_label: "Death", deceased_field: "deat", deceased_value: "Y" },
             burial: { date: "buri_date", place: "buri_plac", event_label: "Burial" },
             additional_dates: [],
             children_birth_event_label: "Child born",
