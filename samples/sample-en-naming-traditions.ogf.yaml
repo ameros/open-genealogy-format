@@ -1,0 +1,74 @@
+---
+# OGF FILE METADATA (not family-history data)
+# Demonstrates personal name history and marriage-specific name display.
+id: "@meta@"
+type: Meta
+format_version: 1
+version: 3
+language: en
+encoding: UTF-8
+family_display_field: "{wife_name || $wife.name} & {$husb.name}"
+reference_display:
+  - field: wife
+    display: "{wife_name || $wife.name}"
+  - field: husb
+    display: "{husb_name || $husb.name}"
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    birth: { date: birt_date, event_label: Birth }
+    death: { date: deat_date, event_label: Death }
+    additional_dates: []
+  family:
+    partners: [husb, wife]
+    children: [chil]
+    marriage: { date: marr_date, event_label: Marriage }
+---
+# FIELD DICTIONARY (not family-history data)
+# Labels for the custom fields used in this naming example.
+id: "@dictionary@"
+type: Dictionary
+name: Name
+maiden_name: Birth family name (nazwisko panieńskie)
+sex: Sex
+birt_date: Birth Date
+deat_date: Death Date
+husb: Husband
+wife: Wife
+wife_name: Wife's name in this marriage
+husb_name: Husband's name in this marriage
+marr_date: Marriage Date
+---
+id: "@I1@"
+type: Individual
+name: Anna Zielińska
+maiden_name: Nowak
+sex: F
+birt_date: 14 MAR 1938
+---
+id: "@I2@"
+type: Individual
+name: Piotr Kowalski
+sex: M
+birt_date: 02 FEB 1935
+---
+id: "@I3@"
+type: Individual
+name: Marek Zieliński
+sex: M
+birt_date: 18 AUG 1940
+---
+id: "@F1@"
+type: Family
+husb: "@I2@"
+wife: "@I1@"
+wife_name: Anna Kowalska
+marr_date: 12 JUN 1958
+---
+id: "@F2@"
+type: Family
+husb: "@I3@"
+wife: "@I1@"
+wife_name: Anna Zielińska
+marr_date: 04 SEP 1972

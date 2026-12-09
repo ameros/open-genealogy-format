@@ -21,6 +21,8 @@ another source. Never assume an old ZIP or generated package is current.
 - `defaults/` — actual starter metadata and dictionary.
 - `samples/` — public examples and mandatory regression fixtures.
 - `learn-content/` and `learn/` — Markdown source and generated public Learn pages.
+- `journal-content/` and `journal/` — Markdown source and generated public Journal articles. Drafts are excluded from publication.
+- `css/editorial.css` — shared Greens-n-Roses stylesheet for Learn and Journal.
 - `tests/README.md` — fixture purpose and regression-test conventions.
 
 ## Mandatory skill routing
@@ -68,7 +70,7 @@ For every behavior change:
    new-project/new-record defaults need updating.
 4. Update the authoritative specification/import guide and user documentation
    where appropriate; remove obsolete contradictory explanations.
-5. Keep generated Learn HTML in sync with Markdown source.
+5. Keep generated Learn and Journal HTML in sync with their Markdown sources.
 6. Preserve unrelated user changes and avoid unrelated rewrites/refactors.
 7. Run the required checks and inspect the final diff. Never claim tests or
    browser behavior that were not actually verified.
@@ -79,6 +81,8 @@ From the repository root:
 
 ```sh
 node scripts/check-versions.js
+node scripts/build-learn-site.js
+node scripts/build-journal-site.js
 scripts/test-all.sh
 git diff --check
 git status --short

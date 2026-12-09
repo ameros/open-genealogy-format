@@ -56,3 +56,7 @@ version needs to change.
 
 A release candidate must be built from a specific commit, tested from that
 commit, and published/tagged only after an explicit release decision.
+
+## Editorial site builds
+
+The Learning Guide and Journal are separate static sections with Markdown sources. Rebuild them with `node scripts/build-learn-site.js` and `node scripts/build-journal-site.js`. Both use `css/editorial.css`; the Journal builder publishes only articles marked `status: published` in their front matter. Both builders refresh the root `sitemap.xml`.

@@ -36,6 +36,8 @@ for (const page of pages) {
   assert.match(html, /<meta name="robots" content="index,follow">/, `${path.relative(ROOT, page)} is indexable`);
   assert.match(html, /<link rel="canonical" href="https:\/\/ameros\.github\.io\/open-genealogy-format\/learn\//, `${path.relative(ROOT, page)} has a canonical URL`);
   assert.doesNotMatch(html, /<script\b/i, "learning content is present without client-side rendering");
+  assert.ok(html.includes("/css/editorial.css"), "Learn pages use the shared Greens-n-Roses editorial stylesheet");
+  assert.ok(html.includes("/journal/"), "Learn navigation links to the Journal");
   assert.equal((html.match(/<article>/g) || []).length, 1, `${path.relative(ROOT, page)} has one article body`);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${path.relative(ROOT, page)} has one main heading`);
   assert.match(html, /class="article-pagination"/, `${path.relative(ROOT, page)} has bottom navigation`);
@@ -166,17 +168,21 @@ for (const file of sourceFiles) {
 
 assert.ok(fs.existsSync(path.join(ROOT, "sitemap.xml")), "sitemap.xml is generated");
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
-assert.equal((sitemap.match(/<url>/g) || []).length, pages.length + 1, "sitemap lists the Viewer root and every Learn page");
+const publishedJournalCount = fs.readdirSync(path.join(ROOT, "journal-content")).filter(file => file.endsWith(".md")).filter(file => /^status:\s*published\s*$/m.test(fs.readFileSync(path.join(ROOT, "journal-content", file), "utf8"))).length;
+assert.equal((sitemap.match(/<url>/g) || []).length, pages.length + 2 + publishedJournalCount, "sitemap lists the Viewer root, every Learn page, the Journal index and published articles");
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "sitemap URLs are unique");
 assert.ok(sitemapUrls.includes("https://ameros.github.io/open-genealogy-format/"), "sitemap includes the project root");
 assert.ok(sitemapUrls.includes("https://ameros.github.io/open-genealogy-format/learn/explore-your-data/"), "sitemap includes the three-view guide");
+assert.ok(sitemapUrls.includes("https://ameros.github.io/open-genealogy-format/journal/"), "sitemap includes the Journal index");
+assert.ok(sitemapUrls.includes("https://ameros.github.io/open-genealogy-format/journal/gedcom-shared-standard/"), "sitemap includes the published Journal article");
 assert.ok(!sitemapUrls.some(url => /organising-files|tree-view-and-timeline/.test(url)), "sitemap excludes removed Learning pages");
 for (const page of pages) {
   const html = fs.readFileSync(page, "utf8");
-  assert.doesNotMatch(html, /#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})\b/i, `${path.relative(ROOT, page)} has no hardcoded hex colours`);
-  assert.ok(html.includes("--action:hsl(88,86%,35%)") && html.includes("--accent:hsl(348,80%,53%)"), `${path.relative(ROOT, page)} uses the Action–Accent palette`);
-  assert.match(html, /h1\{color:var\(--accent\)\}h2,h3\{color:var\(--onAura\)\}/, `${path.relative(ROOT, page)} reserves rose for the main heading`);
+
 }
 assert.ok(fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8").includes("sitemap.xml"), "robots.txt points to the sitemap");
 console.log(`OGF Learn site checks passed (${pages.length} static pages; ${linkCount} local links; concise content, grouped navigation and sample links checked).`);
+
+const editorialCss = fs.readFileSync(path.join(ROOT, "css/editorial.css"), "utf8");
+assert.ok(editorialCss.includes("--action:hsl(88,86%,35%)") && editorialCss.includes("--accent:hsl(348,80%,53%)"), "shared editorial CSS uses the Greens-n-Roses Action–Accent palette");

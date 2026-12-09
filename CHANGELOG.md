@@ -1,3 +1,14 @@
+## [1.12.0] - Unreleased
+
+### Added
+- Introduced the OGF Journal as a separate editorial section, with Markdown sources, generated static pages, a shared Greens-n-Roses stylesheet, article cover and social images, Open Graph/Twitter metadata, BlogPosting structured data, and sitemap entries.
+- Added the first Journal article, “GEDCOM: A Shared Standard, but Is It Enough?”, with links to GEDCOM references, OGF guidance and Viewer examples.
+
+### Changed
+- Restored Poppins as the primary font throughout the Viewer, SVG visualizations, Learning Guide and Journal. Added Outfit as a secondary per-glyph fallback for characters not available in Poppins; both font families are loaded with their supported Unicode subsets.
+- Promoted the project version to 1.12.0 for the Journal milestone. The OGF format, metadata contract and specification versions remain unchanged. This is an untagged development build, not a published release.
+- Reworked Journal article headers: the cover now appears above the title in a full-viewport-width, fixed-height window with vertical scrolling to inspect the full image. The viewport adapts for mobile screens.
+
 ## [1.11.0] - 2026-12-08
 
 ### Added
