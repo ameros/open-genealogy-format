@@ -6,7 +6,11 @@ A short guide to working with genealogy projects in the OGF viewer.
 
 Use **Project / samples…** to start a new empty project or load an example. The samples include English and Polish field names, custom keys, and an example imported from GEDCOM.
 
-You can also link directly to a sample and, optionally, to one person in that sample. Add `sample` and `individual` query parameters to the Viewer URL. For example, `?sample=en-gedcom&individual=I1604` opens the GEDCOM-derived sample and selects John F. Kennedy. The `sample` value is the sample key used by the Viewer; `individual` is the record ID, with or without the surrounding `@` characters.
+You can also link directly to a sample, a record and a Viewer workspace. Use `sample` to load a built-in sample, one of `individual`, `family` or `source` to select a record, and `view` to open a visualization. Record IDs work with or without surrounding `@` characters.
+
+For example, `?sample=en-timeline&individual=I1&view=timeline` opens a Person Timeline; `?sample=en-source-network&source=S1&view=source-network` opens Source Network around a Source; and `?sample=en-gedcom&individual=I1604&view=map` opens the selected person's map link when valid coordinates are available. Use `view=tree` with an Individual or Family record to open Family Tree.
+
+Supported view values are `tree`, `timeline`, `source-network` and `map`. The requested workspace opens only after the sample loads and the record is verified. Missing or incompatible records/views produce a status message. Existing `sample` + `individual` links continue to work unchanged.
 
 ## Choose a colour theme
 
