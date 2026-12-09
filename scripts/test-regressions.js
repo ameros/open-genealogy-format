@@ -10,7 +10,7 @@ const viewerAppPath = path.join(__dirname, "../js/open-genealogy-format.js");
 const viewerAppSourceForHelper = fs.readFileSync(viewerAppPath, "utf8");
 assert.match(viewerAppSourceForHelper, /entries\.push\(\{ key, value: null, group: groupIndex \}\)/, "bare YAML keys are parsed as present null-valued fields");
 assert.match(viewerAppSourceForHelper, /out\.push\(entry\.key \+ ":"\)/, "null-valued fields serialize as bare YAML keys");
-assert.match(viewerAppSourceForHelper, /const fallbackKey = parentPath[\s\S]*?: cleanTag\(node\.tag\);[\s\S]*?const key = fallbackKey;/, "GEDCOM imports preserve original lowercase tags and flatten nested tag paths without semantic key translation");
+assert.match(viewerAppSourceForHelper, /entries\.push\(\{ key: "deat", value: "Y", group \}\)/, "GEDCOM DEAT imports retain the original deat presence marker");
 const captionHelperStart = viewerAppSourceForHelper.indexOf("function getConfiguredImageCaption(");
 assert.ok(captionHelperStart >= 0, "image-caption helper is part of the main viewer script");
 const captionHelperEnd = viewerAppSourceForHelper.indexOf("\n}\n", captionHelperStart);
