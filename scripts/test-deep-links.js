@@ -9,7 +9,7 @@ const app = fs.readFileSync(path.join(root, "js/open-genealogy-format.js"), "utf
 const articleNames = [
   "how-ogf-works", "first-steps", "people-and-families", "dates-and-sources",
   "repeated-groups", "metadata", "dictionary", "data-format", "images",
-  "organising-files", "tree-view-and-timeline", "places-and-coordinates", "samples"
+  "explore-your-data", "places-and-coordinates", "samples"
 ];
 const articles = Object.fromEntries(articleNames.map(name => [
   name, fs.readFileSync(path.join(root, `learn-content/${name}.md`), "utf8")
@@ -53,17 +53,18 @@ const expectedLearningLinks = [
   ["repeated-groups", "sample=en-repeated&individual=I-1&view=timeline", "Repeated groups opens its Person Timeline"],
   ["metadata", "sample=en-repeated&individual=I-1&view=timeline", "Metadata opens the repeated-event timeline configuration"],
   ["dictionary", "sample=en-custom&individual=I1", "Dictionary opens the Custom Keys sample"],
-  ["data-format", "sample=en-source-network&source=S1&view=source-network", "Data format opens the Source Network sample"],
   ["images", "sample=en-gedcom&individual=I1", "Images opens a record with an image reference"],
-  ["organising-files", "sample=en-gedcom&individual=I1", "File organisation opens the larger English example"],
-  ["tree-view-and-timeline", "sample=en-timeline&individual=I-T1&view=timeline", "Tree and Timeline guide opens the Person Timeline"],
-  ["tree-view-and-timeline", "family=F-T1&sample=en-timeline&view=tree", "Tree and Timeline guide opens the Family Tree"],
+  ["explore-your-data", "sample=en-timeline&individual=I-T1&view=timeline", "Explore guide opens the Person Timeline"],
+  ["explore-your-data", "family=F-T1&sample=en-timeline&view=tree", "Explore guide opens the Family Tree"],
+  ["explore-your-data", "sample=en-source-network&source=S1&view=source-network", "Explore guide opens the Source Network"],
   ["places-and-coordinates", "sample=en-gedcom&individual=I1604&view=map", "Places guide opens JFK's burial-place map"],
   ["samples", "sample=en-source-network&source=S1&view=source-network", "Sample catalogue opens the Source Network"]
 ];
 for (const [page, query, message] of expectedLearningLinks) {
   assert.ok(articles[page].includes(`index.html?${query}`), message);
 }
+assert.ok(!articles["data-format"].includes("en-source-network"), "data format page does not point to the Source Network sample");
+assert.ok(articles["dates-and-sources"].includes("en-source-network") && articles["explore-your-data"].includes("en-source-network"), "Source Network is introduced under sources and as a Viewer exploration view");
 for (const [key, file] of [
   ["en-gedcom", "sample-en-from-gedcom.ogf.yaml"],
   ["pl", "sample-pl.ogf.yaml"],

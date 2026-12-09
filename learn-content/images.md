@@ -1,88 +1,50 @@
 ---
 title: Photographs and other images
-description: Add photographs stored in a local folder or referenced by an online image address.
+description: Link photographs to records and keep local image files with your project.
 slug: images
 ---
 
 # Photographs and other images
 
-Photographs can make a family history much easier to explore. OGF records can contain an image reference, and the viewer can use a chosen field to show a portrait on a record card and in the family tree.
+Photographs can help bring family-history records to life. An OGF record can contain a path to an image on your computer or a direct web address.
 
-There are two common ways to refer to an image: keep it in a folder with your genealogy files, or use an address on the internet.
+## Tell the Viewer which field contains the image
 
-## Tell the viewer which field contains images
-
-The shared `image_field` setting in the `@meta@` document tells the viewer which field to look at. For example:
+Set `image_field` in the `@meta@` document. Then use that field in the records that have images.
 
 ```yaml
 ---
 id: "@meta@"
 type: Meta
 image_field: image_file
+
+---
+id: "@I1@"
+type: Individual
+name: Alex Smith
+image_file: individuals/alex-smith/photos/alex-smith.jpg
 ```
 
-Put the image path or web address in that field on the relevant person, family or other record. The local-path example appears in the next section.
+You can list more than one possible image field. The Viewer checks them in order and uses the first image it can load. Set `image_caption` if you want a field such as `caption` to appear below the image on a record card.
 
-The same `image_field` setting is used for all record types. You can also provide an ordered list if your project uses more than one possible image field:
+## Keep local images with the project
+
+Use relative paths, such as `individuals/alex-smith/photos/alex-smith.jpg`, rather than paths that only work on your computer. When you open the project in the Viewer, choose **Select media folder** and select the folder that contains the images.
+
+Keep the folder structure when you move or back up the project. The OGF file stores the image path, not a copy of the photograph.
+
+## Use an image on the web
+
+You can also use a direct address to an image:
 
 ```yaml
-image_field:
-  - image_file
-  - portrait
-  - photograph
+image_file: https://example.org/photos/alex-smith.jpg
 ```
 
-The viewer checks the fields in that order and uses the first image it can load.
+Use an address that opens the image itself. Some services require a sign-in or block direct links, so check that other people can access it.
 
-## Show a caption beneath the photograph
+Think about permission and privacy before sharing photographs or documents, especially when they show living people.
 
-If your records contain a caption or photo credit in another field, set `image_caption` to that field name. The example uses a descriptive `caption` field:
+## Explore an example
 
-```yaml
-image_field: image_file
-image_caption: caption
-```
-
-The viewer reads the value of `caption` from each record and displays it in italic text beneath the photograph on the record details card. The field name is configured once for all record types. If a record has no value in that field, no caption is shown. Tree nodes continue to show the portrait without its caption.
-
-## Images stored on your computer
-
-Store a person's photographs with that person's individual folder, and photographs of a couple or family group with the corresponding family folder. Use a relative path from the project root:
-
-```yaml
-image_file: individuals/alex-smith-P0001/photos/alex-smith.jpg
-```
-
-A family photograph might use a path such as `families/smith-alex-jamie-F0001/photos/alex-and-jamie.jpg`. A scan that belongs to a source record should stay with that source under `sources/`, rather than being copied into every person's folder.
-
-The image paths above assume a project organised around `individuals/`, `families/` and `sources/`. For the complete, software-independent folder convention—including stable IDs, source documents and research notes—see [Organising genealogy files and folders](../organising-files/).
-
-When you open the project in the browser, choose the **Select media folder** button and select the folder containing the images. The viewer asks you to choose the files because a web page cannot freely browse your computer. It can then match the paths in your OGF records to the files you selected.
-
-Keep the folder structure when you move or back up the project. If you move the OGF file without its images, the references will no longer find them. Avoid absolute paths such as `/Users/yourname/...` because they will not work on another computer.
-
-## Images available online
-
-You can also use a direct web address to an image:
-
-```yaml
-image_file: https://example.org/family-photos/alex-smith.jpg
-```
-
-Use an address that points to the image itself, not just to a web page that contains the image. The image must be reachable by the people who open your project. Some photo services block direct linking, require sign-in, or change their addresses, so test the link in the viewer.
-
-A public image address may make the photograph visible to anyone who can access your OGF file. Think about privacy and permission before sharing photographs of living people or private family documents.
-
-## Local or online: which should you choose?
-
-- **Choose local images** when you want to keep the project and photographs together, work offline, or control exactly where the files are stored.
-- **Choose online images** when you want to share a project without sending a separate image folder and the image host allows direct viewing.
-- **Keep a backup** of local images. An OGF file stores the reference, not a copy of the photograph itself.
-
-If an image cannot be found or loaded, the genealogy record remains usable. Check the spelling and folder path, make sure you selected the correct media folder, or test whether the online address opens the image directly.
-
-See the [English sample](../../samples/sample-en.ogf.yaml) for examples of both local and online image references.
-
-## See it in practice
-
-Open William Clinton's [record in the OGF Viewer](../../index.html?sample=en-gedcom&individual=I1) to see an image reference on an Individual record, or [inspect the English sample YAML](../../samples/sample-en.ogf.yaml) for descriptive field names and image references. The English and GEDCOM-derived examples share the same underlying people, families and sources; their field names and dictionary presentation differ.
+Open William Clinton's [record in the Viewer](../../index.html?sample=en-gedcom&individual=I1) to see an image reference, or [inspect the English sample YAML](../../samples/sample-en.ogf.yaml).

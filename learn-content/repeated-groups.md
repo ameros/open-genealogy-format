@@ -1,32 +1,30 @@
 ---
 title: Repeated events and groups
-description: Keep the date, place and description for each occurrence together in a YAML list.
+description: Keep the details of each event or repeated occurrence together.
 slug: repeated-groups
 ---
 
 # Repeated events and groups
 
-Sometimes a person has several residences, occupations, awards or other events. When each occurrence has its own details, keep those details together as one item in a list.
-
-## One item for each occurrence
+A person may have several residences, occupations, awards or other events. Give each occurrence its own item so that its date, place and notes stay together.
 
 ```yaml
 event:
-  - type: Award
-    date: "1944"
+  - type: Residence
+    date: "1900"
     place: London
-    note: Military decoration
-  - type: Occupation
-    date: "1950"
-    place: Oxford
-    note: Appointed lecturer
+  - type: Residence
+    date: "1910"
+    place: Paris
 ```
 
-The first event has its own type, date, place and note. The second event has a different set of details. The indentation shows which values belong together.
+Each item describes one residence. The date and place belong to that occurrence.
 
-## Do not number the field names
+## Use one field for the whole group
 
-The field is still called `event`. Do not create names such as `event_1` or `event_2`. The list keeps the occurrences in order. The dictionary describes the group once and can give names to the fields inside it:
+Keep the field name as `event`. Do not create separate names such as `event_1` and `event_2`. The list already keeps the occurrences separate and in order.
+
+The dictionary can describe the group once and label the fields inside it:
 
 ```yaml
 ---
@@ -36,21 +34,14 @@ event: Events
 event.type: Event type
 event.date: Date
 event.place: Place
-event.note: Note
 ```
 
-The dictionary controls where the group appears among other sections in the viewer. The dotted entries give labels to the nested fields; they are not separate top-level fields.
+The dotted names describe fields inside each event. They are not new top-level fields.
 
-## Use a group in the Person Timeline
+## Show events on a timeline
 
-If you want dated occurrences to appear in a Person Timeline, the viewer needs to know which field inside the group contains the date. This is configured in `@meta@`, not in the dictionary. See [Tree View and Person Timeline](../tree-view-and-timeline/) for the short configuration example and explanation.
+The Person Timeline can show dated items from a repeated group. The Viewer needs to know which field contains the date and, optionally, which field contains the event label. These settings belong in `@meta@`. See [Three ways to explore your data](../explore-your-data/).
 
-## When should you use a group?
+## Try the sample
 
-Use a nested group when several details belong to the same occurrence and you want to keep their connection clear. This is especially useful for repeated information. Simple single values can remain ordinary fields.
-
-Try the [repeated-events sample](../../samples/sample-en-repeated-events.ogf.yaml). Its metadata also configures repeated residence and event dates for the Person Timeline, where each occurrence remains a separate dated entry with its own details. For the complete configuration—including family relationship fields and labels—see [Tree View and Person Timeline](../tree-view-and-timeline/).
-
-## See it in practice
-
-Open Alex Example's [Person Timeline in the OGF Viewer](../../index.html?sample=en-repeated&individual=I-1&view=timeline) to see each repeated residence and event occurrence as its own dated entry, or [inspect the Repeated Events sample YAML](../../samples/sample-en-repeated-events.ogf.yaml).
+Open the [Repeated Events sample in the Viewer](../../index.html?sample=en-repeated&individual=I-1&view=timeline) to see separate event and residence entries, or [inspect its YAML](../../samples/sample-en-repeated-events.ogf.yaml).
