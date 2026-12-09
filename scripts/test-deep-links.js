@@ -21,7 +21,7 @@ assert.match(app, /searchParams\.set\("individual", String\(doc\.id\)/, "Person 
 assert.match(app, /searchParams\.set\("sample", sampleKey\)/, "Built-in sample links retain their sample key");
 assert.match(app, /pendingDeepLinkIndividualId/, "Shared YAML retains a pending Individual selection");
 assert.match(app, /doc\.type === type && doc\.id === targetId/, "Record links resolve by both type and ID");
-assert.match(app, /window\.OGFTimeline\?\.open\(record\.id\)/, "Timeline links call the real timeline API");
+assert.match(app, /window\.OGFTimeline\.open\(record\.id\)/, "Timeline links call the real timeline API");
 assert.match(app, /window\.OGFSourceNetwork\.open\(record\.id\)/, "Source Network links call the real network API");
 assert.match(app, /tree-view-btn.*click/s, "Tree links use the existing Family Tree control");
 assert.match(app, /Supported views: tree, timeline, source-network, map/, "Unknown views report valid values");
