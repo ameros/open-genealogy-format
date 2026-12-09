@@ -27,8 +27,10 @@ assert.match(app, /tree-view-btn.*click/s, "Tree links use the existing Family T
 assert.match(app, /Supported views: tree, timeline, source-network, map/, "Unknown views report valid values");
 assert.match(app, /requestedDeepLink/, "Sample loading applies view links after data loading");
 assert.match(app, /function readViewerDeepLink/, "URL parameters are normalised centrally");
+assert.match(app, /pendingDeepLinkWaitingForFile/, "Record/view links without a sample remain pending until the user loads a YAML project");
+assert.match(app, /if \(pendingDeepLinkWaitingForFile\) return false/, "Empty-project initialization does not consume a shared-file deep link");
 assert.match(sample, /id: "@I1604@"[\s\S]*?name: John F\. Kennedy[\s\S]*?buri_plac: Arlington National Cemetery[\s\S]*?buri_plac_map_lati: 38\.879167[\s\S]*?buri_plac_map_long: -77\.072222/, "GEDCOM sample retains JFK coordinate fixture");
-assert.match(timelineSample, /type: Individual/, "Timeline sample contains Individuals");
-assert.match(networkSample, /type: Source/, "Source Network sample contains Sources");
+assert.match(timelineSample, /id: "@I-T1@"/, "Timeline sample includes its documented Individual ID");
+assert.match(networkSample, /id: "@S1@"/, "Source Network sample includes its documented Source ID");
 assert.match(article, /index\.html\?sample=en-gedcom&individual=I1604/, "Learning article links to JFK in Viewer");
 console.log("Viewer deep-link checks passed for samples, typed record selection and requested views.");

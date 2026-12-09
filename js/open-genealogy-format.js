@@ -23,6 +23,7 @@ const SAMPLE_FILES = {
 let currentSampleSourcePath = null;
 let pendingDeepLinkIndividualId = null;
 let pendingDeepLink = null;
+let pendingDeepLinkWaitingForFile = false;
 function setCurrentSampleSource(path) {
   currentSampleSourcePath = path || null;
 }
@@ -783,7 +784,8 @@ function parseYamlStream(text) {
             entries.push({ key, value: nestedValue, group: groupIndex });
             i = nextIndex - 1;
           } else {
-            entries.push({ key, value: [], group: groupIndex });
+            // A key without a value or nested block is YAML null, not an empty list.
+            entries.push({ key, value: null, group: groupIndex });
           }
         } else {
           entries.push({ key, value: unquote(rawVal), group: groupIndex });
@@ -809,7 +811,9 @@ function serializeYamlStream(docs) {
         out.push("");
       }
       prevGroup = entry.group;
-      if (entry.value && typeof entry.value === "object") {
+      if (entry.value === null || entry.value === undefined) {
+        out.push(entry.key + ":");
+      } else if (entry.value && typeof entry.value === "object") {
         appendYamlNestedValue(out, entry.key, entry.value);
       } else {
         out.push(entry.key + ": " + formatScalar(entry.value));
@@ -1055,7 +1059,9 @@ function applyDeepLinkSelection(deepLink = pendingDeepLink) {
 }
 
 function applyPendingIndividualDeepLink() {
+  if (pendingDeepLinkWaitingForFile) return false;
   if (!pendingDeepLinkIndividualId && !pendingDeepLink) return false;
+  if (pendingDeepLink?.view) return applyPendingDeepLinkView();
   const result = applyDeepLinkSelection();
   const status = document.getElementById("yaml-status");
   if (result.warning) {
@@ -1101,7 +1107,7 @@ function openDeepLinkedView(view, record) {
 }
 
 function applyPendingDeepLinkView() {
-  if (!pendingDeepLink) return false;
+  if (pendingDeepLinkWaitingForFile || !pendingDeepLink) return false;
   const deepLink = pendingDeepLink;
   const selectedResult = applyDeepLinkSelection(deepLink);
   const status = document.getElementById("yaml-status");
@@ -3278,8 +3284,13 @@ async function loadSample(language, requestedIndividualId = null, requestedDeepL
     updateTabUI();
     rebuildFromEditor();
 
-    if (requestedDeepLink) pendingDeepLink = requestedDeepLink;
-    else if (requestedIndividualId) pendingDeepLink = { individual: requestedIndividualId };
+    if (requestedDeepLink) {
+      pendingDeepLinkWaitingForFile = false;
+      pendingDeepLink = requestedDeepLink;
+    } else if (requestedIndividualId) {
+      pendingDeepLinkWaitingForFile = false;
+      pendingDeepLink = { individual: requestedIndividualId };
+    }
     const selectedFromLink = pendingDeepLink ? applyPendingDeepLinkView() : false;
 
     if (!pendingDeepLink && (!requestedDeepLink || selectedFromLink)) {
@@ -3322,8 +3333,10 @@ async function initializeViewerFromUrl() {
   const hasRecord = !!(deepLink.individual || deepLink.family || deepLink.source);
   const hasDeepLink = hasRecord || !!deepLink.view;
   if (deepLink.sample) {
+    pendingDeepLinkWaitingForFile = false;
     await loadSample(deepLink.sample, deepLink.individual || null, hasDeepLink ? deepLink : null);
   } else {
+    pendingDeepLinkWaitingForFile = hasDeepLink;
     pendingDeepLink = hasDeepLink ? deepLink : null;
     pendingDeepLinkIndividualId = deepLink.individual || null;
     await loadNewProject();
@@ -3336,6 +3349,7 @@ async function initializeViewerFromUrl() {
 }
 
 document.getElementById("yaml-editor").addEventListener("input", () => {
+  pendingDeepLinkWaitingForFile = false;
   setCurrentSampleSource(null);
   rebuildFromEditor();
 });
@@ -3471,6 +3485,7 @@ document.getElementById("ged-input").addEventListener("change", e => {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
+    pendingDeepLinkWaitingForFile = false;
     state.selectedId = null;
     state.editMode = false;
     document.getElementById("yaml-editor").value = convertGedcomToOgf(ev.target.result);
