@@ -1,7 +1,9 @@
-## [1.10.1] - 2026-12-08
+## [1.11.0] - 2026-12-08
 
 ### Added
 - The Viewer recognizes matching latitude and longitude fields in OGF records and adds a Google Maps link for valid coordinate pairs. It supports decimal degrees and common degrees/minutes/seconds notation, including GEDCOM-style values.
+- Added Viewer deep links using `sample` and `individual` query parameters, allowing a URL to load a sample and open a specific person record.
+- Added a share action to Individual cards. It copies a direct link to the selected person; links to built-in samples load automatically, while links to user-provided YAML can be shared alongside the YAML file.
 
 ### Compatibility
 - OGF format version remains 1, metadata contract version remains 3, and specification version remains 1.4.0. Coordinates are interpreted for display only; original stored values are preserved.

@@ -81,6 +81,10 @@ assert.ok(indexPage.includes("Getting started") && indexPage.includes("Building 
 assert.ok(indexPage.indexOf("people-and-families/") < indexPage.indexOf("dates-and-sources/"), "learning path introduces people and families before evidence");
 assert.ok(indexPage.includes("Open the sample collection") && indexPage.indexOf("samples/") < indexPage.indexOf("People and families"), "samples are discoverable from the first practical step");
 assert.ok(indexPage.includes("Tree View and Person Timeline") && indexPage.includes("tree-view-and-timeline/"), "learning index links to the Tree View and Person Timeline guide");
+assert.ok(indexPage.indexOf("repeated-groups/") < indexPage.indexOf("places-and-coordinates/"), "map coordinates follow repeated events and groups in the learning path");
+const placesArticle = fs.readFileSync(path.join(LEARN, "places-and-coordinates", "index.html"), "utf8");
+for (const phrase of ["burial", "grave", "Arlington National Cemetery", "John F. Kennedy", "individual=I1604", "sample=en-gedcom"]) assert.ok(placesArticle.includes(phrase), `places and coordinates guide covers ${phrase}`);
+assert.ok(placesArticle.includes("?sample=en-gedcom&amp;individual=I1604") && !placesArticle.includes("&amp;amp;"), "Viewer deep-link query separators are escaped exactly once");
 assert.ok(indexPage.includes("How OGF works"), "learning index links to the OGF philosophy article");
 for (const slug of ["metadata", "dictionary", "data-format"]) assert.ok(indexPage.includes(`${slug}/`), `learning index links to ${slug}`);
 const defaultMetadata = fs.readFileSync(path.join(ROOT, "defaults", "meta.yaml"), "utf8");
@@ -96,9 +100,9 @@ for (const phrase of ["_values", "event.date", "Add Field", "friendly labels"]) 
 const dataFormatArticle = fs.readFileSync(path.join(LEARN, "data-format", "index.html"), "utf8");
 for (const phrase of ["---", "id", "type", "references", "repeated", "@meta@", "@dictionary@"]) assert.ok(dataFormatArticle.includes(phrase), `data format guide covers ${phrase}`);
 const sidebarPage = fs.readFileSync(path.join(LEARN, "how-ogf-works", "index.html"), "utf8");
-const sidebarOrder = ["how-ogf-works", "first-steps", "people-and-families", "dates-and-sources", "repeated-groups", "dictionary", "metadata", "data-format", "images", "tree-view-and-timeline", "organising-files", "samples"];
+const sidebarOrder = ["how-ogf-works", "first-steps", "people-and-families", "dates-and-sources", "repeated-groups", "places-and-coordinates", "dictionary", "metadata", "data-format", "images", "tree-view-and-timeline", "organising-files", "samples"];
 const sidebarNav = (sidebarPage.match(/<nav class="article-nav"[\s\S]*?<\/nav>/) || [""])[0];
-const sidebarTitles = ["How OGF works", "Your first OGF file", "People and families", "Dates and sources", "Repeated events and groups", "The field dictionary", "Project settings (metadata)", "Understanding the OGF data format", "Photographs and other images", "Tree View and Person Timeline", "Organising genealogy files and folders", "Learn from the samples"];
+const sidebarTitles = ["How OGF works", "Your first OGF file", "People and families", "Dates and sources", "Repeated events and groups", "Places and map coordinates", "The field dictionary", "Project settings (metadata)", "Understanding the OGF data format", "Photographs and other images", "Tree View and Person Timeline", "Organising genealogy files and folders", "Learn from the samples"];
 const sidebarPositions = sidebarTitles.map(title => sidebarNav.indexOf(`>${title}</a>`));
 assert.ok(sidebarPositions.every((position, index) => position >= 0 && (index === 0 || position > sidebarPositions[index - 1])), "sidebar articles follow the intended learning order");
 for (const heading of ["Getting started", "Building your project", "Exploring and organising"]) assert.ok(sidebarNav.includes(heading), `sidebar groups articles under ${heading}`);

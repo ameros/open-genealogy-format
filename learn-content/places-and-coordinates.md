@@ -1,16 +1,16 @@
 ---
 title: Places and map coordinates
-description: Record geographic locations in your genealogy project, find coordinates with Google Maps, and explore them in the OGF Viewer.
+description: Use precise coordinates to record graves, monuments and other places you may want to find again or visit.
 slug: places-and-coordinates
 ---
 
 # Places and map coordinates
 
-A place name tells you where something happened. Geographic coordinates can tell you exactly which point on the map you mean.
+A place name tells you where something happened. Coordinates can take you to the exact point you mean.
 
-This can be particularly useful in genealogy. Historical place names may have changed, villages may have merged into larger towns, and a document may refer to a church, cemetery, farm, house or other specific location rather than simply a town.
+For genealogy, this is especially useful when the location is somewhere you may want to find again or visit. A town or city can cover a large area. A particular grave, cemetery plot, monument, church entrance or family home is much more specific. Coordinates can help you identify that precise place rather than just the town around it.
 
-Coordinates give you another way to describe a location. They can help you return to it later, compare locations, and explore where the events in your family history took place.
+They are also useful when a historical place name has changed, or when a location is not clearly labelled on a modern map.
 
 ## What are map coordinates?
 
@@ -19,33 +19,25 @@ Most map applications use two numbers to identify a point on the Earth's surface
 - **Latitude** tells you how far north or south the point is.
 - **Longitude** tells you how far east or west the point is.
 
-Together, they identify a geographic position.
-
-A common way to write coordinates is decimal degrees:
+Together, they identify a geographic position. A common format is decimal degrees, with latitude first and longitude second:
 
 ```text
-50.06143, 19.93658
+38.879167, -77.072222
 ```
-
-The first number is latitude and the second is longitude.
 
 Positive latitude means north of the Equator; negative latitude means south. Positive longitude means east of the Greenwich meridian; negative longitude means west.
 
-For most genealogy projects, decimal degrees are the simplest format to use. They are easy to copy from a map and easy to store in a YAML file.
-
 ## How to get coordinates from Google Maps
 
-You can find coordinates for a named place or for a specific point that does not have an address.
+You can find coordinates for a named place or select a precise point yourself. The second approach is often more useful for a grave or monument: zoom in until you can identify the exact location, then select that point rather than relying on a broad cemetery or town label.
 
 ### On a computer
 
 1. Open [Google Maps](https://maps.google.com/).
-2. Search for the place you want to locate.
+2. Search for the cemetery, monument or other place to visit.
 3. Zoom in until you can identify the exact point.
 4. Right-click that point on the map.
 5. The coordinates appear at the top of the menu. Click them to copy.
-
-If you need the location of a particular building, entrance, grave or church rather than the general place marker, select that exact point on the map.
 
 ### On a phone or tablet
 
@@ -54,15 +46,13 @@ If you need the location of a particular building, entrance, grave or church rat
 3. Touch and hold an unlabelled point on the map until a pin appears.
 4. Open the location details and look for the coordinate pair. Its position can vary with the device and app version.
 
-A tap on a named business or landmark may open its existing place information instead. To select a precise point, try pressing an unlabelled area nearby.
+A tap on a named landmark may open its general place information. To mark a particular grave or monument, zoom in and press the point you actually want to reach.
 
-Google's official instructions also explain how to enter coordinates into Maps and use different coordinate formats: [Search by latitude and longitude in Google Maps](https://support.google.com/maps/answer/18539).
+Google's official instructions explain how to enter coordinates into Maps and use different coordinate formats: [Search by latitude and longitude in Google Maps](https://support.google.com/maps/answer/18539).
 
 ## Check the coordinates before saving them
 
 A coordinate pair is only useful if the two numbers are in the right order and refer to the intended point.
-
-Keep these simple rules in mind:
 
 - Put latitude first and longitude second when using a combined coordinate pair.
 - Use a decimal point, not a decimal comma, in decimal-degree values.
@@ -70,59 +60,35 @@ Keep these simple rules in mind:
 - Longitude must be between -180 and 180.
 - Keep the minus sign if a coordinate is west or south.
 
-For example:
+For example, the pair below identifies a point in Arlington, Virginia, rather than the centre of Washington, D.C.:
 
 ```text
-50.06143
-19.93658
+38.879167
+-77.072222
 ```
 
-These are two separate values: latitude and longitude.
-
-Also remember that a coordinate copied from Google Maps identifies the point selected on Google's map. It does not prove that a historical event happened at that exact point.
+Always check the pin on the map. A coordinate copied from Google Maps identifies the point selected on Google's map; it does not prove that a historical event happened there.
 
 ## Add coordinates to an OGF record
 
-In OGF, coordinates can be stored as ordinary fields in the record describing the person, family, source or other relevant subject.
-
-For example, you can add coordinates to a person's birth location:
+Coordinates can be stored as ordinary fields in the record they describe. For example, a person's burial place can have its own latitude and longitude:
 
 ```yaml
----
-id: individual-1
-type: Individual
-name: Alex Smith
-birth_place: Kraków, Poland
-birth_latitude: 50.06143
-birth_longitude: 19.93658
+buri_plac: Arlington National Cemetery
+buri_plac_map_lati: 38.879167
+buri_plac_map_long: -77.072222
 ```
 
-The place name remains useful for reading and searching. The two coordinate fields provide a map position.
+The place name remains useful when reading the record. The coordinate fields identify the map point. The shared `buri_plac_map_` part pairs the latitude with its corresponding longitude.
 
-You can also use separate coordinate pairs for different places in the same record:
+You can use the same pattern for other locations, such as a birth place, residence, church or monument. Give each pair a matching prefix so that the Viewer can recognise which latitude and longitude belong together.
 
-```yaml
-birth_place: Kraków, Poland
-birth_latitude: 50.06143
-birth_longitude: 19.93658
+The OGF Viewer recognises coordinate field names ending in `latitude` or `lati`, and matching longitude fields ending in `longitude`, `longi` or `long`. It accepts decimal-degree coordinates as well as common degrees/minutes/seconds forms, including GEDCOM-style coordinate values. The original values remain stored in your record.
 
-death_place: London, United Kingdom
-death_latitude: 51.50722
-death_longitude: -0.12759
-```
+## Try it: John F. Kennedy's burial place
 
-The important part is that each latitude field has a corresponding longitude field with the same prefix. For example, `birth_latitude` belongs with `birth_longitude`, while `death_latitude` belongs with `death_longitude`.
+The GEDCOM-derived sample includes John F. Kennedy's record and coordinates for his burial place at Arlington National Cemetery. Open the sample directly in the Viewer: it will load the GEDCOM example and select Kennedy's record, where you can follow the map link to the marked location.
 
-The OGF Viewer recognises coordinate field names ending in `latitude` or `lati`, and matching longitude fields ending in `longitude`, `longi` or `long`. The shared part of the field names identifies the pair.
+[Open John F. Kennedy's record in the OGF Viewer](../../index.html?sample=en-gedcom&individual=I1604).
 
-You can add these fields to your project's dictionary and give them labels and descriptions that make sense for your project.
-
-## Open a location in the OGF Viewer
-
-When the [OGF Viewer](../../index.html) finds a valid latitude and longitude pair in a record, it creates a Google Maps link for that location.
-
-The link appears alongside the coordinate information. Select it to open the corresponding point in Google Maps.
-
-This means you can keep your research information in your OGF files and still jump directly to the map whenever you want to inspect a location.
-
-The Viewer accepts decimal-degree coordinates as well as common degrees/minutes/seconds forms, including GEDCOM-style coordinate values. The original values remain stored in your record; the Viewer interprets them to create the map link.
+This is the kind of location where precise coordinates are useful: not simply finding the city, but finding the particular place you may want to visit.

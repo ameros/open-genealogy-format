@@ -1,62 +1,94 @@
 # OGF Viewer Guide
 
-This guide explains how to use the OGF Viewer. It is an application manual, not a second introduction to the OGF format. For learning how to create and organise genealogy data, follow [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/).
+A short guide to working with genealogy projects in the OGF viewer.
 
-## Open a project or sample
+## Open a project or try a sample
 
-Use **Project / samples…** to start an empty project or load an example. To open a file from your computer, use **Open YAML file**. The sample chooser lets you inspect examples in the viewer; **Open current sample YAML** opens the original file behind the selected sample.
+Use **Project / samples…** to start a new empty project or load an example. The samples include English and Polish field names, custom keys, and an example imported from GEDCOM.
 
-For an introduction to the structure of an OGF file, see [Your first OGF file](learn/first-steps/) and [Learn from the samples](learn/samples/).
-
-## Find and inspect records
-
-Select a record to open its details. Follow linked references to move between related people, families and sources. The record directory also provides a copy action beside each record ID; it copies the complete reference, including its `@` delimiters.
-
-When editing a configured Family relationship field, the viewer offers suggestions from existing Individual records. You can still enter a reference manually. Learn how to structure these records in [People and families](learn/people-and-families/).
-
-## Edit and inspect records
-
-Use the **YAML** toolbar menu to choose **Edit YAML** and edit the current project in the viewer. Choose **Download YAML** to save the complete current project, including its records, dictionary and metadata. **Open current sample YAML** is different: it opens the original sample file for inspection rather than the current in-memory project.
-
-For guidance on field names, labels and settings, see [The field dictionary](learn/dictionary/) and [Project settings](learn/metadata/).
-
-## Explore the visual views
-
-### Family Tree
-
-Open the Tree View from the viewer. Select a node to focus on that record; use the ancestor, descendant and other-generation controls to change how much of the family is shown. Use zoom and pan to move around the graph. The tree displays relationships already present in Family records; it does not invent missing relationships. Configuration is explained in [Tree View and Person Timeline](learn/tree-view-and-timeline/).
-
-### Person Timeline
-
-Open an Individual card and choose **Show timeline**. Select an event to inspect its details and open a related person. Drag to pan and use the mouse wheel or zoom buttons. The timeline fits the available view when opened; use the reset-view icon to fit it again after zooming or panning. It is a read-only view assembled from existing records.
-
-The fields and events included in a timeline are controlled by project settings. See [Tree View and Person Timeline](learn/tree-view-and-timeline/) for configuration examples and the [Tree View specification](specs/TREE-VIEW.md) for the full rules.
-
-### Source Network
-
-Select a Source record and open the existing tree action to view its **Source Network**. The graph shows the Individuals and Families that cite that source. Select a connected person or family to re-root the graph around that record and explore its other source connections. When available, connection details show the event or repeated group in which the source is cited. The Source Network is read-only; it displays references already in your data.
-
-For help recording and connecting sources, see [Dates and sources](learn/dates-and-sources/).
+You can also link directly to a sample and, optionally, to one person in that sample. Add `sample` and `individual` query parameters to the Viewer URL. For example, `?sample=en-gedcom&individual=I1604` opens the GEDCOM-derived sample and selects John F. Kennedy. The `sample` value is the sample key used by the Viewer; `individual` is the record ID, with or without the surrounding `@` characters.
 
 ## Choose a colour theme
 
-Open **Project configuration** and use the **Colour theme** selector to choose Greens-n-Roses, Arboreal or Meadow. The viewer follows your browser or operating-system light/dark preference automatically; there is no separate appearance switch. Your selected colour theme is saved in this browser.
+Open **Project configuration** and use the **Colour theme** selector to choose Greens-n-Roses, Arboreal or Meadow. Meadow uses a bright, near-white interface with lively blue, coral and yellow Family Tree colours. The viewer follows your browser or operating-system light/dark preference automatically; there is no separate appearance switch. Your selected colour theme is saved in this browser.
 
-## Export and print a family tree
+## Work with records
 
-Use **Export tree** to open the PDF print workflow. **SVG** remains available under **Advanced export formats**. SVG exports the currently rendered tree as vector artwork without photographs. PDF opens a print layout containing the rendered tree and its photographs.
+The viewer displays the records in your project. Select a record to inspect its details and follow links to related records. Keep each person, family and source as a separate record, and use references to connect them.
 
-The print layout supports A4 to A0, portrait or landscape, and two scaling modes:
+## Understand field names
 
-- **Fit to one page** scales the complete tree to a single sheet.
-- **Actual size** keeps the tree's native scale and tiles it across multiple pages when needed.
+The dictionary supplies readable labels and organizes fields for display. A field key is still the data identifier: changing its label does not rename the stored key. Custom keys are allowed; add them to the dictionary when you want to give them a clear label or organize them for display.
 
-Choose **Print → Save as PDF** in the browser. For reliable dimensions, use the same paper size and orientation in the print dialog and turn off its headers and footers. Check the resulting PDF before sending it to a print shop, especially when printing a large tree with photographs.
+## Show a caption under a record portrait
 
-## Learn more
+Configure `@meta@.image_field` to select the portrait field. If a record also
+has a caption or photo credit, set `@meta@.image_caption` to the name of that
+record field (for example, `obje_titl`). Its value appears in italic beneath
+the portrait on the details card. This caption setting does not change the
+stored record value and is not shown in tree nodes.
 
-- [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/) — the only step-by-step learning path.
-- [OGF specification](specs/SPECIFICATION.md) — the authoritative rules of the data format.
-- [GEDCOM import guide](specs/GEDCOM-IMPORT.md) — how imported GEDCOM information is preserved.
-- [Tree View configuration](specs/TREE-VIEW.md) — detailed tree and timeline settings.
-- [Name display](specs/NAME-DISPLAY.md) — choosing which name variant appears in the viewer.
+## Choose which names appear
+
+An Individual can store more than one name variant. The viewer uses the name-display settings in `@meta@` to choose the title shown for a person and in references. Changing the display setting does not rewrite the recorded names. See [Name display](specs/NAME-DISPLAY.md) for examples, including a sample with two marriages where one uses a family-specific name and the other falls back to the linked Individual name.
+
+## Explore the family tree
+
+Open the tree view from the viewer. Select a node to focus on that record; use the ancestor, descendant and other-generation controls to change how much of the family is shown. Use zoom and pan to move around the graph. The tree displays relationships already present in Family records; it does not invent missing relationships. See [Tree view](specs/TREE-VIEW.md) for configuration details.
+
+## Explore source connections
+
+Select a Source record and open the existing tree action to view its **Source Network**. The graph connects that source to the Individuals and Families that cite it. Select a connected person or family to re-root the graph around that record and explore its other source connections. When available, the connection details show the event or repeated group in which the source is cited. The Source Network is read-only: it displays existing references and does not add, change or infer genealogy data.
+
+## Explore a person's timeline
+
+Open an Individual card and choose **Show timeline**. The separate SVG timeline
+collects that person's configured dates, marriages and divorces from linked
+Family records, children's births and deaths of spouses and children linked through those families. A spouse's birth stays on that spouse's own timeline. A child's death is shown only when it falls within the selected parent's known lifetime (inclusive); an unknown parent birth or death boundary is treated as open. Related people are shown once even if they appear in multiple linked families. Additional
+date fields can be configured under `@meta@.tree.individual.additional_dates`; use `event_label` for a fixed label or `event_field` to take the label from the same event occurrence.
+use dotted paths such as `resi.date` for repeated nested groups. Each occurrence
+keeps its own details, using the dictionary labels.
+
+Drag to pan and use the mouse wheel or zoom buttons. The timeline fits the
+available view when opened; use the reset-view icon to fit it again after zooming
+or panning. Select an event to see its details and open a related person.
+The timeline is a read-only view assembled from existing records; it does not
+create or modify genealogical facts. See [Person Timeline configuration](specs/TREE-VIEW.md#person-timeline)
+and try the [Person Timeline sample](samples/sample-en-person-timeline.ogf.yaml).
+
+## Save and export
+
+Use the **YAML** toolbar menu to **Edit YAML** in the viewer, **Open YAML file…**
+to load a YAML file from your computer, or **Download YAML** for the complete
+current project. Use **Export tree** for PDF output; SVG remains
+available under Advanced export formats.
+
+The tree can also be exported as SVG or prepared for PDF printing:
+
+- **SVG** exports the currently rendered tree as vector artwork without photographs. It is available under **Advanced export formats**.
+- **PDF** opens a print layout. Use the browser's **Print → Save as PDF** option. The print layout supports A4 to A0, portrait or landscape, and two scaling modes:
+  - **Fit to one page** shrinks the complete tree to one sheet.
+  - **Actual size** keeps the tree's native scale and tiles it across multiple pages when needed.
+
+For a clean PDF, select the same paper size and orientation in the browser print dialog and turn off its headers and footers. Check the resulting PDF before sending it to a print shop, especially when printing a large tree with photographs.
+
+## Learn to write genealogy data
+
+For a friendly, step-by-step introduction, visit [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/). It explains how to write people and family records, use dates and sources, add photographs, and learn from complete YAML samples.
+
+The toolbar's **Open current sample YAML** button opens the actual file behind the selected sample. The separate **YAML** menu edits or downloads the current in-memory project. You can also browse the [English sample](samples/sample-en.ogf.yaml), [GEDCOM-derived sample](samples/sample-en-from-gedcom.ogf.yaml), [Polish sample](samples/sample-pl.ogf.yaml), [repeated-groups sample](samples/sample-en-repeated-events.ogf.yaml), [Person Timeline sample](samples/sample-en-person-timeline.ogf.yaml), and [marriage name history sample](samples/sample-en-marriage-name-history.ogf.yaml) directly. This sample also demonstrates a husband taking his wife's surname (Jack White), alongside Jacqueline Kennedy Onassis using different contextual names in two marriages.
+
+## Technical documentation
+
+- [OGF specification](https://github.com/ameros/open-genealogy-format/blob/main/specs/SPECIFICATION.md) — the rules of the data format.
+- [GEDCOM import guide](https://github.com/ameros/open-genealogy-format/blob/main/specs/GEDCOM-IMPORT.md) — how imported GEDCOM information is preserved, including repeated structures.
+- [Tree view](https://github.com/ameros/open-genealogy-format/blob/main/specs/TREE-VIEW.md) — tree configuration and behaviour.
+- [Name display](https://github.com/ameros/open-genealogy-format/blob/main/specs/NAME-DISPLAY.md) — name variants and display settings.
+
+
+
+## Sharing a person
+
+Use the share icon in an Individual card to copy a link to that person. When the record belongs to a built-in sample, the link opens the sample and selects the person automatically.
+
+For your own project, the link contains the person's record ID. Send the OGF YAML file as well; the recipient can open the link, load that YAML file, and the Viewer will select the person named in the link. The YAML data is not uploaded or included in the link.

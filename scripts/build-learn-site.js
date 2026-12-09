@@ -60,7 +60,10 @@ function inlineMarkdown(source) {
     const href = rawHref.trim();
     if (/^javascript:/i.test(href) || /^data:/i.test(href)) return label;
     const external = /^https?:\/\//i.test(href);
-    const safeHref = escapeHtml(href);
+    // The full Markdown source was HTML-escaped before link parsing. Keep its
+    // entities as-is here; escaping a second time would turn query separators
+    // such as `&` into `&amp;amp;` and break links with multiple parameters.
+    const safeHref = href;
     return stash(`<a href="${safeHref}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${label}</a>`);
   });
   text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
