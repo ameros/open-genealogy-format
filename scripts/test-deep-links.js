@@ -28,7 +28,17 @@ for (const key of ["sample", "individual", "family", "source", "view"]) {
   assert.ok(app.includes(`params.get("${key}")`), `Viewer recognises ${key}`);
 }
 assert.match(app, /normalizeDeepLinkRecordId/, "Record IDs accept optional @ delimiters");
-assert.match(app, /share-person-card-btn/, "Individual cards expose a share action");
+assert.match(app, /share-person-card-btn/, "Individual cards expose a share action on the deployed site");
+assert.match(app, /doc\.type === "Individual" && !isLocalDevelopmentHost\(\)/, "person-sharing action is omitted on local development hosts");
+const localHostHelperStart = app.indexOf("function isLocalDevelopmentHost(");
+const localHostHelperEnd = app.indexOf("\n}", localHostHelperStart);
+assert.ok(localHostHelperStart >= 0 && localHostHelperEnd > localHostHelperStart, "local-host detection helper is present");
+const isLocalDevelopmentHost = Function(`${app.slice(localHostHelperStart, localHostHelperEnd + 2)}\nreturn isLocalDevelopmentHost;`)();
+assert.equal(isLocalDevelopmentHost("localhost", "http:"), true, "localhost hides sharing");
+assert.equal(isLocalDevelopmentHost("127.0.0.1", "http:"), true, "IPv4 loopback hides sharing");
+assert.equal(isLocalDevelopmentHost("::1", "http:"), true, "IPv6 loopback hides sharing");
+assert.equal(isLocalDevelopmentHost("ameros.github.io", "https:"), false, "deployed site keeps sharing");
+assert.equal(isLocalDevelopmentHost("", "file:"), true, "file-based local previews hide sharing");
 assert.match(app, /searchParams\.set\("individual", String\(doc\.id\)/, "Person sharing includes the Individual ID");
 assert.match(app, /searchParams\.set\("sample", sampleKey\)/, "Built-in sample links retain their sample key");
 assert.match(app, /pendingDeepLinkIndividualId/, "Shared YAML retains a pending Individual selection");

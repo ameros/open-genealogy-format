@@ -428,7 +428,10 @@ assert.ok(sourceNetworkToolbarMarkup.includes('id="source-network-fit"') && sour
 assert.ok(viewerCss.includes('.source-network-header button.tree-icon-button') && viewerCss.includes('.source-network-header button.tree-icon-button:focus-visible'), "Source Network focus control shares Family Tree button sizing and focus styling");
 const lucideCss = fs.readFileSync(path.join(__dirname, '../css/lucide-icons.css'), 'utf8');
 assert.ok(['git-branch','focus','panel-right','minus'].every(name => lucideCss.includes(`.icon-${name}::before`)), "all added tree toolbar Lucide glyphs are mapped in the local font CSS");
-assert.ok(treeSource.includes('function updateOrientationControl()') && treeSource.includes("orientation.value === 'horizontal' ? 'vertical' : 'horizontal'"), "orientation icon and tooltip track the selected layout and toggle between layouts");
+assert.ok(treeSource.includes("button.title = 'Switch the layout';") && treeSource.includes("button.setAttribute('aria-label', button.title);"), "orientation control uses one fixed, neutral tooltip");
+assert.ok(treeSource.includes("orientation.value = orientation.value === 'horizontal' ? 'vertical' : 'horizontal';") && treeSource.includes("orientation.dispatchEvent(new Event('change', { bubbles: true }));"), "orientation button still switches the selected layout and triggers a redraw");
+assert.ok(viewerHtml.includes('ogf-tree.js?v=1.12.1-switch-layout-tooltip') && treeToolbarMarkup.includes('title="Switch the layout"'), "tree tooltip markup and script cache version are updated");
+assert.ok(treeSource.includes("const icon = horizontal ? 'icon-network' : 'icon-git-branch';"), "orientation button shows the alternative layout icon rather than the current layout icon");
 assert.ok(viewerCss.includes('.tree-toolbar-generations { display:flex;') && viewerCss.includes('main.tree-mode #tree-pane .tree-toolbar-generations { order:3; flex:1 0 100%'), "mobile tree toolbar uses a deliberate second row for generation selectors");
 assert.ok(viewerCss.includes('main.tree-mode .tree-context-toolbar .tree-toolbar-close { order:4; margin-left:auto; align-self:center; }'), "mobile tree close control shares the generation-selector row and aligns to the right");
 

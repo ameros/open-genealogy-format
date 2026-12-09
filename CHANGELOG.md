@@ -1,3 +1,9 @@
+## [1.12.1] - Unreleased
+
+### Fixed
+- Hide the Individual-card sharing action on localhost, loopback addresses and file-based local previews; keep it available on the deployed site.
+- Family Tree orientation control now displays the icon for the alternative layout, making the action clearer.
+
 ## [1.12.0] - Unreleased
 
 ### Added

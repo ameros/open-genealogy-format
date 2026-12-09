@@ -723,11 +723,9 @@
     const button = document.getElementById('tree-orientation-toggle');
     if (!button || !orientation) return;
     const horizontal = orientation.value === 'horizontal';
-    const next = horizontal ? 'vertical' : 'horizontal';
-    const label = horizontal ? 'Horizontal' : 'Vertical';
-    const icon = horizontal ? 'icon-git-branch' : 'icon-network';
+    const icon = horizontal ? 'icon-network' : 'icon-git-branch';
     button.innerHTML = `<i class="${icon}" aria-hidden="true"></i>`;
-    button.title = `Layout: ${label} · switch to ${next}`;
+    button.title = 'Switch the layout';
     button.setAttribute('aria-label', button.title);
     button.setAttribute('aria-pressed', String(horizontal));
   }
