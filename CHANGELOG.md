@@ -2,7 +2,7 @@
 
 ### Added
 - The Viewer recognizes matching latitude and longitude fields in OGF records and adds a Google Maps link for valid coordinate pairs. It supports decimal degrees and common degrees/minutes/seconds notation, including GEDCOM-style values.
-- Added Viewer deep links using `sample` and `individual` query parameters, allowing a URL to load a sample and open a specific person record.
+- Added Viewer deep links using `sample`, typed record selectors (`individual`, `family`, `source`) and `view` query parameters to open Family Tree, Person Timeline, Source Network or the selected person's map link after loading a sample. Existing sample/person links remain compatible.
 - Added a share action to Individual cards. It copies a direct link to the selected person; links to built-in samples load automatically, while links to user-provided YAML can be shared alongside the YAML file.
 
 ### Compatibility
