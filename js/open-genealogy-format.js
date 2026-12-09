@@ -22,6 +22,7 @@ const SAMPLE_FILES = {
 };
 let currentSampleSourcePath = null;
 let pendingDeepLinkIndividualId = null;
+let pendingDeepLink = null;
 function setCurrentSampleSource(path) {
   currentSampleSourcePath = path || null;
 }
@@ -1005,26 +1006,119 @@ function getRecordPlace(doc) {
   return getConfiguredRecordSummaryValue(doc, "place");
 }
 
-function applyPendingIndividualDeepLink() {
-  if (!pendingDeepLinkIndividualId) return false;
-  const targetId = normalizeDeepLinkRecordId(pendingDeepLinkIndividualId);
-  const target = state.docs.find(doc => doc.type === "Individual" && doc.id === targetId);
-  if (!target) return false;
+function normalizeDeepLinkRecordId(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return "";
+  return `@${raw.replace(/^@+|@+$/g, "")}@`;
+}
 
+function findDeepLinkRecord(type, value) {
+  const targetId = normalizeDeepLinkRecordId(value);
+  if (!targetId) return null;
+  return state.docs.find(doc => doc.type === type && doc.id === targetId) || null;
+}
+
+function applyDeepLinkSelection(deepLink = pendingDeepLink) {
+  if (!deepLink) return { selected: null, warning: "" };
+  const requests = [["individual", "Individual"], ["family", "Family"], ["source", "Source"]]
+    .filter(([key]) => deepLink[key]);
+
+  if (requests.length > 1) {
+    return { selected: null, warning: "This link specifies more than one record. Use only one of individual, family or source." };
+  }
+
+  let selected = null;
+  if (requests.length) {
+    const [key, type] = requests[0];
+    selected = findDeepLinkRecord(type, deepLink[key]);
+    if (!selected) return { selected: null, warning: `${type} ${deepLink[key]} was not found in the loaded project.` };
+  } else if (["timeline", "map"].includes(deepLink.view)) {
+    return { selected: null, warning: `The ${deepLink.view} view requires an individual parameter.` };
+  } else if (deepLink.view === "source-network") {
+    return { selected: null, warning: "The source-network view requires a source parameter." };
+  } else if (deepLink.view === "tree") {
+    return { selected: null, warning: "The tree view requires an individual or family parameter." };
+  }
+
+  if (selected) {
+    state.selectedId = selected.id;
+    state.activeTab = selected.type || "All";
+    state.editMode = false;
+    updateTabUI();
+    renderDirectory({ autoSelect: false });
+    renderInspector();
+    setDirectoryVisible(false);
+  }
+  pendingDeepLink = null;
   pendingDeepLinkIndividualId = null;
-  state.selectedId = target.id;
-  state.activeTab = "Individual";
-  state.editMode = false;
-  updateTabUI();
-  renderDirectory({ autoSelect: false });
-  renderInspector();
-  setDirectoryVisible(false);
+  return { selected, warning: "" };
+}
+
+function applyPendingIndividualDeepLink() {
+  if (!pendingDeepLinkIndividualId && !pendingDeepLink) return false;
+  const result = applyDeepLinkSelection();
   const status = document.getElementById("yaml-status");
-  if (status) {
-    status.textContent = `Opened ${target.id} from the shared link.`;
+  if (result.warning) {
+    if (status) { status.textContent = result.warning; status.style.color = "var(--warning)"; }
+    pendingDeepLink = null;
+    pendingDeepLinkIndividualId = null;
+    return false;
+  }
+  if (status && result.selected) {
+    status.textContent = `Opened ${result.selected.id} from the shared link.`;
     status.style.color = "var(--success)";
   }
-  return true;
+  return !!result.selected;
+}
+
+function openDeepLinkedView(view, record) {
+  if (!view) return { opened: false, warning: "" };
+  if (view === "timeline") {
+    if (record.type !== "Individual") return { opened: false, warning: "The timeline view requires an Individual record." };
+    if (!window.OGFTimeline?.open) return { opened: false, warning: "The timeline view is not available." };
+    window.OGFTimeline.open(record.id);
+    return { opened: true, warning: "" };
+  }
+  if (view === "source-network") {
+    if (!["Source", "Individual", "Family"].includes(record.type)) return { opened: false, warning: "Source Network requires a Source, Individual or Family record." };
+    if (!window.OGFSourceNetwork?.open) return { opened: false, warning: "Source Network is not available." };
+    window.OGFSourceNetwork.open(record.id);
+    return { opened: true, warning: "" };
+  }
+  if (view === "tree") {
+    if (!["Individual", "Family"].includes(record.type)) return { opened: false, warning: "Family Tree requires an Individual or Family record." };
+    document.getElementById("tree-view-btn")?.click();
+    return { opened: !!document.querySelector("main")?.classList.contains("tree-mode"), warning: "" };
+  }
+  if (view === "map") {
+    if (record.type !== "Individual") return { opened: false, warning: "The map view requires an Individual record." };
+    const link = [...document.querySelectorAll("#card-container a[href*='google.com/maps']")][0];
+    if (!link) return { opened: false, warning: "No valid map coordinates were found on the selected Individual card." };
+    link.click();
+    return { opened: true, warning: "" };
+  }
+  return { opened: false, warning: `Unknown view "${view}". Supported views: tree, timeline, source-network, map.` };
+}
+
+function applyPendingDeepLinkView() {
+  if (!pendingDeepLink) return false;
+  const deepLink = pendingDeepLink;
+  const selectedResult = applyDeepLinkSelection(deepLink);
+  const status = document.getElementById("yaml-status");
+  if (selectedResult.warning) {
+    if (status) { status.textContent = selectedResult.warning; status.style.color = "var(--warning)"; }
+    pendingDeepLink = null;
+    pendingDeepLinkIndividualId = null;
+    return false;
+  }
+  if (!deepLink.view) return !!selectedResult.selected;
+  if (!selectedResult.selected) return false;
+  const result = openDeepLinkedView(deepLink.view, selectedResult.selected);
+  if (status) {
+    status.textContent = result.opened ? `Loaded requested view: ${deepLink.view}.` : result.warning;
+    status.style.color = result.opened ? "var(--success)" : "var(--warning)";
+  }
+  return result.opened;
 }
 
 function rebuildFromEditor() {
@@ -3147,7 +3241,7 @@ function normalizeDeepLinkRecordId(value) {
   return `@${raw.replace(/^@+|@+$/g, "")}@`;
 }
 
-async function loadSample(language, requestedIndividualId = null) {
+async function loadSample(language, requestedIndividualId = null, requestedDeepLink = null) {
   const filename = SAMPLE_FILES[language];
   const status = document.getElementById("yaml-status");
   const editor = document.getElementById("yaml-editor");
@@ -3184,28 +3278,13 @@ async function loadSample(language, requestedIndividualId = null) {
     updateTabUI();
     rebuildFromEditor();
 
-    let selectedFromLink = false;
-    if (requestedIndividualId) {
-      const targetId = normalizeDeepLinkRecordId(requestedIndividualId);
-      const target = state.docs.find(doc => doc.type === "Individual" && doc.id === targetId);
-      if (target) {
-        state.selectedId = target.id;
-        state.activeTab = "Individual";
-        state.editMode = false;
-        updateTabUI();
-        renderDirectory({ autoSelect: false });
-        renderInspector();
-        setDirectoryVisible(false);
-        selectedFromLink = true;
-      } else {
-        status.textContent = `Loaded ${filename}, but individual ${requestedIndividualId} was not found.`;
-        status.style.color = "var(--warning)";
-      }
-    }
+    if (requestedDeepLink) pendingDeepLink = requestedDeepLink;
+    else if (requestedIndividualId) pendingDeepLink = { individual: requestedIndividualId };
+    const selectedFromLink = pendingDeepLink ? applyPendingDeepLinkView() : false;
 
-    if (!requestedIndividualId || selectedFromLink) {
+    if (!pendingDeepLink && (!requestedDeepLink || selectedFromLink)) {
       status.textContent = selectedFromLink
-        ? `Loaded ${filename} and opened ${state.selectedId}.`
+        ? `Loaded ${filename} and opened the requested record/view.`
         : `Loaded ${filename} (${docs.length} docs)`;
       status.style.color = "var(--success)";
     }
@@ -3226,18 +3305,31 @@ document.getElementById("sample-select").addEventListener("change", event => {
   else if (language) loadSample(language);
 });
 
+function readViewerDeepLink(params) {
+  const rawView = (params.get("view") || "").trim().toLowerCase();
+  const aliases = { source_network: "source-network", sourcenetwork: "source-network", "family-tree": "tree", "person-timeline": "timeline" };
+  return {
+    sample: (params.get("sample") || "").trim(),
+    view: aliases[rawView] || rawView,
+    individual: (params.get("individual") || "").trim(),
+    family: (params.get("family") || "").trim(),
+    source: (params.get("source") || "").trim()
+  };
+}
+
 async function initializeViewerFromUrl() {
-  const params = new URLSearchParams(window.location.search);
-  const sample = params.get("sample");
-  const individual = params.get("individual");
-  if (sample) {
-    await loadSample(sample, individual);
+  const deepLink = readViewerDeepLink(new URLSearchParams(window.location.search));
+  const hasRecord = !!(deepLink.individual || deepLink.family || deepLink.source);
+  const hasDeepLink = hasRecord || !!deepLink.view;
+  if (deepLink.sample) {
+    await loadSample(deepLink.sample, deepLink.individual || null, hasDeepLink ? deepLink : null);
   } else {
-    pendingDeepLinkIndividualId = individual || null;
+    pendingDeepLink = hasDeepLink ? deepLink : null;
+    pendingDeepLinkIndividualId = deepLink.individual || null;
     await loadNewProject();
-    if (individual) {
+    if (hasDeepLink) {
       const status = document.getElementById("yaml-status");
-      status.textContent = "This link points to a person in a shared OGF file. Load that YAML file to open the person automatically.";
+      status.textContent = "This link points to a record or view in a shared OGF file. Load that YAML file to open it automatically.";
       status.style.color = "var(--warning)";
     }
   }
@@ -3563,6 +3655,6 @@ window.OGFApp = {
   }
 };
 
-// A shared URL can open a known sample and, optionally, a specific Individual.
-// Example: ?sample=en-gedcom&individual=I1604
+// Shared URLs can load a sample, select an Individual/Family/Source and open
+// a Viewer workspace (tree, timeline, source-network or map).
 initializeViewerFromUrl();
