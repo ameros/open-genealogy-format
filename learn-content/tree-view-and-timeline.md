@@ -177,3 +177,9 @@ tree:
 The names in this example are illustrative. Adapt them to the keys in your own records and keep the matching dictionary labels in `@dictionary@`.
 
 To open and navigate these views in the OGF Viewer, see the [Viewer Guide](https://github.com/ameros/open-genealogy-format/blob/main/VIEWER-GUIDE.md#explore-the-visual-views). For the complete behavior and configuration rules, see the [Tree View specification](https://github.com/ameros/open-genealogy-format/blob/main/specs/TREE-VIEW.md).
+
+## See it in practice
+
+- Open the [Person Timeline in the OGF Viewer](../../index.html?sample=en-timeline&individual=I-T1&view=timeline) to explore the configured life events and related-person events.
+- Open the [Family Tree in the OGF Viewer](../../index.html?family=F-T1&sample=en-timeline&view=tree) to explore the relationships in the same sample.
+- [Inspect the Person Timeline sample YAML](../../samples/sample-en-person-timeline.ogf.yaml) to see the records and matching metadata configuration.

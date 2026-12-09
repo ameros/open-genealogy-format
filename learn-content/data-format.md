@@ -103,3 +103,7 @@ A typical project may contain these documents:
 These parts have different jobs. Metadata and the dictionary help a viewer work with your data, but the records remain the source of truth.
 
 For the formal rules, see the [OGF specification](https://github.com/ameros/open-genealogy-format/blob/main/specs/SPECIFICATION.md). To see complete files, visit [Learn from the samples](../samples/).
+
+## See it in practice
+
+Open the [Source Network sample in the OGF Viewer](../../index.html?sample=en-source-network&source=S1&view=source-network) to follow references between Individuals, Families, Sources and a Submitter, or [inspect the sample YAML](../../samples/sample-en-source-network.ogf.yaml).

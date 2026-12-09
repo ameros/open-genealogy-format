@@ -10,7 +10,7 @@ const viewerAppPath = path.join(__dirname, "../js/open-genealogy-format.js");
 const viewerAppSourceForHelper = fs.readFileSync(viewerAppPath, "utf8");
 assert.match(viewerAppSourceForHelper, /entries\.push\(\{ key, value: null, group: groupIndex \}\)/, "bare YAML keys are parsed as present null-valued fields");
 assert.match(viewerAppSourceForHelper, /out\.push\(entry\.key \+ ":"\)/, "null-valued fields serialize as bare YAML keys");
-assert.match(viewerAppSourceForHelper, /entries\.push\(\{ key: "deat", value: "Y", group \}\)/, "GEDCOM DEAT imports as deat: Y");
+assert.match(viewerAppSourceForHelper, /entries\.push\(\{ key: "deat", value: "Y", group \}\)/, "GEDCOM DEAT imports retain the original deat presence marker");
 const captionHelperStart = viewerAppSourceForHelper.indexOf("function getConfiguredImageCaption(");
 assert.ok(captionHelperStart >= 0, "image-caption helper is part of the main viewer script");
 const captionHelperEnd = viewerAppSourceForHelper.indexOf("\n}\n", captionHelperStart);
@@ -326,7 +326,7 @@ const idGeneratorStart = viewerApp.indexOf("function nextRecordId(type) {");
 const idGeneratorEnd = viewerApp.indexOf("\n}", idGeneratorStart);
 assert.ok(idGeneratorStart >= 0 && idGeneratorEnd > idGeneratorStart, "record ID generator is present");
 const nextRecordId = vm.runInNewContext(
-  `const allocatedSequences = Object.create(null); const state = { docs: [{id: "individual-2"}, {id: "@I3@"}, {id: "family-4"}] }; ${viewerApp.slice(idGeneratorStart, idGeneratorEnd + 2)}; nextRecordId`,
+  `const idCounters = Object.create(null); const state = { docs: [{id: "individual-2"}, {id: "@I3@"}, {id: "family-4"}] }; ${viewerApp.slice(idGeneratorStart, idGeneratorEnd + 2)}; nextRecordId`,
 );
 assert.equal(nextRecordId("Individual"), "individual-3", "Individual sequence scans existing plain IDs without confusing GEDCOM IDs");
 assert.equal(nextRecordId("Family"), "family-5", "Family sequence is independent");

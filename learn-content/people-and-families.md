@@ -67,3 +67,7 @@ Try the [English sample](../../samples/sample-en.ogf.yaml) or the [Polish sample
 The Viewer can bring together dated events from a person's record and connected Family records. The [Tree View and Person Timeline guide](../tree-view-and-timeline/) explains how to connect your field names to those views and what events can appear.
 
 When editing Family records in the OGF Viewer, configured relationship fields offer suggestions from existing Individual records. The [Viewer Guide](https://github.com/ameros/open-genealogy-format/blob/main/VIEWER-GUIDE.md#find-and-inspect-records) explains how to use those controls.
+
+## See it in practice
+
+Open the Polish sample directly in the [OGF Viewer with its family tree](../../index.html?sample=pl&family=F1&view=tree), or [inspect the Polish sample YAML](../../samples/sample-pl.ogf.yaml). It uses Polish field names and labels while keeping the same Individual, Family and Source record structure.

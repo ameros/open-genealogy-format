@@ -2468,6 +2468,20 @@ function convertGedcomToOgf(gedText) {
       }
     }
 
+    // Preserve the presence of a GEDCOM DEAT event as the source-derived
+    // deat: Y marker used by the imported metadata. Keep its date/place
+    // children flattened as deat_date / deat_plac; never replace a
+    // structured repeated deat occurrence or a non-empty source value.
+    if (rec.tag === "INDI" && (rec.children || []).some(node => node.tag === "DEAT")) {
+      const deathMarker = entries.find(entry => entry.key === "deat");
+      if (!deathMarker) {
+        group = gedcomGroupIds.get("deat") || 0;
+        entries.push({ key: "deat", value: "Y", group });
+      } else if (deathMarker.value === null || deathMarker.value === "") {
+        deathMarker.value = "Y";
+      }
+    }
+
     const recordDoc = {
       id,
       type,
@@ -3124,6 +3138,209 @@ document.getElementById("export-yaml-action")?.addEventListener("click", () => {
   closeExportMenu?.(); document.getElementById("yaml-download-action")?.click();
 });
 
+function reviewUnknownLifeStatuses(importFormat = "yaml") {
+  const tree = state.meta?.tree || {};
+  const individualConfig = tree.individual || {};
+  const birthPath = typeof individualConfig.birth?.date === "string" ? individualConfig.birth.date.trim() : "";
+  const deathConfig = individualConfig.death || {};
+  const deathPath = typeof deathConfig.date === "string" ? deathConfig.date.trim() : "";
+  const configuredMarker = typeof deathConfig.deceased_field === "string" ? deathConfig.deceased_field.trim() : "";
+  const configuredValue = deathConfig.deceased_value === undefined || deathConfig.deceased_value === null
+    ? "" : String(deathConfig.deceased_value); 
+  const markerInputDefault = configuredMarker;
+  const markerConfigurationExists = Boolean(configuredMarker);
+  const showMarkerConfiguration = importFormat !== "gedcom" && !markerConfigurationExists;
+  const getPath = (object, path) => {
+    if (!object || !path) return { exists: false, value: undefined };
+    const parts = path.split(".");
+    let value = object;
+    for (const part of parts) {
+      if (!value || typeof value !== "object" || !Object.prototype.hasOwnProperty.call(value, part)) {
+        return { exists: false, value: undefined };
+      }
+      value = value[part];
+    }
+    return { exists: true, value };
+  };
+  const isPositiveMarker = value => value !== false && value !== "false" && value !== 0 && value !== "0";
+  const matchesDeceasedMarker = marker => {
+    if (!marker.exists) return false;
+    if (configuredValue !== "") {
+      return marker.value !== null && marker.value !== undefined &&
+        String(marker.value).trim().toLocaleLowerCase() === configuredValue.trim().toLocaleLowerCase();
+    }
+    return isPositiveMarker(marker.value);
+  };
+  const extractYear = value => {
+    if (value === null || value === undefined || Array.isArray(value) || typeof value === "object") return null;
+    const match = String(value).match(/(?:^|[^\d])([+-]?\d{3,4})(?=$|[^\d])/);
+    if (!match) return null;
+    const year = Number(match[1]);
+    return Number.isFinite(year) ? year : null;
+  };
+  const cutoffYear = new Date().getFullYear() - 110;
+  const candidates = state.docs.filter(doc => {
+    if (!doc || doc.type !== (tree.individual_type || "Individual")) return false;
+    const marker = getPath(doc.map, configuredMarker);
+    if (matchesDeceasedMarker(marker)) return false;
+    // A configured death date field is explicit evidence when the field is
+    // present, even if its value is blank.
+    if (deathPath && getPath(doc.map, deathPath).exists) return false;
+    const birth = getPath(doc.map, birthPath);
+    const year = birth.exists ? extractYear(birth.value) : null;
+    return year !== null && year < cutoffYear;
+  });
+  if (!candidates.length) return;
+
+  const overlay = document.createElement("div");
+  overlay.className = "modal-backdrop open";
+  overlay.style.zIndex = "10000";
+  overlay.innerHTML = `
+    <section class="modal life-status-modal" role="dialog" aria-modal="true" aria-labelledby="life-status-title" style="width:min(560px,100%);">
+      <header class="modal-header">
+        <span id="life-status-title">Review living status</span>
+        <button type="button" data-life-close aria-label="Close">×</button>
+      </header>
+      <div class="modal-body">
+        <p class="modal-help">These people have a recorded birth year more than 110 years ago and no explicit death information. Age is only a reason to ask, not evidence of death.</p>
+        <div id="life-status-progress" style="font-size:12px;color:var(--muted);margin-bottom:12px"></div>
+        <h3 id="life-status-person" style="font-size:20px;margin:0 0 5px"></h3>
+        <div id="life-status-birth" style="font-size:13px;color:var(--muted);margin-bottom:18px"></div>
+        <p style="margin:0 0 10px">Is this person living?</p>
+        <div id="life-status-choices" style="display:grid;grid-template-columns:1fr;gap:8px">
+          <button type="button" data-answer="yes" aria-pressed="false">Yes, living</button>
+          <button type="button" data-answer="no" aria-pressed="false">No, deceased</button>
+          <button type="button" data-answer="unsure" aria-pressed="false">Not sure</button>
+        </div>
+        <div id="life-status-marker-settings" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px">
+          <label style="font-size:12px">Deceased marker field
+            <input id="life-status-field" type="text" style="display:block;width:100%;margin-top:5px" />
+          </label>
+          <label style="font-size:12px">Deceased marker value
+            <input id="life-status-value" type="text" style="display:block;width:100%;margin-top:5px" />
+          </label>
+        </div>
+        <p id="life-status-marker-help" style="font-size:11px;color:var(--muted);margin-top:6px">Leave the value empty to use field presence only.</p>
+      </div>
+      <footer class="modal-footer" style="gap:8px;flex-wrap:wrap">
+        <button type="button" data-life-skip>Skip this person</button>
+        <button type="button" data-life-next class="primary" disabled>Next person</button>
+        <button type="button" data-life-stop>Skip remaining</button>
+      </footer>
+    </section>`;
+  document.body.appendChild(overlay);
+
+  const progress = overlay.querySelector("#life-status-progress");
+  const name = overlay.querySelector("#life-status-person");
+  const birthLabel = overlay.querySelector("#life-status-birth");
+  const fieldInput = overlay.querySelector("#life-status-field");
+  const valueInput = overlay.querySelector("#life-status-value");
+  const nextButton = overlay.querySelector("[data-life-next]");
+  const choices = [...overlay.querySelectorAll("[data-answer]")];
+  fieldInput.value = markerInputDefault;
+  valueInput.value = configuredValue;
+  const markerSettings = overlay.querySelector("#life-status-marker-settings");
+  const markerHelp = overlay.querySelector("#life-status-marker-help");
+  if (!showMarkerConfiguration) {
+    markerSettings.style.display = "none";
+    markerHelp.style.display = "none";
+  }
+  // Reuse the imported metadata's localized marker value. When one is
+  // configured, keep it read-only so the review cannot silently diverge
+  // from the dataset's convention; allow entry only when none is configured.
+  valueInput.readOnly = configuredValue !== "";
+  if (valueInput.readOnly) valueInput.title = "Configured in the imported metadata";
+  let index = 0;
+  let selected = null;
+  const answers = new Map();
+
+  const close = apply => {
+    if (apply) {
+      const deceased = [...answers.entries()].filter(([, answer]) => answer === "no");
+      if (deceased.length) {
+        const markerField = fieldInput.value.trim();
+        if (!markerField) {
+          fieldInput.focus();
+          fieldInput.setCustomValidity("Enter a field key for the deceased marker.");
+          fieldInput.reportValidity();
+          return;
+        }
+        fieldInput.setCustomValidity("");
+        const markerValue = valueInput.value;
+        const metaDoc = state.docs.find(doc => doc.id === "@meta@" || doc.type === "Meta");
+        if (metaDoc) {
+          state.meta.tree = state.meta.tree || {};
+          state.meta.tree.individual = state.meta.tree.individual || {};
+          state.meta.tree.individual.death = state.meta.tree.individual.death || {};
+          state.meta.tree.individual.death.deceased_field = markerField;
+          if (markerValue.trim() === "") delete state.meta.tree.individual.death.deceased_value;
+          else state.meta.tree.individual.death.deceased_value = markerValue;
+          const treeEntry = metaDoc.entries.find(entry => entry.key === "tree");
+          if (treeEntry) treeEntry.value = state.meta.tree;
+          metaDoc.map.tree = state.meta.tree;
+        }
+        for (const [doc, answer] of answers) {
+          if (answer !== "no") continue;
+          if (!doc.entries.some(entry => entry.key === markerField)) {
+            const group = doc.entries.length ? Math.max(...doc.entries.map(entry => Number(entry.group) || 0)) : 0;
+            doc.entries.push({ key: markerField, value: markerValue.trim() === "" ? null : markerValue, group });
+          } else {
+            const markerEntry = doc.entries.find(entry => entry.key === markerField);
+            markerEntry.value = markerValue.trim() === "" ? null : markerValue;
+          }
+          doc.map[markerField] = markerValue.trim() === "" ? null : markerValue;
+        }
+        syncDocsToEditor();
+      }
+    }
+    overlay.remove();
+    document.removeEventListener("keydown", onKeyDown);
+  };
+  const onKeyDown = event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close(true);
+    }
+  };
+  const showCurrent = () => {
+    const doc = candidates[index];
+    const birth = getPath(doc.map, birthPath);
+    progress.textContent = `Person ${index + 1} of ${candidates.length}`;
+    name.textContent = getRecordTitle(doc) || doc.id;
+    birthLabel.textContent = `Birth: ${birth.exists ? String(birth.value ?? "") : "—"}`;
+    selected = null;
+    choices.forEach(button => button.setAttribute("aria-pressed", "false"));
+    nextButton.disabled = true;
+    nextButton.textContent = index === candidates.length - 1 ? "Finish review" : "Next person";
+    // When YAML has no marker convention, ask for it only alongside the
+    // first person. The chosen definition is then reused for the sequence.
+    if (showMarkerConfiguration && index > 0) {
+      markerSettings.style.display = "none";
+      markerHelp.style.display = "none";
+    }
+  };
+  const advance = answer => {
+    if (answer) answers.set(candidates[index], answer);
+    if (index >= candidates.length - 1) close(true);
+    else { index += 1; showCurrent(); }
+  };
+  choices.forEach(button => button.addEventListener("click", () => {
+    selected = button.dataset.answer;
+    choices.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    nextButton.disabled = false;
+  }));
+  nextButton.addEventListener("click", () => advance(selected));
+  overlay.querySelector("[data-life-skip]").addEventListener("click", () => advance("unsure"));
+  overlay.querySelector("[data-life-stop]").addEventListener("click", () => close(true));
+  overlay.querySelector("[data-life-close]").addEventListener("click", () => close(true));
+  overlay.addEventListener("click", event => {
+    if (event.target === overlay) close(true);
+  });
+  document.addEventListener("keydown", onKeyDown);
+  showCurrent();
+  choices[0].focus();
+}
+
 // The record browser is a drawer-like panel: users can reopen it with Search,
 // while selecting a record dismisses it to give the record card the full width.
 const searchListButton = document.getElementById("search-list-btn");
@@ -3490,6 +3707,7 @@ document.getElementById("ged-input").addEventListener("change", e => {
     state.editMode = false;
     document.getElementById("yaml-editor").value = convertGedcomToOgf(ev.target.result);
     rebuildFromEditor();
+    reviewUnknownLifeStatuses("gedcom");
   };
   reader.readAsText(file);
   e.target.value = "";
@@ -3526,6 +3744,7 @@ document.getElementById("yaml-input").addEventListener("change", e => {
     setCurrentSampleSource(null);
     document.getElementById("yaml-editor").value = ev.target.result;
     rebuildFromEditor();
+    reviewUnknownLifeStatuses();
   };
   reader.readAsText(file);
   e.target.value = "";

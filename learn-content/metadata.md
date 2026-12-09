@@ -199,3 +199,7 @@ date_to: "Until {date}"
 - Keep the original values in your records. Metadata helps the viewer understand them; it should not rewrite them.
 
 For the exact rules and compatibility requirements, see the [metadata section of the OGF specification](https://github.com/ameros/open-genealogy-format/blob/main/specs/SPECIFICATION.md#7-metadata-meta). The [Tree View guide](../tree-view-and-timeline/) gives more examples of relationship and timeline settings.
+
+## See it in practice
+
+Open the [Repeated Events sample in the OGF Viewer](../../index.html?sample=en-repeated&individual=I-1&view=timeline) to see how the `tree` settings in `@meta@` connect repeated date fields to the Person Timeline, or [inspect the sample YAML](../../samples/sample-en-repeated-events.ogf.yaml).

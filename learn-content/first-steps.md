@@ -72,3 +72,7 @@ Open the [OGF viewer](../../index.html), choose **Open YAML file**, and select y
 OGF is designed to keep the values you enter. The viewer may make dates easier to read or turn references into links, but it should not silently replace your original facts.
 
 Next: [People and families](../people-and-families/).
+
+## See it in practice
+
+Open the [Custom Keys sample in the OGF Viewer](../../index.html?sample=en-custom&individual=I1) to see a small, complete project, or [inspect the sample YAML](../../samples/sample-en-custom-keys.ogf.yaml).

@@ -85,6 +85,31 @@ assert.ok(indexPage.indexOf("repeated-groups/") < indexPage.indexOf("places-and-
 const placesArticle = fs.readFileSync(path.join(LEARN, "places-and-coordinates", "index.html"), "utf8");
 for (const phrase of ["burial", "grave", "Arlington National Cemetery", "John F. Kennedy", "individual=I1604", "sample=en-gedcom"]) assert.ok(placesArticle.includes(phrase), `places and coordinates guide covers ${phrase}`);
 assert.ok(placesArticle.includes("?sample=en-gedcom&amp;individual=I1604") && !placesArticle.includes("&amp;amp;"), "Viewer deep-link query separators are escaped exactly once");
+const guidedTourLinks = [
+  ["how-ogf-works", "?sample=en-gedcom"],
+  ["first-steps", "?sample=en-custom&amp;individual=I1"],
+  ["people-and-families", "?sample=pl&amp;family=F1&amp;view=tree"],
+  ["dates-and-sources", "?sample=en-source-network&amp;source=S1&amp;view=source-network"],
+  ["repeated-groups", "?sample=en-repeated&amp;individual=I-1&amp;view=timeline"],
+  ["metadata", "?sample=en-repeated&amp;individual=I-1&amp;view=timeline"],
+  ["dictionary", "?sample=en-custom&amp;individual=I1"],
+  ["data-format", "?sample=en-source-network&amp;source=S1&amp;view=source-network"],
+  ["images", "?sample=en-gedcom&amp;individual=I1"],
+  ["organising-files", "?sample=en-gedcom&amp;individual=I1"],
+  ["tree-view-and-timeline", "?sample=en-timeline&amp;individual=I-T1&amp;view=timeline"],
+  ["tree-view-and-timeline", "?family=F-T1&amp;sample=en-timeline&amp;view=tree"],
+  ["places-and-coordinates", "?sample=en-gedcom&amp;individual=I1604&amp;view=map"]
+];
+for (const [slug, query] of guidedTourLinks) {
+  const page = fs.readFileSync(path.join(LEARN, slug, "index.html"), "utf8");
+  assert.ok(page.includes(query), `${slug} includes its guided Viewer deep link`);
+  assert.ok(!page.includes("&amp;amp;"), `${slug} escapes query separators exactly once`);
+  assert.ok(page.includes("See it in practice") || slug === "places-and-coordinates", `${slug} introduces its example in context`);
+}
+const samplesArticle = fs.readFileSync(path.join(LEARN, "samples", "index.html"), "utf8");
+for (const phrase of ["sample=en-gedcom", "sample=pl", "sample=en-custom", "sample=en-repeated", "sample=en-timeline", "sample=en-source-network", "sample-en.ogf.yaml"]) {
+  assert.ok(samplesArticle.includes(phrase), `sample catalogue links to Viewer sample ${phrase}`);
+}
 assert.ok(indexPage.includes("How OGF works"), "learning index links to the OGF philosophy article");
 for (const slug of ["metadata", "dictionary", "data-format"]) assert.ok(indexPage.includes(`${slug}/`), `learning index links to ${slug}`);
 const defaultMetadata = fs.readFileSync(path.join(ROOT, "defaults", "meta.yaml"), "utf8");

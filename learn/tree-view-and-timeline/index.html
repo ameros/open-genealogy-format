@@ -20,14 +20,12 @@
 <div class="layout"><nav class="article-nav" aria-label="Learning articles"><strong>Learn OGF</strong><section class="article-nav-group"><span>Getting started</span><a href="../how-ogf-works/">How OGF works</a>
 <a href="../first-steps/">Your first OGF file</a>
 <a href="../people-and-families/">People and families</a></section>
-<section class="article-nav-group"><span>Building your project</span>
-<a href="../dates-and-sources/">Dates and sources</a>
+<section class="article-nav-group"><span>Building your project</span><a href="../dates-and-sources/">Dates and sources</a>
 <a href="../repeated-groups/">Repeated events and groups</a>
 <a href="../places-and-coordinates/">Places and map coordinates</a>
 <a href="../dictionary/">The field dictionary</a>
 <a href="../metadata/">Project settings (metadata)</a>
-<a href="../data-format/">Understanding the OGF data format</a>
-</section>
+<a href="../data-format/">Understanding the OGF data format</a></section>
 <section class="article-nav-group"><span>Exploring and organising</span><a href="../images/">Photographs and other images</a>
 <a href="#" aria-current="page">Tree View and Person Timeline</a>
 <a href="../organising-files/">Organising genealogy files and folders</a>
@@ -76,9 +74,9 @@ children:
       place: burial_place
       event_label: Burial</code></pre>
 <p>These mappings are also used when the viewer collects related events. For example, a child&#39;s birth is read from the child&#39;s configured birth date. The timeline can also include configured marriages and divorces from linked Family records.</p>
-<p><code>deceased_field</code> names the Individual field used for deceased status. <code>deceased_value</code> optionally specifies the value that field must contain to mean deceased. In the example above, an Individual is marked deceased with <code>deceased: yes</code>. A Polish dataset could instead use <code>deceased_field: zmarły</code> and <code>deceased_value: tak</code>, with <code>zmarły: tak</code> in the Individual record. When <code>deceased_value</code> is configured, only a matching value (case-insensitively) marks the person as deceased. If <code>deceased_value</code> is omitted, field presence is used, except for explicit false-like values. GEDCOM <code>DEAT</code> records are imported as presence-only markers.</p>
+<p><code>deceased_field</code> names the Individual field used for deceased status. <code>deceased_value</code> optionally specifies the value that field must contain to mean deceased. In the example above, an Individual is marked deceased with <code>deceased: yes</code>. A Polish dataset could instead use <code>deceased_field: zmarły</code> and <code>deceased_value: tak</code>, with <code>zmarły: tak</code> in the Individual record. When <code>deceased_value</code> is configured, only a matching value (case-insensitively) marks the person as deceased. If <code>deceased_value</code> is omitted, field presence is used, except for explicit false-like values. GEDCOM imports keep the original tag as <code>deat: Y</code>. The imported metadata uses <code>deceased_field: deat</code> and <code>deceased_value: Y</code>, so the viewer recognises that same GEDCOM field without inventing a separate <code>deceased</code> field.</p>
 <p>The Person Timeline always shows a Birth anchor, even when no birth date is recorded. It shows a Death anchor when a death event or deceased marker exists, even when no death date is available. Undated anchors show only their event labels; OGF does not invent a date or display a “Date unknown” placeholder.</p>
-<p>When a YAML or GEDCOM file is imported, OGF may ask about Individuals with a recognizable birth year more than 110 years ago if neither a death event nor a deceased marker is present. This threshold only selects people to review; it never marks anyone deceased automatically. The review is one person at a time. “Yes, living” and “Not sure” leave the record unchanged; “No, deceased” writes the configured <code>deceased_value</code>; if no value is configured, it creates a presence-only marker.</p>
+<p>When a YAML or GEDCOM file is imported, OGF may ask about Individuals with a recognizable birth year more than 110 years ago if neither a death event nor a deceased marker is present. This threshold only selects people to review; it never marks anyone deceased automatically. The review is one person at a time. “Yes, living” and “Not sure” leave the record unchanged; “No, deceased” writes the configured field and value. For a GEDCOM import, the suggested convention is <code>deat: Y</code>.</p>
 <h2 id="treat-a-dated-group-as-a-timeline-event">Treat a dated group as a timeline event</h2>
 <p>A useful pattern is to keep each event&#39;s date and related details together in one repeated group:</p>
 <pre><code>event:
@@ -152,6 +150,8 @@ children:
       date: divorce_date
       event_label: Divorce</code></pre>
 <p>The names in this example are illustrative. Adapt them to the keys in your own records and keep the matching dictionary labels in <code>@dictionary@</code>.</p>
-<p>To open and navigate these views in the OGF Viewer, see the <a href="https://github.com/ameros/open-genealogy-format/blob/main/VIEWER-GUIDE.md#explore-the-visual-views" target="_blank" rel="noopener noreferrer">Viewer Guide</a>. For the complete behavior and configuration rules, see the <a href="https://github.com/ameros/open-genealogy-format/blob/main/specs/TREE-VIEW.md" target="_blank" rel="noopener noreferrer">Tree View specification</a>.</p><nav class="article-pagination" aria-label="Learning page navigation"><a class="previous" href="../images/"><span>Previous</span><strong>Photographs and other images</strong></a><a class="next" href="../organising-files/"><span>Next</span><strong>Organising genealogy files and folders →</strong></a></nav></article></main></div>
+<p>To open and navigate these views in the OGF Viewer, see the <a href="https://github.com/ameros/open-genealogy-format/blob/main/VIEWER-GUIDE.md#explore-the-visual-views" target="_blank" rel="noopener noreferrer">Viewer Guide</a>. For the complete behavior and configuration rules, see the <a href="https://github.com/ameros/open-genealogy-format/blob/main/specs/TREE-VIEW.md" target="_blank" rel="noopener noreferrer">Tree View specification</a>.</p>
+<h2 id="see-it-in-practice">See it in practice</h2>
+<ul><li>Open the <a href="../../index.html?sample=en-timeline&amp;individual=I-T1&amp;view=timeline">Person Timeline in the OGF Viewer</a> to explore the configured life events and related-person events.</li><li>Open the <a href="../../index.html?family=F-T1&amp;sample=en-timeline&amp;view=tree">Family Tree in the OGF Viewer</a> to explore the relationships in the same sample.</li><li><a href="../../samples/sample-en-person-timeline.ogf.yaml">Inspect the Person Timeline sample YAML</a> to see the records and matching metadata configuration.</li></ul><nav class="article-pagination" aria-label="Learning page navigation"><a class="previous" href="../images/"><span>Previous</span><strong>Photographs and other images</strong></a><a class="next" href="../organising-files/"><span>Next</span><strong>Organising genealogy files and folders →</strong></a></nav></article></main></div>
 <footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
 </body></html>
