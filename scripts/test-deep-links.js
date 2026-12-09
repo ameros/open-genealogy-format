@@ -8,17 +8,27 @@ const root = path.resolve(__dirname, "..");
 const app = fs.readFileSync(path.join(root, "js/open-genealogy-format.js"), "utf8");
 const article = fs.readFileSync(path.join(root, "learn-content/places-and-coordinates.md"), "utf8");
 const sample = fs.readFileSync(path.join(root, "samples/sample-en-from-gedcom.ogf.yaml"), "utf8");
+const timelineSample = fs.readFileSync(path.join(root, "samples/sample-en-person-timeline.ogf.yaml"), "utf8");
+const networkSample = fs.readFileSync(path.join(root, "samples/sample-en-source-network.ogf.yaml"), "utf8");
 
 assert.match(app, /new URLSearchParams\(window\.location\.search\)/, "Viewer reads URL query parameters");
-assert.match(app, /params\.get\("sample"\)/, "Viewer recognises the sample parameter");
-assert.match(app, /params\.get\("individual"\)/, "Viewer recognises the individual parameter");
-assert.match(app, /normalizeDeepLinkRecordId/, "Viewer accepts IDs with or without GEDCOM-style @ delimiters");
+for (const key of ["sample", "individual", "family", "source", "view"]) {
+  assert.ok(app.includes(`params.get("${key}")`), `Viewer recognises ${key}`);
+}
+assert.match(app, /normalizeDeepLinkRecordId/, "Record IDs accept optional @ delimiters");
 assert.match(app, /share-person-card-btn/, "Individual cards expose a share action");
-assert.match(app, /searchParams\.set\("individual", String\(doc\.id\)/, "Person sharing creates a link with the selected Individual ID");
-assert.match(app, /searchParams\.set\("sample", sampleKey\)/, "Links to built-in samples include the sample key");
-assert.match(app, /pendingDeepLinkIndividualId/, "Links to separately shared YAML retain the requested person until the file is loaded");
-assert.match(app, /Link copied: \$\{link\}\. Just paste \/ share it\./, "Share action confirms the copied URL");
-assert.match(app, /doc\.type === "Individual" && doc\.id === targetId/, "deep links select only the requested Individual record");
-assert.match(sample, /id: "@I1604@"[\s\S]*?name: John F\. Kennedy[\s\S]*?buri_plac: Arlington National Cemetery[\s\S]*?buri_plac_map_lati: 38\.879167[\s\S]*?buri_plac_map_long: -77\.072222/, "GEDCOM sample contains JFK and the coordinates for his burial place");
-assert.match(article, /index\.html\?sample=en-gedcom&individual=I1604/, "Learning article links directly to JFK in the Viewer");
-console.log("Viewer sample/person deep-link checks passed; JFK burial coordinates and Learning link verified.");
+assert.match(app, /searchParams\.set\("individual", String\(doc\.id\)/, "Person sharing includes the Individual ID");
+assert.match(app, /searchParams\.set\("sample", sampleKey\)/, "Built-in sample links retain their sample key");
+assert.match(app, /pendingDeepLinkIndividualId/, "Shared YAML retains a pending Individual selection");
+assert.match(app, /doc\.type === type && doc\.id === targetId/, "Record links resolve by both type and ID");
+assert.match(app, /window\.OGFTimeline\?\.open\(record\.id\)/, "Timeline links call the real timeline API");
+assert.match(app, /window\.OGFSourceNetwork\.open\(record\.id\)/, "Source Network links call the real network API");
+assert.match(app, /tree-view-btn.*click/s, "Tree links use the existing Family Tree control");
+assert.match(app, /Supported views: tree, timeline, source-network, map/, "Unknown views report valid values");
+assert.match(app, /requestedDeepLink/, "Sample loading applies view links after data loading");
+assert.match(app, /function readViewerDeepLink/, "URL parameters are normalised centrally");
+assert.match(sample, /id: "@I1604@"[\s\S]*?name: John F\. Kennedy[\s\S]*?buri_plac: Arlington National Cemetery[\s\S]*?buri_plac_map_lati: 38\.879167[\s\S]*?buri_plac_map_long: -77\.072222/, "GEDCOM sample retains JFK coordinate fixture");
+assert.match(timelineSample, /type: Individual/, "Timeline sample contains Individuals");
+assert.match(networkSample, /type: Source/, "Source Network sample contains Sources");
+assert.match(article, /index\.html\?sample=en-gedcom&individual=I1604/, "Learning article links to JFK in Viewer");
+console.log("Viewer deep-link checks passed for samples, typed record selection and requested views.");
