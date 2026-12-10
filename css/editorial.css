@@ -32,3 +32,13 @@
 .journal-card-body p{margin:0 0 10px;color:var(--muted)}
 .journal-home-footer{margin:22px 0 0;color:var(--muted);font-size:14px}
 @media(max-width:640px){.journal-home-intro{margin-top:4px}.journal-card{grid-template-columns:1fr}.journal-card-image,.journal-card img{height:150px;min-height:150px}.journal-card-body{padding:14px 16px}}
+
+/* Reusable Journal reading-time and mid-article summary components. */
+.journal-article .journal-meta{align-items:center}
+.journal-tldr{margin:34px -18px;padding:22px 26px;border:1px solid var(--auraOutline);border-left:4px solid var(--accent);border-radius:12px;background:var(--auraSoft)}
+.journal-tldr-label{margin:0 0 5px;color:var(--muted);font-size:14px}
+.journal-tldr h2{margin:0 0 10px;font-size:20px}
+.journal-tldr ul{margin:0 0 10px;padding-left:22px}
+.journal-tldr li{margin:5px 0}
+.journal-tldr-link{margin:12px 0 0;font-weight:600}
+@media(max-width:760px){.journal-tldr{margin:28px 0;padding:18px 20px}}

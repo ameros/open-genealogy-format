@@ -25,6 +25,17 @@ function parseFrontMatter(source, filename) {
     if (item) metadata[item[1]] = item[2].replace(/^['"]|['"]$/g, "");
   }
   const body = source.slice(match[0].length);
+  let tldr = [];
+  if (metadata.tldr) {
+    try { tldr = JSON.parse(metadata.tldr); }
+    catch { throw new Error(`${filename}: tldr must be a JSON array of strings`); }
+    if (!Array.isArray(tldr) || tldr.length < 2 || tldr.length > 4 || tldr.some(item => typeof item !== "string" || !item.trim())) {
+      throw new Error(`${filename}: tldr must contain 2–4 non-empty strings`);
+    }
+  }
+  if (Boolean(metadata.tldr_link_text) !== Boolean(metadata.tldr_link_url)) {
+    throw new Error(`${filename}: tldr_link_text and tldr_link_url must be provided together`);
+  }
   const title = metadata.title || (body.match(/^#\s+(.+)$/m) || [])[1];
   const slug = metadata.slug || path.basename(filename, ".md");
   const description = metadata.description || title;
@@ -33,7 +44,7 @@ function parseFrontMatter(source, filename) {
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(metadata.date)) throw new Error(`${filename}: date must use YYYY-MM-DD`);
   if (!/[a-z0-9]+(?:-[a-z0-9]+)*/.test(slug)) throw new Error(`${filename}: invalid slug`);
-  return { ...metadata, title, slug, description, body, sourceFile: filename };
+  return { ...metadata, tldr, title, slug, description, body, sourceFile: filename };
 }
 function inlineMarkdown(source) {
   let text = escapeHtml(source);
@@ -49,7 +60,34 @@ function inlineMarkdown(source) {
   text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
   return text.replace(/\u0000(\d+)\u0000/g, (_, index) => tokens[Number(index)]);
 }
-function renderMarkdown(markdown) {
+function renderTldr(article) {
+  if (!article.tldr.length) return "";
+  const items = article.tldr.map(item => `<li>${inlineMarkdown(item)}</li>`).join("");
+  const link = article.tldr_link_text && article.tldr_link_url
+    ? `<p class="journal-tldr-link"><a href="${escapeHtml(article.tldr_link_url)}">${escapeHtml(article.tldr_link_text)} →</a></p>` : "";
+  return `<aside class="journal-tldr" aria-label="Article summary"><p class="journal-tldr-label"><em>TL;DR — too long; didn't read?</em></p><h2>The main ideas</h2><ul>${items}</ul>${link}</aside>`;
+}
+function wordCount(markdown) {
+  const plain = markdown.replace(/```[\s\S]*?```/g, " ").replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[#>*_`~-]/g, " ");
+  return (plain.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || []).length;
+}
+function insertTldrAtMidpoint(markdown, article) {
+  if (!article.tldr.length) return markdown;
+  const lines = markdown.split(/\r?\n/);
+  const target = wordCount(markdown) * 0.52;
+  let count = 0;
+  let inCode = false;
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].trim().startsWith("```")) { inCode = !inCode; continue; }
+    if (!inCode) count += wordCount(lines[i]);
+    if (!inCode && count >= target && !lines[i].trim() && i > 0) {
+      lines.splice(i, 0, "<!-- JOURNAL_TLDR -->");
+      return lines.join("\n");
+    }
+  }
+  return `${markdown}\n\n<!-- JOURNAL_TLDR -->`;
+}
+function renderMarkdown(markdown, currentArticle) {
   const lines = markdown.replace(/^\uFEFF/, "").split(/\r?\n/);
   const html = []; let paragraph = []; let list = []; let code = null;
   const flushParagraph = () => { if (paragraph.length) html.push(`<p>${inlineMarkdown(paragraph.join(" "))}</p>`); paragraph = []; };
@@ -59,6 +97,7 @@ function renderMarkdown(markdown) {
     if (line.startsWith("```")) { flushParagraph(); flushList(); if (code !== null) { html.push(`<pre><code>${escapeHtml(code.join("\n"))}</code></pre>`); code = null; } else code = []; continue; }
     if (code !== null) { code.push(raw); continue; }
     if (!line) { flushParagraph(); flushList(); continue; }
+    if (line === "<!-- JOURNAL_TLDR -->") { flushParagraph(); flushList(); html.push(renderTldr(currentArticle)); continue; }
     const heading = line.match(/^(#{1,4})\s+(.+)$/);
     if (heading) { flushParagraph(); flushList(); const level = Math.min(heading[1].length, 5); html.push(`<h${level} id="${slugify(heading[2])}">${inlineMarkdown(heading[2])}</h${level}>`); continue; }
     const item = line.match(/^[-*]\s+(.+)$/);
@@ -83,8 +122,9 @@ function renderArticle(article) {
   const url = `${JOURNAL_URL}/${article.slug}/`;
   const image = `${SITE_URL}/${article.social_image || `assets/journal/${article.slug}/social.jpg`}`.replace(`${SITE_URL}/https://`, "https://");
   const jsonLd = { "@context": "https://schema.org", "@type": "BlogPosting", headline: article.title, description: article.description, datePublished: article.date, image, mainEntityOfPage: url, publisher: { "@type": "Organization", name: "Open Genealogy Format" } };
-  const body = renderMarkdown(article.body);
-  return `<!doctype html>\n<html lang="en">\n${pageHead({ title: article.title, description: article.description, url, image, jsonLd, imageAlt: article.image_alt, stylesheetHref: "../../css/editorial.css" })}\n<body>${header()}<main class="journal-article"><div class="journal-cover-window" role="region" aria-label="Article cover image; scroll vertically to view the full image" tabindex="0"><img class="journal-cover" src="${escapeHtml(`../../${article.image}`)}" alt="${escapeHtml(article.image_alt)}" width="1600" height="900"></div><header class="journal-article-heading"><div class="journal-kicker">${escapeHtml(article.category)}</div><h1>${escapeHtml(article.title)}</h1><p class="journal-deck">${escapeHtml(article.description)}</p><div class="journal-meta"><time datetime="${article.date}">${new Date(`${article.date}T12:00:00Z`).toLocaleDateString("en", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time></div></header><article>${body}<section class="article-end"><h2>Keep exploring</h2><p>Explore the <a href="${SITE_URL}/learn/">OGF Learning Guide</a>, open the <a href="${SITE_URL}/index.html">OGF Viewer</a>, or read the <a href="${SITE_URL}/specs/SPECIFICATION.md">OGF specification</a>.</p></section></article></main>${footer()}</body></html>`;
+  const readingMinutes = Math.max(1, Math.ceil(wordCount(article.body) / 220));
+  const body = renderMarkdown(insertTldrAtMidpoint(article.body, article), article);
+  return `<!doctype html>\n<html lang="en">\n${pageHead({ title: article.title, description: article.description, url, image, jsonLd, imageAlt: article.image_alt, stylesheetHref: "../../css/editorial.css" })}\n<body>${header()}<main class="journal-article"><div class="journal-cover-window" role="region" aria-label="Article cover image; scroll vertically to view the full image" tabindex="0"><img class="journal-cover" src="${escapeHtml(`../../${article.image}`)}" alt="${escapeHtml(article.image_alt)}" width="1600" height="900"></div><header class="journal-article-heading"><div class="journal-kicker">${escapeHtml(article.category)}</div><h1>${escapeHtml(article.title)}</h1><p class="journal-deck">${escapeHtml(article.description)}</p><div class="journal-meta"><time datetime="${article.date}">${new Date(`${article.date}T12:00:00Z`).toLocaleDateString("en", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time><span aria-label="Estimated reading time">${readingMinutes} min read</span></div></header><article>${body}<section class="article-end"><h2>Keep exploring</h2><p>Explore the <a href="${SITE_URL}/learn/">OGF Learning Guide</a>, open the <a href="${SITE_URL}/index.html">OGF Viewer</a>, or read the <a href="${SITE_URL}/specs/SPECIFICATION.md">OGF specification</a>.</p></section></article></main>${footer()}</body></html>`;
 }
 function renderIndex(articles) {
   const url = `${JOURNAL_URL}/`;

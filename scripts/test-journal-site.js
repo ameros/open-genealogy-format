@@ -58,6 +58,13 @@ for (const article of published) {
   assert.ok(html.indexOf('<div class="journal-cover-window"') < html.indexOf('<header class="journal-article-heading"'), `${article.slug} places the cover above the title`);
   assert.ok(html.includes('<img class="journal-cover"'), `${article.slug} has an article cover`);
   assert.ok(html.includes("OGF Learning Guide") && html.includes("OGF Viewer"), `${article.slug} links to product learning resources`);
+  assert.match(html, /aria-label="Estimated reading time">\d+ min read/, `${article.slug} shows an estimated reading time`);
+  if (article.slug === "gedcom-shared-standard") {
+    assert.match(html, /class="journal-tldr"/, "first article includes the reusable TL;DR component");
+    assert.match(html, /An application does not need a rigid definition for every possible piece of genealogical information/, "first article TL;DR includes the structural-understanding point");
+    assert.match(html, /Explore a GEDCOM-derived project in the OGF Viewer/, "first article TL;DR links to a relevant Viewer example");
+    assert.ok(html.indexOf('class="journal-tldr"') > html.indexOf('<article>') && html.indexOf('class="journal-tldr"') < html.indexOf('<section class="article-end">'), "TL;DR appears within the article body");
+  }
   const imagePath = path.join(ROOT, "assets/journal", article.slug, "cover.webp");
   assert.ok(fs.existsSync(imagePath), `${article.slug} cover image exists`);
   assert.ok(fs.existsSync(path.join(ROOT, "assets/journal", article.slug, "social.jpg")), `${article.slug} social image exists`);
