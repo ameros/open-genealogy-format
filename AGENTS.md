@@ -22,18 +22,20 @@ another source. Never assume an old ZIP or generated package is current.
 - `samples/` — public examples and mandatory regression fixtures.
 - `learn-content/` and `learn/` — Markdown source and generated public Learn pages.
 - `journal-content/` and `journal/` — Markdown source and generated public Journal articles. Drafts are excluded from publication.
+- `DESIGN-SYSTEM.md` — semantic Action–Accent–Aura design tokens; consult before UI, theme, `css/` or `index.html` changes.
 - `css/editorial.css` — shared Greens-n-Roses stylesheet for Learn and Journal.
 - `tests/README.md` — fixture purpose and regression-test conventions.
 
 ## Mandatory skill routing
 
-Use the matching repo-local Agent Skill from `.agents/skills/`:
+Use the matching repo-local Agent Skill from `.agents/skills/`. Each `$skill-name` maps to `.agents/skills/<skill-name>/SKILL.md`; open that file and follow its workflow regardless of the agent platform:
 
 - Before any feature or bug-fix implementation: `$feature-change`.
 - Whenever behavior, samples, fixture assertions or regression coverage change:
   `$regression-tests`.
-- Whenever format semantics, imports, defaults, README, guides, specification or
-  Learn content are affected: `$docs-spec-update`.
+- Whenever format semantics, imports, defaults, README, guides, specification,
+  Learn content or Journal articles (`journal-content/`) are affected:
+  `$docs-spec-update`.
 - Before changing a version, preparing a release or naming a release package:
   `$version-and-release`.
 - Before handing back substantial work or a project package: `$final-review`.
@@ -80,18 +82,17 @@ For every behavior change:
 From the repository root:
 
 ```sh
-node scripts/check-versions.js
-node scripts/build-learn-site.js
-node scripts/build-journal-site.js
 scripts/test-all.sh
 git diff --check
 git status --short
 ```
 
-`scripts/test-all.sh` runs version checks, rebuilds Learn pages, runs JavaScript
-regressions, checks Learn pages and links, validates all sample YAML fixtures,
+`scripts/test-all.sh` is the single entry point for project checks. It runs version
+checks, theme-token checks, rebuilds both Learn and Journal pages, runs JavaScript
+regressions and site/link/deep-link checks, validates all sample YAML fixtures,
 and checks the agent workflow files. It uses `.venv/bin/python` when available,
-otherwise `python3`. See `tests/README.md` for setup.
+otherwise `python3`. Do not run its component checks separately unless debugging
+a specific failure. See `tests/README.md` for setup.
 
 Do not weaken or delete a regression assertion just to obtain a passing run.
 If a required check cannot run, state the exact blocker and do not report success.
