@@ -54,6 +54,21 @@ If the data is organised only around what one screen can display, some of that c
 
 A more durable approach is to keep the underlying records and their relationships distinct from the way a particular application presents them. People, families, sources, events, places and media should remain connected, while the interface can offer different ways to explore them.
 
+## Structure what matters. Preserve the rest.
+
+This is where OGF takes a deliberately different approach. An application does not need a rigid definition for every possible piece of genealogical information. It needs to understand a relatively small amount of structure so that it can work with the data reliably:
+
+- **Record types and identifiers** tell the application what kind of record it is looking at and how to refer to it.
+- **Relationships and references** connect individuals, families, sources and other records.
+- **Field descriptions and metadata** provide useful clues about what fields represent and how selected values should be interpreted or displayed. OGF keeps this descriptive information separate from the records themselves.
+- **Dates** can be interpreted for sorting, filtering, search and timelines, while the original date expression remains unchanged.
+
+Beyond that, the content can remain open. A researcher may add a field that a particular application has never seen, or write a value in their own words. The application should preserve that information as it is, rather than translating it, forcing it into a predefined vocabulary or discarding it because it does not recognise the field.
+
+And preserving text does not mean ignoring it. A viewer can index field values for full-text search without having to understand the meaning of every word. It can find a name, note, place description or research comment even when that content has no special rule in the application.
+
+This is the distinction: **the application should understand the structure of the information, not dictate the content of the information.**
+
 ## Where OGF fits
 
 Open Genealogy Format (OGF) is not presented as a replacement for GEDCOM. GEDCOM remains an important exchange format, and OGF includes rules for importing GEDCOM data.
