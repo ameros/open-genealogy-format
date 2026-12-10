@@ -3,8 +3,8 @@ const SUPPORTED_META_CONTRACT_VERSION = 3;
 
 // Person-sharing links are useful on deployed sites, but not during local
 // development where the generated URL is not generally reachable by others.
-function isLocalDevelopmentHost() {
-  const hostname = window.location.hostname.toLowerCase();
+function isLocalDevelopmentHost(hostname = typeof window !== "undefined" ? window.location.hostname : "") {
+  hostname = String(hostname || "").toLowerCase();
   return hostname === "localhost" ||
     hostname === "127.0.0.1" ||
     hostname === "[::1]" ||
