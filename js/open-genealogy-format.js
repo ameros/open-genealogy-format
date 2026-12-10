@@ -4,10 +4,13 @@ const SUPPORTED_META_CONTRACT_VERSION = 3;
 // Person-sharing links are useful on deployed sites, but not during local
 // development where the generated URL is not generally reachable by others.
 function isLocalDevelopmentHost(hostname = typeof window !== "undefined" ? window.location.hostname : "") {
-  hostname = String(hostname || "").toLowerCase();
-  return hostname === "localhost" ||
-    hostname === "127.0.0.1" ||
-    hostname === "[::1]" ||
+  hostname = String(hostname || "").trim().toLowerCase();
+  // URL.hostname may include brackets for IPv6 literals, while callers and
+  // tests may pass the bare address. Normalize both representations.
+  const normalizedHostname = hostname.replace(/^\[|\]$/g, "");
+  return normalizedHostname === "localhost" ||
+    normalizedHostname === "127.0.0.1" ||
+    normalizedHostname === "::1" ||
     hostname.endsWith(".localhost");
 }
 
