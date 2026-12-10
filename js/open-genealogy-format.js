@@ -3,7 +3,14 @@ const SUPPORTED_META_CONTRACT_VERSION = 3;
 
 // Person-sharing links are useful on deployed sites, but not during local
 // development where the generated URL is not generally reachable by others.
-function isLocalDevelopmentHost(hostname = typeof window !== "undefined" ? window.location.hostname : "") {
+function isLocalDevelopmentHost(
+  hostname = typeof window !== "undefined" ? window.location.hostname : "",
+  protocol = typeof window !== "undefined" ? window.location.protocol : ""
+) {
+  // A file:// preview has no deployable public origin, so sharing links are
+  // not useful there even though its hostname is usually an empty string.
+  if (String(protocol || "").trim().toLowerCase() === "file:") return true;
+
   hostname = String(hostname || "").trim().toLowerCase();
   // URL.hostname may include brackets for IPv6 literals, while callers and
   // tests may pass the bare address. Normalize both representations.
@@ -11,7 +18,7 @@ function isLocalDevelopmentHost(hostname = typeof window !== "undefined" ? windo
   return normalizedHostname === "localhost" ||
     normalizedHostname === "127.0.0.1" ||
     normalizedHostname === "::1" ||
-    hostname.endsWith(".localhost");
+    normalizedHostname.endsWith(".localhost");
 }
 
 // Resolve the optional image-caption field configured in @meta@. The caption
