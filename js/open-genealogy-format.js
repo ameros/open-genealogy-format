@@ -79,19 +79,28 @@ async function loadDefaultProjectDocs() {
       response = await fetch(new URL(fallbackFilename, document.baseURI), { cache: "no-store" });
     }
     if (!response.ok) throw new Error(`Could not load ${filename} (${response.status})`);
-    const docs = parseYamlStream(await response.text());
+    const yaml = await response.text();
+    const docs = parseYamlStream(yaml);
     if (docs.length !== 1) throw new Error(`${filename} must contain exactly one YAML document`);
-    return docs[0];
+    return { doc: docs[0], yaml, filename };
   }));
 
-  const byId = new Map(loaded.map(doc => [doc.id, doc]));
+  const byId = new Map(loaded.map(item => [item.doc.id, item.doc]));
   const meta = byId.get("@meta@");
   const dictionary = byId.get("@dictionary@");
   if (!meta || !dictionary) throw new Error("Default files must define @meta@ and @dictionary@ respectively.");
   // Keep the project metadata language aligned with the actual localized
   // starter files, even if a stale translation file has an incorrect value.
   meta.map.language = language;
-  return [meta, dictionary];
+  // Preserve the localized source text, including explanatory YAML comments.
+  // The parsed documents remain the source for Viewer state; the raw text is
+  // what the YAML editor initially displays.
+  return {
+    docs: [meta, dictionary],
+    yaml: loaded.map(item => item.yaml.trimEnd()).join("\n") + "\n",
+    language,
+    files: loaded.map(item => item.filename)
+  };
 }
 
 const LINK_RE = /^@.+@$/;
@@ -2195,9 +2204,60 @@ function renderEditorCard(container, doc) {
   container.appendChild(card);
 }
 
+function preserveYamlComments(serializedYaml, originalYaml) {
+  if (typeof originalYaml !== "string" || !originalYaml.includes("#")) return serializedYaml;
+
+  // The lightweight OGF editor parser intentionally stores data, not comments.
+  // Reattach comment blocks to the next YAML key when visual edits serialize
+  // the records, so explanatory defaults remain visible in Edit YAML.
+  const commentsByKey = new Map();
+  const trailingComments = [];
+  let pending = [];
+  for (const line of originalYaml.split(/\r?\n/)) {
+    if (/^\s*#/.test(line)) {
+      pending.push(line);
+      continue;
+    }
+    if (!line.trim()) {
+      if (pending.length) pending.push("");
+      continue;
+    }
+    const match = line.match(/^\s*(["']?[^\s:#][^:]*["']?):(?:\s|$)/);
+    if (pending.length) {
+      if (match) {
+        const key = match[1].replace(/^['"]|['"]$/g, "");
+        if (!commentsByKey.has(key)) commentsByKey.set(key, []);
+        commentsByKey.get(key).push(...pending);
+      } else {
+        trailingComments.push(...pending);
+      }
+      pending = [];
+    }
+  }
+  if (pending.length) trailingComments.push(...pending);
+
+  const output = [];
+  const emitted = new Set();
+  for (const line of serializedYaml.split(/\r?\n/)) {
+    const match = line.match(/^\s*(["']?[^\s:#][^:]*["']?):(?:\s|$)/);
+    if (match) {
+      const key = match[1].replace(/^['"]|['"]$/g, "");
+      if (commentsByKey.has(key) && !emitted.has(key)) {
+        output.push(...commentsByKey.get(key));
+        emitted.add(key);
+      }
+    }
+    output.push(line);
+  }
+  const orphaned = [...commentsByKey.entries()].filter(([key]) => !emitted.has(key)).flatMap(([, lines]) => lines);
+  if (orphaned.length || trailingComments.length) output.push(...orphaned, ...trailingComments);
+  return output.join("\n");
+}
+
 function syncDocsToEditor() {
   const editor = document.getElementById("yaml-editor");
-  editor.value = serializeYamlStream(state.docs);
+  const serialized = serializeYamlStream(state.docs);
+  editor.value = preserveYamlComments(serialized, editor.value);
   rebuildFromEditor();
 }
 
@@ -3483,16 +3543,17 @@ async function loadNewProject() {
   status.textContent = "Loading reusable default configuration…";
   status.style.color = "";
   try {
-    const docs = await loadDefaultProjectDocs();
-    const loadedLanguage = String(docs.find(doc => doc.id === "@meta@")?.map?.language || "en").toUpperCase();
+    const project = await loadDefaultProjectDocs();
+    const docs = project.docs;
+    const loadedLanguage = String(project.language || "en").toUpperCase();
     const editor = document.getElementById("yaml-editor");
-    editor.value = serializeYamlStream(docs);
+    editor.value = project.yaml;
     state.selectedId = null;
     state.editMode = false;
     state.activeTab = "Individual";
     updateTabUI();
     rebuildFromEditor();
-    status.textContent = "New empty project · defaults loaded from defaults/meta.yaml and defaults/dictionary.yaml";
+    status.textContent = `New empty project · ${loadedLanguage} defaults loaded`;
     status.style.color = "var(--success)";
     document.getElementById("sample-select").value = "";
     setCurrentSampleSource(null);
