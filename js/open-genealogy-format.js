@@ -1,6 +1,16 @@
 const SUPPORTED_OGF_FORMAT_VERSION = 1;
 const SUPPORTED_META_CONTRACT_VERSION = 3;
 
+// Person-sharing links are useful on deployed sites, but not during local
+// development where the generated URL is not generally reachable by others.
+function isLocalDevelopmentHost() {
+  const hostname = window.location.hostname.toLowerCase();
+  return hostname === "localhost" ||
+    hostname === "127.0.0.1" ||
+    hostname === "[::1]" ||
+    hostname.endsWith(".localhost");
+}
+
 // Resolve the optional image-caption field configured in @meta@. The caption
 // is presentation-only: it is read from the record and never changes its data.
 function getConfiguredImageCaption(record, configuredField) {
@@ -1482,7 +1492,7 @@ function renderInspectorDetailed() {
   card.innerHTML = `
     <div class="card-header record-card-header ${doc.type === "Individual" ? "record-card-header--person" : ""}">
       <div class="record-card-tools record-card-tools--left">
-        ${doc.type === "Individual" ? '<button id="share-person-card-btn" class="record-card-tool" title="Copy a link to this person" aria-label="Share this person"><svg class="record-card-share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"></path></svg></button>' : ''}
+        ${doc.type === "Individual" && !isLocalDevelopmentHost() ? '<button id="share-person-card-btn" class="record-card-tool" title="Copy a link to this person" aria-label="Share this person"><svg class="record-card-share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"></path></svg></button>' : ''}
         ${state.meta?.tree && doc.type === (state.meta.tree.individual_type || "Individual") ? '<button id="show-person-timeline-btn" class="record-card-tool" title="Open the interactive timeline for this person" aria-label="Show timeline"><i class="icon-history" aria-hidden="true"></i></button>' : ''}
         <button id="edit-card-btn" class="record-card-tool" title="Edit card" aria-label="Edit card"><i class="icon-square-pen" aria-hidden="true"></i></button>
       </div>
