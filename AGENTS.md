@@ -109,4 +109,5 @@ the required repository access and explicit authorization.
 
 Report what changed, why, which samples/defaults/docs/specs/versions changed,
 exact tests and results, whether browser testing occurred, known limitations,
-and whether the package is a development build or a tagged release.
+and whether the package is a development build or a tagged release. List which
+Agent Skills were loaded and which specific rules from them were applied.
