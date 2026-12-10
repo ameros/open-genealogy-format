@@ -3599,6 +3599,14 @@ async function loadSample(language, requestedIndividualId = null, requestedDeepL
     const docs = parseYamlStream(yaml);
     if (!docs.length) throw new Error("The file contains no YAML documents");
 
+    // A sample's @meta@ document is authoritative for the Viewer language.
+    // Apply it before rendering so the interface and the flag in the toolbar
+    // immediately match the language declared by the sample. Missing or
+    // unsupported language values leave the user's current preference intact.
+    const metaDocument = docs.find(doc => doc?.id === "@meta@" || doc?.map?.id === "@meta@");
+    const sampleLanguage = metaDocument?.map?.language ?? metaDocument?.language;
+    if (sampleLanguage) await window.OGF_I18N?.setProjectLanguage?.(sampleLanguage);
+
     editor.value = yaml;
     setCurrentSampleSource(filename);
     state.selectedId = null;
