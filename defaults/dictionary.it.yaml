@@ -1,47 +1,75 @@
 ---
 # FIELD DICTIONARY (not family-history data)
-# This document provides human-readable labels and optional value choices for
-# fields used in the records below. It helps OGF viewers display and edit fields
-# consistently; it does not contain genealogical facts or add data to records.
+# DIZIONARIO DEI CAMPI (non sono dati genealogici)
+# Descrive i campi usati nei record OGF. Etichette e descrizioni aiutano i visualizzatori a mostrare e modificare i campi.
+# Il dizionario è descrittivo e non costituisce un elenco chiuso di campi consentiti.
 id: "@dictionary@"
 type: Dictionary
+
+# Nomi e identità
 name: "Nome completo — Nome registrato"
 given_name: "Nome — Nome proprio"
 surname: "Cognome — Cognome di famiglia"
 nickname: "Soprannome — Nome informale o alternativo"
+
+# Sesso
 sex: "Sesso — Valore registrato"
+
+# Nascita
 birth_date: "Data di nascita — Data associata alla nascita"
 birth_place: "Luogo di nascita — Luogo associato alla nascita"
-death_date: "Data di morte — Data associata alla morte"
-death_place: "Luogo di morte — Luogo associato alla morte"
-burial_date: "Data di sepoltura — Data associata alla sepoltura"
-burial_place: "Luogo di sepoltura — Luogo associato alla sepoltura"
+
+# Proprietà individuali
 occupation: "Occupazione — Professione registrata"
 education: "Istruzione — Studi o qualifica registrati"
 title: "Titolo personale — Titolo personale o formale registrato"
-cause_of_death: "Causa della morte — Causa di morte registrata"
-source_reference: "Riferimento fonte — Riferimento a una fonte"
-image_file: "File immagine — Campo multimediale condiviso per persone, famiglie e fonti"
-image_title: "Didascalia immagine — Didascalia o credito sotto il ritratto"
 
-husband: "Marito"
-wife: "Moglie"
-children: "Figli"
-marriage_date: "Data di matrimonio — Data associata al matrimonio"
-marriage_place: "Luogo di matrimonio — Luogo associato al matrimonio"
-divorce: "Divorziato — Evento di divorzio registrato"
-divorce_date: "Data di divorzio — Data associata al divorzio"
-
-source_title: "Titolo della fonte — Titolo di una fonte"
-source_text: "Testo della fonte — Testo trascritto o associato a una fonte"
-
-repository_name: "Nome archivio — Nome dell’istituzione che conserva una fonte"
-repository_website: "Sito archivio — Sito web dell’archivio"
-
+# Eventi
 event_type: "Tipo evento — Tipo di evento generale"
 event_date: "Data evento — Data associata a un evento generale"
 event_place: "Luogo evento — Luogo associato a un evento generale"
 event_description: "Descrizione evento — Descrizione o nota di un evento generale"
 
+# Fatti — informazioni sulla persona non necessariamente associate a un evento specifico.
 
+# Morte
+death_date: "Data di morte — Data associata alla morte"
+death_place: "Luogo di morte — Luogo associato alla morte"
+cause_of_death: "Causa della morte — Causa di morte registrata"
+
+# Sepoltura
+burial_date: "Data di sepoltura — Data associata alla sepoltura"
+burial_place: "Luogo di sepoltura — Luogo associato alla sepoltura"
+
+# Riferimenti e web
+source_reference: "Riferimento fonte — Riferimento a una fonte"
+
+# Media condivisi
+image_file: "File immagine — Campo multimediale condiviso per persone, famiglie e fonti"
+image_title: "Didascalia immagine — Didascalia o credito sotto il ritratto"
+
+# FAMIGLIA
+
+# Partner e figli
+husband: "Marito"
+wife: "Moglie"
+children: "Figli"
+# Matrimonio
+marriage_date: "Data di matrimonio — Data associata al matrimonio"
+marriage_place: "Luogo di matrimonio — Luogo associato al matrimonio"
+# Divorzio
+divorce: "Divorziato — Evento di divorzio registrato"
+divorce_date: "Data di divorzio — Data associata al divorzio"
+
+# FONTI
+
+# Fonti
+source_title: "Titolo della fonte — Titolo di una fonte"
+source_text: "Testo della fonte — Testo trascritto o associato a una fonte"
+
+# ARCHIVI
+repository_name: "Nome archivio — Nome dell’istituzione che conserva una fonte"
+repository_website: "Sito archivio — Sito web dell’archivio"
+
+# SEGNALANTE
 individual: "Individuo collegato — Persona associata a questo intestatario, se applicabile"

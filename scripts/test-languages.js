@@ -40,6 +40,7 @@ if (!viewerScript.includes('viewer-language-flag') || !viewerScript.includes('ar
 if (!viewerScript.includes('const originalText = new WeakMap()')) throw new Error('Original interface text is not retained for language switching');
 if (!viewerScript.includes('async function setProjectLanguage(value)') || !viewerScript.includes('setProjectLanguage,')) throw new Error('Project metadata language switching API is missing');
 const appScript = fs.readFileSync(path.join(root, 'js/open-genealogy-format.js'), 'utf8');
+if (!appScript.includes('setupToolbarMenu("viewer-language-menu-btn", "viewer-language-menu", "viewer-language-menu-wrap")')) throw new Error('Viewer language dropdown is not wired to the toolbar menu handler');
 if (!appScript.includes('async function applyProjectViewerLanguage()')) throw new Error('Project metadata language application helper is missing');
 if (!appScript.includes('await applyProjectViewerLanguage();')) throw new Error('YAML project/sample opening does not apply the metadata language');
 if (!viewerScript.includes('ogf:language-changed')) throw new Error('Viewer language changes do not notify dynamic application labels');

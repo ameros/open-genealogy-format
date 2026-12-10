@@ -1,39 +1,76 @@
+---
 # FIELD DICTIONARY (not family-history data)
 # SŁOWNIK PÓL (nie są to dane genealogiczne)
-# Polskie etykiety i opisy standardowych pól używanych w rekordach OGF.
+# Opisuje pola używane w rekordach OGF. Etykiety i opisy pomagają przeglądarce wyświetlać i edytować pola.
+# Słownik ma charakter opisowy i nie tworzy zamkniętej listy dozwolonych pól.
 id: "@dictionary@"
 type: Dictionary
+
+# Imiona i tożsamość
 name: "Imię i nazwisko — Pełne imię i nazwisko osoby"
 given_name: "Imię — Imię lub imiona osoby"
 surname: "Nazwisko — Nazwisko rodowe lub używane"
 nickname: "Przydomek — Nieformalne lub alternatywne imię"
+
+# Płeć
 sex: "Płeć — Zapisana wartość płci"
+
+# Urodzenie
 birth_date: "Data urodzenia — Data związana ze zdarzeniem narodzin"
 birth_place: "Miejsce urodzenia — Miejsce związane ze zdarzeniem narodzin"
-death_date: "Data śmierci — Data związana ze zdarzeniem śmierci"
-death_place: "Miejsce śmierci — Miejsce związane ze zdarzeniem śmierci"
-burial_date: "Data pogrzebu — Data związana z pogrzebem"
-burial_place: "Miejsce pogrzebu — Miejsce związane z pogrzebem"
+
+# Właściwości osoby
 occupation: "Zawód — Zapisany zawód lub wykonywana profesja"
 education: "Wykształcenie — Zapisane wykształcenie lub kwalifikacje"
 title: "Tytuł — Tytuł osobisty lub formalny"
-cause_of_death: "Przyczyna śmierci — Zapisana przyczyna śmierci"
-source_reference: "Odwołanie do źródła — Odwołanie do rekordu źródła"
-image_file: "Plik obrazu — Wspólne pole pliku obrazu lub multimediów dla osób, rodzin i źródeł"
-image_title: "Podpis zdjęcia — Podpis lub informacja o autorze wyświetlana pod portretem rekordu"
-husband: "Mąż"
-wife: "Żona"
-children: "Dzieci"
-marriage_date: "Data ślubu — Data związana ze zdarzeniem zawarcia małżeństwa"
-marriage_place: "Miejsce ślubu — Miejsce zawarcia małżeństwa"
-divorce: "Rozwód — Informacja o odnotowanym rozwodzie"
-divorce_date: "Data rozwodu — Data związana ze zdarzeniem rozwodu"
-source_title: "Tytuł źródła — Tytuł rekordu źródła"
-source_text: "Treść źródła — Tekst przepisany ze źródła lub z nim związany"
-repository_name: "Nazwa archiwum — Nazwa instytucji przechowującej źródło"
-repository_website: "Strona internetowa archiwum — Witryna instytucji przechowującej źródło"
+
+# Zdarzenia
 event_type: "Rodzaj zdarzenia — Typ zdarzenia ogólnego; wartości mogą być wyświetlane z użyciem słownika typów zdarzeń"
 event_date: "Data zdarzenia — Data związana ze zdarzeniem ogólnym"
 event_place: "Miejsce zdarzenia — Miejsce związane ze zdarzeniem ogólnym"
 event_description: "Opis zdarzenia — Opis lub uwaga dotycząca zdarzenia ogólnego"
+
+# Fakty — informacje o osobie, które nie muszą być związane z konkretnym zdarzeniem.
+# informacje o osobie, które nie muszą być związane z konkretnym zdarzeniem.
+
+# Śmierć
+death_date: "Data śmierci — Data związana ze zdarzeniem śmierci"
+death_place: "Miejsce śmierci — Miejsce związane ze zdarzeniem śmierci"
+cause_of_death: "Przyczyna śmierci — Zapisana przyczyna śmierci"
+
+# Pogrzeb
+burial_date: "Data pogrzebu — Data związana z pogrzebem"
+burial_place: "Miejsce pogrzebu — Miejsce związane z pogrzebem"
+
+# Odwołania i strony internetowe
+source_reference: "Odwołanie do źródła — Odwołanie do rekordu źródła"
+
+# Wspólne pola multimedialne
+image_file: "Plik obrazu — Wspólne pole pliku obrazu lub multimediów dla osób, rodzin i źródeł"
+image_title: "Podpis zdjęcia — Podpis lub informacja o autorze wyświetlana pod portretem rekordu"
+
+# RODZINA
+
+# Partnerzy i dzieci
+husband: "Mąż"
+wife: "Żona"
+children: "Dzieci"
+# Małżeństwo
+marriage_date: "Data ślubu — Data związana ze zdarzeniem zawarcia małżeństwa"
+marriage_place: "Miejsce ślubu — Miejsce zawarcia małżeństwa"
+# Rozwód
+divorce: "Rozwód — Informacja o odnotowanym rozwodzie"
+divorce_date: "Data rozwodu — Data związana ze zdarzeniem rozwodu"
+
+# ŹRÓDŁA
+
+# Źródła
+source_title: "Tytuł źródła — Tytuł rekordu źródła"
+source_text: "Treść źródła — Tekst przepisany ze źródła lub z nim związany"
+
+# ARCHIWA
+repository_name: "Nazwa archiwum — Nazwa instytucji przechowującej źródło"
+repository_website: "Strona internetowa archiwum — Witryna instytucji przechowującej źródło"
+
+# ZGŁASZAJĄCY
 individual: "Powiązana osoba — Rekord osoby powiązany z tym zgłaszającym, jeśli dotyczy"

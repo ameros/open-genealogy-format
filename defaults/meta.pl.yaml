@@ -1,16 +1,20 @@
+---
 # OGF FILE METADATA (not family-history data)
 # METADANE PLIKU OGF (nie są to dane genealogiczne)
-# Ten dokument określa sposób interpretacji i prezentacji pliku OGF.
-# Zawiera ustawienia języka, płci i opisów zdarzeń oraz dat.
-# Nie opisuje osób, zdarzeń ani relacji rodzinnych.
+# Określają sposób interpretacji i prezentacji rekordów przez przeglądarkę OGF.
+# Zawierają ustawienia wyświetlania i wspólne mapowania pól; nie zawierają faktów genealogicznych.
 id: "@meta@"
 type: Meta
 format_version: 1
 version: 3
 language: "pl"
 encoding: UTF-8
+
+# Domyślne pola używane do identyfikacji rekordów w przeglądarce.
 individual_display_field: name
 family_display_field: "{$wife.name} & {$husband.name}"
+
+# Mapuje zapisane wartości płci na etykiety oraz wskazuje wartości używane przy prezentacji i rysowaniu drzewa.
 gender:
   field: sex
   values:
@@ -23,8 +27,12 @@ gender:
     U: Nieznana
   male: M
   female: F
+
+# Wspólne pola multimedialne
 image_field: image_file
 image_caption: image_title
+
+# Łączy typy rekordów i pola ze zdarzeniami prezentowanymi w drzewie genealogicznym.
 tree:
   individual_type: Individual
   family_type: Family
@@ -60,6 +68,8 @@ tree:
       date: divorce_date
       event_label: Rozwód
 
+
+# Szablony opisów dat przybliżonych, niepewnych i określonych w inny sposób. Oryginalne wartości dat pozostają bez zmian.
 date_approx: "Około {date}"
 date_uncertain: "Prawdopodobnie {date}"
 date_range: "Między {start} a {end}"

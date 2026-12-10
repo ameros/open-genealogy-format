@@ -1,47 +1,75 @@
 ---
 # FIELD DICTIONARY (not family-history data)
-# This document provides human-readable labels and optional value choices for
-# fields used in the records below. It helps OGF viewers display and edit fields
-# consistently; it does not contain genealogical facts or add data to records.
+# FELTORDLISTE (ikke slektsdata)
+# Beskriver felter som brukes i OGF-poster. Etiketter og beskrivelser hjelper visere med å vise og redigere felter.
+# Ordlisten er beskrivende og er ikke en lukket liste over tillatte felter.
 id: "@dictionary@"
 type: Dictionary
+
+# Navn og identitet
 name: "Fullt navn — Navn slik det er registrert"
 given_name: "Fornavn — Fornavn"
 surname: "Etternavn — Familienavn"
 nickname: "Kallenavn — Uformelt eller alternativt navn"
+
+# Kjønn
 sex: "Kjønn — Registrert verdi"
+
+# Fødsel
 birth_date: "Fødselsdato — Dato knyttet til fødselshendelsen"
 birth_place: "Fødested — Sted knyttet til fødselshendelsen"
-death_date: "Dødsdato — Dato knyttet til dødsfallet"
-death_place: "Dødssted — Sted knyttet til dødsfallet"
-burial_date: "Begravelsesdato — Dato knyttet til begravelsen"
-burial_place: "Begravelsessted — Sted knyttet til begravelsen"
+
+# Personlige egenskaper
 occupation: "Yrke — Registrert yrke"
 education: "Utdanning — Registrert utdanning eller kvalifikasjon"
 title: "Personlig tittel — Registrert personlig eller formell tittel"
-cause_of_death: "Dødsårsak — Registrert dødsårsak"
-source_reference: "Kildereferanse — Referanse til en kildepost"
-image_file: "Bildefil — Delt mediefelt for personer, familier og kilder"
-image_title: "Bildetekst — Bildetekst eller kreditering under portrettet"
 
-husband: "Ektemann"
-wife: "Hustru"
-children: "Barn"
-marriage_date: "Ekteskapsdato — Dato knyttet til ekteskapet"
-marriage_place: "Ekteskapssted — Sted knyttet til ekteskapet"
-divorce: "Skilt — Registrert skilsmissehendelse"
-divorce_date: "Skilsmissedato — Dato knyttet til skilsmissen"
-
-source_title: "Kildetittel — Tittel på en kildepost"
-source_text: "Kildetekst — Transkribert tekst eller tekst knyttet til en kilde"
-
-repository_name: "Arkivnavn — Navn på institusjonen som oppbevarer en kilde"
-repository_website: "Arkivnettsted — Arkivets nettsted"
-
+# Hendelser
 event_type: "Hendelsestype — Type generell hendelse"
 event_date: "Hendelsesdato — Dato knyttet til en generell hendelse"
 event_place: "Hendelsessted — Sted knyttet til en generell hendelse"
 event_description: "Hendelsesbeskrivelse — Beskrivelse eller notat om en generell hendelse"
 
+# Fakta — opplysninger om personen som ikke nødvendigvis er knyttet til en bestemt hendelse.
 
+# Død
+death_date: "Dødsdato — Dato knyttet til dødsfallet"
+death_place: "Dødssted — Sted knyttet til dødsfallet"
+cause_of_death: "Dødsårsak — Registrert dødsårsak"
+
+# Begravelse
+burial_date: "Begravelsesdato — Dato knyttet til begravelsen"
+burial_place: "Begravelsessted — Sted knyttet til begravelsen"
+
+# Referanser og nett
+source_reference: "Kildereferanse — Referanse til en kildepost"
+
+# Delte medier
+image_file: "Bildefil — Delt mediefelt for personer, familier og kilder"
+image_title: "Bildetekst — Bildetekst eller kreditering under portrettet"
+
+# FAMILIE
+
+# Partnere og barn
+husband: "Ektemann"
+wife: "Hustru"
+children: "Barn"
+# Ekteskap
+marriage_date: "Ekteskapsdato — Dato knyttet til ekteskapet"
+marriage_place: "Ekteskapssted — Sted knyttet til ekteskapet"
+# Skilsmisse
+divorce: "Skilt — Registrert skilsmissehendelse"
+divorce_date: "Skilsmissedato — Dato knyttet til skilsmissen"
+
+# KILDER
+
+# Kilder
+source_title: "Kildetittel — Tittel på en kildepost"
+source_text: "Kildetekst — Transkribert tekst eller tekst knyttet til en kilde"
+
+# ARKIVER
+repository_name: "Arkivnavn — Navn på institusjonen som oppbevarer en kilde"
+repository_website: "Arkivnettsted — Arkivets nettsted"
+
+# INNSENDER
 individual: "Tilknyttet person — Person knyttet til denne innsenderen, hvis aktuelt"

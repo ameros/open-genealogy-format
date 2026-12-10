@@ -1,17 +1,20 @@
 ---
 # OGF FILE METADATA (not family-history data)
-# This document configures how an OGF file is interpreted and presented by a viewer.
-# It defines the versioned data-to-renderer contract, including shared
-# interpretation mappings and renderer-specific settings.
-# These settings do not describe people, events, or relationships themselves.
+# METADATOS DEL ARCHIVO OGF (no son datos genealógicos)
+# Controlan cómo un visor OGF interpreta y presenta los registros.
+# Configuran la presentación y las correspondencias de campos compartidas; no contienen hechos genealógicos.
 id: "@meta@"
 type: Meta
 format_version: 1
 version: 3
 language: "es"
 encoding: UTF-8
+
+# Campos predeterminados utilizados para identificar registros en el visor.
 individual_display_field: name
 family_display_field: "{$wife.name} & {$husband.name}"
+
+# Relaciona los valores de sexo almacenados con sus etiquetas e identifica los valores usados en la presentación y el árbol.
 gender:
   field: sex
   values:
@@ -24,8 +27,12 @@ gender:
     U: Desconocido
   male: M
   female: F
+
+# Multimedia compartido
 image_field: image_file
 image_caption: image_title
+
+# Relaciona los tipos de registro y los campos con los eventos que se muestran en el árbol genealógico.
 tree:
   individual_type: Individual
   family_type: Family
@@ -61,6 +68,8 @@ tree:
       date: divorce_date
       event_label: Divorcio
 
+
+# Plantillas para mostrar fechas aproximadas, inciertas o con otras precisiones. Los valores originales almacenados no se modifican.
 date_approx: "Alrededor de {date}"
 
 date_uncertain: "Posiblemente {date}"

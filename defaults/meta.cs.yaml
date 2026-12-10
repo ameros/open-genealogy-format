@@ -1,17 +1,20 @@
 ---
 # OGF FILE METADATA (not family-history data)
-# This document configures how an OGF file is interpreted and presented by a viewer.
-# It defines the versioned data-to-renderer contract, including shared
-# interpretation mappings and renderer-specific settings.
-# These settings do not describe people, events, or relationships themselves.
+# METADATA SOUBORU OGF (nikoli genealogická data)
+# Určují, jak prohlížeč OGF interpretuje a zobrazuje záznamy.
+# Nastavují způsob zobrazení a společná mapování polí; neobsahují genealogická fakta.
 id: "@meta@"
 type: Meta
 format_version: 1
 version: 3
 language: "cs"
 encoding: UTF-8
+
+# Výchozí pole používaná k identifikaci záznamů v prohlížeči.
 individual_display_field: name
 family_display_field: "{$wife.name} & {$husband.name}"
+
+# Mapuje uložené hodnoty pohlaví na popisky a určuje hodnoty používané při zobrazení a vykreslení stromu.
 gender:
   field: sex
   values:
@@ -24,8 +27,12 @@ gender:
     U: Neznámé
   male: M
   female: F
+
+# Sdílená média
 image_field: image_file
 image_caption: image_title
+
+# Mapuje typy záznamů a pole na události zobrazované v rodokmenu.
 tree:
   individual_type: Individual
   family_type: Family
@@ -61,6 +68,8 @@ tree:
       date: divorce_date
       event_label: Rozvod
 
+
+# Šablony pro zobrazení přibližných, nejistých a jinak upřesněných dat. Původní uložené hodnoty zůstávají beze změny.
 date_approx: "Přibližně {date}"
 
 date_uncertain: "Možná {date}"

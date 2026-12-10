@@ -194,9 +194,13 @@
     await loadLanguage(preferred);
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize, { once: true });
-  else initialize();
+  const ready = new Promise(resolve => {
+    const start = () => initialize().then(resolve);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+    else start();
+  });
   window.OGF_I18N = {
+    ready,
     translate,
     loadLanguage,
     setProjectLanguage,

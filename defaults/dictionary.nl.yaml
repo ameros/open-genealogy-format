@@ -1,47 +1,75 @@
 ---
 # FIELD DICTIONARY (not family-history data)
-# This document provides human-readable labels and optional value choices for
-# fields used in the records below. It helps OGF viewers display and edit fields
-# consistently; it does not contain genealogical facts or add data to records.
+# VELDWOORDENBOEK (geen genealogische gegevens)
+# Beschrijft velden die in OGF-records worden gebruikt. Labels en beschrijvingen helpen viewers velden weer te geven en te bewerken.
+# Het woordenboek is beschrijvend en vormt geen gesloten lijst van toegestane velden.
 id: "@dictionary@"
 type: Dictionary
+
+# Namen en identiteit
 name: "Volledige naam — Naam zoals vastgelegd"
 given_name: "Voornaam — Voor- of persoonlijke naam"
 surname: "Achternaam — Familienaam"
 nickname: "Bijnaam — Informele of alternatieve naam"
+
+# Geslacht
 sex: "Geslacht — Vastgelegde waarde"
+
+# Geboorte
 birth_date: "Geboortedatum — Datum van de geboortegebeurtenis"
 birth_place: "Geboorteplaats — Plaats van de geboortegebeurtenis"
-death_date: "Overlijdensdatum — Datum van de overlijdensgebeurtenis"
-death_place: "Overlijdensplaats — Plaats van de overlijdensgebeurtenis"
-burial_date: "Begrafenisdatum — Datum van de begrafenis"
-burial_place: "Begraafplaats — Plaats van de begrafenis"
+
+# Persoonlijke eigenschappen
 occupation: "Beroep — Vastgelegd beroep"
 education: "Opleiding — Vastgelegde opleiding of kwalificatie"
 title: "Persoonlijke titel — Vastgelegde persoonlijke of formele titel"
-cause_of_death: "Doodsoorzaak — Vastgelegde doodsoorzaak"
-source_reference: "Bronverwijzing — Verwijzing naar een bronrecord"
-image_file: "Afbeeldingsbestand — Gedeeld mediaveld voor personen, families en bronnen"
-image_title: "Bijschrift — Bijschrift of naamsvermelding onder het portret"
 
-husband: "Echtgenoot"
-wife: "Echtgenote"
-children: "Kinderen"
-marriage_date: "Huwelijksdatum — Datum van de huwelijkgebeurtenis"
-marriage_place: "Huwelijksplaats — Plaats van de huwelijkgebeurtenis"
-divorce: "Gescheiden — Vastgelegde echtscheiding"
-divorce_date: "Echtscheidingsdatum — Datum van de echtscheiding"
-
-source_title: "Brontitel — Titel van een bronrecord"
-source_text: "Brontekst — Getranscribeerde of bij een bron behorende tekst"
-
-repository_name: "Archiefnaam — Naam van de instelling die een bron bewaart"
-repository_website: "Archiefwebsite — Website van het archief"
-
+# Gebeurtenissen
 event_type: "Gebeurtenistype — Type algemene gebeurtenis"
 event_date: "Gebeurtenisdatum — Datum van een algemene gebeurtenis"
 event_place: "Gebeurtenisplaats — Plaats van een algemene gebeurtenis"
 event_description: "Gebeurtenisbeschrijving — Beschrijving of notitie bij een algemene gebeurtenis"
 
+# Feiten — informatie over de persoon die niet noodzakelijk bij een specifieke gebeurtenis hoort.
 
+# Overlijden
+death_date: "Overlijdensdatum — Datum van de overlijdensgebeurtenis"
+death_place: "Overlijdensplaats — Plaats van de overlijdensgebeurtenis"
+cause_of_death: "Doodsoorzaak — Vastgelegde doodsoorzaak"
+
+# Begraving
+burial_date: "Begrafenisdatum — Datum van de begrafenis"
+burial_place: "Begraafplaats — Plaats van de begrafenis"
+
+# Verwijzingen en web
+source_reference: "Bronverwijzing — Verwijzing naar een bronrecord"
+
+# Gedeelde media
+image_file: "Afbeeldingsbestand — Gedeeld mediaveld voor personen, families en bronnen"
+image_title: "Bijschrift — Bijschrift of naamsvermelding onder het portret"
+
+# FAMILIE
+
+# Partners en kinderen
+husband: "Echtgenoot"
+wife: "Echtgenote"
+children: "Kinderen"
+# Huwelijk
+marriage_date: "Huwelijksdatum — Datum van de huwelijkgebeurtenis"
+marriage_place: "Huwelijksplaats — Plaats van de huwelijkgebeurtenis"
+# Echtscheiding
+divorce: "Gescheiden — Vastgelegde echtscheiding"
+divorce_date: "Echtscheidingsdatum — Datum van de echtscheiding"
+
+# BRONNEN
+
+# Bronnen
+source_title: "Brontitel — Titel van een bronrecord"
+source_text: "Brontekst — Getranscribeerde of bij een bron behorende tekst"
+
+# BEWAARPLAATSEN
+repository_name: "Archiefnaam — Naam van de instelling die een bron bewaart"
+repository_website: "Archiefwebsite — Website van het archief"
+
+# INDIENER
 individual: "Gekoppelde persoon — Persoon die bij deze indiener hoort, indien van toepassing"

@@ -1,13 +1,6 @@
 const SUPPORTED_OGF_FORMAT_VERSION = 1;
 const SUPPORTED_META_CONTRACT_VERSION = 3;
 
-// Person-sharing links are useful on the deployed site, but misleading during
-// local development where copied URLs are not publicly reachable.
-function isLocalDevelopmentHost(hostname = window.location.hostname, protocol = window.location.protocol) {
-  const host = String(hostname || "").toLowerCase().replace(/^\[|\]$/g, "");
-  return protocol === "file:" || host === "localhost" || host === "127.0.0.1" || host === "::1";
-}
-
 // Resolve the optional image-caption field configured in @meta@. The caption
 // is presentation-only: it is read from the record and never changes its data.
 function getConfiguredImageCaption(record, configuredField) {
@@ -44,18 +37,40 @@ function setCurrentSampleSource(path) {
 // or rename imported fields to.
 
 async function loadDefaultProjectDocs() {
-  const files = ["defaults/meta.yaml", "defaults/dictionary.yaml"];
-  const loaded = await Promise.all(files.map(async filename => {
-    const response = await fetch(new URL(filename, document.baseURI), { cache: "no-store" });
+  // Wait until the Viewer language preference has finished loading. The i18n
+  // script initializes asynchronously, so reading its language too early can
+  // incorrectly select English even when Polish is already saved/selected.
+  await window.OGF_I18N?.ready;
+  let language = String(window.OGF_I18N?.language || "").trim().toLowerCase();
+  if (!language) {
+    try { language = String(localStorage.getItem("ogf-viewer-language") || "en").trim().toLowerCase(); }
+    catch (_) { language = "en"; }
+  }
+  language = language.split(/[-_]/)[0] || "en";
+
+  const kinds = ["meta", "dictionary"];
+  const loaded = await Promise.all(kinds.map(async kind => {
+    const localizedFilename = `defaults/${kind}.${language}.yaml`;
+    const fallbackFilename = `defaults/${kind}.yaml`;
+    let filename = localizedFilename;
+    let response = await fetch(new URL(localizedFilename, document.baseURI), { cache: "no-store" });
+    if (!response.ok && language !== "en") {
+      filename = fallbackFilename;
+      response = await fetch(new URL(fallbackFilename, document.baseURI), { cache: "no-store" });
+    }
     if (!response.ok) throw new Error(`Could not load ${filename} (${response.status})`);
     const docs = parseYamlStream(await response.text());
     if (docs.length !== 1) throw new Error(`${filename} must contain exactly one YAML document`);
     return docs[0];
   }));
+
   const byId = new Map(loaded.map(doc => [doc.id, doc]));
   const meta = byId.get("@meta@");
   const dictionary = byId.get("@dictionary@");
   if (!meta || !dictionary) throw new Error("Default files must define @meta@ and @dictionary@ respectively.");
+  // Keep the project metadata language aligned with the actual localized
+  // starter files, even if a stale translation file has an incorrect value.
+  meta.map.language = language;
   return [meta, dictionary];
 }
 
@@ -1467,7 +1482,7 @@ function renderInspectorDetailed() {
   card.innerHTML = `
     <div class="card-header record-card-header ${doc.type === "Individual" ? "record-card-header--person" : ""}">
       <div class="record-card-tools record-card-tools--left">
-        ${doc.type === "Individual" && !isLocalDevelopmentHost() ? '<button id="share-person-card-btn" class="record-card-tool" title="Copy a link to this person" aria-label="Share this person"><svg class="record-card-share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"></path></svg></button>' : ''}
+        ${doc.type === "Individual" ? '<button id="share-person-card-btn" class="record-card-tool" title="Copy a link to this person" aria-label="Share this person"><svg class="record-card-share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"></path></svg></button>' : ''}
         ${state.meta?.tree && doc.type === (state.meta.tree.individual_type || "Individual") ? '<button id="show-person-timeline-btn" class="record-card-tool" title="Open the interactive timeline for this person" aria-label="Show timeline"><i class="icon-history" aria-hidden="true"></i></button>' : ''}
         <button id="edit-card-btn" class="record-card-tool" title="Edit card" aria-label="Edit card"><i class="icon-square-pen" aria-hidden="true"></i></button>
       </div>
@@ -3107,6 +3122,7 @@ function setupToolbarMenu(buttonId, menuId, wrapId) {
 const closeProjectMenu = setupToolbarMenu("project-menu-btn", "project-menu", "project-menu-wrap");
 const closeSettingsMenu = setupToolbarMenu("settings-menu-btn", "settings-menu", "settings-menu-wrap");
 const closeExportMenu = setupToolbarMenu("export-menu-btn", "export-menu", "export-menu-wrap");
+const closeLanguageMenu = setupToolbarMenu("viewer-language-menu-btn", "viewer-language-menu", "viewer-language-menu-wrap");
 
 document.getElementById("project-open-yaml-action")?.addEventListener("click", () => {
   closeProjectMenu?.(); document.getElementById("yaml-input")?.click();
@@ -3448,6 +3464,7 @@ async function loadNewProject() {
   status.style.color = "";
   try {
     const docs = await loadDefaultProjectDocs();
+    const loadedLanguage = String(docs.find(doc => doc.id === "@meta@")?.map?.language || "en").toUpperCase();
     const editor = document.getElementById("yaml-editor");
     editor.value = serializeYamlStream(docs);
     state.selectedId = null;

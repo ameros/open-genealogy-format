@@ -1,17 +1,20 @@
 ---
 # OGF FILE METADATA (not family-history data)
-# This document configures how an OGF file is interpreted and presented by a viewer.
-# It defines the versioned data-to-renderer contract, including shared
-# interpretation mappings and renderer-specific settings.
-# These settings do not describe people, events, or relationships themselves.
+# OGF-FILMETADATA (inte släktforskningsdata)
+# Styr hur en OGF-visare tolkar och presenterar poster.
+# De innehåller visningsinställningar och gemensamma fältkopplingar, inte genealogiska fakta.
 id: "@meta@"
 type: Meta
 format_version: 1
 version: 3
 language: "sv"
 encoding: UTF-8
+
+# Standardfält som används för att identifiera poster i visaren.
 individual_display_field: name
 family_display_field: "{$wife.name} & {$husband.name}"
+
+# Kopplar lagrade könsvärden till etiketter och anger värden som används vid visning och i släktträdet.
 gender:
   field: sex
   values:
@@ -24,8 +27,12 @@ gender:
     U: Okänd
   male: M
   female: F
+
+# Delade medier
 image_field: image_file
 image_caption: image_title
+
+# Kopplar posttyper och fält till händelser som visas i släktträdet.
 tree:
   individual_type: Individual
   family_type: Family
@@ -61,6 +68,8 @@ tree:
       date: divorce_date
       event_label: Skilsmässa
 
+
+# Mallar för visning av ungefärliga, osäkra eller på annat sätt kvalificerade datum. Ursprungliga lagrade värden förblir oförändrade.
 date_approx: "Omkring {date}"
 
 date_uncertain: "Möjligen {date}"

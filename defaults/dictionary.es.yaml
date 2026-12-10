@@ -1,47 +1,76 @@
 ---
 # FIELD DICTIONARY (not family-history data)
-# This document provides human-readable labels and optional value choices for
-# fields used in the records below. It helps OGF viewers display and edit fields
-# consistently; it does not contain genealogical facts or add data to records.
+# DICCIONARIO DE CAMPOS (no son datos genealógicos)
+# Describe los campos utilizados en los registros OGF. Las etiquetas y descripciones ayudan a los visores a mostrar y editar los campos.
+# El diccionario es descriptivo, no una lista cerrada de campos permitidos.
 id: "@dictionary@"
 type: Dictionary
+
+# Nombres e identidad
 name: "Nombre completo — Nombre tal como está registrado"
 given_name: "Nombre — Nombre(s) de pila"
 surname: "Apellido — Apellido familiar"
 nickname: "Apodo — Nombre informal o alternativo"
+
+# Sexo
 sex: "Sexo — Valor registrado"
+
+# Nacimiento
 birth_date: "Fecha de nacimiento — Fecha asociada al nacimiento"
 birth_place: "Lugar de nacimiento — Lugar asociado al nacimiento"
-death_date: "Fecha de fallecimiento — Fecha asociada al fallecimiento"
-death_place: "Lugar de fallecimiento — Lugar asociado al fallecimiento"
-burial_date: "Fecha de sepultura — Fecha asociada al entierro"
-burial_place: "Lugar de sepultura — Lugar asociado al entierro"
+
+# Propiedades de la persona
 occupation: "Ocupación — Profesión registrada"
 education: "Educación — Estudios o cualificación registrados"
 title: "Título personal — Título personal u oficial registrado"
-cause_of_death: "Causa de muerte — Causa de muerte registrada"
-source_reference: "Referencia de fuente — Referencia a un registro de fuente"
-image_file: "Archivo de imagen — Campo multimedia compartido para personas, familias y fuentes"
-image_title: "Pie de imagen — Leyenda o crédito bajo el retrato"
 
-husband: "Marido"
-wife: "Esposa"
-children: "Hijos"
-marriage_date: "Fecha de matrimonio — Fecha asociada al matrimonio"
-marriage_place: "Lugar de matrimonio — Lugar asociado al matrimonio"
-divorce: "Divorciado — Evento de divorcio registrado"
-divorce_date: "Fecha de divorcio — Fecha asociada al divorcio"
-
-source_title: "Título de la fuente — Título de un registro de fuente"
-source_text: "Texto de la fuente — Texto transcrito o asociado a una fuente"
-
-repository_name: "Nombre del archivo — Institución que conserva una fuente"
-repository_website: "Sitio web del archivo — Sitio web del repositorio"
-
+# Eventos
 event_type: "Tipo de evento — Tipo de evento general"
 event_date: "Fecha del evento — Fecha asociada a un evento general"
 event_place: "Lugar del evento — Lugar asociado a un evento general"
 event_description: "Descripción del evento — Descripción o nota de un evento general"
 
+# Hechos — información sobre la persona que no tiene por qué estar asociada a un evento concreto.
+# información sobre la persona que no tiene por qué estar asociada a un evento concreto.
 
+# Defunción
+death_date: "Fecha de fallecimiento — Fecha asociada al fallecimiento"
+death_place: "Lugar de fallecimiento — Lugar asociado al fallecimiento"
+cause_of_death: "Causa de muerte — Causa de muerte registrada"
+
+# Sepultura
+burial_date: "Fecha de sepultura — Fecha asociada al entierro"
+burial_place: "Lugar de sepultura — Lugar asociado al entierro"
+
+# Referencias y web
+source_reference: "Referencia de fuente — Referencia a un registro de fuente"
+
+# Multimedia compartido
+image_file: "Archivo de imagen — Campo multimedia compartido para personas, familias y fuentes"
+image_title: "Pie de imagen — Leyenda o crédito bajo el retrato"
+
+# FAMILIA
+
+# Parejas e hijos
+husband: "Marido"
+wife: "Esposa"
+children: "Hijos"
+# Matrimonio
+marriage_date: "Fecha de matrimonio — Fecha asociada al matrimonio"
+marriage_place: "Lugar de matrimonio — Lugar asociado al matrimonio"
+# Divorcio
+divorce: "Divorciado — Evento de divorcio registrado"
+divorce_date: "Fecha de divorcio — Fecha asociada al divorcio"
+
+# FUENTES
+
+# Fuentes
+source_title: "Título de la fuente — Título de un registro de fuente"
+source_text: "Texto de la fuente — Texto transcrito o asociado a una fuente"
+
+# REPOSITORIOS
+repository_name: "Nombre del archivo — Institución que conserva una fuente"
+repository_website: "Sitio web del archivo — Sitio web del repositorio"
+
+# REMITENTE
 individual: "Persona relacionada — Persona asociada a este remitente, si corresponde"
