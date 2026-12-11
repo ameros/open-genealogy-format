@@ -55,6 +55,18 @@ function setCurrentSampleSource(path) {
   }
 }
 
+// A newly opened project/file starts with a clean directory view. Search text,
+// type filters and sort order belong to the previous dataset and must not hide
+// records in the newly loaded one.
+function resetDirectoryView() {
+  const searchInput = document.getElementById("search-input");
+  const sortSelect = document.getElementById("sort-select");
+  if (searchInput) searchInput.value = "";
+  if (sortSelect) sortSelect.value = "file";
+  state.activeTab = "Individual";
+  updateTabUI();
+}
+
 // The starter project is intentionally empty: it contains configuration and a
 // human-readable dictionary, but no example people, families or sources.
 // GEDCOM import does not use a built-in tag-to-field translation table. Unique
@@ -251,8 +263,10 @@ function appendLinkedText(container, value, docMap, sourceDoc = null, sourceFiel
 
 // Local GEDCOM media are resolved only after the user explicitly selects the
 // media directory. The browser does not expose arbitrary disk paths from .ged.
+let mediaStatusDismissTimer = null;
 const mediaObjectUrls = new Map();
 const mediaFilesByPath = new Map();
+const mediaFilesBySuffix = new Map();
 const mediaFilesByName = new Map();
 
 // Remote images use one provider-independent policy. Omit the page referrer
@@ -349,11 +363,14 @@ function resolveImageReference(value, allowUnknownExtension = false) {
   const normalized = normalizeMediaPath(raw);
   if (mediaFilesByPath.has(normalized)) return mediaFilesByPath.get(normalized);
 
-  // Match absolute GEDCOM paths against the relative paths from a folder the
-  // user selected with the media-folder picker.
-  const suffixMatches = [...mediaFilesByPath.entries()]
-    .filter(([path]) => path.endsWith("/" + normalized) || normalized.endsWith("/" + path));
-  if (suffixMatches.length === 1) return suffixMatches[0][1];
+  // Match GEDCOM/YAML paths relative to the selected media directory. Browsers
+  // include the selected directory name in webkitRelativePath (for example
+  // "family-tree/individuals/person/photo.jpg"), while the source file usually
+  // refers to the path below that directory ("individuals/person/photo.jpg").
+  // Index every path suffix at selection time so this works consistently even
+  // when the browser reports a different top-level directory name.
+  const suffixMatches = mediaFilesBySuffix.get(normalized) || [];
+  if (suffixMatches.length === 1) return suffixMatches[0];
 
   const basename = normalized.split("/").pop();
   const nameMatches = mediaFilesByName.get(basename) || [];
@@ -3578,8 +3595,7 @@ async function loadNewProject() {
     editor.value = project.yaml;
     state.selectedId = null;
     state.editMode = false;
-    state.activeTab = "Individual";
-    updateTabUI();
+    resetDirectoryView();
     rebuildFromEditor();
     status.textContent = `New empty project · ${loadedLanguage} defaults loaded`;
     status.style.color = "var(--success)";
@@ -3639,8 +3655,7 @@ async function loadSample(language, requestedIndividualId = null, requestedDeepL
     setCurrentSampleSource(filename);
     state.selectedId = null;
     state.editMode = false;
-    state.activeTab = "Individual";
-    updateTabUI();
+    resetDirectoryView();
     rebuildFromEditor();
 
     if (requestedDeepLink) {
@@ -3842,11 +3857,17 @@ document.getElementById("import-ged-btn").addEventListener("click", () => {
 document.getElementById("ged-input").addEventListener("change", e => {
   const file = e.target.files[0];
   if (!file) return;
+  // A local GEDCOM is not a bundled sample. Clear the sample-relative image
+  // base so OBJE.FILE references are resolved only against the media folder
+  // explicitly selected by the user (or as absolute/remote URLs).
+  setCurrentSampleSource(null);
+  document.getElementById("sample-select").value = "";
   const reader = new FileReader();
   reader.onload = ev => {
     pendingDeepLinkWaitingForFile = false;
     state.selectedId = null;
     state.editMode = false;
+    resetDirectoryView();
     document.getElementById("yaml-editor").value = convertGedcomToOgf(ev.target.result);
     rebuildFromEditor();
     reviewUnknownLifeStatuses("gedcom");
@@ -3857,21 +3878,82 @@ document.getElementById("ged-input").addEventListener("change", e => {
 
 // Allow users to explicitly grant access to the GEDCOM media directory.
 document.getElementById("media-folder-input")?.addEventListener("change", e => {
+  // Selecting a local media folder switches the project away from any
+  // previously loaded bundled sample. This applies before either GEDCOM or
+  // YAML import, so relative image paths use the explicitly granted folder.
+  setCurrentSampleSource(null);
+  document.getElementById("sample-select").value = "";
+
   for (const url of mediaObjectUrls.values()) URL.revokeObjectURL(url);
   mediaObjectUrls.clear();
   mediaFilesByPath.clear();
+  mediaFilesBySuffix.clear();
   mediaFilesByName.clear();
 
+  let indexedImageCount = 0;
   for (const file of Array.from(e.target.files || [])) {
     if (!/\.(?:png|jpe?g|gif|webp|avif|bmp|svg|tiff?)$/i.test(file.name)) continue;
     const url = URL.createObjectURL(file);
     const relative = normalizeMediaPath(file.webkitRelativePath || file.name);
     mediaObjectUrls.set(relative, url);
     mediaFilesByPath.set(relative, url);
-    const basename = relative.split("/").pop();
+    indexedImageCount += 1;
+
+    const segments = relative.split("/").filter(Boolean);
+    for (let start = 0; start < segments.length; start += 1) {
+      const suffix = segments.slice(start).join("/");
+      if (!mediaFilesBySuffix.has(suffix)) mediaFilesBySuffix.set(suffix, []);
+      mediaFilesBySuffix.get(suffix).push(url);
+    }
+
+    const basename = segments[segments.length - 1];
     if (!mediaFilesByName.has(basename)) mediaFilesByName.set(basename, []);
     mediaFilesByName.get(basename).push(url);
   }
+  // Keep folder feedback visible in the Viewer. The YAML pane is normally
+  // hidden, so #yaml-status is not a useful place for this message.
+  let mediaStatus = document.getElementById("media-folder-status");
+  if (!mediaStatus) {
+    mediaStatus = document.createElement("div");
+    mediaStatus.id = "media-folder-status";
+    mediaStatus.setAttribute("role", "status");
+    mediaStatus.setAttribute("aria-live", "polite");
+    Object.assign(mediaStatus.style, {
+      position: "fixed",
+      top: "1rem",
+      right: "1rem",
+      zIndex: "99999",
+      maxWidth: "min(28rem, calc(100vw - 2rem))",
+      padding: "0.8rem 1rem",
+      border: "1px solid var(--border, #888)",
+      borderRadius: "0.6rem",
+      background: "var(--panel, #222)",
+      color: "var(--text, #fff)",
+      boxShadow: "0 4px 18px rgba(0,0,0,.25)",
+      fontSize: "0.9rem"
+    });
+    document.body.appendChild(mediaStatus);
+  }
+  mediaStatus.textContent = indexedImageCount
+    ? `Media folder selected · ${indexedImageCount} image file${indexedImageCount === 1 ? "" : "s"} indexed`
+    : "No supported image files found in the selected folder.";
+  mediaStatus.style.borderColor = indexedImageCount
+    ? "var(--success, #39865b)" : "var(--warning, #b7791f)";
+  mediaStatus.hidden = false;
+  // The status must never block the Viewer controls and must disappear on its
+  // own. Keep the latest notification visible for a short, readable interval.
+  mediaStatus.style.pointerEvents = "none";
+  mediaStatus.style.opacity = "1";
+  mediaStatus.style.transition = "opacity 250ms ease";
+  if (mediaStatusDismissTimer) clearTimeout(mediaStatusDismissTimer);
+  mediaStatusDismissTimer = setTimeout(() => {
+    if (!mediaStatus?.isConnected) return;
+    mediaStatus.style.opacity = "0";
+    setTimeout(() => {
+      if (mediaStatus?.isConnected) mediaStatus.remove();
+    }, 300);
+    mediaStatusDismissTimer = null;
+  }, 4500);
   renderInspector();
   e.target.value = "";
 });
@@ -3884,6 +3966,7 @@ document.getElementById("yaml-input").addEventListener("change", e => {
     state.selectedId = null;
     state.editMode = false;
     setCurrentSampleSource(null);
+    resetDirectoryView();
     document.getElementById("yaml-editor").value = ev.target.result;
     rebuildFromEditor();
     reviewUnknownLifeStatuses();
