@@ -1622,16 +1622,16 @@ function renderInspectorDetailed() {
         ? dictInfo.desc.trim()
         : "";
       if (fieldDescription) {
-        labelDiv.innerHTML = `<span class="field-label-text">${escapeHtml(labelText)}</span><button type="button" class="tip-icon" aria-label="Show description for ${escapeHtml(labelText)}" ><i class="icon-circle-help" aria-hidden="true"></i></button>`;
+        labelDiv.innerHTML = `<button type="button" class="tip-icon" aria-label="Show field description"><i class="icon-circle-help" aria-hidden="true"></i></button><span class="field-label-text">${escapeHtml(labelText)}</span>`;
         const tipIcon = labelDiv.querySelector(".tip-icon");
-        tipIcon.addEventListener("mouseenter", e => showTooltip(e, entry.key, fieldDescription));
-        tipIcon.addEventListener("mousemove", moveTooltip);
+        tipIcon.dataset.description = fieldDescription;
+        tipIcon.addEventListener("mouseenter", e => showTooltip(e.currentTarget.dataset.description, labelDiv.querySelector(".field-label-text")));
+        tipIcon.addEventListener("mousemove", e => positionTooltip(labelDiv.querySelector(".field-label-text")));
         tipIcon.addEventListener("mouseleave", hideTooltip);
-        tipIcon.addEventListener("focus", e => showTooltip(e, entry.key, fieldDescription));
+        tipIcon.addEventListener("focus", e => showTooltip(e.currentTarget.dataset.description, labelDiv.querySelector(".field-label-text")));
         tipIcon.addEventListener("blur", hideTooltip);
       } else {
         labelDiv.textContent = labelText;
-        labelDiv.title = entry.key;
       }
 
       const valDiv = document.createElement("div");
@@ -1678,8 +1678,18 @@ function renderInspectorDetailed() {
             childRow.className = "nested-occurrence-row";
             const childLabel = document.createElement("div");
             childLabel.className = "field-label";
-            childLabel.textContent = childLabelText;
-            if (childInfo?.desc) childLabel.title = childInfo.desc;
+            if (childInfo?.desc) {
+              childLabel.innerHTML = `<button type="button" class="tip-icon" aria-label="Show field description"><i class="icon-circle-help" aria-hidden="true"></i></button><span class="field-label-text">${escapeHtml(childLabelText)}</span>`;
+              const childTip = childLabel.querySelector(".tip-icon");
+              childTip.dataset.description = childInfo.desc;
+              childTip.addEventListener("mouseenter", e => showTooltip(e.currentTarget.dataset.description, childLabel.querySelector(".field-label-text")));
+              childTip.addEventListener("mousemove", e => positionTooltip(childLabel.querySelector(".field-label-text")));
+              childTip.addEventListener("mouseleave", hideTooltip);
+              childTip.addEventListener("focus", e => showTooltip(e.currentTarget.dataset.description, childLabel.querySelector(".field-label-text")));
+              childTip.addEventListener("blur", hideTooltip);
+            } else {
+              childLabel.textContent = childLabelText;
+            }
             const childVal = document.createElement("div");
             childVal.className = "field-val";
             const childValues = Array.isArray(childValue) ? childValue : [childValue];
@@ -2261,22 +2271,26 @@ function syncDocsToEditor() {
   rebuildFromEditor();
 }
 
-// Tooltip helpers
+// Field tooltips show only the description and stay to the left of the
+// beginning of the field-name text, independent of the full label block.
 const tooltipEl = document.getElementById("tooltip");
-function showTooltip(e, key, desc) {
-  tooltipEl.innerHTML = `<span class="tt-key">${escapeHtml(key)}</span>${escapeHtml(desc)}`;
+function showTooltip(description, labelTextEl) {
+  tooltipEl.textContent = description;
   tooltipEl.style.display = "block";
-  moveTooltip(e);
+  positionTooltip(labelTextEl);
 }
-function moveTooltip(e) {
-  const pad = 12;
-  let x = e.clientX + pad;
-  let y = e.clientY + pad;
-  const rect = tooltipEl.getBoundingClientRect();
-  if (x + rect.width > window.innerWidth - 10) x = e.clientX - rect.width - pad;
-  if (y + rect.height > window.innerHeight - 10) y = e.clientY - rect.height - pad;
-  tooltipEl.style.left = Math.max(8, x) + "px";
-  tooltipEl.style.top = Math.max(8, y) + "px";
+function positionTooltip(labelTextEl) {
+  if (!labelTextEl) return;
+  const textRect = labelTextEl.getBoundingClientRect();
+  const tipRect = tooltipEl.getBoundingClientRect();
+  const gap = 8;
+  const x = Math.max(8, textRect.left - tipRect.width - gap);
+  const y = Math.min(
+    Math.max(8, textRect.top + (textRect.height - tipRect.height) / 2),
+    Math.max(8, window.innerHeight - tipRect.height - 8)
+  );
+  tooltipEl.style.left = `${x}px`;
+  tooltipEl.style.top = `${y}px`;
 }
 function hideTooltip() {
   tooltipEl.style.display = "none";

@@ -24,6 +24,12 @@ A different family may keep the same surname after marriage. Another may combine
 
 This is why a universal rule such as “take the husband's surname” is not a safe way to interpret historical data. A family historian should record what a source actually says, when it says it, and which person or event it refers to.
 
+## A name that matters without being a legal given name
+
+Naming traditions can include names that matter to a person or family without becoming part of their legal name. A Polish example is the *imię z bierzmowania* — a name chosen in connection with the Catholic sacrament of Confirmation (*bierzmowanie*). It is sometimes colloquially described as a “third name”. It can be meaningful in family history even though it is not an additional legal given name in Poland.
+
+That does not make it irrelevant to genealogy. If a family remembers someone as having taken the name Józef at Confirmation, a project can preserve that detail in a separate optional field such as `third_name`. This keeps it distinct from the person's first and second given names rather than suggesting that it was part of their official name. The Polish OGF sample includes this example: Jan Kowalski has `Józef` recorded as his confirmation name. [Open Jan's record in the OGF Viewer](../../index.html?sample=pl&individual=I1) to see how the optional field is displayed.
+
 ## What GEDCOM offers
 
 GEDCOM has not ignored name variants. GEDCOM has made several attempts to give names more structure. The main `NAME` value is written in the customary spoken order, with the surname traditionally enclosed in slashes. For example:

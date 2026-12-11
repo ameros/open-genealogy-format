@@ -72,6 +72,7 @@ type: Dictionary
 
 imie: Imię
 drugie_imie: Drugie imię
+third_name: Trzecie imię – z Bierzmowania
 nazwisko: Nazwisko
 nazwisko_rodowe: Nazwisko Rodowe
 plec: Płeć
@@ -101,6 +102,7 @@ type: Individual
 
 imie: Jan
 drugie_imie: Adam
+third_name: Józef
 nazwisko: Kowalski
 plec: M
 urodzenie_data: 1980-03-12

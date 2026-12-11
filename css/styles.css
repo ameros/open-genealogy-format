@@ -2094,3 +2094,22 @@ body.source-network-open .source-network-inspector h3 {
 :root[data-color-theme="meadow"] #ogf-tree-svg .node:focus.ogf-dagre-family circle {
   stroke:var(--treeFamilyOutline);
 }
+
+
+/* Field help: keep the icon before the label text and align the tooltip
+   with the first line of that text, not the whole label/paragraph block. */
+.field-label { position: relative; padding-left: 19px; }
+.field-label .tip-icon {
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 14px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.field-label .field-label-text { display: inline; }
+#tooltip { max-width: min(320px, calc(100vw - 16px)); overflow-wrap: anywhere; }
