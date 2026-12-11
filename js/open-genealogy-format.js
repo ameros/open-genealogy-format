@@ -3249,6 +3249,9 @@ const closeSettingsMenu = setupToolbarMenu("settings-menu-btn", "settings-menu",
 const closeExportMenu = setupToolbarMenu("export-menu-btn", "export-menu", "export-menu-wrap");
 const closeLanguageMenu = setupToolbarMenu("viewer-language-menu-btn", "viewer-language-menu", "viewer-language-menu-wrap");
 
+document.getElementById("project-select-media-action")?.addEventListener("click", () => {
+  closeProjectMenu?.(); document.getElementById("media-folder-input")?.click();
+});
 document.getElementById("project-open-yaml-action")?.addEventListener("click", () => {
   closeProjectMenu?.(); document.getElementById("yaml-input")?.click();
 });
@@ -3270,9 +3273,6 @@ document.getElementById("settings-metadata-action")?.addEventListener("click", (
 document.getElementById("settings-yaml-action")?.addEventListener("click", () => {
   closeSettingsMenu?.(); document.getElementById("yaml-pane").classList.remove("hidden");
   document.getElementById("yaml-editor")?.focus();
-});
-document.getElementById("settings-media-action")?.addEventListener("click", () => {
-  closeSettingsMenu?.(); document.getElementById("media-folder-input")?.click();
 });
 document.getElementById("settings-replace-keys-action")?.addEventListener("click", () => {
   closeSettingsMenu?.(); document.getElementById("replace-keys-btn")?.click();
@@ -3920,21 +3920,23 @@ document.getElementById("media-folder-input")?.addEventListener("change", e => {
     mediaStatus.setAttribute("aria-live", "polite");
     Object.assign(mediaStatus.style, {
       position: "fixed",
-      top: "1rem",
+      // Keep the toast below the fixed toolbar instead of across its icons.
+      top: "7.1rem",
       right: "1rem",
       zIndex: "99999",
-      maxWidth: "min(28rem, calc(100vw - 2rem))",
-      padding: "0.8rem 1rem",
+      maxWidth: "min(24rem, calc(100vw - 2rem))",
+      padding: "0.35rem 0.7rem",
       border: "1px solid var(--border)",
       borderRadius: "0.6rem",
       background: "var(--panel)",
       color: "var(--text)",
-      fontSize: "0.9rem"
+      fontSize: "0.8rem",
+      lineHeight: "1.25"
     });
     document.body.appendChild(mediaStatus);
   }
   mediaStatus.textContent = indexedImageCount
-    ? `Media folder selected · ${indexedImageCount} image file${indexedImageCount === 1 ? "" : "s"} indexed`
+    ? `${indexedImageCount} image file${indexedImageCount === 1 ? "" : "s"} indexed`
     : "No supported image files found in the selected folder.";
   mediaStatus.style.borderColor = indexedImageCount
     ? "var(--success)" : "var(--warning)";
