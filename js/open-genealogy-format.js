@@ -3925,11 +3925,10 @@ document.getElementById("media-folder-input")?.addEventListener("change", e => {
       zIndex: "99999",
       maxWidth: "min(28rem, calc(100vw - 2rem))",
       padding: "0.8rem 1rem",
-      border: "1px solid var(--border, #888)",
+      border: "1px solid var(--border)",
       borderRadius: "0.6rem",
-      background: "var(--panel, #222)",
-      color: "var(--text, #fff)",
-      boxShadow: "0 4px 18px rgba(0,0,0,.25)",
+      background: "var(--panel)",
+      color: "var(--text)",
       fontSize: "0.9rem"
     });
     document.body.appendChild(mediaStatus);
@@ -3938,7 +3937,7 @@ document.getElementById("media-folder-input")?.addEventListener("change", e => {
     ? `Media folder selected · ${indexedImageCount} image file${indexedImageCount === 1 ? "" : "s"} indexed`
     : "No supported image files found in the selected folder.";
   mediaStatus.style.borderColor = indexedImageCount
-    ? "var(--success, #39865b)" : "var(--warning, #b7791f)";
+    ? "var(--success)" : "var(--warning)";
   mediaStatus.hidden = false;
   // The status must never block the Viewer controls and must disappear on its
   // own. Keep the latest notification visible for a short, readable interval.
