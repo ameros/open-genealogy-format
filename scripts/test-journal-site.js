@@ -62,9 +62,10 @@ for (const article of published) {
   if (article.slug === "gedcom-shared-standard") {
     assert.match(html, /class="journal-tldr"/, "first article includes the reusable TL;DR component");
     assert.match(html, /An application does not need a rigid definition for every possible piece of genealogical information/, "first article TL;DR includes the structural-understanding point");
-    assert.match(html, /Explore a GEDCOM-derived project in the OGF Viewer/, "first article TL;DR links to a relevant Viewer example");
-    const tldrLink = html.match(/<p class="journal-tldr-link"><a href="([^"]+)">Explore a GEDCOM-derived project in the OGF Viewer →<\/a><\/p>/);
-    const closing = html.match(/<section class="article-end">[\s\S]*?<p><a href="([^"]+)">Explore a GEDCOM-derived project in the OGF Viewer →<\/a><\/p>/);
+    assert.match(html, /Explore JFK&#39;s inaugural address source in the OGF Viewer|Explore JFK\'s inaugural address source in the OGF Viewer/, "first article TL;DR links directly to JFK’s inaugural address source");
+    const tldrLink = html.match(/<p class="journal-tldr-link"><a href="([^"]+)">Explore JFK[^<]+ in the OGF Viewer →<\/a><\/p>/);
+    const closing = html.match(/<section class="article-end">[\s\S]*?<p><a href="([^"]+)">Explore JFK[^<]+ in the OGF Viewer →<\/a><\/p>/);
+    assert.ok(tldrLink && tldrLink[1] === "../../index.html?sample=en-gedcom&amp;source=S1", "first article CTA opens the JFK Source record directly");
     assert.ok(tldrLink && closing && tldrLink[1] === closing[1], "closing CTA reuses the exact TL;DR destination and label");
     assert.ok(html.indexOf('class="journal-tldr"') > html.indexOf('<article>') && html.indexOf('class="journal-tldr"') < html.indexOf('<section class="article-end">'), "TL;DR appears within the article body");
   }

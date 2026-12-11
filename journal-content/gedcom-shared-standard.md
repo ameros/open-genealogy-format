@@ -9,8 +9,8 @@ image: assets/journal/gedcom-shared-standard/cover.webp
 social_image: https://ameros.github.io/open-genealogy-format/assets/journal/gedcom-shared-standard/social.jpg
 image_alt: An open family album with old photographs and handwritten notes beside a tablet showing a modern family-history interface.
 tldr: ["GEDCOM makes exchange possible, but two compatible applications do not necessarily preserve or present every detail in the same way.", "A genealogy project contains more than a family tree: names, uncertain evidence, sources, media, repeated events and custom information all matter.", "An application does not need a rigid definition for every possible piece of genealogical information. It needs to understand a relatively small amount of structure so that it can work with the data reliably."]
-tldr_link_text: Explore a GEDCOM-derived project in the OGF Viewer
-tldr_link_url: ../../index.html?sample=en-gedcom&individual=I1604
+tldr_link_text: Explore JFK's inaugural address source in the OGF Viewer
+tldr_link_url: ../../index.html?sample=en-gedcom&source=S1
 ---
 
 Moving a family-history project from one application to another sounds simple: export a GEDCOM file, open it somewhere else, and continue working. GEDCOM has made that kind of exchange possible for decades. It gives genealogy software a shared language for describing people, families, events and the evidence behind them.
