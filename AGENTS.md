@@ -57,7 +57,7 @@ ideas and create a natural bridge to the project; they are not a product pitch
 or a repeat of the article description. Keep the panel promotional but useful,
 with the reader's problem and benefit first. Follow the established pattern in
 `journal-content/gedcom-shared-standard.md`. Do not manually place a duplicate
-TL;DR block in the body; the Journal build script inserts it automatically.
+TL;DR block in the body; the Journal build script inserts it automatically. The `tldr_link_text` and `tldr_link_url` pair defines the article's single promotional destination. Reuse that exact label and URL in the closing “Keep exploring” CTA; do not introduce a second promotional destination there. Contextual links in the article body and further-reading references may remain when they genuinely support the content.
 
 ## Mandatory skill routing
 

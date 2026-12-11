@@ -2,14 +2,13 @@
 title: Organising genealogy files and folders
 description: Keep family-history data, photographs, source documents and research notes together in a project you can move, share and back up.
 slug: organising-files
-tldr:
-  - A genealogy project is more than its family tree: photographs, documents, sources and research notes belong in the same organised bundle.
-  - Keep the bundle portable with clear folders and reliable paths, and back up and test the whole collection so its evidence remains available when you move computers or change software.
-  - An OGF YAML file can act as a structured descriptor for that bundle, describing the genealogy and connecting records to the photographs and documents they refer to.
-tldr_link_text: See how OGF and OGV work with a genealogy project
-tldr_link_url: ../../index.html?sample=en-gedcom&individual=I1604
+image: assets/journal/organising-files/cover.webp
+social_image: assets/journal/organising-files/social.jpg
+image_alt: An open sage-green archival box filled with neatly organised folders, handwritten letters and vintage family photographs, arranged on a desk beside source documents and a laptop displaying a family tree, in warm sage-green and dusty-rose tones.
+tldr: ["A genealogy project is more than its family tree: photographs, documents, sources and research notes belong in the same organised bundle.", "Keep the bundle portable with clear folders and reliable paths, and back up and test the whole collection so its evidence remains available when you move computers or change software.", "An OGF YAML file can act as a structured descriptor for that bundle, describing the genealogy and connecting records to the photographs and documents they refer to."]
+tldr_link_text: Learn how OGF describes a genealogy project
+tldr_link_url: ../../learn/
 ---
-
 # Organising genealogy files and folders
 
 A family-history project rarely fits into a single family tree. As your research grows, you collect photographs, certificates, register images, transcriptions, correspondence and notes. If these materials are scattered across your computer, it becomes harder to find the evidence behind a fact—and easier to lose something when you change computers or make a backup.

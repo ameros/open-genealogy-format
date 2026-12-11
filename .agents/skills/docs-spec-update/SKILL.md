@@ -48,7 +48,7 @@ The takeaways should communicate the article's value to genealogists and lead
 naturally toward trying the project; avoid generic summaries or sales copy. The
 Journal builder inserts this panel automatically at approximately 52% of the
 article body. Do not add a manual duplicate panel or move it to the opening or
-end. Use `journal-content/gedcom-shared-standard.md` as the published reference.
+end. Use `journal-content/gedcom-shared-standard.md` as the published reference. The `tldr_link_text` and `tldr_link_url` pair defines the article's single promotional destination. The closing “Keep exploring” section must reuse that exact label and URL, rather than adding a second destination. Contextual links in the body and further-reading section may remain when they support the article.
 - `README.md`: project overview and entry points.
 - `defaults/meta.yaml` and `defaults/dictionary.yaml`: actual starter metadata
   and field vocabulary, not prose documentation.
