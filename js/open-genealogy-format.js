@@ -1207,7 +1207,7 @@ function rebuildFromEditor() {
           // A *_values entry is metadata for its base field, not a field itself.
           if (companionBase && dictionaryEntries.has(companionBase)) continue;
           const raw = String(e.value || "");
-          const parts = raw.split(/\s+[—-]\s+/);
+          const parts = raw.split(/\s+[—–-]\s+/);
           const valuesEntry = dictionaryEntries.get(e.key + "_values");
           state.dict[e.key] = {
             label: parts.length > 1 ? parts[0].trim() : (raw || formatKeyLabel(e.key)),
