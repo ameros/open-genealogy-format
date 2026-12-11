@@ -1622,7 +1622,7 @@ function renderInspectorDetailed() {
         ? dictInfo.desc.trim()
         : "";
       if (fieldDescription) {
-        labelDiv.innerHTML = `<button type="button" class="tip-icon" aria-label="Show field description"><i class="icon-circle-help" aria-hidden="true"></i></button><span class="field-label-text">${escapeHtml(labelText)}</span>`;
+        labelDiv.innerHTML = `<button type="button" class="tip-icon" aria-label="Show description for ${escapeHtml(labelText)}"><i class="icon-circle-help" aria-hidden="true"></i></button><span class="field-label-text">${escapeHtml(labelText)}</span>`;
         const tipIcon = labelDiv.querySelector(".tip-icon");
         tipIcon.dataset.description = fieldDescription;
         tipIcon.addEventListener("mouseenter", e => showTooltip(e.currentTarget.dataset.description, labelDiv.querySelector(".field-label-text")));
@@ -1679,7 +1679,7 @@ function renderInspectorDetailed() {
             const childLabel = document.createElement("div");
             childLabel.className = "field-label";
             if (childInfo?.desc) {
-              childLabel.innerHTML = `<button type="button" class="tip-icon" aria-label="Show field description"><i class="icon-circle-help" aria-hidden="true"></i></button><span class="field-label-text">${escapeHtml(childLabelText)}</span>`;
+              childLabel.innerHTML = `<button type="button" class="tip-icon" aria-label="Show description for ${escapeHtml(childLabelText)}"><i class="icon-circle-help" aria-hidden="true"></i></button><span class="field-label-text">${escapeHtml(childLabelText)}</span>`;
               const childTip = childLabel.querySelector(".tip-icon");
               childTip.dataset.description = childInfo.desc;
               childTip.addEventListener("mouseenter", e => showTooltip(e.currentTarget.dataset.description, childLabel.querySelector(".field-label-text")));
