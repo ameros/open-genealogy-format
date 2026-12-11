@@ -18370,7 +18370,7 @@ note_cont:
   - remembered is the sentence "... ask not what your country can do for you - ask
   - what you can do for your country" in his inaugural speech.
 
-obje_file: data/usa-presidents/indi/Kennedy-John-1604/John_F._Kennedy,_White_House_color_photo_portrait.jpg
+obje_file: usa-presidents/individuals/Kennedy-John-1604/John_F._Kennedy,_White_House_color_photo_portrait.jpg
 obje_titl: John F Kennedy / Cecil Stoughton, White House / public domain
 
 www: https://en.wikipedia.org/wiki/John_F._Kennedy
@@ -34659,7 +34659,7 @@ chil:
 marr_date: 12 SEP 1953
 marr_plac: Newport, Rhode Island
 
-obje_file: data/usa-presidents/fam/Kennedy-John-Jacqueline-799/JFK_and_family_in_Hyannis_Port,_04_August_1962.jpg
+obje_file: usa-presidents/families/Kennedy-John-Jacqueline-799/JFK_and_family_in_Hyannis_Port,_04_August_1962.jpg
 obje_titl: JFK and family in Hyannis Port, 04 August 1962 / Cecil W. Stoughon, Public domain, via Wikimedia Commons
 ---
 id: "@F800@"
