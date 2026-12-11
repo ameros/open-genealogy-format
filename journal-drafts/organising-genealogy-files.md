@@ -3,9 +3,9 @@ title: Organising genealogy files and folders
 description: Keep family-history data, photographs, source documents and research notes together in a project you can move, share and back up.
 slug: organising-files
 tldr:
-  - A genealogy project is more than its family tree: photographs, documents and research notes are part of the same bundle.
-  - Treat your data file and the files it refers to as one organised bundle, with clear folders, consistent filenames and portable paths.
-  - Back up and test the complete bundle so the evidence behind your research remains available when you move computers or change software.
+  - A genealogy project is more than its family tree: photographs, documents, sources and research notes belong in the same organised bundle.
+  - Keep the bundle portable with clear folders and reliable paths, and back up and test the whole collection so its evidence remains available when you move computers or change software.
+  - An OGF YAML file can act as a structured descriptor for that bundle, describing the genealogy and connecting records to the photographs and documents they refer to.
 tldr_link_text: See how OGF and OGV work with a genealogy project
 tldr_link_url: ../../index.html?sample=en-gedcom&individual=I1604
 ---
@@ -66,7 +66,9 @@ Before sharing a project, review the entire bundle. Private information can appe
 
 ## Working with project files in OGF and OGV
 
-The same project-folder approach works when you use **Open Genealogy Format (OGF)** or work with a **GEDCOM** file. The OGF YAML or GEDCOM file holds the structured genealogy data; photographs and other local documents remain separate files that the data can refer to. Keeping them together makes the project easier to move and preserve.
+The same project-folder approach works when you use **Open Genealogy Format (OGF)** or work with a **GEDCOM** file. With OGF, the YAML file can serve as a structured descriptor for your genealogy project bundle. It describes the people, families, events and sources, and can include references to photographs and other supporting files. The files themselves remain separate, but the YAML document connects them into a coherent whole.
+
+In that sense, the OGF file is more than just a family-tree data file: it can act as a descriptor for the bundle, helping software understand how its contents relate to one another. The bundle still contains the actual photographs, documents and notes; the YAML describes the genealogical structure and points to the supporting material.
 
 When you open a project with the **OGV Viewer**, use **Open → Select media folder** to choose the folder containing the local images referenced by your data. OGV uses the paths in the records to locate those files, so the folder structure and filenames need to match. The data file contains the image references, not embedded copies of the photographs.
 
