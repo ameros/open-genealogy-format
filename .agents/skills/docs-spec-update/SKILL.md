@@ -21,6 +21,34 @@ workflows change.
 - `VIEWER-GUIDE.md`: how to use the current viewer.
 - `learn-content/*.md`: practical, accessible explanations for genealogists.
 - `journal-content/`: editorial Journal article sources; keep generated `journal/` pages in sync. Drafts must remain excluded from publication.
+
+### Journal editorial rule
+
+Treat each Journal article as reader-first genealogy editorial content, not as
+OGF/OGV documentation. For every new topic and every revision, start with the
+reader’s interest or problem and deliver useful, self-contained advice that
+stands independently of OGF/OGV. Only after establishing that value should the
+article naturally introduce OGF/OGV as practical tools or a next step. The
+Journal is a discovery and promotional path into the project, not a manual
+written from the product’s point of view.
+
+Do not lead with OGF/OGV terminology, assumptions, requirements or workflows.
+Avoid product-centric disclaimers such as “this is not a required OGF folder
+layout”; they undermine the reader-first framing. Where product behavior matters,
+place it in a clearly contextualized later section and describe it accurately.
+When asked to suggest the next article on a topic, apply this rule at the idea
+and outline stage so the framing is right from the beginning.
+
+### Mid-article promotional TL;DR
+
+Every Journal article should define a TL;DR panel in its Markdown front matter.
+Use `tldr` for three concise, reader-facing takeaways, and provide
+`tldr_link_text` plus `tldr_link_url` for one relevant OGF/OGV example or feature.
+The takeaways should communicate the article's value to genealogists and lead
+naturally toward trying the project; avoid generic summaries or sales copy. The
+Journal builder inserts this panel automatically at approximately 52% of the
+article body. Do not add a manual duplicate panel or move it to the opening or
+end. Use `journal-content/gedcom-shared-standard.md` as the published reference.
 - `README.md`: project overview and entry points.
 - `defaults/meta.yaml` and `defaults/dictionary.yaml`: actual starter metadata
   and field vocabulary, not prose documentation.

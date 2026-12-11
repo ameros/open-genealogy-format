@@ -26,6 +26,39 @@ another source. Never assume an old ZIP or generated package is current.
 - `css/editorial.css` — shared Greens-n-Roses stylesheet for Learn and Journal.
 - `tests/README.md` — fixture purpose and regression-test conventions.
 
+## Journal editorial direction
+
+Journal articles are reader-first editorial content, not OGF/OGV documentation.
+When planning or drafting an article for a topic, begin with the reader’s
+question, problem or interest and provide useful, self-contained genealogy
+guidance that stands on its own regardless of software or data format. Do not
+start from OGF/OGV concepts, requirements, terminology or product workflows.
+Introduce OGF and OGV naturally later as practical tools that help readers apply
+the ideas or continue their work; the Journal is a discovery and promotional
+path into the project, not a disguised manual.
+
+Keep this distinction explicit in every Journal article: general advice first,
+OGF/OGV relevance second. Avoid defensive product disclaimers (for example,
+“This is only an example, not a required OGF folder layout”) that pull the reader
+back into product-documentation framing. If product-specific behavior is
+relevant, explain it accurately in the OGF/OGV portion without making it the
+article’s premise. Apply this editorial check when proposing the next article
+on a topic, not only when editing an existing draft.
+
+### Mid-article promotional TL;DR
+
+Every Journal article should include the reusable TL;DR panel around the middle
+of the reading experience (the Journal builder automatically inserts it at
+approximately 52% of the article body). Define it in the Markdown front matter
+using `tldr` with three concise, reader-facing takeaways, plus
+`tldr_link_text` and `tldr_link_url` for one clear next step into a relevant OGF
+or OGV example or feature. The takeaways should distil the article's useful
+ideas and create a natural bridge to the project; they are not a product pitch
+or a repeat of the article description. Keep the panel promotional but useful,
+with the reader's problem and benefit first. Follow the established pattern in
+`journal-content/gedcom-shared-standard.md`. Do not manually place a duplicate
+TL;DR block in the body; the Journal build script inserts it automatically.
+
 ## Mandatory skill routing
 
 Use the matching repo-local Agent Skill from `.agents/skills/`. Each `$skill-name` maps to `.agents/skills/<skill-name>/SKILL.md`; open that file and follow its workflow regardless of the agent platform:
