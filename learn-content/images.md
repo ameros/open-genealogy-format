@@ -29,9 +29,9 @@ You can list more than one possible image field. The Viewer checks them in order
 
 ## Keep local images with the project
 
-Use relative paths, such as `individuals/alex-smith/photos/alex-smith.jpg`, rather than paths that only work on your computer. When you open the project in the Viewer, choose **Select media folder** and select the folder that contains the images.
+Use relative paths, such as `individuals/alex-smith/photos/alex-smith.jpg`, rather than paths that only work on your computer. For a bundled sample, the Viewer resolves a relative image path from the folder containing that sample's YAML file. For example, `usa-presidents/individuals/...` in `samples/sample-en-from-gedcom.ogf.yaml` points into `samples/usa-presidents/individuals/`.
 
-Keep the folder structure when you move or back up the project. The OGF file stores the image path, not a copy of the photograph.
+When opening a project or GEDCOM file from your own computer, the browser cannot discover an arbitrary local folder from a path in the data. In that case, choose **Select media folder** (shown as **Indicate images folder** in the current Project Configuration menu) and select the folder containing the referenced media. Keep the folder structure when you move or back up the project. The OGF file stores the image path, not a copy of the photograph.
 
 ## Use an image on the web
 
@@ -47,4 +47,4 @@ Think about permission and privacy before sharing photographs or documents, espe
 
 ## Explore an example
 
-Open William Clinton's [record in the Viewer](../../index.html?sample=en-gedcom&individual=I1) to see an image reference, or [inspect the English sample YAML](../../samples/sample-en.ogf.yaml).
+Explore the bundled GEDCOM example in the Viewer: open [John F. Kennedy's Individual record](../../index.html?sample=en-gedcom&individual=I1604) and the [Kennedy family record for John and Jacqueline](../../index.html?sample=en-gedcom&family=F799). These records use local image files stored under `samples/usa-presidents/`. You can also [inspect the GEDCOM sample YAML](../../samples/sample-en-from-gedcom.ogf.yaml).

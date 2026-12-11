@@ -42,11 +42,17 @@ const SAMPLE_FILES = {
   "en-naming-traditions": "samples/sample-en-naming-traditions.ogf.yaml"
 };
 let currentSampleSourcePath = null;
+let currentSampleSourceUrl = null;
 let pendingDeepLinkIndividualId = null;
 let pendingDeepLink = null;
 let pendingDeepLinkWaitingForFile = false;
 function setCurrentSampleSource(path) {
   currentSampleSourcePath = path || null;
+  try {
+    currentSampleSourceUrl = path ? new URL(path, document.baseURI).href : null;
+  } catch (_) {
+    currentSampleSourceUrl = null;
+  }
 }
 
 // The starter project is intentionally empty: it contains configuration and a
@@ -353,10 +359,18 @@ function resolveImageReference(value, allowUnknownExtension = false) {
   const nameMatches = mediaFilesByName.get(basename) || [];
   if (nameMatches.length === 1) return nameMatches[0];
 
-  // A relative OBJE.FILE value is a local media-folder reference, not a URL
-  // relative to the viewer page. Never request it until the user has selected
-  // the media directory; the selected files are resolved through object URLs.
+  // Relative media references in a bundled sample are resolved from that
+  // sample's YAML URL, so each sample can carry its own media directory.
   if (!/^(?:[a-z]:[\\/]|\/|\\\\)/i.test(raw) && !/^file:/i.test(raw)) {
+    if (currentSampleSourceUrl) {
+      try {
+        return new URL(raw, currentSampleSourceUrl).href;
+      } catch (_) {
+        return null;
+      }
+    }
+    // For user-opened local files, keep the explicit media-folder picker:
+    // browser code cannot infer arbitrary neighbouring filesystem paths.
     return null;
   }
 

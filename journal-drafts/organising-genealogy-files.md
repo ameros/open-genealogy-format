@@ -30,7 +30,7 @@ Use readable filenames and stable record IDs. A person's name can change; their 
 
 ## Keep paths portable
 
-Use relative file paths rather than paths that only work on your computer. If your OGF records refer to local photographs, keep the folder structure when moving the project and select the matching media folder in the Viewer.
+Use relative file paths rather than paths that only work on your computer. For bundled samples, the Viewer resolves relative image paths from the folder containing the sample YAML file. For a project or GEDCOM file opened from your own computer, use **Indicate images folder** in Project Configuration to grant the browser access to the folder containing the media. Keep the folder structure when moving the project.
 
 ## Back up and share with care
 
@@ -40,4 +40,4 @@ The folder structure is a suggestion, not an OGF requirement. Choose a simple ar
 
 ## Explore an example
 
-The [English sample YAML](../../samples/sample-en.ogf.yaml) shows how Individual, Family and Source records can be linked. You can also [open the corresponding example in the Viewer](../../index.html?sample=en-gedcom&individual=I1).
+The [GEDCOM sample YAML](../../samples/sample-en-from-gedcom.ogf.yaml) includes a folder structure under `samples/usa-presidents/`. Open [John F. Kennedy's Individual record](../../index.html?sample=en-gedcom&individual=I1604) or the [John and Jacqueline Kennedy Family record](../../index.html?sample=en-gedcom&family=F799) in the Viewer to see the linked local portraits in context.

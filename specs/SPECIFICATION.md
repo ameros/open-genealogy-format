@@ -932,7 +932,15 @@ The original media reference and caption must remain available in the record.
 A configured portrait must not be redundantly rendered again as a second
 thumbnail in its ordinary field row.
 
-For local media paths, a browser application may require the user to select the media directory. It must not assume that a local path is a publicly accessible URL.
+Relative image paths in a bundled sample are resolved against the URL of that
+sample's YAML file. This allows each sample to keep its own media directory and
+preserves the same relative folder structure when samples are hosted elsewhere.
+
+For a user-opened local OGF or GEDCOM file, a browser application cannot infer
+or access arbitrary neighbouring filesystem paths from the file contents. The
+user must explicitly select the media directory (or otherwise grant access
+through a supported browser file API). The application must not assume that a
+local path is a publicly accessible URL.
 
 If an image cannot be resolved or loaded, the record must remain usable and must not display a broken-image placeholder.
 
