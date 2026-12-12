@@ -22,7 +22,7 @@ for (const file of sources) {
 assert.ok(fs.existsSync(path.join(OUTPUT, "index.html")), "Journal index is generated");
 assert.equal(fs.readdirSync(OUTPUT).filter(name => fs.statSync(path.join(OUTPUT, name)).isDirectory()).length, published.length, "one article page is generated per published source");
 const index = fs.readFileSync(path.join(OUTPUT, "index.html"), "utf8");
-assert.match(index, /<title>Open Genealogy Journal · Open Genealogy Journal<\/title>/, "Journal index has a title");
+assert.match(index, /<title>Open Genealogy Journal · Editorial articles<\/title>/, "Journal index has a title");
 assert.match(index, /Open Genealogy Journal <small>Editorial articles<\/small>/, "Journal masthead uses the new name and subtitle");
 assert.doesNotMatch(index, /<div class="journal-kicker">OGF Journal<\/div>/, "Journal home intro has no duplicate OGF Journal kicker");
 assert.match(index, /<link rel="canonical" href="https:\/\/ameros\.github\.io\/open-genealogy-format\/journal\/">/, "Journal index has a canonical URL");
