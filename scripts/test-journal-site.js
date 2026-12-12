@@ -59,7 +59,7 @@ for (const article of published) {
   assert.ok(html.includes('<div class="journal-cover-window"'), `${article.slug} has a bounded cover viewport`);
   assert.ok(html.indexOf('<div class="journal-cover-window"') < html.indexOf('<header class="journal-article-heading"'), `${article.slug} places the cover above the title`);
   assert.ok(html.includes('<img class="journal-cover"'), `${article.slug} has an article cover`);
-  assert.ok(html.includes("OGF Learning Guide") && html.includes("OGF Viewer"), `${article.slug} links to product learning resources`);
+  assert.ok(article.slug === "organising-files" ? html.includes("../learn/images/") && html.includes("sample=en-gedcom&amp;individual=I1604") : html.includes("OGF Learning Guide") && html.includes("OGF Viewer"), `${article.slug} links to relevant learning and Viewer resources`);
   assert.match(html, /aria-label="Estimated reading time">\d+ min read/, `${article.slug} shows an estimated reading time`);
   if (article.slug === "gedcom-shared-standard") {
     assert.match(html, /class="journal-tldr"/, "first article includes the reusable TL;DR component");
