@@ -26,7 +26,6 @@ my-family-history/
   individuals/
   families/
   sources/
-  notes/
 ```
 
 `my-family-history` is only an example. The top-level folder can have any name, and OGF does not require these particular subfolder names. The important idea is to keep the project together and choose an arrangement you can understand and maintain.
@@ -45,21 +44,20 @@ my-family-history/
   individuals/
     clinton-william-1/
       portrait.jpg
-      photographs/
+      childhood.jpg
+      campaign.jpg
     clinton-hillary-2/
       portrait.jpg
   families/
     clinton-william-hillary-1/
-      family-photograph.jpg
+      wedding.jpg
+      family-portrait.jpg
   sources/
     S1/
       marriage-record.jpg
       transcription.txt
-  notes/
-    research-log.md
+      research-notes.md
 ```
-
-The `family.ogf.yaml` file sits once at the top level. It contains the OGF records for the people, families and sources; the subfolders hold the photographs and other files those records refer to. The individual and family folders are not separate OGF files, and you do not need an `individual.yaml` or `family.yaml` inside each one.
 
 The names above are illustrative. In this example, `clinton-william` and `clinton-william-hillary` make the folders recognisable, while the final number corresponds to the record's stable ID. You can choose another ID style, and the folder names do not have to follow this exact pattern. The important thing is to use the same ID consistently in the OGF record and its folder name.
 
@@ -89,8 +87,6 @@ sources/
 
 Keep the original scan, photograph or document with the transcription and notes that explain that source. A source may be relevant to several people or families, so keep one canonical copy and link to it from every relevant OGF record rather than copying the same document into several individual or family folders.
 
-The folder names and subfolder arrangement are your choice. OGF does not prescribe them; the YAML file at the project root describes the genealogy and connects records to the supporting files.
-
 ## Keep images connected to the people and families they show
 
 Think about what a photograph represents when deciding where to keep it. An individual portrait belongs naturally with the material about that person. A photograph of a couple or a family together may make more sense with the family material. Use descriptive filenames so you can recognise an image without opening every file.
@@ -113,7 +109,7 @@ A project is portable when its files can be moved together without having to rep
 
 When moving the project, copy the complete top-level folder and preserve its internal structure. Avoid renaming or moving individual media folders unless you are also prepared to update the references in your genealogy data. If you reorganise the files, check that the photographs and documents still open from the records that refer to them.
 
-For local images in the OGV Viewer, select the folder containing the media when prompted. The Viewer uses the paths in the OGF records to locate the files you selected. Keep the folder structure and filenames consistent with those paths; the OGF file stores the image reference, not a copy of the photograph.
+When working with local images in the OGV Viewer, use **Open → Select media folder** and select the top-level folder of your genealogy project (`my-family-history/`). The Viewer uses the file paths in your records to locate the images, so the folder structure and filenames need to match.
 
 ## Back up the whole project
 
@@ -127,9 +123,7 @@ Before sharing a project, review the entire bundle. Private information can appe
 
 The same project-folder approach can be used with different genealogy software and data formats. With OGF, the YAML file can serve as a structured descriptor for the project bundle. It describes people, families, events and sources, and can include references to photographs and other supporting files. The files remain separate, while the YAML records connect them into a coherent whole.
 
-This distinction is useful: the folder structure is yours to design, while the OGF data provides the genealogical structure and the links to the material you keep in those folders. You do not need a separate YAML file for every person, family or source; the records can live together in the OGF file while their supporting documents are organised in folders alongside it.
-
-For a practical example, see [Photographs and other images](../../learn/images/), which explains how OGF records can refer to local and online images and how to view local images in OGV.
+This distinction is useful: the folder structure is yours to design, while the OGF data provides the genealogical structure and the links to the material you keep in those folders.
 
 ## Explore an example
 
