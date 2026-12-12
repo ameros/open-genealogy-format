@@ -35,39 +35,61 @@ The OGF YAML file contains the genealogical records and the references that conn
 
 ## Organise material by what it belongs to
 
-A practical starting point is to group supporting files around the kind of record or research they relate to:
+A useful starting point is to create broad folders for individuals, families and sources. Within them, create a subfolder for a person, family unit or source when that makes the collection easier to navigate. The folder name should help a person recognise what it contains, while the record ID at the end keeps the folder tied to the same record even if a name changes.
 
-- **Individuals** — portraits, personal photographs, certificates and other material that belongs primarily to one person.
-- **Families** — photographs of couples or family groups, household documents and material that relates to a family unit rather than one individual.
-- **Sources** — scans or photographs of original records, source documents, and transcriptions that belong to a particular source.
-- **Notes** — research logs, correspondence, working notes or other project-wide material that does not naturally belong under one person, family or source.
-
-You can create a subfolder for each person, family or source when there are enough files to justify it. For example:
+For example, a project about the Clinton family might use names like these:
 
 ```text
 my-family-history/
   family.ogf.yaml
   individuals/
-    john-smith/
+    clinton-william-1/
       portrait.jpg
-      childhood-photo.jpg
-    jane-smith/
+      photographs/
+    clinton-hillary-2/
       portrait.jpg
   families/
-    john-and-jane-smith/
-      wedding-photo.jpg
+    clinton-william-hillary-1/
+      family-photograph.jpg
   sources/
-    1917-birth-register/
-      register-image.jpg
+    S1/
+      marriage-record.jpg
       transcription.txt
-    1953-marriage-register/
-      register-image.jpg
-      notes.txt
   notes/
     research-log.md
 ```
 
-This is an illustration, not a prescribed OGF layout. You might instead group photographs by place or period, keep all media in one folder, or use a different naming scheme. Start with a simple structure and add levels only when they make files easier to find.
+The `family.ogf.yaml` file sits once at the top level. It contains the OGF records for the people, families and sources; the subfolders hold the photographs and other files those records refer to. The individual and family folders are not separate OGF files, and you do not need an `individual.yaml` or `family.yaml` inside each one.
+
+The names above are illustrative. In this example, `clinton-william` and `clinton-william-hillary` make the folders recognisable, while the final number corresponds to the record's stable ID. You can choose another ID style, and the folder names do not have to follow this exact pattern. The important thing is to use the same ID consistently in the OGF record and its folder name.
+
+### Individuals: one folder per person
+
+Give each person one folder under `individuals/`. Store that person's portraits and personal photographs there. If you later discover a spelling variant, a maiden name, a married name or another correction, keep the same record ID. You may update the descriptive part of the folder name, but remember to update any file paths that point to it.
+
+A person should not get a new individual folder just because they belong to another family. The individual folder follows the person; family folders are for material about a particular family unit.
+
+### Families: one folder per family unit
+
+Give each family or couple record its own folder under `families/`. Include the partners' names and the family record ID in its name. This is a natural place for wedding photographs and pictures of the family together. Keep individual portraits in the relevant individuals' folders.
+
+Do not treat a family folder as a branch that owns copies of all its members' material. A person can belong to more than one family unit—for example, through remarriage or a later partnership—while remaining the same individual with one person ID and one individual folder. The family record identifies the people involved; the folder is simply a convenient place for material about that family unit.
+
+### Sources: one folder per source when useful
+
+You can create a folder under `sources/` for each source record or source item, using its stable source ID as the folder name:
+
+```text
+sources/
+  S1/
+    source-scan.jpg
+    transcription.txt
+    research-notes.md
+```
+
+Keep the original scan, photograph or document with the transcription and notes that explain that source. A source may be relevant to several people or families, so keep one canonical copy and link to it from every relevant OGF record rather than copying the same document into several individual or family folders.
+
+The folder names and subfolder arrangement are your choice. OGF does not prescribe them; the YAML file at the project root describes the genealogy and connects records to the supporting files.
 
 ## Keep images connected to the people and families they show
 
