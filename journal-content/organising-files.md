@@ -21,13 +21,11 @@ You should treat your genealogy data and its supporting files as one project bun
 Create one main folder for each family-history project. Keep the main family tree file inside it, along with the material that supports your research. For example:
 
 ```text
-genealogy-project/
-  family-tree-file
-  media/
-    individuals/
-    families/
+genealogy/
+  family.ogf.yaml
+  individuals/
+  families/
   sources/
-  notes/
 ```
 
 The names are up to you. You might prefer to organise photographs by person, family, place or period. You may also want separate folders for correspondence, research logs or exported documents. Start simply and add subfolders when the collection becomes large enough to benefit from them.
