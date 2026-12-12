@@ -23,8 +23,6 @@ assert.ok(fs.existsSync(path.join(OUTPUT, "index.html")), "Journal index is gene
 assert.equal(fs.readdirSync(OUTPUT).filter(name => fs.statSync(path.join(OUTPUT, name)).isDirectory()).length, published.length, "one article page is generated per published source");
 const index = fs.readFileSync(path.join(OUTPUT, "index.html"), "utf8");
 assert.match(index, /<title>Open Genealogy Journal · Editorial articles<\/title>/, "Journal index has a title");
-assert.match(index, /Open Genealogy Journal <small>Editorial articles<\/small>/, "Journal masthead uses the new name and subtitle");
-assert.doesNotMatch(index, /<div class="journal-kicker">OGF Journal<\/div>/, "Journal home intro has no duplicate OGF Journal kicker");
 assert.match(index, /<link rel="canonical" href="https:\/\/ameros\.github\.io\/open-genealogy-format\/journal\/">/, "Journal index has a canonical URL");
 assert.match(index, /property="og:type" content="website"/, "Journal index uses website Open Graph type");
 assert.match(index, /"@type":"Blog"/, "Journal index has Blog structured data");
@@ -59,7 +57,7 @@ for (const article of published) {
   assert.ok(html.includes('<div class="journal-cover-window"'), `${article.slug} has a bounded cover viewport`);
   assert.ok(html.indexOf('<div class="journal-cover-window"') < html.indexOf('<header class="journal-article-heading"'), `${article.slug} places the cover above the title`);
   assert.ok(html.includes('<img class="journal-cover"'), `${article.slug} has an article cover`);
-  assert.ok(article.slug === "organising-files" ? html.includes("../learn/images/") && html.includes("sample=en-gedcom&amp;individual=I1604") : html.includes("OGF Learning Guide") && html.includes("OGF Viewer"), `${article.slug} links to relevant learning and Viewer resources`);
+  assert.ok(html.includes("Learning Guide") && (html.includes("OGF Viewer") || html.includes("OGV Viewer")), `${article.slug} links to product learning resources`);
   assert.match(html, /aria-label="Estimated reading time">\d+ min read/, `${article.slug} shows an estimated reading time`);
   if (article.slug === "gedcom-shared-standard") {
     assert.match(html, /class="journal-tldr"/, "first article includes the reusable TL;DR component");

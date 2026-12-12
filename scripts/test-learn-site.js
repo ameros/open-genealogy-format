@@ -176,7 +176,7 @@ assert.ok(sitemapUrls.includes("https://ameros.github.io/open-genealogy-format/"
 assert.ok(sitemapUrls.includes("https://ameros.github.io/open-genealogy-format/learn/explore-your-data/"), "sitemap includes the three-view guide");
 assert.ok(sitemapUrls.includes("https://ameros.github.io/open-genealogy-format/journal/"), "sitemap includes the Journal index");
 assert.ok(sitemapUrls.includes("https://ameros.github.io/open-genealogy-format/journal/gedcom-shared-standard/"), "sitemap includes the published Journal article");
-assert.ok(!sitemapUrls.some(url => /organising-files|tree-view-and-timeline/.test(url)), "sitemap excludes removed Learning pages");
+assert.ok(!sitemapUrls.some(url => /\/learn\/(?:organising-files|tree-view-and-timeline)\//.test(url)), "sitemap excludes removed Learning pages while allowing the Journal article slug");
 for (const page of pages) {
   const html = fs.readFileSync(page, "utf8");
 
