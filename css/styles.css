@@ -2113,3 +2113,9 @@ body.source-network-open .source-network-inspector h3 {
 }
 .field-label .field-label-text { display: inline; }
 #tooltip { max-width: min(320px, calc(100vw - 16px)); overflow-wrap: anywhere; }
+
+/* Keep the rightmost toolbar menu inside the viewport. */
+#export-menu-wrap > #export-menu {
+  left:auto;
+  right:0;
+}
