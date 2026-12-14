@@ -37,6 +37,8 @@ assert.match(index, /"@type":"Blog"/, "Journal index has Blog structured data");
 assert.ok(index.includes("/css/editorial.css"), "Journal uses the same Greens-n-Roses stylesheet as Learn");
 assert.ok(index.includes("Learning Guide") && index.includes("OGF Viewer"), "Journal index links to the Guide and Viewer");
 assert.ok(index.includes("journal-home-intro") && !index.includes("class=\"journal-hero\""), "Journal home uses a compact introduction without a separate oversized hero image");
+assert.ok(index.includes("<h1>Notes on genealogy data, file formats and preserving family research</h1>"), "Journal home uses the concrete editorial headline");
+assert.ok(!index.includes("Thoughtful, practical articles") && !index.includes("Genealogy, data and the stories between them"), "Journal home omits the former generic hero copy");
 assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/"), "Journal home lists both published articles");
 assert.ok(!index.includes("names-and-identity/"), "the draft is not listed on the Journal home page");
 assert.ok(!fs.existsSync(path.join(OUTPUT, "names-and-identity")), "the draft has no generated public page");
