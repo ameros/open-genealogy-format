@@ -88,7 +88,6 @@ Think about what a photograph represents when deciding where to keep it. An indi
 
 Use consistent capitalisation in filenames and folder names. Some file systems distinguish between `Portrait.jpg` and `portrait.jpg`, while others do not; matching the spelling exactly avoids broken references when a project moves between Windows, macOS and Linux.
 
-Avoid putting dates of birth or other sensitive personal details in filenames. Filenames can appear in backups, shared folders and exported archives, even when the underlying records are not meant to be public.
 
 ## Keep source documents easy to trace
 
@@ -115,19 +114,6 @@ Before sharing a project, review the entire bundle. Private information can appe
 ## How OGF fits into the project bundle
 
 This approach works with different genealogy applications and data formats. In an OGF project, the YAML file acts as a structured description of the bundle: it records people, families, events and sources, and can refer to the photographs and documents stored alongside it. The files remain ordinary files in your folders; the records connect them to the relevant parts of the research.
-
-For example, the portrait shown in the folder tree can be referenced from the person's record using its relative path:
-
-```yaml
----
-id: "@I1@"
-type: Individual
-name: William Clinton
-media:
-  - individuals/clinton-william-1/portrait.jpg
-```
-
-The path starts at the project folder, so the reference remains valid when the complete bundle is moved together.
 
 For example, the portrait shown in the folder tree can be referenced from the person's record using its relative path:
 
