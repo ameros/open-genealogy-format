@@ -77,7 +77,7 @@ async function run() {
   await page.waitForFunction(() => {
     const status = document.getElementById("yaml-status")?.textContent || "";
     const count = document.getElementById("tab-ind")?.textContent || "";
-    return status.includes("loaded") && /Individuals \\(\\d+\\)/.test(count);
+    return status.includes("Loaded") && /Individuals \\(\\d+\\)/.test(count);
   }, { timeout: 30000 });
   await page.locator("#record-list .record-item").first().waitFor({ state: "visible" });
   const individualCount = await page.locator("#tab-ind").innerText();
