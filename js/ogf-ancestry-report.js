@@ -176,7 +176,7 @@
       output += escapeHtml(text.slice(offset, match.index));
       const target = byId.get(match[1]);
       if (target && reportPersonIds.has(match[1])) {
-        output += '<span class="reference-name">' + escapeHtml(displayTitle(target)) + "</span>";
+        output += '<a class="reference-link" href="#' + escapeHtml(personAnchor(match[1])) + '">' + escapeHtml(displayTitle(target)) + "</a>";
       } else if (target) {
         output += escapeHtml(displayTitle(target));
       }
