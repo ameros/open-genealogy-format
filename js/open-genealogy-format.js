@@ -1641,6 +1641,9 @@ function renderInspectorDetailed() {
 
     for (const entry of grp.entries) {
       if (isReferenceLabelSupportField(doc, entry.key)) continue;
+      // A configured image source is already represented by the portrait above.
+      // Do not expose its technical reference again as an ordinary field value.
+      if (portraitUrl && getConfiguredImageFieldKeys().includes(entry.key)) continue;
       const row = document.createElement("div");
       row.className = "field-row";
 
