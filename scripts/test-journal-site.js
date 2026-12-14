@@ -33,6 +33,8 @@ const index = fs.readFileSync(path.join(OUTPUT, "index.html"), "utf8");
 assert.match(index, /<title>Open Genealogy Journal · Editorial articles<\/title>/, "Journal index has the agreed browser title");
 assert.match(index, /<a class="brand" href="https:\/\/ameros\.github\.io\/open-genealogy-format\/journal\/" aria-label="Open Genealogy Journal home">Open Genealogy Journal <small>Editorial articles<\/small><\/a>/, "Journal brand links to the Journal home and uses the agreed wording");
 assert.ok(!index.includes("href=\"https://ameros.github.io/open-genealogy-format/index.html\">Open Genealogy Format"), "Journal brand does not link to the Viewer");
+assert.ok(index.includes("<h1>Notes on genealogy data, file formats and preserving family research</h1>"), "Journal home uses the agreed concrete hero heading");
+assert.ok(!index.includes("Genealogy, data and the stories between them") && !index.includes("Thoughtful, practical articles about researching family history"), "old generic hero copy stays removed");
 assert.match(index, /<link rel="canonical" href="https:\/\/ameros\.github\.io\/open-genealogy-format\/journal\/">/, "Journal index has a canonical URL");
 assert.match(index, /property="og:type" content="website"/, "Journal index uses website Open Graph type");
 assert.match(index, /"@type":"Blog"/, "Journal index has Blog structured data");
