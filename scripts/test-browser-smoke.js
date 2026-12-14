@@ -1,0 +1,121 @@
+#!/usr/bin/env node
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const net = require("node:net");
+const path = require("node:path");
+const { spawn } = require("node:child_process");
+const { chromium } = require("playwright");
+
+const ROOT = path.resolve(__dirname, "..");
+const BASE_URL = "http://127.0.0.1";
+const failures = [];
+let server;
+let browser;
+let page;
+
+async function reservePort() {
+  return new Promise((resolve, reject) => {
+    const socket = net.createServer();
+    socket.once("error", reject);
+    socket.listen(0, "127.0.0.1", () => {
+      const address = socket.address();
+      socket.close(() => resolve(address.port));
+    });
+  });
+}
+
+async function waitForServer(url) {
+  const deadline = Date.now() + 15000;
+  while (Date.now() < deadline) {
+    if (server.exitCode !== null) throw new Error("Local web server exited before becoming ready.");
+    try {
+      const response = await fetch(url);
+      if (response.ok) return;
+    } catch (_) {
+      // The server may still be starting.
+    }
+    await new Promise(resolve => setTimeout(resolve, 200));
+  }
+  throw new Error("Local web server did not become ready within 15 seconds.");
+}
+
+function attachBrowserDiagnostics(targetPage) {
+  targetPage.on("pageerror", error => failures.push("Page error: " + error.message));
+  targetPage.on("console", message => {
+    if (message.type() === "error") failures.push("Console error: " + message.text());
+  });
+  targetPage.on("response", response => {
+    const url = response.url();
+    if (url.startsWith(BASE_URL) && response.status() >= 400) {
+      failures.push("HTTP " + response.status() + ": " + url);
+    }
+  });
+  targetPage.on("requestfailed", request => {
+    if (request.url().startsWith(BASE_URL)) {
+      failures.push("Request failed: " + request.url() + " (" + (request.failure()?.errorText || "unknown") + ")");
+    }
+  });
+}
+
+async function run() {
+  const port = await reservePort();
+  const baseUrl = `${BASE_URL}:${port}`;
+  server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1", "--directory", ROOT], {
+    stdio: ["ignore", "pipe", "pipe"]
+  });
+  await waitForServer(baseUrl + "/");
+
+  browser = await chromium.launch({ headless: true });
+  page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  attachBrowserDiagnostics(page);
+
+  // Viewer: load real sample data, search the directory, select a person and
+  // verify that the rendered card exposes the expected record details.
+  await page.goto(baseUrl + "/index.html?sample=en-gedcom", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => {
+    const status = document.getElementById("yaml-status")?.textContent || "";
+    const count = document.getElementById("tab-ind")?.textContent || "";
+    return status.includes("Loaded") && /Individuals \(\d+\)/.test(count);
+  }, { timeout: 30000 });
+  await page.locator("#record-list .record-item").first().waitFor({ state: "visible" });
+  const individualCount = await page.locator("#tab-ind").innerText();
+  assert.match(individualCount, /Individuals \([1-9]\d*\)/);
+
+  await page.locator("#search-input").fill("John F. Kennedy");
+  const kennedyResult = page.locator("#record-list .record-item").filter({ hasText: "John F. Kennedy" });
+  await kennedyResult.waitFor({ state: "visible" });
+  await kennedyResult.click();
+  await page.waitForFunction(() =>
+    document.getElementById("card-container")?.innerText.includes("John F. Kennedy")
+  );
+  const card = page.locator("#card-container");
+  assert.match(await card.innerText(), /John F\. Kennedy/);
+  assert.ok(await card.locator('a[href*="google.com/maps"]').count() > 0,
+    "The selected Individual card should expose its mapped burial place.");
+  console.log("Browser smoke: Viewer sample loading, directory search, record selection and map link passed.");
+
+  if (failures.length) {
+    throw new Error("Browser diagnostics reported errors:\n- " + failures.join("\n- "));
+  }
+  console.log("Browser diagnostics: no page errors, console errors, or failed local requests.");
+}
+
+(async () => {
+  try {
+    await run();
+  } catch (error) {
+    if (page) {
+      const output = path.join(ROOT, "test-results", "browser-smoke-failure.png");
+      fs.mkdirSync(path.dirname(output), { recursive: true });
+      try { await page.screenshot({ path: output, fullPage: true }); } catch (_) {}
+      console.error("Failure screenshot (if captured): " + path.relative(ROOT, output));
+    }
+    console.error(error.stack || error);
+    process.exitCode = 1;
+  } finally {
+    if (browser) await browser.close();
+    if (server && server.exitCode === null) server.kill("SIGTERM");
+  }
+})();
