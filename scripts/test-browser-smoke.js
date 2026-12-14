@@ -96,6 +96,47 @@ async function run() {
     "The selected Individual card should expose its mapped burial place.");
   console.log("Browser smoke: Viewer sample loading, directory search, record selection and map link passed.");
 
+  // Person Timeline: exercise the deep link through sample loading and verify
+  // that the real SVG view is populated for the selected Individual.
+  await page.goto(baseUrl + "/index.html?sample=en-timeline&individual=I-T1&view=timeline", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("Loaded requested view: timeline."));
+  const timeline = page.locator("#person-timeline-modal");
+  await timeline.waitFor({ state: "visible" });
+  await page.waitForFunction(() => {
+    const svg = document.getElementById("person-timeline-svg");
+    return !!svg && svg.querySelectorAll("g, text").length > 0;
+  });
+  assert.match(await page.locator("#person-timeline-title").innerText(), /Person timeline/i);
+  assert.match(await page.locator("#person-timeline-status").innerText(), /Events:/);
+  console.log("Browser smoke: Person Timeline deep link and rendered events passed.");
+
+  // Family Tree: open the Polish Family record directly and verify the
+  // interactive tree workspace renders actual graph content.
+  await page.goto(baseUrl + "/index.html?sample=pl&family=F1&view=tree", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("Loaded requested view: tree."));
+  await page.waitForFunction(() => {
+    const svg = document.getElementById("ogf-tree-svg");
+    return document.querySelector("main")?.classList.contains("tree-mode") &&
+      !!svg && svg.querySelectorAll("g.ogf-tree-inner > *").length > 0;
+  });
+  assert.equal(await page.locator("#tree-pane").isVisible(), true);
+  console.log("Browser smoke: Family Tree deep link and rendered graph passed.");
+
+  // Source Network: open a Source record directly and verify both its graph
+  // and inspector, which exercises the shared reference index in the browser.
+  await page.goto(baseUrl + "/index.html?sample=en-source-network&source=S1&view=source-network", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("Loaded requested view: source-network."));
+  await page.waitForFunction(() => {
+    const overlay = document.getElementById("source-network-overlay");
+    const status = document.getElementById("source-network-status")?.textContent || "";
+    const inspector = document.getElementById("source-network-inspector")?.innerText || "";
+    const svg = document.getElementById("source-network-svg");
+    return overlay && !overlay.hidden && /Records:/.test(status) &&
+      /Source/i.test(inspector) && !!svg && svg.querySelectorAll(".source-network-root > *").length > 0;
+  });
+  assert.match(await page.locator("#source-network-inspector").innerText(), /Source/);
+  console.log("Browser smoke: Source Network deep link, graph and inspector passed.");
+
   if (failures.length) {
     throw new Error("Browser diagnostics reported errors:\n- " + failures.join("\n- "));
   }
