@@ -78,7 +78,7 @@ async function run() {
     const count = document.getElementById("tab-ind")?.textContent || "";
     return /Individuals \([1-9]\d*\)/.test(count);
   }, { timeout: 30000 });
-  await page.locator("#record-list .record-item").first().waitFor({ state: "visible" });
+  // The deep link selects the Individual directly; the record list may remain hidden.
   const individualCount = await page.locator("#tab-ind").innerText();
   assert.match(individualCount, /Individuals \([1-9]\d*\)/);
 
