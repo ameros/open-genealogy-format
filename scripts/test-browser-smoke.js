@@ -99,7 +99,7 @@ async function run() {
   // Person Timeline: exercise the deep link through sample loading and verify
   // that the real SVG view is populated for the selected Individual.
   await page.goto(baseUrl + "/index.html?sample=en-timeline&individual=I-T1&view=timeline", { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("Loaded requested view: timeline."));
+  await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("and opened the requested record/view."));
   const timeline = page.locator("#person-timeline-modal");
   await timeline.waitFor({ state: "visible" });
   await page.waitForFunction(() => {
@@ -113,7 +113,7 @@ async function run() {
   // Family Tree: open the Polish Family record directly and verify the
   // interactive tree workspace renders actual graph content.
   await page.goto(baseUrl + "/index.html?sample=pl&family=F1&view=tree", { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("Loaded requested view: tree."));
+  await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("and opened the requested record/view."));
   await page.waitForFunction(() => {
     const svg = document.getElementById("ogf-tree-svg");
     return document.querySelector("main")?.classList.contains("tree-mode") &&
@@ -125,7 +125,7 @@ async function run() {
   // Source Network: open a Source record directly and verify both its graph
   // and inspector, which exercises the shared reference index in the browser.
   await page.goto(baseUrl + "/index.html?sample=en-source-network&source=S1&view=source-network", { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("Loaded requested view: source-network."));
+  await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("and opened the requested record/view."));
   await page.waitForFunction(() => {
     const overlay = document.getElementById("source-network-overlay");
     const status = document.getElementById("source-network-status")?.textContent || "";
