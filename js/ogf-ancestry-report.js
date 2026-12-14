@@ -170,12 +170,12 @@
     let raw = String(Array.isArray(value) ? value[0] : value ?? "").trim().toUpperCase();
     if (!raw) return null;
     raw = raw.replace(/,/g, ".").replace(/[;,]$/, "").trim();
-    const hemiMatch = raw.match(/^([NSEW])\\s*|\\s*([NSEW])$/);
+    const hemiMatch = raw.match(/^([NSEW])\s*|\s*([NSEW])$/);
     const hemisphere = hemiMatch ? (hemiMatch[1] || hemiMatch[2]) : null;
     if (hemisphere && ((axis === "lat" && !/[NS]/.test(hemisphere)) || (axis === "lon" && !/[EW]/.test(hemisphere))) return null;
-    raw = raw.replace(/^[NSEW]\\s*|\\s*[NSEW]$/g, "").trim();
+    raw = raw.replace(/^[NSEW]\s*|\s*[NSEW]$/g, "").trim();
     const parts = raw.replace(/[°º]/g, " ").replace(/[′']/g, " ").replace(/[″"]/g, " ")
-      .replace(/[DMS]/g, " ").replace(/:/g, " ").trim().split(/\\s+/).filter(Boolean);
+      .replace(/[DMS]/g, " ").replace(/:/g, " ").trim().split(/\s+/).filter(Boolean);
     if (parts.length < 1 || parts.length > 3 || parts.some(part => !/^[+-]?\\d+(?:\\.\\d+)?$/.test(part))) return null;
     const nums = parts.map(Number);
     if (nums.some(n => !Number.isFinite(n))) return null;
