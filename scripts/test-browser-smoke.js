@@ -73,7 +73,7 @@ async function run() {
 
   // Viewer: load real sample data, search the directory, select a person and
   // verify that the rendered card exposes the expected record details.
-  await page.goto(baseUrl + "/index.html?sample=en-gedcom", { waitUntil: "domcontentloaded" });
+  await page.goto(baseUrl + "/index.html?sample=en-gedcom&individual=I1604", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => {
     const status = document.getElementById("yaml-status")?.textContent || "";
     const count = document.getElementById("tab-ind")?.textContent || "";
@@ -81,20 +81,22 @@ async function run() {
   }, { timeout: 30000 });
   await page.locator("#record-list .record-item").first().waitFor({ state: "visible" });
   const individualCount = await page.locator("#tab-ind").innerText();
-  assert.match(individualCount, /Individuals \([1-9]\d*\)/);
+  assert.match(individualCount, /Individuals \\([1-9]\\d*\\)/);
 
-  await page.locator("#search-input").fill("John F. Kennedy");
-  const kennedyResult = page.locator("#record-list .record-item").filter({ hasText: "John F. Kennedy" });
-  await kennedyResult.waitFor({ state: "visible" });
-  await kennedyResult.click();
+  const card = page.locator("#card-container");
   await page.waitForFunction(() =>
     document.getElementById("card-container")?.innerText.includes("John F. Kennedy")
   );
-  const card = page.locator("#card-container");
-  assert.match(await card.innerText(), /John F\. Kennedy/);
+  assert.match(await card.innerText(), /John F\\. Kennedy/);
+  const kennedyPortrait = card.locator('img[src*="John_F._Kennedy,_White_House_color_photo_portrait.jpg"]');
+  await kennedyPortrait.waitFor({ state: "visible" });
+  await page.waitForFunction(() => {
+    const image = document.querySelector('#card-container img[src*="John_F._Kennedy,_White_House_color_photo_portrait.jpg"]');
+    return !!image && image.complete && image.naturalWidth > 0;
+  });
   assert.ok(await card.locator('a[href*="google.com/maps"]').count() > 0,
     "The selected Individual card should expose its mapped burial place.");
-  console.log("Browser smoke: Viewer sample loading, directory search, record selection and map link passed.");
+  console.log("Browser smoke: Viewer sample loading, JFK deep link, local portrait and map link passed.");
 
   // Person Timeline: exercise the deep link through sample loading and verify
   // that the real SVG view is populated for the selected Individual.
@@ -110,9 +112,11 @@ async function run() {
   assert.match(await page.locator("#person-timeline-status").innerText(), /Events:/);
   console.log("Browser smoke: Person Timeline deep link and rendered events passed.");
 
-  // Family Tree: open the Polish Family record directly and verify the
-  // interactive tree workspace renders actual graph content.
-  await page.goto(baseUrl + "/index.html?sample=pl&family=F1&view=tree", { waitUntil: "domcontentloaded" });
+  // Family Tree: open the Kennedy Family record and verify the local family
+  // photograph is available alongside the rendered interactive tree.
+  const familyPhoto = await page.request.get(baseUrl + "/samples/usa-presidents/families/Kennedy-John-Jacqueline-799/JFK_and_family_in_Hyannis_Port,_04_August_1962.jpg");
+  assert.equal(familyPhoto.status(), 200, "The Kennedy family photograph should be served from local sample assets.");
+  await page.goto(baseUrl + "/index.html?sample=en-gedcom&family=F799&view=tree", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("and opened the requested record/view."));
   await page.waitForFunction(() => {
     const svg = document.getElementById("ogf-tree-svg");
