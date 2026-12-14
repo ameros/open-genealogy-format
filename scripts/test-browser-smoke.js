@@ -215,6 +215,10 @@ async function run() {
     return !!image && image.complete && image.naturalWidth > 0;
   }, { timeout: 15000 });
   assert.ok(await reportPage.locator(".record-image img").count() > 0, "The ancestry report should include the proband portrait.");
+  const mapLink = reportPage.locator(".record-card .map-link").first();
+  assert.ok(await mapLink.count() > 0, "Coordinate pairs should produce a Google Maps link in the ancestry report.");
+  assert.match(await mapLink.getAttribute("href"), /^https:\/\/www\.google\.com\/maps\/place\//,
+    "The ancestry report map link should open the paired coordinates in Google Maps.");
   assert.equal(await reportPage.locator(".record-image").count(), await reportPage.locator(".record-card").count(),
     "Every record should reserve the same portrait column, even when no image is available.");
   assert.ok(await reportPage.locator(".record-image-empty .record-image-placeholder").count() > 0,
