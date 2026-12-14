@@ -15,6 +15,7 @@ if [ -n "$CHANGES" ]; then
   echo "Generated Learn, Journal or sitemap files are out of date." >&2
   echo "Rebuild the sites and commit the resulting generated files:" >&2
   printf '%s\n' "$CHANGES" >&2
+  git diff -- learn journal sitemap.xml >&2
   exit 1
 fi
 
