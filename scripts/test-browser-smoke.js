@@ -77,11 +77,11 @@ async function run() {
   await page.waitForFunction(() => {
     const status = document.getElementById("yaml-status")?.textContent || "";
     const count = document.getElementById("tab-ind")?.textContent || "";
-    return status.includes("Loaded") && /Individuals \\(\\d+\\)/.test(count);
+    return status.includes("Loaded") && /Individuals \(\d+\)/.test(count);
   }, { timeout: 30000 });
   await page.locator("#record-list .record-item").first().waitFor({ state: "visible" });
   const individualCount = await page.locator("#tab-ind").innerText();
-  assert.match(individualCount, /Individuals \\([1-9]\\d*\\)/);
+  assert.match(individualCount, /Individuals \([1-9]\d*\)/);
 
   await page.locator("#search-input").fill("John F. Kennedy");
   const kennedyResult = page.locator("#record-list .record-item").filter({ hasText: "John F. Kennedy" });
@@ -91,7 +91,7 @@ async function run() {
     document.getElementById("card-container")?.innerText.includes("John F. Kennedy")
   );
   const card = page.locator("#card-container");
-  assert.match(await card.innerText(), /John F\\. Kennedy/);
+  assert.match(await card.innerText(), /John F\. Kennedy/);
   assert.ok(await card.locator('a[href*="google.com/maps"]').count() > 0,
     "The selected Individual card should expose its mapped burial place.");
   console.log("Browser smoke: Viewer sample loading, directory search, record selection and map link passed.");
