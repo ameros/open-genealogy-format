@@ -222,6 +222,8 @@ async function run() {
   const duplicatedImageCaptions = await reportPage.locator(".image-caption").evaluateAll(nodes =>
     nodes.filter(node => node.closest(".record-card")?.querySelector(".record-fields")?.innerText.includes(node.textContent)).length);
   assert.equal(duplicatedImageCaptions, 0, "A portrait caption should not be repeated in the same record's data details.");
+  assert.ok(!reportText.includes("John_F._Kennedy,_White_House_color_photo_portrait.jpg"),
+    "A configured image source must not appear as a text field when its portrait is displayed in the PDF.");
   assert.ok(await reportPage.locator(".person-navigation-link").count() > 0,
     "Person cards should link to the relevant Family records.");
   const firstPersonLink = reportPage.locator(".person-navigation-link").first();
