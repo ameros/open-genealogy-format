@@ -40,7 +40,7 @@ OGF keeps the underlying person and family records separate, while allowing a pr
 
 ### 1. Keep the birth or family name on the Individual
 
-For a Polish genealogy project, a field such as `maiden_name` can record a woman's `nazwisko rodowe` — her family name at birth. It belongs on the Individual because it describes the person's own name history, not one particular marriage.
+For a Polish genealogy project, a field such as `maiden_name` can record a woman's `nazwisko panieńskie` — her family name at birth. It belongs on the Individual because it describes the person's own name history, not one particular marriage.
 
 ```yaml
 id: "@I1@"

@@ -16,7 +16,7 @@ That first impression can hide important losses. A file can transfer successfull
 
 ## What GEDCOM does well
 
-GEDCOM was created to help different genealogy applications exchange information. That shared purpose matters. Without a common format, moving a family tree between programs would be much harder.
+GEDCOM was created to help different genealogy applications exchange information. That shared purpose matters. Without a common format, moving a family tree between programs would be much harder. Its longevity also reflects the breadth of the problem it addresses: GEDCOM is a substantial genealogy standard, not merely a way to export names and parent-child links.
 
 It is also more than a list of names and parent-child links. The current FamilySearch GEDCOM specification describes structures for individuals, families and events, as well as sources, repositories, citations and research-related information. Version 7.0 also adds capabilities such as packaging media with a dataset and richer notes.
 
@@ -48,6 +48,16 @@ A family tree is one way to explore genealogy, but it is not the whole research 
 If the data is organised only around what one screen can display, some of that context can become difficult to see or carry elsewhere.
 
 A more durable approach is to keep the underlying records and their relationships distinct from the way a particular application presents them. People, families, sources, events, places and media should remain connected, while the interface can offer different ways to explore them.
+
+## Structure what matters. Preserve the rest.
+
+An application needs to understand enough about a dataset to work with it reliably. It needs to recognise record types and identifiers, follow relationships between records, interpret metadata and use dates for operations such as sorting and timelines.
+
+Beyond that, the content should remain open. A researcher may add a field that the application has never encountered, or describe a fact in their own words. The application should preserve that information rather than force it into a predefined vocabulary or discard it because it does not recognise the field.
+
+Preserving unfamiliar content does not mean making it invisible. An application can index field values for full-text search without having to understand the meaning of every word. It can find a name, place description or research note even when that content has no dedicated rule in the application.
+
+The distinction is important: an application should understand the structure of the information, not dictate its content.
 
 ## Where OGF fits
 

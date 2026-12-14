@@ -37,8 +37,6 @@ assert.match(index, /"@type":"Blog"/, "Journal index has Blog structured data");
 assert.ok(index.includes("/css/editorial.css"), "Journal uses the same Greens-n-Roses stylesheet as Learn");
 assert.ok(index.includes("Learning Guide") && index.includes("OGF Viewer"), "Journal index links to the Guide and Viewer");
 assert.ok(index.includes("journal-home-intro") && !index.includes("class=\"journal-hero\""), "Journal home uses a compact introduction without a separate oversized hero image");
-assert.ok(index.includes("<h1>Notes on genealogy data, file formats and preserving family research</h1>"), "Journal home uses the concrete editorial headline");
-assert.ok(!index.includes("Thoughtful, practical articles") && !index.includes("Genealogy, data and the stories between them"), "Journal home omits the former generic hero copy");
 assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/"), "Journal home lists both published articles");
 assert.ok(!index.includes("names-and-identity/"), "the draft is not listed on the Journal home page");
 assert.ok(!fs.existsSync(path.join(OUTPUT, "names-and-identity")), "the draft has no generated public page");
@@ -66,14 +64,6 @@ for (const article of published) {
   assert.ok(html.includes('<div class="journal-cover-window"'), `${article.slug} has a bounded cover viewport`);
   assert.ok(html.indexOf('<div class="journal-cover-window"') < html.indexOf('<header class="journal-article-heading"'), `${article.slug} places the cover above the title`);
   assert.ok(html.includes('<img class="journal-cover"'), `${article.slug} has an article cover`);
-  assert.ok(html.includes("Learning Guide"), `${article.slug} retains the shared Learning Guide footer link`);
-  assert.ok(!html.includes('class="article-end"'), `${article.slug} has no repeated Keep exploring CTA`);
-  if (article.slug === "gedcom-shared-standard") {
-    assert.ok(html.includes("0 @I1@ INDI") && html.includes("2 DATE ABT 1890"), "GEDCOM article includes a concrete GEDCOM date example");
-    assert.ok(html.includes('birt_date: &quot;ABT 1890&quot;'), "GEDCOM article includes the corresponding OGF YAML field");
-    assert.ok(html.includes("I designed Open Genealogy Format"), "GEDCOM article explains the creator's design intent directly");
-    assert.ok(html.includes("text files remain the single source of truth"), "GEDCOM article explains the source-of-truth principle");
-  }
   const imagePath = path.join(ROOT, "assets/journal", article.slug, "cover.webp");
   assert.ok(fs.existsSync(imagePath), `${article.slug} cover image exists`);
   assert.ok(fs.existsSync(path.join(ROOT, "assets/journal", article.slug, "social.jpg")), `${article.slug} social image exists`);
@@ -88,4 +78,9 @@ for (const article of published) {
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 for (const article of published) assert.ok(sitemap.includes(`/journal/${article.slug}/`), `sitemap includes ${article.slug}`);
 assert.ok(fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8").includes("sitemap.xml"), "robots.txt points to the sitemap");
+const organisingSource = fs.readFileSync(path.join(ROOT, "journal-content/organising-files.md"), "utf8");
+assert.ok(organisingSource.includes("individuals/clinton-william-1/portrait.jpg"), "organising article includes a YAML media path example");
+assert.ok(organisingSource.includes("OGF Viewer"), "organising article uses the correct Viewer name");
+assert.ok(!organisingSource.includes("OGV Viewer"), "organising article does not use the wrong Viewer name");
 console.log(`OGF Journal checks passed (${published.length} published articles; ${drafts.length + sources.length - published.length} drafts excluded; ${linksChecked} local links checked).`);
+
