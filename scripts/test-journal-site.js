@@ -31,6 +31,7 @@ assert.ok(fs.existsSync(path.join(OUTPUT, "index.html")), "Journal index is gene
 assert.equal(fs.readdirSync(OUTPUT).filter(name => fs.statSync(path.join(OUTPUT, name)).isDirectory()).length, published.length, "one article page is generated per published source");
 const index = fs.readFileSync(path.join(OUTPUT, "index.html"), "utf8");
 assert.match(index, /<title>Open Genealogy Journal · Editorial articles<\/title>/, "Journal index has the agreed browser title");
+assert.ok(!index.includes("<title>OGF Journal · OGF Journal</title>"), "Journal index does not retain the obsolete browser title");
 assert.match(index, /<a class="brand" href="https:\/\/ameros\.github\.io\/open-genealogy-format\/journal\/" aria-label="Open Genealogy Journal home">Open Genealogy Journal <small>Editorial articles<\/small><\/a>/, "Journal brand links to the Journal home and uses the agreed wording");
 assert.ok(!index.includes("href=\"https://ameros.github.io/open-genealogy-format/index.html\">Open Genealogy Format"), "Journal brand does not link to the Viewer");
 assert.ok(index.includes("<h1>Notes on genealogy data, file formats and preserving family research</h1>"), "Journal home uses the agreed concrete hero heading");
