@@ -183,6 +183,15 @@
     }
     return output + escapeHtml(text.slice(offset));
   }
+  function configuredImageFieldKeys(meta) {
+    const configured = meta?.image_field;
+    const selected = configured && typeof configured === "object" && !Array.isArray(configured)
+      ? Object.values(configured).flatMap(value => Array.isArray(value) ? value : [value])
+      : configured;
+    const fields = Array.isArray(selected) ? selected : (typeof selected === "string" ? [selected] : []);
+    return [...new Set(fields.filter(field => typeof field === "string" && field.trim()).map(field => field.trim()))];
+  }
+
   function recordEntries(doc, dictionary, excludedKeys = []) {
     const entries = Array.isArray(doc.entries)
       ? doc.entries.filter(entry => entry && !["id", "type", ...excludedKeys].includes(entry.key))
@@ -226,7 +235,9 @@
   function recordMarkup(doc, roles, data) {
     let hasImage = false;
     try { hasImage = Boolean(app.getImageUrl?.(doc)); } catch (_) {}
-    const excludedKeys = hasImage && data.meta.image_caption ? [data.meta.image_caption] : [];
+    const excludedKeys = hasImage
+      ? [...configuredImageFieldKeys(data.meta), ...(data.meta.image_caption ? [data.meta.image_caption] : [])]
+      : [];
     const rows = recordEntries(doc, data.dictionary, excludedKeys).map(entry =>
       '<div class="field-row"><dt>' + escapeHtml(fieldLabel(entry.key, data.dictionary)) +
       '</dt><dd>' + formatValue(entry.value, data.byId, data.dictionary, data.reportPersonIds, entry.key, data.meta) + "</dd></div>"
