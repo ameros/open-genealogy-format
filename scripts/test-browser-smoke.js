@@ -98,6 +98,8 @@ async function run() {
     const image = document.querySelector('#card-container img[src*="John_F._Kennedy,_White_House_color_photo_portrait.jpg"]');
     return !!image && image.complete && image.naturalWidth > 0;
   });
+  assert.ok(!(await card.innerText()).includes("John_F._Kennedy,_White_House_color_photo_portrait.jpg"),
+    "A configured image source must not be repeated as a visible field value when its portrait is displayed.");
   assert.ok(await card.locator('a[href*="google.com/maps"]').count() > 0,
     "The selected Individual card should expose its mapped burial place.");
   console.log("Browser smoke: Viewer sample loading, JFK deep link, local portrait and map link passed.");
