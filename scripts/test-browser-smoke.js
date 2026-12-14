@@ -71,8 +71,8 @@ async function run() {
   page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   attachBrowserDiagnostics(page);
 
-  // Viewer: load real sample data, search the directory, select a person and
-  // verify that the rendered card exposes the expected record details.
+  // Viewer: deep-link to JFK in the real GEDCOM sample and verify his local
+  // portrait, record details and mapped burial place.
   await page.goto(baseUrl + "/index.html?sample=en-gedcom&individual=I1604", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => {
     const count = document.getElementById("tab-ind")?.textContent || "";
