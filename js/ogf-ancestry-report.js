@@ -176,7 +176,7 @@
     raw = raw.replace(/^[NSEW]\s*|\s*[NSEW]$/g, "").trim();
     const parts = raw.replace(/[°º]/g, " ").replace(/[′']/g, " ").replace(/[″"]/g, " ")
       .replace(/[DMS]/g, " ").replace(/:/g, " ").trim().split(/\s+/).filter(Boolean);
-    if (parts.length < 1 || parts.length > 3 || parts.some(part => !/^[+-]?\\d+(?:\\.\\d+)?$/.test(part))) return null;
+    if (parts.length < 1 || parts.length > 3 || parts.some(part => !/^[+-]?\d+(?:\.\d+)?$/.test(part))) return null;
     const nums = parts.map(Number);
     if (nums.some(n => !Number.isFinite(n))) return null;
     let result = Math.abs(nums[0]);
