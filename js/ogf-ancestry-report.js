@@ -10,6 +10,7 @@
   const plainId = value => String(value ?? "").trim().replace(/^@|@$/g, "");
   const fullId = value => plainId(value) ? "@" + plainId(value) + "@" : "";
   const personAnchor = value => "person-" + encodeURIComponent(plainId(value));
+  const familyAnchor = value => "family-" + encodeURIComponent(plainId(value));
   const displayTitle = doc => app.getRecordTitle?.(doc) || doc.map?.name || doc.id;
   const t = value => window.OGF_I18N?.translate?.(value) || value;
 
@@ -44,19 +45,22 @@
     })).filter(family => family.id);
     const familiesByChild = new Map();
     const familyLinksByPerson = new Map();
-    const addFamilyLink = (personId, kind, targetId) => {
-      if (!personId || !targetId || personId === targetId) return;
-      if (!familyLinksByPerson.has(personId)) familyLinksByPerson.set(personId, { parents: new Set(), spouses: new Set() });
-      familyLinksByPerson.get(personId)[kind].add(targetId);
+    const addFamilyLink = (personId, kind, familyId) => {
+      if (!personId || !familyId) return;
+      if (!familyLinksByPerson.has(personId)) {
+        familyLinksByPerson.set(personId, { parents: new Set(), spouses: new Set(), children: new Set() });
+      }
+      familyLinksByPerson.get(personId)[kind].add(familyId);
     };
     for (const family of families) {
       for (const childId of family.children) {
         if (!familiesByChild.has(childId)) familiesByChild.set(childId, []);
         familiesByChild.get(childId).push(family);
-        for (const parentId of family.partners) addFamilyLink(childId, "parents", parentId);
+        addFamilyLink(childId, "parents", family.id);
       }
       for (const personId of family.partners) {
-        for (const spouseId of family.partners) addFamilyLink(personId, "spouses", spouseId);
+        addFamilyLink(personId, "spouses", family.id);
+        if (family.children.length) addFamilyLink(personId, "children", family.id);
       }
     }
 
@@ -108,6 +112,12 @@
       if (people.length) generations.push({ index: generationIndex, people });
       currentAncestors = [...new Set(nextAncestors)].filter(id => !seenPeople.has(id));
       generationIndex += 1;
+    }
+    const reportIds = new Set([...seenPeople, ...[...(familyLinksByPerson.get(probandId)?.spouses || [])]]);
+    for (const family of families) {
+      if (family.partners.some(id => reportIds.has(id)) || family.children.some(id => reportIds.has(id))) {
+        relationshipIds.add(family.id);
+      }
     }
     return {
       generations,
@@ -164,7 +174,7 @@
       output += escapeHtml(text.slice(offset, match.index));
       const target = byId.get(match[1]);
       if (target && reportPersonIds.has(match[1])) {
-        output += '<a class="reference-link" href="#' + escapeHtml(personAnchor(match[1])) + '">' + escapeHtml(displayTitle(target)) + "</a>";
+        output += '<span class="reference-name">' + escapeHtml(displayTitle(target)) + "</span>";
       } else if (target) {
         output += escapeHtml(displayTitle(target));
       }
@@ -222,16 +232,18 @@
     ).join("");
     const roleLine = roles?.length
       ? '<p class="record-roles">' + roles.map(escapeHtml).join(" · ") + "</p>" : "";
-    const links = data.familyLinksByPerson?.get(plainId(doc.id));
+    const isFamily = doc.type === ((data.meta.tree || {}).family_type || "Family");
+    const links = !isFamily && data.familyLinksByPerson?.get(plainId(doc.id));
     const navigation = links ? [
-      ["Parents", links.parents], ["Spouses", links.spouses]
-    ].map(([label, ids]) => {
-      const targets = [...ids].filter(id => data.reportPersonIds.has(id) && data.byId.has(id));
+      ["Parents", links.parents], ["Spouses", links.spouses], ["Children", links.children]
+    ].map(([label, familyIds]) => {
+      const targets = [...familyIds].filter(id => data.familyIds.has(id));
       return targets.length ? '<div class="person-navigation"><span>' + escapeHtml(t(label)) + ":</span> " +
-        targets.map(id => '<a class="person-navigation-link" href="#' + escapeHtml(personAnchor(id)) + '">' +
+        targets.map(id => '<a class="person-navigation-link" href="#' + escapeHtml(familyAnchor(id)) + '">' +
           escapeHtml(displayTitle(data.byId.get(id))) + "</a>").join(" · ") + "</div>" : "";
     }).join("") : "";
-    return '<article class="record-card" id="' + escapeHtml(personAnchor(doc.id)) + '">' + imageMarkup(doc, data.meta, data.imageSources) +
+    const anchor = isFamily ? familyAnchor(doc.id) : personAnchor(doc.id);
+    return '<article class="record-card" id="' + escapeHtml(anchor) + '">' + imageMarkup(doc, data.meta, data.imageSources) +
       '<div class="record-content"><header><h3>' + escapeHtml(displayTitle(doc)) +
       '</h3>' + roleLine + navigation + '</header><dl class="record-fields">' + rows + "</dl></div></article>";
   }
@@ -289,6 +301,7 @@
       ...data.generations.flatMap(generation => generation.people.map(person => plainId(person.doc.id))),
       ...(data.relatedSpouses || []).map(person => plainId(person.id))
     ]);
+    data.familyIds = new Set((data.families || []).map(family => plainId(family.id)));
     const generationNames = ["Proband and siblings", "Parents", "Grandparents"];
     const generationPairs = [];
     for (const generation of data.generations) {
