@@ -113,7 +113,11 @@
       currentAncestors = [...new Set(nextAncestors)].filter(id => !seenPeople.has(id));
       generationIndex += 1;
     }
-    const reportIds = new Set([...seenPeople, ...[...(familyLinksByPerson.get(probandId)?.spouses || [])]]);
+    const relatedSpouseIds = [...new Set(families
+      .filter(family => family.partners.includes(probandId))
+      .flatMap(family => family.partners)
+      .filter(id => id !== probandId && byId.get(id)?.type === individualType && !seenPeople.has(id)))];
+    const reportIds = new Set([...seenPeople, ...relatedSpouseIds]);
     for (const family of families) {
       if (family.partners.some(id => reportIds.has(id)) || family.children.some(id => reportIds.has(id))) {
         relationshipIds.add(family.id);
@@ -123,9 +127,7 @@
       generations,
       families: families.filter(family => relationshipIds.has(family.id)).map(family => family.doc),
       siblingCounts,
-      relatedSpouses: [...(familyLinksByPerson.get(plainId(proband.id))?.spouses || [])]
-        .filter(id => byId.get(id)?.type === individualType && id !== plainId(proband.id) && !seenPeople.has(id))
-        .map(id => byId.get(id)),
+      relatedSpouses: relatedSpouseIds.map(id => byId.get(id)),
       dictionary, meta, byId, familyLinksByPerson
     };
   }
