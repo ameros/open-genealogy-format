@@ -139,6 +139,8 @@ OGF does not lack tests. It has a substantial regression suite and an active CI 
 
 Stage B should close those gaps without replacing the existing suite or weakening its assertions.
 
+This audit is the dated Stage A baseline, not a document to silently rewrite as gaps are closed. Its companion, `QUALITY-ASSURANCE-MATRIX.md`, is the living record of current invariant-to-test coverage. `AGENTS.md` and `DEVELOPMENT.md` route future development through that matrix: consult affected rows for material changes, add missing invariants, and update coverage status when tests are added or changed.
+
 ## Items requiring repository-owner confirmation
 
 - Whether branch protection or rulesets require the OGF checks workflow.
@@ -148,6 +150,6 @@ Stage B should close those gaps without replacing the existing suite or weakenin
 ---
 
 **Audit status:** Stage A completed against the remote `main` snapshot.  
-**Code changes:** None.  
+**Code changes in Stage A audit:** None; a separate focused Journal test correction is included in the PR.  
 **Tests run during this audit:** None locally; GitHub Actions history was inspected.  
 **Latest observed OGF CI result at the audited snapshot:** successful on commit `29dde09e45dd8604c909440bc463731f409b3bb3`. A later `main` run (#174) exposed the stale Journal title assertion described above.
