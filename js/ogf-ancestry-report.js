@@ -274,7 +274,8 @@
     h2 { margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 1px solid var(--journal-outline); color: var(--action); font-size: 12.5pt; font-weight: 500; break-after: avoid; page-break-after: avoid; }
     h3 { margin: 0; color: var(--accent); font-size: 11.5pt; font-weight: 600; }
     .generation { margin: 0; }
-    .record-pair { break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always; }
+    /* Let a pair flow across pages when its combined cards do not fit; each card remains indivisible. */
+    .record-pair { break-inside: auto; page-break-inside: auto; break-after: page; page-break-after: always; }
     .record-pair.last-pair { break-after: auto; page-break-after: auto; }
     .record-card { display: flex; align-items: flex-start; gap: 6mm; margin: 0 0 5mm; padding: 3.5mm; color: var(--journal-text); background: var(--journal-surface); border: 1px solid var(--journal-outline); border-radius: 2mm; break-inside: avoid; page-break-inside: avoid; }
     .record-image { flex: 0 0 28%; width: 28%; max-width: 28%; min-height: 72mm; margin: 0; }
