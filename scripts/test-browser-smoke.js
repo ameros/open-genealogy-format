@@ -53,8 +53,13 @@ function attachBrowserDiagnostics(targetPage) {
     }
   });
   targetPage.on("requestfailed", request => {
-    if (request.url().startsWith(BASE_URL)) {
-      failures.push("Request failed: " + request.url() + " (" + (request.failure()?.errorText || "unknown") + ")");
+    if (!request.url().startsWith(BASE_URL)) return;
+    const errorText = request.failure()?.errorText || "unknown";
+    // Chromium reports an image request as ERR_ABORTED when its <img> source
+    // is replaced during a render. This is a normal cancellation, not a
+    // failed local asset or application request; keep reporting other errors.
+    if (errorText !== "net::ERR_ABORTED") {
+      failures.push("Request failed: " + request.url() + " (" + errorText + ")");
     }
   });
 }
