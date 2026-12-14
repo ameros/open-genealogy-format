@@ -22,11 +22,9 @@ It is also more than a list of names and parent-child links. The current FamilyS
 
 GEDCOM continues to evolve. Versions 5.5 and 5.5.1 remain in use, while FamilySearch GEDCOM 7.0 is the newer specification. These versions are not interchangeable in every respect: the 7.0 specification introduced changes that mean a 5.5.1 file is generally not a valid 7.0 file, and vice versa.
 
-That is not a failure of the idea. It is a reminder that standards have versions, histories and compatibility boundaries.
+These version boundaries mean that moving files even within the GEDCOM ecosystem requires checking which specification each tool actually implements.
 
 ## A shared format does not guarantee an identical result
-
-Two applications can both support GEDCOM and still handle parts of a project differently.
 
 One program may export a particular detail; another may not recognise it. An application may support one GEDCOM version but not another. Extensions and application-specific fields may have no direct equivalent in the destination program. Even when information is imported, the receiving application may display or organise it differently.
 
@@ -53,13 +51,26 @@ A more durable approach is to keep the underlying records and their relationship
 
 ## Where OGF fits
 
-Open Genealogy Format (OGF) is not presented as a replacement for GEDCOM. GEDCOM remains an important exchange format, and OGF includes rules for importing GEDCOM data.
+I designed Open Genealogy Format (OGF) to solve a different problem than GEDCOM. GEDCOM works well for moving family trees and their supported data between applications. OGF is built as a long-term, human-readable project archive: it keeps records, metadata and field descriptions separate, gives records stable identifiers, and allows projects to use their own fields. Uncertain dates and custom research details can remain in the data instead of being silently dropped because an application does not recognise them.
 
-OGF approaches the problem from a complementary direction: it is a human-readable project format in which records, metadata and field descriptions are kept separate. Records use stable identifiers and can contain fields beyond a fixed application-specific list. An application should preserve fields it does not recognise rather than silently discard them.
+The same approximate birth date can be represented in both formats:
 
-The goal is straightforward: keep the information authoritative, and let tools interpret and display it without quietly rewriting the research.
+```gedcom
+0 @I1@ INDI
+1 BIRT
+2 DATE ABT 1890
+```
 
-The OGF Viewer then offers different ways to explore the same project. You can follow family relationships, look at a person's timeline, or examine how sources connect to the people and events they support.
+```yaml
+---
+id: "@I1@"
+type: Individual
+birt_date: "ABT 1890"
+```
+
+The GEDCOM date expression is retained in the OGF field; it is not converted into a more precise date or rewritten in another notation. In OGF, your text files remain the single source of truth; viewers can render timelines or trees without altering the underlying data.
+
+The OGF Viewer offers different ways to explore that same project. You can follow family relationships, look at a person's timeline, or examine how sources connect to the people and events they support.
 
 ## Try it with an example
 
