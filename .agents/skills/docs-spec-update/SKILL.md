@@ -44,6 +44,8 @@ replacement. Begin directly with the article’s opening paragraph. This applies
 to frontmatter, Markdown sources, generated HTML and shared templates/builders.
 Apply this rule from ideation and outline through editing and final review.
 
+Before drafting or revising Journal articles, read and follow the repository-root `JOURNAL-EDITORIAL-PROTOCOL.md`. It defines the detailed editorial voice, removal of machine-generated prose patterns, approximate condensation target and screenshot-first workflow.
+
 ## Rules
 
 1. Read the existing material before editing. Preserve its terminology and
