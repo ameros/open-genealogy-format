@@ -7,7 +7,7 @@ date: 2026-12-09
 status: draft
 image: assets/journal/names-and-identity/cover.webp
 social_image: https://ameros.github.io/open-genealogy-format/assets/journal/names-and-identity/social.jpg
-image_alt: Historical family photographs, handwritten records and a tablet showing a simple family tree, arranged on a warm desk with green and dusty-rose accents.
+image_alt: OGF Viewer showing Anna Nowak–Kowalska’s Individual record, with her given, also-known-as, maiden and first-marriage names alongside the corresponding YAML fields in a text editor.
 ---
 
 A name in a family record may be the name a person was born with, the name used in a particular community, the form written in an official document or the name they chose for themselves. Sometimes these are identical. Often they are not—and the differences can be important clues when tracing a life across records and generations.
