@@ -30,7 +30,8 @@ for (const file of sources) {
 assert.ok(fs.existsSync(path.join(OUTPUT, "index.html")), "Journal index is generated");
 assert.equal(fs.readdirSync(OUTPUT).filter(name => fs.statSync(path.join(OUTPUT, name)).isDirectory()).length, published.length, "one article page is generated per published source");
 const index = fs.readFileSync(path.join(OUTPUT, "index.html"), "utf8");
-assert.match(index, /<title>OGF Journal · OGF Journal<\/title>/, "Journal index has a title");
+assert.match(index, /<title>Open Genealogy Journal · Editorial articles<\/title>/, "Journal index has the agreed browser title");
+assert.ok(!index.includes("<title>OGF Journal · OGF Journal</title>"), "Journal index does not retain the obsolete browser title");
 assert.match(index, /<link rel="canonical" href="https:\/\/ameros\.github\.io\/open-genealogy-format\/journal\/">/, "Journal index has a canonical URL");
 assert.match(index, /property="og:type" content="website"/, "Journal index uses website Open Graph type");
 assert.match(index, /"@type":"Blog"/, "Journal index has Blog structured data");

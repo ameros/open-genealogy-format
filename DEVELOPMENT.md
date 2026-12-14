@@ -11,6 +11,10 @@ project's normal development gate for maintainers and contributors.
 3. Identify the relevant defaults and sample fixtures.
 4. Check existing tests before adding new behavior.
 
+## Quality assurance references
+
+Use `QUALITY-ASSURANCE-AUDIT.md` for the Stage A assessment and `QUALITY-ASSURANCE-MATRIX.md` as the living behavior-to-test map. Before a material change, identify affected invariants, fixtures and tests; update the matrix in the same PR when coverage or behavior changes. Distinguish unit, fixture, build, static-output and browser checks when reporting validation. The matrix records known coverage and gaps; it is not a substitute for inspecting the relevant implementation and tests.
+
 ## For every behavior change
 
 - Add a regression case to a realistic sample in `samples/`.

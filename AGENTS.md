@@ -15,6 +15,8 @@ upstream `main` as the development baseline unless the user explicitly selects
 another source. Never assume an old ZIP or generated package is current.
 
 - `DEVELOPMENT.md` — development lifecycle and required checks.
+- `QUALITY-ASSURANCE-AUDIT.md` — Stage A QA baseline, findings and improvement rationale.
+- `QUALITY-ASSURANCE-MATRIX.md` — living behavior-to-test map; consult the rows affected by each material change and keep them current.
 - `VERSIONING.md` — independent project, specification, format and metadata versions.
 - `specs/SPECIFICATION.md` — normative OGF format contract.
 - `specs/GEDCOM-IMPORT.md` — GEDCOM preservation and import rules.
@@ -93,6 +95,10 @@ Skills contain the repeatable procedures. This file defines when they are requir
 - Review the shared `image_field` and optional `image_caption` behavior and
   local/remote media compatibility before changing image handling.
 - Do not assume GEDCOM tags form OGF's universal field vocabulary.
+
+## Quality assurance reference
+
+Use `QUALITY-ASSURANCE-MATRIX.md` as the living map from important product invariants to fixtures and executable checks. Before a material change, identify the affected rows; add a row when the behavior is not represented. Keep coverage status honest: static/source assertions are not browser tests, and partial-path tests do not establish end-to-end behavior. Update the matrix in the same PR when behavior or test coverage changes. Use `QUALITY-ASSURANCE-AUDIT.md` as the Stage A baseline and rationale for the staged QA improvements; do not treat its dated findings as a claim about the current state after subsequent work.
 
 ## Required implementation discipline
 
