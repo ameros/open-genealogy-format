@@ -7,15 +7,15 @@ date: 2026-12-12
 status: published
 image: assets/journal/organising-files/cover.webp
 social_image: assets/journal/organising-files/social.jpg
-image_alt: An open sage-green archival box filled with neatly organised folders, handwritten letters and vintage family photographs, arranged on a desk beside source documents and a laptop displaying a family tree, in warm sage-green and dusty-rose tones.
+image_alt: Screenshot of OGF Viewer showing John F. Kennedy’s individual record and portrait, with a Finder window displaying the usa-presidents project folders for families and individuals.
 ---
-A family-history project rarely fits into a single family tree. As your research grows, you collect photographs, certificates, register images, transcriptions, correspondence and notes. If these materials are scattered across your computer, it becomes harder to find the evidence behind a fact—and easier to lose something when you change computers or make a backup.
+A family-history project quickly grows beyond the family tree. Alongside names and dates, you gather photographs, certificates, register images, transcriptions, correspondence and research notes. When those files are scattered across a computer, it becomes harder to find the evidence behind a conclusion—and easier to leave something behind when you move to a new machine or make a backup.
 
-The useful way to think about the archive is as one project bundle: the genealogy data and the material that supports it. The folder structure should make it clear where things belong, keep related files close, and let you move or back up the whole project without breaking the connections between records and evidence.
+Treat the research and its supporting material as one project bundle. A clear folder structure makes the contents easier to understand, keeps related files together and helps you move or back up the collection without losing the connections between records and evidence.
 
 ## Start with one project folder
 
-Create one main folder for each family-history project. Give it a name that makes sense to you, then keep the main genealogy file and its supporting material inside it. For an OGF project, that might look like this:
+Create one main folder for each family-history project. Give it a recognisable name, then keep the main genealogy file and its supporting material inside it. For example:
 
 ```text
 my-family-history/
@@ -25,9 +25,7 @@ my-family-history/
   sources/
 ```
 
-`my-family-history` is only an example. The top-level folder can have any name, and OGF does not require these particular subfolder names. The important idea is to keep the project together and choose an arrangement you can understand and maintain.
-
-The OGF YAML file contains the genealogical records and the references that connect them. The folders alongside it hold the actual photographs, scans, documents and other files. In other words, the YAML describes the genealogy and points to supporting material; it does not need to contain the files themselves.
+The top-level folder can have any name. Choose one that is easy to recognise and keep the whole project together so that its records and supporting material can travel as a unit.
 
 ## Organise material by what it belongs to
 
@@ -56,11 +54,11 @@ my-family-history/
       research-notes.md
 ```
 
-The names above are illustrative. In this example, `clinton-william` and `clinton-william-hillary` make the folders recognisable, while the final number corresponds to the record's stable ID. You can choose another ID style, and the folder names do not have to follow this exact pattern. The important thing is to use the same ID consistently in the OGF record and its folder name.
+The folder names combine a readable description with a stable record ID. You can choose another naming style, but use it consistently.
 
 ### Individuals: one folder per person
 
-Give each person one folder under `individuals/`. Store that person's portraits and personal photographs there. If you later discover a spelling variant, a maiden name, a married name or another correction, keep the same record ID. You may update the descriptive part of the folder name, but remember to update any file paths that point to it.
+Give each person one folder under `individuals/` and store that person's portraits and personal photographs there. If you later update the descriptive part of the folder name, remember to update any file paths that point to it.
 
 A person should not get a new individual folder just because they belong to another family. The individual folder follows the person; family folders are for material about a particular family unit.
 
@@ -82,23 +80,21 @@ sources/
     research-notes.md
 ```
 
-Keep the original scan, photograph or document with the transcription and notes that explain that source. A source may be relevant to several people or families, so keep one canonical copy and link to it from every relevant OGF record rather than copying the same document into several individual or family folders.
+Keep the original scan, photograph or document with the transcription and notes that explain that source. A source may be relevant to several people or families, so its folder gives you one place to return to the evidence.
 
 ## Keep images connected to the people and families they show
 
 Think about what a photograph represents when deciding where to keep it. An individual portrait belongs naturally with the material about that person. A photograph of a couple or a family together may make more sense with the family material. Use descriptive filenames so you can recognise an image without opening every file.
 
-You do not need to keep duplicate copies just because the same photograph is relevant to more than one person or event. Keep one original in a sensible location and refer to it wherever it is needed in your genealogy data. This avoids confusion about which copy is the original or most up to date.
+Use consistent capitalisation in filenames and folder names. Some file systems distinguish between `Portrait.jpg` and `portrait.jpg`, while others do not; matching the spelling exactly avoids broken references when a project moves between Windows, macOS and Linux.
 
-If your OGF records refer to local images, use paths that match the folders you have chosen. For example, an image might be stored at `individuals/john-smith/portrait.jpg` and referenced by that relative path in the person's record. Keep spelling and capitalisation consistent: a reference to `john-smith.jpg` will not necessarily find a file named `John-Smith.jpg` on every computer.
+Avoid putting dates of birth or other sensitive personal details in filenames. Filenames can appear in backups, shared folders and exported archives, even when the underlying records are not meant to be public.
 
 ## Keep source documents easy to trace
 
-A source may provide evidence for several people, relationships or events. Keep the original scan, photograph or transcription in one sensible place, give it a descriptive filename, and connect the source to each relevant fact in your genealogy data. This makes it easier to return to the evidence without storing another copy every time you use the same source.
+Use filenames that distinguish the original evidence from your own work. For example, keep a register scan as `marriage-record.jpg`, its transcription as `transcription.txt`, and your interpretation or follow-up questions in `research-notes.md`. Keeping the scan separate from your notes makes it clear what the historical source actually contains and what you added during research.
 
-Keep the source description and its supporting files associated with one another. For example, a scan of a parish register and your transcription of that entry can live together under the source folder. Separate original evidence from your own research notes when that makes the distinction clearer, and use filenames that indicate which is which.
-
-Use consistent filenames and stable identifiers in your data. Names can change through marriage, adoption or correction; a record identifier should remain stable. Avoid putting sensitive personal details, such as a full birth date, into filenames or identifiers.
+Avoid including personal dates or other sensitive details in filenames. A descriptive source ID such as `S1` is usually enough to identify the folder without exposing private information.
 
 ## Make the project portable
 
@@ -106,7 +102,7 @@ A project is portable when its files can be moved together without having to rep
 
 When moving the project, copy the complete top-level folder and preserve its internal structure. Avoid renaming or moving individual media folders unless you are also prepared to update the references in your genealogy data. If you reorganise the files, check that the photographs and documents still open from the records that refer to them.
 
-When working with local images in the OGV Viewer, use **Open → Select media folder** and select the top-level folder of your genealogy project (`my-family-history/`). The Viewer uses the file paths in your records to locate the images, so the folder structure and filenames need to match.
+When working with local images in the OGF Viewer, use **Open → Select media folder** and select the top-level folder of your genealogy project (`my-family-history/`). The Viewer uses the file paths in your records to locate the images, so the folder structure and filenames need to match.
 
 ## Back up the whole project
 
@@ -118,9 +114,33 @@ Before sharing a project, review the entire bundle. Private information can appe
 
 ## How OGF fits into the project bundle
 
-The same project-folder approach can be used with different genealogy software and data formats. With OGF, the YAML file can serve as a structured descriptor for the project bundle. It describes people, families, events and sources, and can include references to photographs and other supporting files. The files remain separate, while the YAML records connect them into a coherent whole.
+This approach works with different genealogy applications and data formats. In an OGF project, the YAML file acts as a structured description of the bundle: it records people, families, events and sources, and can refer to the photographs and documents stored alongside it. The files remain ordinary files in your folders; the records connect them to the relevant parts of the research.
 
-This distinction is useful: the folder structure is yours to design, while the OGF data provides the genealogical structure and the links to the material you keep in those folders.
+For example, the portrait shown in the folder tree can be referenced from the person's record using its relative path:
+
+```yaml
+---
+id: "@I1@"
+type: Individual
+name: William Clinton
+media:
+  - individuals/clinton-william-1/portrait.jpg
+```
+
+The path starts at the project folder, so the reference remains valid when the complete bundle is moved together.
+
+For example, the portrait shown in the folder tree can be referenced from the person's record using its relative path:
+
+```yaml
+---
+id: "@I1@"
+type: Individual
+name: William Clinton
+media:
+  - individuals/clinton-william-1/portrait.jpg
+```
+
+The path starts at the project folder, so the reference remains valid when the complete bundle is moved together.
 
 ## Explore an example
 
