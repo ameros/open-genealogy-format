@@ -34,4 +34,6 @@ node "$SCRIPT_DIR/test-deep-links.js"
 node "$SCRIPT_DIR/test-agent-workflow.js"
 "$PYTHON_BIN" "$SCRIPT_DIR/test-fixtures.py"
 node "$SCRIPT_DIR/test-generated-artifacts.js"
+node "$SCRIPT_DIR/test-diff-hygiene.js"
+git diff --check
 sh "$SCRIPT_DIR/check-generated-artifacts.sh"
