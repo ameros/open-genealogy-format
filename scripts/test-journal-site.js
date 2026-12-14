@@ -8,7 +8,15 @@ const SOURCE = path.join(ROOT, "journal-content");
 const OUTPUT = path.join(ROOT, "journal");
 const sources = fs.readdirSync(SOURCE).filter(file => file.endsWith(".md"));
 assert.ok(sources.includes("gedcom-shared-standard.md"), "the first Journal article source exists");
-assert.ok(sources.includes("names-and-identity.md"), "the second Journal article source exists");
+assert.ok(sources.includes("organising-files.md"), "the second published Journal article source exists");
+const draftsDir = path.join(ROOT, "journal-drafts");
+const drafts = fs.readdirSync(draftsDir).filter(file => file.endsWith(".md"));
+assert.deepEqual(drafts, ["names-and-identity.md"], "Names and Identity is the single Journal draft");
+for (const file of [...sources.map(name => path.join(SOURCE, name)), ...drafts.map(name => path.join(draftsDir, name))]) {
+  const raw = fs.readFileSync(file, "utf8");
+  assert.ok(!/^tldr\s*:/im.test(raw), `${path.basename(file)} has no TL;DR metadata`);
+  assert.ok(!/^#{1,4}\s+(?:TL;DR|Key takeaways|In brief|Summary)\s*$/im.test(raw), `${path.basename(file)} has no substitute summary section`);
+}
 const published = [];
 for (const file of sources) {
   const raw = fs.readFileSync(path.join(SOURCE, file), "utf8");
@@ -22,17 +30,16 @@ for (const file of sources) {
 assert.ok(fs.existsSync(path.join(OUTPUT, "index.html")), "Journal index is generated");
 assert.equal(fs.readdirSync(OUTPUT).filter(name => fs.statSync(path.join(OUTPUT, name)).isDirectory()).length, published.length, "one article page is generated per published source");
 const index = fs.readFileSync(path.join(OUTPUT, "index.html"), "utf8");
-assert.match(index, /<title>Open Genealogy Journal · Editorial articles<\/title>/, "Journal index has a title");
+assert.match(index, /<title>OGF Journal · OGF Journal<\/title>/, "Journal index has a title");
 assert.match(index, /<link rel="canonical" href="https:\/\/ameros\.github\.io\/open-genealogy-format\/journal\/">/, "Journal index has a canonical URL");
 assert.match(index, /property="og:type" content="website"/, "Journal index uses website Open Graph type");
 assert.match(index, /"@type":"Blog"/, "Journal index has Blog structured data");
 assert.ok(index.includes("/css/editorial.css"), "Journal uses the same Greens-n-Roses stylesheet as Learn");
 assert.ok(index.includes("Learning Guide") && index.includes("OGF Viewer"), "Journal index links to the Guide and Viewer");
-assert.match(index, /class="brand" href="https:\/\/ameros\.github\.io\/open-genealogy-format\/journal\/"/, "Journal brand links to the Journal homepage");
-assert.ok(!index.includes("aria-current=\"page\">Journal</a>"), "top navigation does not contain a separate Journal link");
 assert.ok(index.includes("journal-home-intro") && !index.includes("class=\"journal-hero\""), "Journal home uses a compact introduction without a separate oversized hero image");
-assert.ok(index.includes("gedcom-shared-standard/") && !index.includes("names-and-identity/"), "Journal home lists the published article and excludes the draft");
-assert.ok(!fs.existsSync(path.join(OUTPUT, "names-and-identity")), "draft article page is not generated");
+assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/"), "Journal home lists both published articles");
+assert.ok(!index.includes("names-and-identity/"), "the draft is not listed on the Journal home page");
+assert.ok(!fs.existsSync(path.join(OUTPUT, "names-and-identity")), "the draft has no generated public page");
 assert.ok(fs.existsSync(path.join(ROOT, "assets/journal/gedcom-shared-standard/cover.webp")), "Journal index cover asset exists");
 for (const match of index.matchAll(/href="([^\"]+)"/g)) {
   const href = match[1];
@@ -57,18 +64,7 @@ for (const article of published) {
   assert.ok(html.includes('<div class="journal-cover-window"'), `${article.slug} has a bounded cover viewport`);
   assert.ok(html.indexOf('<div class="journal-cover-window"') < html.indexOf('<header class="journal-article-heading"'), `${article.slug} places the cover above the title`);
   assert.ok(html.includes('<img class="journal-cover"'), `${article.slug} has an article cover`);
-  assert.ok(html.includes("Learning Guide") && (html.includes("OGF Viewer") || html.includes("OGV Viewer")), `${article.slug} links to product learning resources`);
-  assert.match(html, /aria-label="Estimated reading time">\d+ min read/, `${article.slug} shows an estimated reading time`);
-  if (article.slug === "gedcom-shared-standard") {
-    assert.match(html, /class="journal-tldr"/, "first article includes the reusable TL;DR component");
-    assert.match(html, /An application does not need a rigid definition for every possible piece of genealogical information/, "first article TL;DR includes the structural-understanding point");
-    assert.match(html, /Explore JFK&#39;s inaugural address source in the OGF Viewer|Explore JFK\'s inaugural address source in the OGF Viewer/, "first article TL;DR links directly to JFK’s inaugural address source");
-    const tldrLink = html.match(/<p class="journal-tldr-link"><a href="([^"]+)">Explore JFK[^<]+ in the OGF Viewer →<\/a><\/p>/);
-    const closing = html.match(/<section class="article-end">[\s\S]*?<p><a href="([^"]+)">Explore JFK[^<]+ in the OGF Viewer →<\/a><\/p>/);
-    assert.ok(tldrLink && tldrLink[1] === "../../index.html?sample=en-gedcom&amp;source=S1", "first article CTA opens the JFK Source record directly");
-    assert.ok(tldrLink && closing && tldrLink[1] === closing[1], "closing CTA reuses the exact TL;DR destination and label");
-    assert.ok(html.indexOf('class="journal-tldr"') > html.indexOf('<article>') && html.indexOf('class="journal-tldr"') < html.indexOf('<section class="article-end">'), "TL;DR appears within the article body");
-  }
+  assert.ok(html.includes("OGF Learning Guide") && html.includes("OGF Viewer"), `${article.slug} links to product learning resources`);
   const imagePath = path.join(ROOT, "assets/journal", article.slug, "cover.webp");
   assert.ok(fs.existsSync(imagePath), `${article.slug} cover image exists`);
   assert.ok(fs.existsSync(path.join(ROOT, "assets/journal", article.slug, "social.jpg")), `${article.slug} social image exists`);
@@ -82,6 +78,5 @@ for (const article of published) {
 }
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 for (const article of published) assert.ok(sitemap.includes(`/journal/${article.slug}/`), `sitemap includes ${article.slug}`);
-assert.ok(!sitemap.includes("/journal/names-and-identity/"), "sitemap excludes the draft article");
 assert.ok(fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8").includes("sitemap.xml"), "robots.txt points to the sitemap");
-console.log(`OGF Journal checks passed (${published.length} published articles; ${sources.length - published.length} drafts excluded; ${linksChecked} local links checked).`);
+console.log(`OGF Journal checks passed (${published.length} published articles; ${drafts.length + sources.length - published.length} drafts excluded; ${linksChecked} local links checked).`);

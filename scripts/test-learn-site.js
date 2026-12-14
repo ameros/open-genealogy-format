@@ -72,7 +72,7 @@ assert.ok(indexPage.includes("Open the OGF Viewer") && indexPage.includes("Viewe
 assert.ok(indexPage.indexOf("people-and-families/") < indexPage.indexOf("dates-and-sources/"), "people and families come before evidence");
 assert.ok(indexPage.indexOf("repeated-groups/") < indexPage.indexOf("places-and-coordinates/"), "events come before map coordinates");
 assert.ok(!indexPage.includes("organising-files/") && !indexPage.includes("Organising genealogy files"), "file organisation is kept out of the technical guide");
-assert.ok(fs.existsSync(path.join(ROOT, "journal-drafts", "organising-genealogy-files.md")), "the broader file-organisation topic is retained as a future journal draft");
+assert.ok(fs.existsSync(path.join(ROOT, "journal-content", "organising-files.md")), "the broader file-organisation topic is published in the Journal");
 assert.ok(!fs.existsSync(path.join(LEARN, "organising-files")), "the file-organisation page is not published in Learn");
 
 const readPage = slug => fs.readFileSync(path.join(LEARN, slug, "index.html"), "utf8");
@@ -176,7 +176,7 @@ assert.ok(sitemapUrls.includes("https://ameros.github.io/open-genealogy-format/"
 assert.ok(sitemapUrls.includes("https://ameros.github.io/open-genealogy-format/learn/explore-your-data/"), "sitemap includes the three-view guide");
 assert.ok(sitemapUrls.includes("https://ameros.github.io/open-genealogy-format/journal/"), "sitemap includes the Journal index");
 assert.ok(sitemapUrls.includes("https://ameros.github.io/open-genealogy-format/journal/gedcom-shared-standard/"), "sitemap includes the published Journal article");
-assert.ok(!sitemapUrls.some(url => /\/learn\/(?:organising-files|tree-view-and-timeline)\//.test(url)), "sitemap excludes removed Learning pages while allowing the Journal article slug");
+assert.ok(!sitemapUrls.some(url => /\/learn\/(?:organising-files|tree-view-and-timeline)\//.test(url)), "sitemap excludes removed Learning pages while allowing the Journal article");
 for (const page of pages) {
   const html = fs.readFileSync(page, "utf8");
 

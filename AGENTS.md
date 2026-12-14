@@ -29,35 +29,35 @@ another source. Never assume an old ZIP or generated package is current.
 ## Journal editorial direction
 
 Journal articles are reader-first editorial content, not OGF/OGV documentation.
-When planning or drafting an article for a topic, begin with the reader’s
-question, problem or interest and provide useful, self-contained genealogy
-guidance that stands on its own regardless of software or data format. Do not
-start from OGF/OGV concepts, requirements, terminology or product workflows.
-Introduce OGF and OGV naturally later as practical tools that help readers apply
-the ideas or continue their work; the Journal is a discovery and promotional
-path into the project, not a disguised manual.
+Begin with the reader’s question, problem or interest. Give complete, practical,
+self-contained genealogy guidance that remains useful regardless of software,
+format or platform. The reader should be able to take away a method, a decision
+framework or a useful way of thinking even if they never use OGF.
 
-Keep this distinction explicit in every Journal article: general advice first,
-OGF/OGV relevance second. Avoid defensive product disclaimers (for example,
-“This is only an example, not a required OGF folder layout”) that pull the reader
-back into product-documentation framing. If product-specific behavior is
-relevant, explain it accurately in the OGF/OGV portion without making it the
-article’s premise. Apply this editorial check when proposing the next article
-on a topic, not only when editing an existing draft.
+Write like a thoughtful specialist explaining something to an interested reader:
+clear, confident, concrete and natural. Prefer connected prose and meaningful
+examples over feature lists, slogans, generic introductions or repeated summaries.
+Explain unfamiliar terms when they first matter. Keep paragraphs focused, use
+headings to move the argument forward, and make each section add something new.
+Avoid padding, inflated claims, needless caveats and sales language. Do not make
+an article sound like release notes, a product tour or a disguised manual.
 
-### Mid-article promotional TL;DR
+Introduce OGF and OGV only after the general reader value is established, and
+connect them naturally to the problem already discussed. Describe product
+capabilities accurately and specifically. Avoid defensive product disclaimers
+such as “This is only an example, not a required OGF folder layout.” Do not
+assume that every reader uses OGF or needs to change tools.
 
-Every Journal article should include the reusable TL;DR panel around the middle
-of the reading experience (the Journal builder automatically inserts it at
-approximately 52% of the article body). Define it in the Markdown front matter
-using `tldr` with three concise, reader-facing takeaways, plus
-`tldr_link_text` and `tldr_link_url` for one clear next step into a relevant OGF
-or OGV example or feature. The takeaways should distil the article's useful
-ideas and create a natural bridge to the project; they are not a product pitch
-or a repeat of the article description. Keep the panel promotional but useful,
-with the reader's problem and benefit first. Follow the established pattern in
-`journal-content/gedcom-shared-standard.md`. Do not manually place a duplicate
-TL;DR block in the body; the Journal build script inserts it automatically. The `tldr_link_text` and `tldr_link_url` pair defines the article's single promotional destination. Reuse that exact label and URL in the closing “Keep exploring” CTA; do not introduce a second promotional destination there. Contextual links in the article body and further-reading references may remain when they genuinely support the content.
+Do not add a TL;DR, key-takeaways panel, executive summary, “In brief” section,
+summary box or another substitute for one. Do not create a replacement summary
+anywhere else in the article. Start the article directly with its opening
+paragraph and let the argument unfold naturally. This prohibition applies to
+article source, frontmatter, generated pages and shared templates/builders.
+
+Apply these rules from the initial topic and outline stage through drafting,
+editing and final review. When revising an existing article, preserve its useful
+facts, examples, terminology and structure unless there is a clear editorial
+reason to change them.
 
 ## Mandatory skill routing
 

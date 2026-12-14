@@ -24,34 +24,25 @@ workflows change.
 
 ### Journal editorial rule
 
-Treat each Journal article as reader-first genealogy editorial content, not as
-OGF/OGV documentation. For every new topic and every revision, start with the
-reader’s interest or problem and deliver useful, self-contained advice that
-stands independently of OGF/OGV. Only after establishing that value should the
-article naturally introduce OGF/OGV as practical tools or a next step. The
-Journal is a discovery and promotional path into the project, not a manual
-written from the product’s point of view.
+Treat every Journal article as reader-first genealogy editorial content, not as
+OGF/OGV documentation. Start with the reader’s question, problem or interest and
+give complete, practical guidance that stands on its own regardless of software,
+format or platform. Write in clear, confident, natural prose. Use concrete
+examples and focused sections; avoid padding, slogans, generic introductions,
+feature lists and sales language. Each section should move the explanation
+forward rather than repeat a previous point.
 
-Do not lead with OGF/OGV terminology, assumptions, requirements or workflows.
-Avoid product-centric disclaimers such as “this is not a required OGF folder
-layout”; they undermine the reader-first framing. Where product behavior matters,
-place it in a clearly contextualized later section and describe it accurately.
-When asked to suggest the next article on a topic, apply this rule at the idea
-and outline stage so the framing is right from the beginning.
+Introduce OGF/OGV only after the article has delivered independent value to the
+reader. Connect the tools naturally to the topic and describe their capabilities
+accurately. Do not lead with product terminology, requirements or workflows.
+Avoid defensive disclaimers such as “this is not a required OGF folder layout”.
+Do not assume every reader uses OGF or needs to change tools.
 
-### Mid-article promotional TL;DR
-
-Every Journal article should define a TL;DR panel in its Markdown front matter.
-Use `tldr` for three concise, reader-facing takeaways, and provide
-`tldr_link_text` plus `tldr_link_url` for one relevant OGF/OGV example or feature.
-The takeaways should communicate the article's value to genealogists and lead
-naturally toward trying the project; avoid generic summaries or sales copy. The
-Journal builder inserts this panel automatically at approximately 52% of the
-article body. Do not add a manual duplicate panel or move it to the opening or
-end. Use `journal-content/gedcom-shared-standard.md` as the published reference. The `tldr_link_text` and `tldr_link_url` pair defines the article's single promotional destination. The closing “Keep exploring” section must reuse that exact label and URL, rather than adding a second destination. Contextual links in the body and further-reading section may remain when they support the article.
-- `README.md`: project overview and entry points.
-- `defaults/meta.yaml` and `defaults/dictionary.yaml`: actual starter metadata
-  and field vocabulary, not prose documentation.
+Never add a TL;DR, key takeaways, executive summary, “In brief” panel or any
+other substitute summary. Do not add a summary elsewhere in the article as a
+replacement. Begin directly with the article’s opening paragraph. This applies
+to frontmatter, Markdown sources, generated HTML and shared templates/builders.
+Apply this rule from ideation and outline through editing and final review.
 
 ## Rules
 

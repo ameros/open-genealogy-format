@@ -7,15 +7,12 @@ date: 2026-12-09
 status: published
 image: assets/journal/gedcom-shared-standard/cover.webp
 social_image: https://ameros.github.io/open-genealogy-format/assets/journal/gedcom-shared-standard/social.jpg
-image_alt: An open family album with old photographs and handwritten notes beside a tablet showing a modern family-history interface.
-tldr: ["GEDCOM makes exchange possible, but two compatible applications do not necessarily preserve or present every detail in the same way.", "A genealogy project contains more than a family tree: names, uncertain evidence, sources, media, repeated events and custom information all matter.", "An application does not need a rigid definition for every possible piece of genealogical information. It needs to understand a relatively small amount of structure so that it can work with the data reliably."]
-tldr_link_text: Explore JFK's inaugural address source in the OGF Viewer
-tldr_link_url: ../../index.html?sample=en-gedcom&source=S1
+image_alt: Side-by-side text editors show a GEDCOM genealogy record and its corresponding OGF YAML record.
 ---
 
-Moving a family-history project from one application to another sounds simple: export a GEDCOM file, open it somewhere else, and continue working. GEDCOM has made that kind of exchange possible for decades. It gives genealogy software a shared language for describing people, families, events and the evidence behind them.
+When you move a family-history project to another application, the export may look reassuringly simple: save a GEDCOM file, open it in the new program, and carry on researching. The family tree appears on screen, the names are there, and the relationships seem intact.
 
-But there is an important difference between **being able to exchange a file** and **preserving everything that matters in a research project**.
+That first impression can hide important losses. A file can transfer successfully while some of the detail, context or evidence behind your research is changed, left behind or displayed differently. The important question is not only whether the new program can open the file, but whether it has carried across the information you rely on.
 
 ## What GEDCOM does well
 
@@ -44,7 +41,7 @@ This matters especially when a project contains more than the basic facts needed
 - repeated events and details that belong to a particular occurrence;
 - custom fields that carry meaning in the original project.
 
-A successful import is a useful first step. It is not, by itself, proof that every part of the research has made the journey.
+A successful import is a useful first step, not a complete check. Compare a few important people and families with the original project. Look at names, dates, places, source citations, notes and media links—not only the tree view. If the project contains uncertain facts or custom fields, check those deliberately as well.
 
 ## Think about the data, not only the tree
 
@@ -53,21 +50,6 @@ A family tree is one way to explore genealogy, but it is not the whole research 
 If the data is organised only around what one screen can display, some of that context can become difficult to see or carry elsewhere.
 
 A more durable approach is to keep the underlying records and their relationships distinct from the way a particular application presents them. People, families, sources, events, places and media should remain connected, while the interface can offer different ways to explore them.
-
-## Structure what matters. Preserve the rest.
-
-This is where OGF takes a deliberately different approach. An application does not need a rigid definition for every possible piece of genealogical information. It needs to understand a relatively small amount of structure so that it can work with the data reliably:
-
-- **Record types and identifiers** tell the application what kind of record it is looking at and how to refer to it.
-- **Relationships and references** connect individuals, families, sources and other records.
-- **Field descriptions and metadata** provide useful clues about what fields represent and how selected values should be interpreted or displayed. OGF keeps this descriptive information separate from the records themselves.
-- **Dates** can be interpreted for sorting, filtering, search and timelines, while the original date expression remains unchanged.
-
-Beyond that, the content can remain open. A researcher may add a field that a particular application has never seen, or write a value in their own words. The application should preserve that information as it is, rather than translating it, forcing it into a predefined vocabulary or discarding it because it does not recognise the field.
-
-And preserving text does not mean ignoring it. A viewer can index field values for full-text search without having to understand the meaning of every word. It can find a name, note, place description or research comment even when that content has no special rule in the application.
-
-This is the distinction: **the application should understand the structure of the information, not dictate the content of the information.**
 
 ## Where OGF fits
 
@@ -83,7 +65,7 @@ The OGF Viewer then offers different ways to explore the same project. You can f
 
 You can [open a GEDCOM-derived family-history sample in the OGF Viewer](../../index.html?sample=en-gedcom&individual=I1604), then explore the [Source Network example](../../index.html?sample=en-source-network&source=S1&view=source-network). The [OGF Learning Guide](../../learn/) explains how the records, metadata and dictionary fit together.
 
-The useful habit is the same whichever tool or format you use: keep your original files, check important details after an import, and make sure the sources behind your conclusions remain connected to the people and events they support.
+Whichever application you use, keep an untouched copy of the original project before importing or converting it. After the move, check representative records against that copy and make sure the sources behind your conclusions are still connected to the people and events they support. That small review is more reliable than assuming that a successful import means nothing changed.
 
 ## Further reading
 
