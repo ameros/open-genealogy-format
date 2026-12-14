@@ -53,8 +53,13 @@ function attachBrowserDiagnostics(targetPage) {
     }
   });
   targetPage.on("requestfailed", request => {
-    if (request.url().startsWith(BASE_URL)) {
-      failures.push("Request failed: " + request.url() + " (" + (request.failure()?.errorText || "unknown") + ")");
+    if (!request.url().startsWith(BASE_URL)) return;
+    const errorText = request.failure()?.errorText || "unknown";
+    // Chromium reports an image request as ERR_ABORTED when its <img> source
+    // is replaced during a render. This is a normal cancellation, not a
+    // failed local asset or application request; keep reporting other errors.
+    if (errorText !== "net::ERR_ABORTED") {
+      failures.push("Request failed: " + request.url() + " (" + errorText + ")");
     }
   });
 }
@@ -71,30 +76,74 @@ async function run() {
   page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   attachBrowserDiagnostics(page);
 
-  // Viewer: load real sample data, search the directory, select a person and
-  // verify that the rendered card exposes the expected record details.
-  await page.goto(baseUrl + "/index.html?sample=en-gedcom", { waitUntil: "domcontentloaded" });
+  // Viewer: deep-link to JFK in the real GEDCOM sample and verify his local
+  // portrait, record details and mapped burial place.
+  await page.goto(baseUrl + "/index.html?sample=en-gedcom&individual=I1604", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => {
-    const status = document.getElementById("yaml-status")?.textContent || "";
     const count = document.getElementById("tab-ind")?.textContent || "";
-    return status.includes("Loaded") && /Individuals \(\d+\)/.test(count);
+    return /Individuals \([1-9]\d*\)/.test(count);
   }, { timeout: 30000 });
-  await page.locator("#record-list .record-item").first().waitFor({ state: "visible" });
+  // The deep link selects the Individual directly; the record list may remain hidden.
   const individualCount = await page.locator("#tab-ind").innerText();
   assert.match(individualCount, /Individuals \([1-9]\d*\)/);
 
-  await page.locator("#search-input").fill("John F. Kennedy");
-  const kennedyResult = page.locator("#record-list .record-item").filter({ hasText: "John F. Kennedy" });
-  await kennedyResult.waitFor({ state: "visible" });
-  await kennedyResult.click();
+  const card = page.locator("#card-container");
   await page.waitForFunction(() =>
     document.getElementById("card-container")?.innerText.includes("John F. Kennedy")
   );
-  const card = page.locator("#card-container");
   assert.match(await card.innerText(), /John F\. Kennedy/);
+  const kennedyPortrait = card.locator('img[src*="John_F._Kennedy,_White_House_color_photo_portrait.jpg"]');
+  await kennedyPortrait.waitFor({ state: "visible" });
+  await page.waitForFunction(() => {
+    const image = document.querySelector('#card-container img[src*="John_F._Kennedy,_White_House_color_photo_portrait.jpg"]');
+    return !!image && image.complete && image.naturalWidth > 0;
+  });
   assert.ok(await card.locator('a[href*="google.com/maps"]').count() > 0,
     "The selected Individual card should expose its mapped burial place.");
-  console.log("Browser smoke: Viewer sample loading, directory search, record selection and map link passed.");
+  console.log("Browser smoke: Viewer sample loading, JFK deep link, local portrait and map link passed.");
+
+  // Person Timeline: exercise the deep link through sample loading and verify
+  // that the real SVG view is populated for the selected Individual.
+  await page.goto(baseUrl + "/index.html?sample=en-timeline&individual=I-T1&view=timeline", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("and opened the requested record/view."));
+  const timeline = page.locator("#person-timeline-modal");
+  await timeline.waitFor({ state: "visible" });
+  await page.waitForFunction(() => {
+    const svg = document.getElementById("person-timeline-svg");
+    return !!svg && svg.querySelectorAll("g, text").length > 0;
+  });
+  assert.match(await page.locator("#person-timeline-title").innerText(), /Person timeline/i);
+  assert.match(await page.locator("#person-timeline-status").innerText(), /Events:/);
+  console.log("Browser smoke: Person Timeline deep link and rendered events passed.");
+
+  // Family Tree: open the Kennedy Family record and verify the local family
+  // photograph is available alongside the rendered interactive tree.
+  const familyPhoto = await page.request.get(baseUrl + "/samples/usa-presidents/families/Kennedy-John-Jacqueline-799/JFK_and_family_in_Hyannis_Port,_04_August_1962.jpg");
+  assert.equal(familyPhoto.status(), 200, "The Kennedy family photograph should be served from local sample assets.");
+  await page.goto(baseUrl + "/index.html?sample=en-gedcom&family=F799&view=tree", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("and opened the requested record/view."));
+  await page.waitForFunction(() => {
+    const svg = document.getElementById("ogf-tree-svg");
+    return document.querySelector("main")?.classList.contains("tree-mode") &&
+      !!svg && svg.querySelectorAll("g.ogf-tree-inner > *").length > 0;
+  });
+  assert.equal(await page.locator("#tree-pane").isVisible(), true);
+  console.log("Browser smoke: Family Tree deep link and rendered graph passed.");
+
+  // Source Network: open a Source record directly and verify both its graph
+  // and inspector, which exercises the shared reference index in the browser.
+  await page.goto(baseUrl + "/index.html?sample=en-source-network&source=S1&view=source-network", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("and opened the requested record/view."));
+  await page.waitForFunction(() => {
+    const overlay = document.getElementById("source-network-overlay");
+    const status = document.getElementById("source-network-status")?.textContent || "";
+    const inspector = document.getElementById("source-network-inspector")?.innerText || "";
+    const svg = document.getElementById("source-network-svg");
+    return overlay && !overlay.hidden && /Records:/.test(status) &&
+      /Source/i.test(inspector) && !!svg && svg.querySelectorAll(".source-network-root > *").length > 0;
+  });
+  assert.match(await page.locator("#source-network-inspector").innerText(), /Source/);
+  console.log("Browser smoke: Source Network deep link, graph and inspector passed.");
 
   if (failures.length) {
     throw new Error("Browser diagnostics reported errors:\n- " + failures.join("\n- "));
