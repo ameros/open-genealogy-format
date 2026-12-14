@@ -221,12 +221,18 @@ async function run() {
     nodes.filter(node => node.closest(".record-card")?.querySelector(".record-fields")?.innerText.includes(node.textContent)).length);
   assert.equal(duplicatedImageCaptions, 0, "A portrait caption should not be repeated in the same record's data details.");
   assert.ok(await reportPage.locator(".person-navigation-link").count() > 0,
-    "Person cards should link to related parents or spouses that are present in the report.");
+    "Person cards should link to the relevant Family records.");
   const firstPersonLink = reportPage.locator(".person-navigation-link").first();
   const targetHash = await firstPersonLink.getAttribute("href");
+  assert.match(targetHash || "", /^#family-/,
+    "Parent, spouse and child navigation should target a Family record, not an Individual card.");
+  assert.equal(await reportPage.locator(targetHash).count(), 1,
+    "Every relationship navigation link should have a matching Family card.");
   await firstPersonLink.click();
   assert.equal(await reportPage.evaluate(() => location.hash), targetHash,
-    "Related-person links should navigate to the corresponding person card.");
+    "Relationship links should navigate to the corresponding Family card.");
+  assert.ok(await reportPage.locator(".relationships .record-card[id^='family-']").count() > 0,
+    "The relationships section should expose Family cards as navigation destinations.");
   assert.ok(await reportPage.locator(".related-spouses .record-card").count() > 0,
     "The proband's spouse should be included as a related person so the spouse link has a destination.");
   assert.match(reportText, /Małżonkowie/);
