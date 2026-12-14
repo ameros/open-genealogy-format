@@ -61,6 +61,8 @@ editing and final review. When revising an existing article, preserve its useful
 facts, examples, terminology and structure unless there is a clear editorial
 reason to change them.
 
+Journal article work must also follow `JOURNAL-EDITORIAL-PROTOCOL.md`, which records the detailed voice, AI-pattern removal, condensation and screenshot-first review rules.
+
 ## Mandatory skill routing
 
 Use the matching repo-local Agent Skill from `.agents/skills/`. Each `$skill-name` maps to `.agents/skills/<skill-name>/SKILL.md`; open that file and follow its workflow regardless of the agent platform:
