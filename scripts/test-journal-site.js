@@ -30,12 +30,15 @@ for (const file of sources) {
 assert.ok(fs.existsSync(path.join(OUTPUT, "index.html")), "Journal index is generated");
 assert.equal(fs.readdirSync(OUTPUT).filter(name => fs.statSync(path.join(OUTPUT, name)).isDirectory()).length, published.length, "one article page is generated per published source");
 const index = fs.readFileSync(path.join(OUTPUT, "index.html"), "utf8");
-assert.match(index, /<title>OGF Journal · OGF Journal<\/title>/, "Journal index has a title");
+assert.match(index, /<title>Open Genealogy Journal · Editorial articles<\/title>/, "Journal index has the agreed browser title");
+assert.match(index, /<a class="brand" href="https:\/\/ameros\.github\.io\/open-genealogy-format\/journal\/" aria-label="Open Genealogy Journal home">Open Genealogy Journal <small>Editorial articles<\/small><\/a>/, "Journal brand links to the Journal home and uses the agreed wording");
+assert.ok(!index.includes("href=\"https://ameros.github.io/open-genealogy-format/index.html\">Open Genealogy Format"), "Journal brand does not link to the Viewer");
 assert.match(index, /<link rel="canonical" href="https:\/\/ameros\.github\.io\/open-genealogy-format\/journal\/">/, "Journal index has a canonical URL");
 assert.match(index, /property="og:type" content="website"/, "Journal index uses website Open Graph type");
 assert.match(index, /"@type":"Blog"/, "Journal index has Blog structured data");
 assert.ok(index.includes("/css/editorial.css"), "Journal uses the same Greens-n-Roses stylesheet as Learn");
-assert.ok(index.includes("Learning Guide") && index.includes("OGF Viewer"), "Journal index links to the Guide and Viewer");
+assert.ok(index.includes("Learning Guide") && index.includes("OGF Viewer"), "Journal index keeps separate links to the Guide and Viewer");
+assert.ok(!index.includes("OGF Journal</div>"), "Journal home does not repeat the old kicker");
 assert.ok(index.includes("journal-home-intro") && !index.includes("class=\"journal-hero\""), "Journal home uses a compact introduction without a separate oversized hero image");
 assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/"), "Journal home lists both published articles");
 assert.ok(!index.includes("names-and-identity/"), "the draft is not listed on the Journal home page");
@@ -60,6 +63,8 @@ for (const article of published) {
   assert.match(html, /name="twitter:card" content="summary_large_image"/, `${article.slug} has a large Twitter card`);
   assert.match(html, /"@type":"BlogPosting"/, `${article.slug} has BlogPosting structured data`);
   assert.ok(html.includes("/css/editorial.css"), `${article.slug} uses the shared editorial stylesheet`);
+  assert.match(html, /<a class="brand" href="https:\/\/ameros\.github\.io\/open-genealogy-format\/journal\/" aria-label="Open Genealogy Journal home">Open Genealogy Journal <small>Editorial articles<\/small><\/a>/, `${article.slug} brand links to the Journal home`);
+  assert.match(html, new RegExp(`<title>${article.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} · Open Genealogy Journal</title>`), `${article.slug} browser title uses the Journal brand`);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${article.slug} has one main heading`);
   assert.ok(html.includes('<div class="journal-cover-window"'), `${article.slug} has a bounded cover viewport`);
   assert.ok(html.indexOf('<div class="journal-cover-window"') < html.indexOf('<header class="journal-article-heading"'), `${article.slug} places the cover above the title`);
