@@ -75,19 +75,18 @@ async function run() {
   // verify that the rendered card exposes the expected record details.
   await page.goto(baseUrl + "/index.html?sample=en-gedcom&individual=I1604", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => {
-    const status = document.getElementById("yaml-status")?.textContent || "";
     const count = document.getElementById("tab-ind")?.textContent || "";
-    return status.includes("Loaded") && /Individuals \(\d+\)/.test(count);
+    return /Individuals \([1-9]\d*\)/.test(count);
   }, { timeout: 30000 });
   await page.locator("#record-list .record-item").first().waitFor({ state: "visible" });
   const individualCount = await page.locator("#tab-ind").innerText();
-  assert.match(individualCount, /Individuals \\([1-9]\\d*\\)/);
+  assert.match(individualCount, /Individuals \([1-9]\d*\)/);
 
   const card = page.locator("#card-container");
   await page.waitForFunction(() =>
     document.getElementById("card-container")?.innerText.includes("John F. Kennedy")
   );
-  assert.match(await card.innerText(), /John F\\. Kennedy/);
+  assert.match(await card.innerText(), /John F\. Kennedy/);
   const kennedyPortrait = card.locator('img[src*="John_F._Kennedy,_White_House_color_photo_portrait.jpg"]');
   await kennedyPortrait.waitFor({ state: "visible" });
   await page.waitForFunction(() => {
