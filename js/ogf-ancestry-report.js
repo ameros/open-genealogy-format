@@ -122,11 +122,18 @@
         relationshipIds.add(family.id);
       }
     }
+    const reportPeople = [...seenPeople, ...relatedSpouseIds].map(id => byId.get(id)).filter(Boolean);
+    const reportFamilies = families.filter(family => relationshipIds.has(family.id)).map(family => family.doc);
+    const submitterIds = [...new Set([...reportPeople, ...reportFamilies]
+      .flatMap(doc => referenceIds(doc.map || {})))];
+    const submitters = submitterIds.map(id => byId.get(id))
+      .filter(doc => doc && doc.type === "Submitter");
     return {
       generations,
-      families: families.filter(family => relationshipIds.has(family.id)).map(family => family.doc),
+      families: reportFamilies,
       siblingCounts,
       relatedSpouses: relatedSpouseIds.map(id => byId.get(id)),
+      submitters,
       dictionary, meta, byId, familyLinksByPerson
     };
   }
@@ -152,6 +159,54 @@
       ? info.values : null;
     return choices && Object.prototype.hasOwnProperty.call(choices, code) ? String(choices[code]) : code;
   }
+  function recordAnchor(doc) {
+    if (!doc) return "";
+    if (doc.type === "Family") return familyAnchor(doc.id);
+    if (doc.type === "Submitter") return "submitter-" + encodeURIComponent(plainId(doc.id));
+    return personAnchor(doc.id);
+  }
+
+  function parseCoordinate(value, axis) {
+    let raw = String(Array.isArray(value) ? value[0] : value ?? "").trim().toUpperCase();
+    if (!raw) return null;
+    raw = raw.replace(/,/g, ".").replace(/[;,]$/, "").trim();
+    const hemiMatch = raw.match(/^([NSEW])\\s*|\\s*([NSEW])$/);
+    const hemisphere = hemiMatch ? (hemiMatch[1] || hemiMatch[2]) : null;
+    if (hemisphere && ((axis === "lat" && !/[NS]/.test(hemisphere)) || (axis === "lon" && !/[EW]/.test(hemisphere))) return null;
+    raw = raw.replace(/^[NSEW]\\s*|\\s*[NSEW]$/g, "").trim();
+    const parts = raw.replace(/[°º]/g, " ").replace(/[′']/g, " ").replace(/[″"]/g, " ")
+      .replace(/[DMS]/g, " ").replace(/:/g, " ").trim().split(/\\s+/).filter(Boolean);
+    if (parts.length < 1 || parts.length > 3 || parts.some(part => !/^[+-]?\\d+(?:\\.\\d+)?$/.test(part))) return null;
+    const nums = parts.map(Number);
+    if (nums.some(n => !Number.isFinite(n))) return null;
+    let result = Math.abs(nums[0]);
+    if (nums.length > 1) result += Math.abs(nums[1]) / 60;
+    if (nums.length > 2) result += Math.abs(nums[2]) / 3600;
+    if (Math.abs(result) > (axis === "lat" ? 90 : 180) ||
+        (nums.length > 1 && (nums[1] >= 60 || nums[1] < 0)) ||
+        (nums.length > 2 && (nums[2] >= 60 || nums[2] < 0))) return null;
+    if (hemisphere ? /[SW]/.test(hemisphere) : nums[0] < 0) result *= -1;
+    return result;
+  }
+
+  function coordinateMapLinks(doc) {
+    const entries = doc.map || {};
+    const keys = Object.keys(entries);
+    const links = new Map();
+    for (const latKey of keys.filter(key => /(?:^|_)(?:lati|latitude)$/i.test(key))) {
+      const base = latKey.replace(/(?:^|_)(?:lati|latitude)$/i, "");
+      const lonKey = keys.find(key => key.replace(/(?:^|_)(?:long|longi|longitude)$/i, "") === base &&
+        /(?:^|_)(?:long|longi|longitude)$/i.test(key));
+      if (!lonKey) continue;
+      const lat = parseCoordinate(entries[latKey], "lat");
+      const lon = parseCoordinate(entries[lonKey], "lon");
+      if (lat !== null && lon !== null) {
+        links.set(lonKey, "https://www.google.com/maps/place/" + lat + "," + lon + "/@" + lat + "," + lon + ",18z");
+      }
+    }
+    return links;
+  }
+
   function formatValue(value, byId, dictionary, reportPersonIds = new Set(), fieldKey = "", meta = {}) {
     if (value === null || value === undefined || value === "") return '<span class="empty-value">—</span>';
     if (Array.isArray(value)) {
@@ -175,7 +230,7 @@
       output += escapeHtml(text.slice(offset, match.index));
       const target = byId.get(match[1]);
       if (target && reportPersonIds.has(match[1])) {
-        output += '<a class="reference-link" href="#' + escapeHtml(personAnchor(match[1])) + '">' + escapeHtml(displayTitle(target)) + "</a>";
+        output += '<a class="reference-link" href="#' + escapeHtml(recordAnchor(target)) + '">' + escapeHtml(displayTitle(target)) + "</a>";
       } else if (target) {
         output += escapeHtml(displayTitle(target));
       }
@@ -238,10 +293,15 @@
     const excludedKeys = hasImage
       ? [...configuredImageFieldKeys(data.meta), ...(data.meta.image_caption ? [data.meta.image_caption] : [])]
       : [];
-    const rows = recordEntries(doc, data.dictionary, excludedKeys).map(entry =>
-      '<div class="field-row"><dt>' + escapeHtml(fieldLabel(entry.key, data.dictionary)) +
-      '</dt><dd>' + formatValue(entry.value, data.byId, data.dictionary, data.reportPersonIds, entry.key, data.meta) + "</dd></div>"
-    ).join("");
+    const mapLinks = coordinateMapLinks(doc);
+    const rows = recordEntries(doc, data.dictionary, excludedKeys).map(entry => {
+      const mapUrl = mapLinks.get(entry.key);
+      const mapLink = mapUrl ? ' <a class="reference-link map-link" href="' + escapeHtml(mapUrl) +
+        '" target="_blank" rel="noopener noreferrer">Google Maps</a>' : "";
+      return '<div class="field-row"><dt>' + escapeHtml(fieldLabel(entry.key, data.dictionary)) +
+        '</dt><dd>' + formatValue(entry.value, data.byId, data.dictionary, data.reportRecordIds, entry.key, data.meta) +
+        mapLink + "</dd></div>";
+    }).join("");
     const roleLine = roles?.length
       ? '<p class="record-roles">' + roles.map(escapeHtml).join(" · ") + "</p>" : "";
     const isFamily = doc.type === ((data.meta.tree || {}).family_type || "Family");
@@ -254,7 +314,7 @@
         targets.map(id => '<a class="person-navigation-link" href="#' + escapeHtml(familyAnchor(id)) + '">' +
           escapeHtml(displayTitle(data.byId.get(id))) + "</a>").join(" · ") + "</div>" : "";
     }).join("") : "";
-    const anchor = isFamily ? familyAnchor(doc.id) : personAnchor(doc.id);
+    const anchor = recordAnchor(doc);
     return '<article class="record-card" id="' + escapeHtml(anchor) + '">' + imageMarkup(doc, data.meta, data.imageSources) +
       '<div class="record-content"><header><h3>' + escapeHtml(displayTitle(doc)) +
       '</h3>' + roleLine + navigation + '</header><dl class="record-fields">' + rows + "</dl></div></article>";
@@ -302,7 +362,8 @@
     .reference-id { color: var(--action); font: 8.5pt ui-monospace, SFMono-Regular, Menlo, monospace; }
     .reference-name { color: var(--journal-muted); }
     .related-spouses { break-before: page; page-break-before: always; }
-    .relationships { break-before: page; page-break-before: always; }
+    .relationships, .related-submitters { break-before: page; page-break-before: always; }
+    .map-link { margin-left: 2mm; font-size: 8pt; }
     .section-intro, .empty-state { color: var(--journal-muted); font-size: 8.5pt; }
     footer { margin-top: 8mm; padding-top: 2mm; border-top: .2mm solid var(--journal-outline); color: var(--journal-muted); font-size: 7pt; }
     @media screen { body { padding: 12mm; } main { max-width: 1120px; margin: 0 auto; padding: 14mm; background: #fff; box-shadow: 0 3px 20px rgba(0,0,0,.08); } }
@@ -315,6 +376,11 @@
       ...(data.relatedSpouses || []).map(person => plainId(person.id))
     ]);
     data.familyIds = new Set((data.families || []).map(family => plainId(family.id)));
+    data.reportRecordIds = new Set([
+      ...data.reportPersonIds,
+      ...data.familyIds,
+      ...(data.submitters || []).map(doc => plainId(doc.id))
+    ]);
     const generationNames = ["Proband and siblings", "Parents", "Grandparents"];
     const generationPairs = [];
     for (const generation of data.generations) {
@@ -357,6 +423,13 @@
           pair.map(person => recordMarkup(person, [t("Spouse")], data)).join("") + '</div>'
         ).join("") + '</section>'
       : "";
+    const submitterMarkup = (data.submitters || []).length
+      ? '<section class="related-submitters"><h2>' + escapeHtml(t("Submitters")) + '</h2>' +
+        (data.submitters || []).map((doc, index) =>
+          '<div class="record-pair' + (index === data.submitters.length - 1 ? ' last-pair' : '') + '">' +
+          recordMarkup(doc, [t("Submitter")], data) + '</div>'
+        ).join("") + '</section>'
+      : "";
     const title = displayTitle(proband);
     const themeTokens = ["--aura", "--onAura", "--auraVariant", "--onAuraVariant", "--auraSoft", "--onAuraSoft", "--auraOutline", "--action", "--onAction", "--actionSoft", "--onActionSoft", "--accent", "--onAccent", "--accentSoft", "--onAccentSoft", "--muted", "--font-body"];
     const computedTheme = getComputedStyle(document.documentElement);
@@ -377,7 +450,7 @@
       generationMarkup + spouseMarkup +
       '<section class="relationships"><h2>' + escapeHtml(t("Relationships — original Family records")) + '</h2>' +
       '<p class="section-intro">' + escapeHtml(t("The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.")) + '</p>' +
-      relationshipsMarkup + "</section>" +
+      relationshipsMarkup + "</section>" + submitterMarkup +
       '<footer>' + escapeHtml(t("Generated from the current OGF project")) + "</footer></main><script>" +
       'const images = [...document.images];' +
       'for (const image of images) image.addEventListener("error", () => {' +
@@ -421,7 +494,8 @@
       const records = [
         ...data.generations.flatMap(generation => generation.people.map(person => person.doc)),
         ...data.families,
-        ...(data.relatedSpouses || [])
+        ...(data.relatedSpouses || []),
+        ...(data.submitters || [])
       ];
       data.imageSources = new Map();
       const unique = [...new Map(records.map(doc => [plainId(doc.id), doc])).values()];
