@@ -48,7 +48,7 @@
     const addFamilyLink = (personId, kind, familyId) => {
       if (!personId || !familyId) return;
       if (!familyLinksByPerson.has(personId)) {
-        familyLinksByPerson.set(personId, { parents: new Set(), spouses: new Set(), children: new Set() });
+        familyLinksByPerson.set(personId, { parents: new Set(), spouses: new Set() });
       }
       familyLinksByPerson.get(personId)[kind].add(familyId);
     };
@@ -60,7 +60,6 @@
       }
       for (const personId of family.partners) {
         addFamilyLink(personId, "spouses", family.id);
-        if (family.children.length) addFamilyLink(personId, "children", family.id);
       }
     }
 
@@ -237,7 +236,7 @@
     const isFamily = doc.type === ((data.meta.tree || {}).family_type || "Family");
     const links = !isFamily && data.familyLinksByPerson?.get(plainId(doc.id));
     const navigation = links ? [
-      ["Parents", links.parents], ["Spouses", links.spouses], ["Children", links.children]
+      ["Parents", links.parents], ["Spouses", links.spouses]
     ].map(([label, familyIds]) => {
       const targets = [...familyIds].filter(id => data.familyIds.has(id));
       return targets.length ? '<div class="person-navigation"><span>' + escapeHtml(t(label)) + ":</span> " +
