@@ -1,0 +1,439 @@
+(() => {
+  "use strict";
+  const app = window.OGFApp;
+  const button = document.getElementById("export-ancestry-pdf-action");
+  if (!app || !button) return;
+
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+  const plainId = value => String(value ?? "").trim().replace(/^@|@$/g, "");
+  const fullId = value => plainId(value) ? "@" + plainId(value) + "@" : "";
+  const personAnchor = value => "person-" + encodeURIComponent(plainId(value));
+  const displayTitle = doc => app.getRecordTitle?.(doc) || doc.map?.name || doc.id;
+  const t = value => window.OGF_I18N?.translate?.(value) || value;
+
+  function referenceIds(value) {
+    if (value === null || value === undefined) return [];
+    if (Array.isArray(value)) return value.flatMap(referenceIds);
+    if (typeof value === "object") return Object.values(value).flatMap(referenceIds);
+    return [...String(value).matchAll(/@([^@\s]+)@/g)].map(match => match[1]);
+  }
+  function fieldReferences(doc, fields) {
+    return [...new Set(fields.flatMap(field => doc.map?.[field] === undefined ? [] : referenceIds(doc.map[field])))];
+  }
+  function configuredFields(value) {
+    return Array.isArray(value) ? value.filter(item => typeof item === "string" && item.trim()) : [];
+  }
+
+  function buildAncestry(proband) {
+    const docs = app.getDocs?.() || [];
+    const meta = app.getMeta?.() || {};
+    const dictionary = app.getDictionary?.() || {};
+    const tree = meta.tree || {};
+    const familyConfig = tree.family || {};
+    const individualType = tree.individual_type || "Individual";
+    const familyType = tree.family_type || "Family";
+    const partnerFields = configuredFields(familyConfig.partners);
+    const childFields = configuredFields(familyConfig.children);
+    const byId = new Map(docs.filter(doc => doc?.id).map(doc => [plainId(doc.id), doc]));
+    const families = docs.filter(doc => doc?.type === familyType).map(doc => ({
+      doc, id: plainId(doc.id),
+      partners: fieldReferences(doc, partnerFields),
+      children: fieldReferences(doc, childFields)
+    })).filter(family => family.id);
+    const familiesByChild = new Map();
+    const familyLinksByPerson = new Map();
+    const addFamilyLink = (personId, kind, targetId) => {
+      if (!personId || !targetId || personId === targetId) return;
+      if (!familyLinksByPerson.has(personId)) familyLinksByPerson.set(personId, { parents: new Set(), spouses: new Set() });
+      familyLinksByPerson.get(personId)[kind].add(targetId);
+    };
+    for (const family of families) {
+      for (const childId of family.children) {
+        if (!familiesByChild.has(childId)) familiesByChild.set(childId, []);
+        familiesByChild.get(childId).push(family);
+        for (const parentId of family.partners) addFamilyLink(childId, "parents", parentId);
+      }
+      for (const personId of family.partners) {
+        for (const spouseId of family.partners) addFamilyLink(personId, "spouses", spouseId);
+      }
+    }
+
+    const probandId = plainId(proband.id);
+    const allSiblingIds = [...new Set((familiesByChild.get(probandId) || [])
+      .flatMap(family => family.children)
+      .filter(id => id !== probandId))];
+    const siblingCounts = {
+      shown: allSiblingIds.filter(id => byId.has(id)).length,
+      total: allSiblingIds.length
+    };
+    const generations = [];
+    const relationshipIds = new Set();
+    const seenPeople = new Set();
+    let currentAncestors = [plainId(proband.id)];
+    let generationIndex = 0;
+    while (currentAncestors.length && generationIndex < 20) {
+      const roles = new Map();
+      const addRole = (id, role) => {
+        if (!byId.has(id)) return;
+        if (!roles.has(id)) roles.set(id, []);
+        if (!roles.get(id).includes(role)) roles.get(id).push(role);
+      };
+      const nextAncestors = [];
+      for (const ancestorId of currentAncestors) {
+        const ancestor = byId.get(ancestorId);
+        if (!ancestor) continue;
+        addRole(ancestorId, t(generationIndex === 0 ? "Proband" : generationIndex === 1 ? "Parent" : "Ancestor"));
+        for (const family of familiesByChild.get(ancestorId) || []) {
+          relationshipIds.add(family.id);
+          // Siblings are a proband-only extension. Ancestor generations
+          // contain direct ancestors only; never expand collateral branches.
+          if (generationIndex === 0) {
+            for (const siblingId of family.children) {
+              if (siblingId !== ancestorId) addRole(siblingId, t("Sibling of proband"));
+            }
+          }
+          for (const parentId of family.partners) {
+            if (parentId !== ancestorId && byId.get(parentId)?.type === individualType) nextAncestors.push(parentId);
+          }
+        }
+      }
+      const people = [];
+      for (const [id, personRoles] of roles) {
+        if (seenPeople.has(id)) continue;
+        seenPeople.add(id);
+        people.push({ doc: byId.get(id), roles: personRoles });
+      }
+      if (people.length) generations.push({ index: generationIndex, people });
+      currentAncestors = [...new Set(nextAncestors)].filter(id => !seenPeople.has(id));
+      generationIndex += 1;
+    }
+    return {
+      generations,
+      families: families.filter(family => relationshipIds.has(family.id)).map(family => family.doc),
+      siblingCounts,
+      relatedSpouses: [...(familyLinksByPerson.get(plainId(proband.id))?.spouses || [])]
+        .filter(id => byId.get(id)?.type === individualType && id !== plainId(proband.id) && !seenPeople.has(id))
+        .map(id => byId.get(id)),
+      dictionary, meta, byId, familyLinksByPerson
+    };
+  }
+
+  function fieldLabel(key, dictionary, parentPath = "") {
+    const info = parentPath
+      ? dictionary[parentPath + "." + key] || dictionary[parentPath + "_" + key] || dictionary[key]
+      : dictionary[key];
+    const fallback = typeof info === "string" ? info
+      : info && typeof info.label === "string" && info.label.trim() ? info.label
+      : key.replace(/[_.]/g, " ").replace(/\b\w/g, character => character.toUpperCase());
+    return window.OGF_I18N?.dictionaryLabel?.(key, fallback) || t(fallback);
+  }
+  function configuredValueLabel(key, value, dictionary, meta) {
+    const code = String(value ?? "");
+    const baseKey = String(key || "").replace(/_\d+$/, "");
+    const gender = meta?.gender || meta?.gender_mapping;
+    if (gender && gender.field === baseKey && gender.labels &&
+        Object.prototype.hasOwnProperty.call(gender.labels, code)) return String(gender.labels[code]);
+    const info = dictionary?.[key] || dictionary?.[baseKey] ||
+      dictionary?.[String(key || "").replace(/\./g, "_")];
+    const choices = info && typeof info === "object" && info.values && typeof info.values === "object"
+      ? info.values : null;
+    return choices && Object.prototype.hasOwnProperty.call(choices, code) ? String(choices[code]) : code;
+  }
+  function formatValue(value, byId, dictionary, reportPersonIds = new Set(), fieldKey = "", meta = {}) {
+    if (value === null || value === undefined || value === "") return '<span class="empty-value">—</span>';
+    if (Array.isArray(value)) {
+      if (!value.length) return '<span class="empty-value">—</span>';
+      return '<ul class="value-list">' + value.map(item => "<li>" + formatValue(item, byId, dictionary, reportPersonIds, fieldKey, meta) + "</li>").join("") + "</ul>";
+    }
+    if (typeof value === "object") {
+      const rows = Object.entries(value).map(([key, child]) => {
+        const childPath = fieldKey ? fieldKey + "." + key : key;
+        return '<div class="nested-field"><span class="nested-label">' + escapeHtml(fieldLabel(key, dictionary, fieldKey)) +
+          '</span><div>' + formatValue(child, byId, dictionary, reportPersonIds, childPath, meta) + "</div></div>";
+      }).join("");
+      return '<div class="nested-fields">' + rows + "</div>";
+    }
+    const text = configuredValueLabel(fieldKey, value, dictionary, meta);
+    const references = [...text.matchAll(/@([^@\s]+)@/g)];
+    if (!references.length) return escapeHtml(text);
+    let output = "";
+    let offset = 0;
+    for (const match of references) {
+      output += escapeHtml(text.slice(offset, match.index));
+      const target = byId.get(match[1]);
+      if (target && reportPersonIds.has(match[1])) {
+        output += '<a class="reference-link" href="#' + escapeHtml(personAnchor(match[1])) + '">' + escapeHtml(displayTitle(target)) + "</a>";
+      } else if (target) {
+        output += escapeHtml(displayTitle(target));
+      }
+      offset = match.index + match[0].length;
+    }
+    return output + escapeHtml(text.slice(offset));
+  }
+  function recordEntries(doc, dictionary, excludedKeys = []) {
+    const entries = Array.isArray(doc.entries)
+      ? doc.entries.filter(entry => entry && !["id", "type", ...excludedKeys].includes(entry.key))
+      : Object.entries(doc.map || {}).filter(([key]) => !["id", "type", ...excludedKeys].includes(key))
+        .map(([key, value]) => ({ key, value }));
+    const remaining = new Map(entries.map(entry => [entry.key, entry]));
+    const ordered = [];
+    for (const dictionaryKey of Object.keys(dictionary || {})) {
+      let recordKey = remaining.has(dictionaryKey) ? dictionaryKey : null;
+      if (!recordKey) {
+        recordKey = [...remaining.keys()].find(candidate =>
+          dictionaryKey.startsWith(candidate + "_") || dictionaryKey.startsWith(candidate + ".")
+        ) || null;
+      }
+      if (!recordKey) continue;
+      ordered.push(remaining.get(recordKey));
+      remaining.delete(recordKey);
+    }
+    ordered.push(...remaining.values());
+    return ordered;
+  }
+  function imageMarkup(doc, meta, imageSources) {
+    let imageUrl = null;
+    try { imageUrl = app.getImageUrl?.(doc) || null; } catch (_) {}
+    if (!imageUrl) return '<aside class="record-image record-image-empty" aria-hidden="true"><div class="record-image-placeholder"></div></aside>';
+    let displayUrl = imageUrl;
+    try { displayUrl = new URL(app.getImageDisplayUrl?.(imageUrl) || imageUrl, document.baseURI).href; } catch (_) {}
+    const embeddedUrl = imageSources?.get(plainId(doc.id));
+    const src = embeddedUrl || displayUrl;
+    const caption = meta.image_caption ? doc.map?.[meta.image_caption] : "";
+    let fallbackUrl = imageUrl;
+    try { fallbackUrl = new URL(imageUrl, document.baseURI).href; } catch (_) {}
+    const fallback = !embeddedUrl && displayUrl !== fallbackUrl
+      ? ' data-fallback-src="' + escapeHtml(fallbackUrl) + '"'
+      : "";
+    return '<aside class="record-image"><img src="' + escapeHtml(src) + '"' + fallback +
+      ' referrerpolicy="no-referrer" alt="' + escapeHtml(displayTitle(doc)) + '">' +
+      (caption ? '<p class="image-caption">' + escapeHtml(caption) + "</p>" : "") + "</aside>";
+  }
+
+  function recordMarkup(doc, roles, data) {
+    let hasImage = false;
+    try { hasImage = Boolean(app.getImageUrl?.(doc)); } catch (_) {}
+    const excludedKeys = hasImage && data.meta.image_caption ? [data.meta.image_caption] : [];
+    const rows = recordEntries(doc, data.dictionary, excludedKeys).map(entry =>
+      '<div class="field-row"><dt>' + escapeHtml(fieldLabel(entry.key, data.dictionary)) +
+      '</dt><dd>' + formatValue(entry.value, data.byId, data.dictionary, data.reportPersonIds, entry.key, data.meta) + "</dd></div>"
+    ).join("");
+    const roleLine = roles?.length
+      ? '<p class="record-roles">' + roles.map(escapeHtml).join(" · ") + "</p>" : "";
+    const links = data.familyLinksByPerson?.get(plainId(doc.id));
+    const navigation = links ? [
+      ["Parents", links.parents], ["Spouses", links.spouses]
+    ].map(([label, ids]) => {
+      const targets = [...ids].filter(id => data.reportPersonIds.has(id) && data.byId.has(id));
+      return targets.length ? '<div class="person-navigation"><span>' + escapeHtml(t(label)) + ":</span> " +
+        targets.map(id => '<a class="person-navigation-link" href="#' + escapeHtml(personAnchor(id)) + '">' +
+          escapeHtml(displayTitle(data.byId.get(id))) + "</a>").join(" · ") + "</div>" : "";
+    }).join("") : "";
+    return '<article class="record-card" id="' + escapeHtml(personAnchor(doc.id)) + '">' + imageMarkup(doc, data.meta, data.imageSources) +
+      '<div class="record-content"><header><h3>' + escapeHtml(displayTitle(doc)) +
+      '</h3>' + roleLine + navigation + '</header><dl class="record-fields">' + rows + "</dl></div></article>";
+  }
+
+  const printStyles = `
+    @page { size: A4 landscape; margin: 11mm 12mm 13mm; }
+    :root { --journal-surface: hsl(204, 33.3%, 97.1%); --journal-outline: hsl(207.7, 22.8%, 88.8%); --journal-text: hsl(211.4, 24.7%, 16.7%); --journal-muted: hsl(210, 12.1%, 42%); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; color: var(--journal-text); background: #fff; font: 300 10pt/1.45 var(--font-body, "Poppins", "Outfit", system-ui, sans-serif); }
+    main { width: 100%; }
+    .report-header { padding: 0 0 6mm; border-bottom: 1px solid var(--journal-outline); margin-bottom: 6mm; }
+    .eyebrow { margin: 0 0 1.5mm; color: var(--action); text-transform: uppercase; letter-spacing: .12em; font-size: 7pt; font-weight: 600; }
+    h1 { margin: 0; color: var(--journal-text); font-size: 21pt; font-weight: 500; }
+    .report-header > p:not(.eyebrow) { margin: 1mm 0 0; font-size: 11pt; }
+    .report-note { color: var(--journal-muted); font-size: 7.5pt !important; }
+    h2 { margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 1px solid var(--journal-outline); color: var(--action); font-size: 12.5pt; font-weight: 500; break-after: avoid; page-break-after: avoid; }
+    h3 { margin: 0; color: var(--accent); font-size: 11.5pt; font-weight: 600; }
+    .generation { margin: 0; }
+    .record-pair { break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always; }
+    .record-pair.last-pair { break-after: auto; page-break-after: auto; }
+    .record-card { display: flex; align-items: flex-start; gap: 6mm; margin: 0 0 5mm; padding: 3.5mm; color: var(--journal-text); background: var(--journal-surface); border: 1px solid var(--journal-outline); border-radius: 2mm; break-inside: avoid; page-break-inside: avoid; }
+    .record-image { flex: 0 0 28%; width: 28%; max-width: 28%; min-height: 72mm; margin: 0; }
+    .record-image-placeholder { min-height: 72mm; }
+    .record-image-empty { visibility: hidden; }
+    .record-image img { display: block; width: 100%; max-height: 72mm; object-fit: contain; object-position: top left; }
+    .image-caption { margin: 1.5mm 0 0; color: var(--journal-muted); font-size: 7pt; }
+    .record-content { flex: 1 1 0; min-width: 0; }
+    .record-content header { display: block; margin: 0 0 1.5mm; padding: 0; border: 0; background: transparent; box-shadow: none; }
+    .record-roles { margin: 1mm 0 0; color: var(--action); font-size: 8pt; }
+    .person-navigation { display: flex; flex-wrap: wrap; gap: 1.5mm 2mm; margin-top: 1.2mm; color: var(--journal-muted); font-size: 8pt; }
+    .person-navigation a, .reference-link { color: var(--action); text-decoration: underline; text-underline-offset: 1px; }
+    .person-navigation a { font-weight: 500; }
+    .record-fields { margin: 0; }
+    .field-row { display: grid; grid-template-columns: 27% minmax(0, 1fr); gap: 3mm; padding: 1.1mm 0; border-bottom: .2mm solid var(--journal-outline); break-inside: avoid; }
+    .field-row:last-child { border-bottom: 0; }
+    dt { color: var(--journal-muted); text-align: left; font-size: 7.2pt; font-weight: 400; }
+    dd { min-width: 0; margin: 0; overflow-wrap: anywhere; font-size: 10.5pt; line-height: 1.48; }
+    .value-list { margin: 0; padding-left: 4mm; }
+    .nested-fields { display: grid; gap: 1mm; }
+    .nested-field { display: grid; grid-template-columns: 25% minmax(0, 1fr); gap: 2mm; }
+    .nested-label { color: var(--journal-muted); font-size: 7.2pt; }
+    .empty-value { color: var(--journal-muted); }
+    .reference-id { color: var(--action); font: 8.5pt ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .reference-name { color: var(--journal-muted); }
+    .related-spouses { break-before: page; page-break-before: always; }
+    .relationships { break-before: page; page-break-before: always; }
+    .section-intro, .empty-state { color: var(--journal-muted); font-size: 8.5pt; }
+    footer { margin-top: 8mm; padding-top: 2mm; border-top: .2mm solid var(--journal-outline); color: var(--journal-muted); font-size: 7pt; }
+    @media screen { body { padding: 12mm; } main { max-width: 1120px; margin: 0 auto; padding: 14mm; background: #fff; box-shadow: 0 3px 20px rgba(0,0,0,.08); } }
+    @media print { html, body, .record-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .record-card { box-shadow: none; } a { color: inherit; text-decoration: none; } }
+  `;
+
+  function buildReportHtml(proband, data) {
+    data.reportPersonIds = new Set([
+      ...data.generations.flatMap(generation => generation.people.map(person => plainId(person.doc.id))),
+      ...(data.relatedSpouses || []).map(person => plainId(person.id))
+    ]);
+    const generationNames = ["Proband and siblings", "Parents", "Grandparents"];
+    const generationPairs = [];
+    for (const generation of data.generations) {
+      const headingKey = generationNames[generation.index] || "Direct ancestors";
+      const heading = t(headingKey);
+      for (let index = 0; index < generation.people.length; index += 2) {
+        generationPairs.push({
+          number: generation.index + 1,
+          heading,
+          people: generation.people.slice(index, index + 2)
+        });
+      }
+    }
+    const generationMarkup = generationPairs.map((pair, index) =>
+      '<div class="record-pair' + (index === generationPairs.length - 1 ? ' last-pair' : '') + '">' +
+      '<section class="generation"><h2>' + escapeHtml(t("Generation")) + ' ' + pair.number +
+      " — " + escapeHtml(pair.heading) + "</h2>" +
+      pair.people.map(person => recordMarkup(person.doc, person.roles, data)).join("") +
+      "</section></div>"
+    ).join("");
+    const familyPairs = [];
+    for (let index = 0; index < data.families.length; index += 2) {
+      familyPairs.push(data.families.slice(index, index + 2));
+    }
+    const relationshipsMarkup = familyPairs.length
+      ? familyPairs.map((pair, index) =>
+        '<div class="record-pair' + (index === familyPairs.length - 1 ? ' last-pair' : '') + '">' +
+        pair.map(family => recordMarkup(family, [t("Family relationship record")], data)).join("") +
+        "</div>"
+      ).join("")
+      : '<p class="empty-state">' + escapeHtml(t("No configured Family records connect this person to known ancestors.")) + "</p>";
+    const spousePairs = [];
+    for (let index = 0; index < (data.relatedSpouses || []).length; index += 2) {
+      spousePairs.push(data.relatedSpouses.slice(index, index + 2));
+    }
+    const spouseMarkup = spousePairs.length
+      ? '<section class="related-spouses"><h2>' + escapeHtml(t("Spouses")) + '</h2>' +
+        spousePairs.map((pair, index) =>
+          '<div class="record-pair' + (index === spousePairs.length - 1 ? ' last-pair' : '') + '">' +
+          pair.map(person => recordMarkup(person, [t("Spouse")], data)).join("") + '</div>'
+        ).join("") + '</section>'
+      : "";
+    const title = displayTitle(proband);
+    const themeTokens = ["--aura", "--onAura", "--auraVariant", "--onAuraVariant", "--auraSoft", "--onAuraSoft", "--auraOutline", "--action", "--onAction", "--actionSoft", "--onActionSoft", "--accent", "--onAccent", "--accentSoft", "--onAccentSoft", "--muted", "--font-body"];
+    const computedTheme = getComputedStyle(document.documentElement);
+    const themeCss = ":root{" + themeTokens.map(token => {
+      const value = computedTheme.getPropertyValue(token).trim();
+      return value ? token + ":" + value : "";
+    }).filter(Boolean).join(";") + "}";
+    return '<!doctype html><html lang="' + escapeHtml(window.OGF_I18N?.language || data.meta.language || "en") + '">' +
+      '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
+      '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">' +
+      "<title>" + escapeHtml(t("Ancestry report")) + " — " + escapeHtml(title) + "</title><style>" + themeCss + printStyles + "</style></head>" +
+      '<body data-report-ready="false"><main>' +
+      '<header class="report-header"><p class="eyebrow">Open Genealogy Format</p><h1>' + escapeHtml(t("Ancestry report")) + '</h1><p>' +
+      escapeHtml(title) + '</p><p class="report-note">' + escapeHtml(t("Generations included")) + ": " + data.generations.length +
+      ((data.siblingCounts?.total || 0) > 0 ? " · " + escapeHtml(t("Siblings shown: {shown} of {total}")
+        .replace("{shown}", data.siblingCounts.shown).replace("{total}", data.siblingCounts.total)) : "") + "</p></header>" +
+      generationMarkup + spouseMarkup +
+      '<section class="relationships"><h2>' + escapeHtml(t("Relationships — original Family records")) + '</h2>' +
+      '<p class="section-intro">' + escapeHtml(t("The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.")) + '</p>' +
+      relationshipsMarkup + "</section>" +
+      '<footer>' + escapeHtml(t("Generated from the current OGF project")) + "</footer></main><script>" +
+      'const images = [...document.images];' +
+      'for (const image of images) image.addEventListener("error", () => {' +
+      'const fallback = image.dataset.fallbackSrc;' +
+      'if (fallback && !image.dataset.fallbackTried) { image.dataset.fallbackTried = "true"; image.src = fallback; }' +
+      '}, { once: true });' +
+      'window.addEventListener("load", async () => {' +
+      'await Promise.race([Promise.all(images.map(image => new Promise(resolve => {' +
+      'if (image.complete && image.naturalWidth > 0) return resolve();' +
+      'image.addEventListener("load", resolve, { once: true }); image.addEventListener("error", resolve, { once: true });' +
+      '}))), new Promise(resolve => setTimeout(resolve, 10000))]);' +
+      'await Promise.all(images.map(image => image.decode ? image.decode().catch(() => {}) : Promise.resolve()));' +
+      'try { await document.fonts.ready; } catch (_) {}' +
+      'document.body.dataset.reportReady = "true"; setTimeout(() => window.print(), 250);' +
+      '});</script></body></html>';
+  }
+
+  function updateAvailability() {
+    const selected = (app.getDocs?.() || []).find(doc => plainId(doc.id) === plainId(app.getSelectedId?.()));
+    const individualType = (app.getMeta?.()?.tree || {}).individual_type || "Individual";
+    button.disabled = !selected || selected.type !== individualType;
+    button.title = button.disabled
+      ? t("Select an Individual record to create an ancestry report")
+      : t("Print this person's ancestry report or save it as PDF");
+  }
+  button.addEventListener("click", () => {
+    const selected = (app.getDocs?.() || []).find(doc => plainId(doc.id) === plainId(app.getSelectedId?.()));
+    const individualType = (app.getMeta?.()?.tree || {}).individual_type || "Individual";
+    if (!selected || selected.type !== individualType) return;
+    const popup = window.open("", "_blank");
+    if (!popup) {
+      window.alert(t("Please allow pop-ups to open the ancestry report."));
+      return;
+    }
+    const data = buildAncestry(selected);
+    popup.document.open();
+    popup.document.write('<!doctype html><html><head><title>' + escapeHtml(t("Ancestry report")) +
+      '</title></head><body style="font:14px sans-serif;padding:24px">' + escapeHtml(t("Preparing ancestry report…")) + '</body></html>');
+    popup.document.close();
+    (async () => {
+      const records = [
+        ...data.generations.flatMap(generation => generation.people.map(person => person.doc)),
+        ...data.families,
+        ...(data.relatedSpouses || [])
+      ];
+      data.imageSources = new Map();
+      const unique = [...new Map(records.map(doc => [plainId(doc.id), doc])).values()];
+      await Promise.all(unique.map(async doc => {
+        let url = null;
+        try { url = app.getImageUrl?.(doc) || null; } catch (_) {}
+        if (!url) return;
+        try {
+          let blob = await app.getCachedImageBlob?.(url);
+          if (!blob) {
+            const displayUrl = app.getImageDisplayUrl?.(url) || url;
+            let response;
+            try { response = await fetch(displayUrl, { credentials: "same-origin" }); } catch (_) {}
+            if ((!response || !response.ok) && displayUrl !== url) {
+              try { response = await fetch(url); } catch (_) {}
+            }
+            if (!response?.ok) return;
+            blob = await response.blob();
+          }
+          if (!blob?.type?.startsWith("image/")) return;
+          const bytes = new Uint8Array(await blob.arrayBuffer());
+          let binary = "";
+          for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+            binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+          }
+          data.imageSources.set(plainId(doc.id), 'data:' + blob.type + ';base64,' + btoa(binary));
+        } catch (error) {
+          console.debug("Could not embed ancestry report image:", error);
+        }
+      }));
+      if (popup.closed) return;
+      popup.document.open();
+      popup.document.write(buildReportHtml(selected, data));
+      popup.document.close();
+      popup.focus();
+    })();
+  });
+  document.getElementById("export-menu-btn")?.addEventListener("click", updateAvailability);
+  window.addEventListener("ogf:data-updated", updateAvailability);
+  updateAvailability();
+})();
