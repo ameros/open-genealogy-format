@@ -252,6 +252,10 @@ async function run() {
     "A source citation should link directly to its Source card.");
   assert.equal(await reportPage.locator("#source-S1").count(), 1,
     "The source citation destination should exist in the Sources section.");
+  const sourceBacklink = sourceCard.locator('.source-navigation a[href="#person-I1604"]');
+  assert.equal(await sourceBacklink.count(), 1,
+    "A Source card should link back to each included Individual that references it.");
+  assert.match(await sourceCard.locator(".source-navigation").innerText(), /John F\\. Kennedy/);
   assert.equal(await sourceCard.locator(".record-image").count(), 1,
     "Source records should use the same portrait/image area as other report records.");
   const embeddedImage = await reportPage.locator(".record-image img").first().getAttribute("src");
