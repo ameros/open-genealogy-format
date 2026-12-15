@@ -368,7 +368,7 @@
     const generationNames = ["Proband", "Children", "Grandchildren", "Great-grandchildren"];
     const generationPairs = [];
     for (const generation of data.generations) {
-      const headingKey = generationNames[generation.index] || "Direct ancestors";
+      const headingKey = generationNames[generation.index] || "Descendants";
       const heading = t(headingKey);
       for (let index = 0; index < generation.people.length; index += 2) {
         generationPairs.push({
@@ -473,7 +473,7 @@
     if (!selected || selected.type !== individualType) return;
     const popup = window.open("", "_blank");
     if (!popup) {
-      window.alert(t("Please allow pop-ups to open the ancestry report."));
+      window.alert(t("Please allow pop-ups to open the descendant report."));
       return;
     }
     const data = buildDescendants(selected);
