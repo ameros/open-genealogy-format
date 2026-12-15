@@ -286,10 +286,22 @@ async function run() {
 
   // Descendants are a separate export action and traverse child branches from
   // the same selected Individual, without changing the ancestry report.
-  await page.locator("#export-menu-btn").click();
-  assert.match(await page.locator("#export-descendants-pdf-action").innerText(), /Descendants report PDF|Raport potomków PDF/);
+  const exportMenu = page.locator("#export-menu");
+  if (!(await exportMenu.isVisible())) await page.locator("#export-menu-btn").click();
+  const descendantsAction = page.locator("#export-descendants-pdf-action");
+  assert.match(await descendantsAction.innerText(), /Descendants report PDF|Raport potomków PDF/);
+  const descendantsState = await page.evaluate(() => ({
+    selectedId: window.OGFApp?.getSelectedId?.(),
+    selectedType: window.OGFApp?.getDocs?.().find(doc => doc.id === window.OGFApp?.getSelectedId?.())?.type,
+    disabled: document.getElementById("export-descendants-pdf-action")?.disabled,
+    menuHidden: document.getElementById("export-menu")?.hidden
+  }));
+  assert.equal(descendantsState.selectedType, "Individual",
+    "The selected record should remain an Individual after the ancestry report is closed.");
+  assert.equal(descendantsState.disabled, false,
+    "The separate descendants report action should remain enabled for the selected Individual.");
   const descendantsPopupPromise = page.waitForEvent("popup");
-  await page.locator("#export-descendants-pdf-action").click();
+  await descendantsAction.click();
   const descendantsPage = await descendantsPopupPromise;
   await descendantsPage.waitForFunction(() =>
     document.body.dataset.reportReady === "true" &&
