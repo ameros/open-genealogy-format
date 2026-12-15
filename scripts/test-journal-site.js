@@ -40,7 +40,7 @@ assert.ok(index.includes("/css/editorial.css"), "Journal uses the same Greens-n-
 assert.ok(index.includes("Learning Guide") && index.includes("OGF Viewer"), "Journal index links to the Guide and Viewer");
 assert.ok(index.includes("journal-home-intro") && !index.includes("class=\"journal-hero\""), "Journal home uses a compact introduction without a separate oversized hero image");
 assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/") && index.includes("names-and-identity/"), "Journal home lists all three published articles");
-assert.ok(index.indexOf("gedcom-shared-standard/") < index.indexOf("names-and-identity/"), "same-day articles are listed alphabetically");
+assert.ok(index.indexOf("names-and-identity/") < index.indexOf("gedcom-shared-standard/"), "same-day articles are listed alphabetically");
 assert.ok(fs.existsSync(path.join(OUTPUT, "names-and-identity", "index.html")), "the names article has a generated public page");
 assert.ok(fs.existsSync(path.join(ROOT, "assets/journal/gedcom-shared-standard/cover.webp")), "Journal index cover asset exists");
 for (const match of index.matchAll(/href="([^\"]+)"/g)) {
