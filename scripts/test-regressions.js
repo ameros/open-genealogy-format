@@ -515,7 +515,7 @@ const viewerCssForMultiline = fs.readFileSync(path.join(__dirname, "../css/style
 assert.ok(viewerCssForMultiline.includes("white-space:pre-wrap"), "record field values preserve YAML multiline paragraphs");
 for (const reportPath of ["../js/ogf-ancestry-report.js", "../js/ogf-descendants-report.js"]) {
   const reportSource = fs.readFileSync(path.join(__dirname, reportPath), "utf8");
-  assert.ok(/dd \\{[^}]*white-space: pre-wrap/.test(reportSource), `${reportPath} preserves multiline paragraphs in PDF output`);
+  assert.ok(/dd \{[^}]*white-space: pre-wrap/.test(reportSource), `${reportPath} preserves multiline paragraphs in PDF output`);
 }
 assert.match(viewerAppSourceForHelper, /child.tag === "CONC"\) value \+= String\(child.val \?\? ""\)/, "GEDCOM CONC appends without a separator");
 assert.match(viewerAppSourceForHelper, /child.tag === "CONT"\) value \+= "\\n"/, "GEDCOM CONT inserts a newline");
