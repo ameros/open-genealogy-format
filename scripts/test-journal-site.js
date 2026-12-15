@@ -49,6 +49,10 @@ const namesSource = fs.readFileSync(path.join(SOURCE, "names-and-identity.md"), 
 assert.ok(namesSource.includes("I first ran into this while trying to sort out my grandmother's names and marriages"), "the names article opens with the author's personal experience");
 assert.ok(namesSource.includes("wife_name: Jacqueline Kennedy") && namesSource.includes("family_display_field:"), "the names article shows the Family-node example and its display configuration");
 assert.ok(namesSource.includes("OGF and OGV") && namesSource.includes("configure the display name"), "the names article explains configurable display names");
+assert.ok(namesSource.includes("## Explore more") && namesSource.includes("[OGF Learning Guide]"), "the names article groups further links in its Explore more section");
+const namesPage = fs.readFileSync(path.join(OUTPUT, "names-and-identity", "index.html"), "utf8");
+assert.match(namesPage, /<section class="article-end"><h2 id="explore-more">Explore more<\/h2>/, "the names article renders Explore more as a callout");
+assert.ok(!namesPage.includes("Explore the Learning Guide</a>.</div></footer>"), "the Learning Guide link is no longer repeated in the footer");
 assert.ok(namesSource.includes("[Bill Clinton]") && namesSource.includes("[Jack White]") && namesSource.includes("[Jacqueline Bouvier]"), "the names article links its three public examples");
 assert.ok(fs.existsSync(path.join(ROOT, "assets/journal/gedcom-shared-standard/cover.webp")), "Journal index cover asset exists");
 for (const match of index.matchAll(/href="([^\"]+)"/g)) {

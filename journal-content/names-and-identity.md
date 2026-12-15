@@ -72,8 +72,9 @@ So OGV can show the marriage-specific name when it is present, and fall back to 
 
 I started with a practical question about my grandmother, but it led me to a wider one: does every piece of information about a person have to belong to the Individual record? Sometimes the context is part of the information. And it is useful when the format lets us preserve that context while the Viewer lets us choose how it appears.
 
-## A few places to look
+## Explore more
 
 - [Open the marriage-name sample](../../index.html?sample=en-marriage-names) to see Jacqueline Kennedy Onassis and Jack White in the Viewer.
 - [GEDCOM 5.5.1 specification](https://edge.fscdn.org/assets/img/documents/ged551-86e5da89bae6ec7ba6f10e6794275d7e.pdf) for its name structures and name types.
 - [OGF specification](../../specs/SPECIFICATION.md) for the open field model and configurable display names.
+- [OGF Learning Guide](../../learn/) for a practical introduction to the format and Viewer.

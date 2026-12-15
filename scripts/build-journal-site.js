@@ -52,7 +52,7 @@ function inlineMarkdown(source) {
 }
 function renderMarkdown(markdown) {
   const lines = markdown.replace(/^\uFEFF/, "").split(/\r?\n/);
-  const html = []; let paragraph = []; let list = []; let code = null;
+  const html = []; let paragraph = []; let list = []; let code = null; let articleEndOpen = false;
   const flushParagraph = () => { if (paragraph.length) html.push(`<p>${inlineMarkdown(paragraph.join(" "))}</p>`); paragraph = []; };
   const flushList = () => { if (list.length) html.push(`<ul>${list.map(item => `<li>${inlineMarkdown(item)}</li>`).join("")}</ul>`); list = []; };
   for (const raw of lines) {
@@ -61,7 +61,16 @@ function renderMarkdown(markdown) {
     if (code !== null) { code.push(raw); continue; }
     if (!line) { flushParagraph(); flushList(); continue; }
     const heading = line.match(/^(#{1,4})\s+(.+)$/);
-    if (heading) { flushParagraph(); flushList(); const level = Math.min(heading[1].length, 5); html.push(`<h${level} id="${slugify(heading[2])}">${inlineMarkdown(heading[2])}</h${level}>`); continue; }
+    if (heading) {
+      flushParagraph(); flushList();
+      if (articleEndOpen) { html.push("</section>"); articleEndOpen = false; }
+      const level = Math.min(heading[1].length, 5);
+      if (level === 2 && heading[2].trim().toLowerCase() === "explore more") {
+        html.push(`<section class="article-end"><h2 id="${slugify(heading[2])}">${inlineMarkdown(heading[2])}</h2>`);
+        articleEndOpen = true;
+      } else html.push(`<h${level} id="${slugify(heading[2])}">${inlineMarkdown(heading[2])}</h${level}>`);
+      continue;
+    }
     const item = line.match(/^[-*]\s+(.+)$/);
     if (item) { flushParagraph(); list.push(item[1]); continue; }
     const quote = line.match(/^>\s?(.*)$/);
@@ -69,7 +78,9 @@ function renderMarkdown(markdown) {
     flushList(); paragraph.push(line);
   }
   if (code !== null) throw new Error("Unclosed fenced code block in Journal Markdown");
-  flushParagraph(); flushList(); return html.join("\n");
+  flushParagraph(); flushList();
+  if (articleEndOpen) html.push("</section>");
+  return html.join("\n");
 }
 function readingMinutes(markdown) {
   const prose = markdown.split("```").filter((part, index) => index % 2 === 0).join(" ");
@@ -80,7 +91,7 @@ function header() {
   return `<header class="site-header"><div class="header-inner"><a class="brand" href="${JOURNAL_URL}/" aria-label="Open Genealogy Journal home">Open Genealogy Journal <small>Editorial articles</small></a><nav class="header-links" aria-label="Main navigation"><a href="${SITE_URL}/index.html">OGF Viewer</a><a href="${SITE_URL}/learn/">Learning Guide</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>`;
 }
 function footer() {
-  return `<footer class="site-footer"><div class="footer-inner">Open Genealogy Journal · Editorial articles about genealogy, data and the stories between them. <a href="${SITE_URL}/learn/">Explore the Learning Guide</a>.</div></footer>`;
+  return `<footer class="site-footer"><div class="footer-inner">Open Genealogy Journal · Editorial articles about genealogy, data and the stories between them.</div></footer>`;
 }
 function pageHead({ title, description, url, image, jsonLd, imageAlt = "", ogType = "article", stylesheetHref }) {
   return `<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${escapeHtml(title === "Open Genealogy Journal" ? "Open Genealogy Journal · Editorial articles" : `${title} · Open Genealogy Journal`)}</title>\n<meta name="description" content="${escapeHtml(description)}">\n<meta name="robots" content="index,follow">\n<link rel="canonical" href="${url}">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="${stylesheetHref}">\n<meta property="og:type" content="${ogType}">\n<meta property="og:site_name" content="Open Genealogy Journal">\n<meta property="og:title" content="${escapeHtml(title)}">\n<meta property="og:description" content="${escapeHtml(description)}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${image}">\n<meta property="og:image:alt" content="${escapeHtml(imageAlt)}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${escapeHtml(title)}">\n<meta name="twitter:description" content="${escapeHtml(description)}">\n<meta name="twitter:image" content="${image}">\n<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n</head>`;
