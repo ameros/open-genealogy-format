@@ -311,11 +311,11 @@
     const code = String(value).trim();
     const label = gender.labels && Object.prototype.hasOwnProperty.call(gender.labels, code)
       ? String(gender.labels[code]).trim().toLowerCase() : "";
-    const normalized = (label || code).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+    const normalized = (label || code).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     if (/^(m|male|man|masculine|masculino|masculin|mezczyzna|mezczyzna)$/.test(normalized) ||
-        /\\b(male|man|masculine|mezczyzna)\\b/.test(normalized)) return "♂";
+        /\b(male|man|masculine|mezczyzna)\b/.test(normalized)) return "♂";
     if (/^(f|female|woman|feminine|feminino|feminin|kobieta)$/.test(normalized) ||
-        /\\b(female|woman|feminine|kobieta)\\b/.test(normalized)) return "♀";
+        /\b(female|woman|feminine|kobieta)\b/.test(normalized)) return "♀";
     return "";
   }
 
@@ -331,8 +331,9 @@
   function recordMarkup(doc, roles, data) {
     let hasImage = false;
     try { hasImage = Boolean(app.getImageUrl?.(doc)); } catch (_) {}
+    const isIndividual = doc.type === ((data.meta.tree || {}).individual_type || "Individual");
     const excludedKeys = [
-      ...configuredExcludedFields(data.meta),
+      ...(isIndividual ? configuredExcludedFields(data.meta) : []),
       ...(hasImage ? [...configuredImageFieldKeys(data.meta), ...(data.meta.image_caption ? [data.meta.image_caption] : [])] : [])
     ];
     const mapLinks = coordinateMapLinks(doc);
