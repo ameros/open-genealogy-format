@@ -161,7 +161,19 @@
     "Generations included": "Enthaltene Generationen",
     "Spouses": "Ehepartner",
     "Spouse": "Ehepartner",
-    "Siblings shown: {shown} of {total}": "Angezeigte Geschwister: {shown} von {total}"
+    "Siblings shown: {shown} of {total}": "Angezeigte Geschwister: {shown} von {total}",
+    "Descendants report PDF": "Nachkommenbericht als PDF",
+    "Descendant report": "Nachkommenbericht",
+    "Child": "Kind",
+    "Grandchild": "Enkelkind",
+    "Descendant": "Nachkomme",
+    "Children": "Kinder",
+    "Grandchildren": "Enkelkinder",
+    "Great-grandchildren": "Urenkel",
+    "Select an Individual record to create a descendant report": "Wählen Sie einen Individual-Datensatz für einen Nachkommenbericht aus",
+    "Print this person's descendant report or save it as PDF": "Nachkommenbericht dieser Person drucken oder als PDF speichern",
+    "Preparing descendant report…": "Nachkommenbericht wird vorbereitet…",
+    "No configured Family records connect this person to known descendants.": "Keine konfigurierten Family-Datensätze verbinden diese Person mit bekannten Nachkommen."
   },
   "dictionaryLabels": {
     "name": "Vollständiger Name",
