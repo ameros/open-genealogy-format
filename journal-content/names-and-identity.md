@@ -49,13 +49,15 @@ husb: "@I3@"
 wife: "@I1@"
 ```
 
+The Individual record already has the name Jacqueline Kennedy Onassis. Because this second Family record has no `wife_name`, the Viewer falls back to that Individual name. The marriage-specific name is only needed on the first Family record, where it differs from the name on the Individual.
+
 That is the part I found useful: the name can sit beside the relationship it belongs to, without creating another person or turning a marriage-specific name into the person's general name.
 
-The sample also includes the other side of the story. Jack White's Individual record keeps his birth name, John Anthony Gillis, while the Family record includes `husb_name: Jack White`. A surname change is not limited to wives, and the same arrangement can be used either way.
+The sample also includes the other side of the story. Jack White's Individual record keeps his birth name, John Anthony Gillis, while the Family record includes `husb_name: Jack White`. A surname change is not limited to wives, and the same arrangement can be used either way. This approach is specific to names tied to a relationship. A stage name, professional name or other personal variant is not tied to a particular relationship, so it may make more sense to record it with the Individual. The useful distinction is the context a name belongs to, not one rule for every name.
 
 ## The data and the display name are not the same thing
 
-This is the kind of problem I wanted OGF and OGV to address. OGF gives the data model room to represent names in the contexts where they belong, while OGV provides ways to present that information clearly. Together, they let me put this idea into practice without forcing every name into one predefined structure.
+This is the kind of problem I wanted Open Genealogy Format (OGF) and Open Genealogy Viewer (OGV) to address. OGF gives the data model room to represent names in the contexts where they belong, while the Viewer provides ways to present that information clearly. Together, they let me put this idea into practice without forcing every name into one predefined structure.
 
 In the sample, the metadata sets the Family title and the labels used for spouse references:
 
@@ -68,7 +70,7 @@ reference_display:
     display: "{husb_name || $husb.name}"
 ```
 
-So OGV can show the marriage-specific name when it is present, and fall back to the name on the linked Individual when it is not. The reference still points to the same person; only the displayed text changes. You can configure the display name without changing or duplicating the underlying data.
+The Viewer can show the marriage-specific name when it is present, and fall back to the name on the linked Individual when it is not. The reference still points to the same person; only the displayed text changes. You can configure the display name without changing or duplicating the underlying data.
 
 I started with a practical question about my grandmother, but it led me to a wider one: does every piece of information about a person have to belong to the Individual record? Sometimes the context is part of the information. And it is useful when the format lets us preserve that context while the Viewer lets us choose how it appears.
 

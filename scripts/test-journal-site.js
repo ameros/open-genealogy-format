@@ -48,7 +48,9 @@ assert.ok(fs.readFileSync(path.join(SOURCE, "names-and-identity.md"), "utf8").in
 const namesSource = fs.readFileSync(path.join(SOURCE, "names-and-identity.md"), "utf8");
 assert.ok(namesSource.includes("I first ran into this while trying to sort out my grandmother's names and marriages"), "the names article opens with the author's personal experience");
 assert.ok(namesSource.includes("wife_name: Jacqueline Kennedy") && namesSource.includes("family_display_field:"), "the names article shows the Family-node example and its display configuration");
-assert.ok(namesSource.includes("OGF and OGV") && namesSource.includes("configure the display name"), "the names article explains configurable display names");
+assert.ok(namesSource.includes("Open Genealogy Viewer (OGV)") && namesSource.includes("configure the display name"), "the names article introduces the Viewer by its full name and explains configurable display names");
+assert.ok(namesSource.includes("Because this second Family record has no") && namesSource.includes("falls back to that Individual name"), "the names article explains the second Family record's display-name fallback");
+assert.ok(namesSource.includes("A stage name, professional name or other personal variant"), "the names article distinguishes relationship names from personal name variants");
 assert.ok(namesSource.includes("## Explore more") && namesSource.includes("[OGF Learning Guide]"), "the names article groups further links in its Explore more section");
 const namesPage = fs.readFileSync(path.join(OUTPUT, "names-and-identity", "index.html"), "utf8");
 assert.match(namesPage, /<section class="article-end"><h2 id="explore-more">Explore more<\/h2>/, "the names article renders Explore more as a callout");
