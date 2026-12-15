@@ -161,7 +161,19 @@
     "Generations included": "Generasjoner inkludert",
     "Spouses": "Ektefeller",
     "Spouse": "Ektefelle",
-    "Siblings shown: {shown} of {total}": "Viste søsken: {shown} av {total}"
+    "Siblings shown: {shown} of {total}": "Viste søsken: {shown} av {total}",
+    "Descendants report PDF": "Etterkommerrapport PDF",
+    "Descendant report": "Etterkommerrapport",
+    "Child": "Barn",
+    "Grandchild": "Barnebarn",
+    "Descendant": "Etterkommer",
+    "Children": "Barn",
+    "Grandchildren": "Barnebarn",
+    "Great-grandchildren": "Oldebarn",
+    "Select an Individual record to create a descendant report": "Velg en Individual-post for å lage en etterkommerrapport",
+    "Print this person's descendant report or save it as PDF": "Skriv ut denne personens etterkommerrapport eller lagre den som PDF",
+    "Preparing descendant report…": "Forbereder etterkommerrapport…",
+    "No configured Family records connect this person to known descendants.": "Ingen konfigurerte Family-poster knytter denne personen til kjente etterkommere."
   },
   "dictionaryLabels": {
     "name": "Fullt navn",
