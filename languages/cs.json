@@ -161,7 +161,19 @@
     "Generations included": "Zahrnuté generace",
     "Spouses": "Manželé",
     "Spouse": "Manžel",
-    "Siblings shown: {shown} of {total}": "Zobrazení sourozenci: {shown} z {total}"
+    "Siblings shown: {shown} of {total}": "Zobrazení sourozenci: {shown} z {total}",
+    "Descendants report PDF": "PDF zpráva o potomcích",
+    "Descendant report": "Zpráva o potomcích",
+    "Child": "Dítě",
+    "Grandchild": "Vnuk / vnučka",
+    "Descendant": "Potomek",
+    "Children": "Děti",
+    "Grandchildren": "Vnoučata",
+    "Great-grandchildren": "Pravnoučata",
+    "Select an Individual record to create a descendant report": "Vyberte záznam Individual pro vytvoření zprávy o potomcích",
+    "Print this person's descendant report or save it as PDF": "Vytiskněte zprávu o potomcích této osoby nebo ji uložte jako PDF",
+    "Preparing descendant report…": "Připravuje se zpráva o potomcích…",
+    "No configured Family records connect this person to known descendants.": "Žádné nakonfigurované záznamy Family nespojují tuto osobu se známými potomky."
   },
   "dictionaryLabels": {
     "name": "Celé jméno",
