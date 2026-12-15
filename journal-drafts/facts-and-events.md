@@ -15,7 +15,7 @@ I ran into this distinction while looking at how genealogy data is stored. The t
 
 ## GEDCOM separates events from attributes
 
-GEDCOM 5.5.1 has separate structures for individual events and individual attributes. An event describes something that happened: birth, christening, death, burial, graduation, retirement, and other occurrences. An attribute describes something about a person, such as occupation, education, physical description or residence.
+GEDCOM 5.5.1 has separate structures for individual events and individual attributes. An event describes something that happened: birth, christening, death, burial, graduation, retirement, and other occurrences. An attribute describes something about a person, such as occupation, education, physical description or residence. The distinction even appears in the tag names: GEDCOM 5.5.1 added a generic `FACT` tag to the attribute structure; earlier versions had used the generic `EVEN` tag for this purpose. The standard was making a deliberate distinction between a general event and a general fact or characteristic.
 
 The difference is mainly about how the information behaves over time. An event is generally understood as something that happened at a particular point. An attribute can describe a state or circumstance that lasted for a while. A person may have become a farmer on one date, for example, but being a farmer could describe many years of their life.
 
@@ -47,7 +47,7 @@ The distinction is useful when the source supports it. But the information recor
 
 In ordinary language, an event is simply something that happens. A person moves, starts work, changes their name, joins an organisation, leaves a country, attends school or lives somewhere new. Each can be treated as an event in a life story.
 
-That made me question why birth, death and burial are usually given special treatment. GEDCOM has dedicated structures for them, and genealogy applications commonly give them prominent places in a person's record. They are important milestones, of course, but that does not mean every other dated detail is fundamentally different. A baptism, a residence, a job or a journey can be just as relevant to understanding a life.
+That made me question why birth, death and burial are usually given special treatment. They are common, life-defining milestones, so GEDCOM gives them standard tags that applications can recognise without any project-specific configuration. They also make useful anchors for a person's life span. But that does not mean every other dated detail is fundamentally different. A baptism, a residence, a job or a journey can be just as relevant to understanding a life.
 
 I briefly considered whether the application should become event-driven: store everything as an event, give each occurrence a type, and build the rest of the interface around that model. It sounded consistent, but it would make the application impose a new structure on information that researchers may already have organised in useful ways.
 
@@ -136,5 +136,5 @@ The configuration does not rename fields or change their values. It only tells t
 
 The [Person Timeline sample](../../index.html?sample=en-person-timeline&individual=I-T1) shows several kinds of dated information together: birth and death fields, a baptism group, repeated residences, general events and family dates. The [Repeated Events sample](../../index.html?sample=en-repeated-events&individual=I-1) focuses on keeping each repeated occurrence and its own details separate.
 
-For the underlying rules, see the [GEDCOM 5.5.1 specification](https://edge.fscdn.org/assets/img/documents/ged551-86e5da89bae6ec7ba6f10e6794275d7e.pdf), especially its event, attribute and date definitions. The [OGF specification](../../specs/SPECIFICATION.md) describes the open field model, and the [OGF Learning Guide](../../learn/) explains how metadata and the field dictionary work.
+For the underlying rules, see the [GEDCOM 5.5.1 specification](https://edge.fscdn.org/assets/img/documents/ged551-86e5da89bae6ec7ba6f10e6794275d7e.pdf), especially the [change introducing the generic FACT tag](https://edge.fscdn.org/assets/img/documents/ged551-86e5da89bae6ec7ba6f10e6794275d7e.pdf#page=6), its [event and attribute structures](https://edge.fscdn.org/assets/img/documents/ged551-86e5da89bae6ec7ba6f10e6794275d7e.pdf#page=35), and its [date definitions](https://edge.fscdn.org/assets/img/documents/ged551-86e5da89bae6ec7ba6f10e6794275d7e.pdf#page=47). The [OGF specification](../../specs/SPECIFICATION.md) describes the open field model, and the [OGF Learning Guide](../../learn/) explains how metadata and the field dictionary work.
 
