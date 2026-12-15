@@ -302,8 +302,8 @@ assert.ok(viewerApp.includes('blDiv.innerHTML = `<h4>Incoming references</h4>') 
 assert.ok(viewerApp.includes('`📍 Google Maps: ${label}`') && !viewerApp.includes('Open coordinates in Google Maps'), "coordinate links use a neutral label-value construction");
 assert.ok(viewerApp.includes('Compatibility mode: data loaded.'), "compatibility status uses a neutral label-value construction");
 const sourceNetworkModule = fs.readFileSync(path.join(__dirname, "../js/ogf-network.js"), "utf8");
-assert.ok(sourceNetworkModule.includes('Source connections: ${related.length}') && sourceNetworkModule.includes('Incoming reference') && sourceNetworkModule.includes('Outgoing reference') && sourceNetworkModule.includes('Source references: none'), "Source Network uses neutral count and directional reference labels");
-assert.ok(sourceNetworkModule.includes('Records: ${visibleNodes.length} · Source references: ${visibleLinks.length}'), "Source Network status uses label-value pairs");
+assert.ok(sourceNetworkModule.includes("t('Source connections: {count}'") && sourceNetworkModule.includes("t('Incoming reference')") && sourceNetworkModule.includes("t('Outgoing reference')") && sourceNetworkModule.includes("t('Source references: none')"), "Source Network uses translated neutral count and directional reference labels");
+assert.ok(sourceNetworkModule.includes("t('Records: {records} · Source references: {references}. Select a node to re-centre; scroll or pinch to zoom.'"), "Source Network status uses translated label-value pairs");
 assert.ok(fs.readFileSync(path.join(__dirname, "../js/ogf-tree.js"), "utf8").includes('Tree configuration required:'), "Tree View configuration status avoids English preposition-based phrasing");
 assert.ok(fs.readFileSync(path.join(__dirname, "../js/ogf-timeline.js"), "utf8").includes('Events: ${ownCount} · Linked families:'), "Person Timeline status uses label-value pairs");
 const relationshipHelperStart = viewerApp.indexOf("function getRelationshipTargetTypes(");
