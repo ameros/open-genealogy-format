@@ -161,7 +161,19 @@
     "Generations included": "Generaciones incluidas",
     "Spouses": "Cónyuges",
     "Spouse": "Cónyuge",
-    "Siblings shown: {shown} of {total}": "Hermanos mostrados: {shown} de {total}"
+    "Siblings shown: {shown} of {total}": "Hermanos mostrados: {shown} de {total}",
+    "Descendants report PDF": "Informe de descendientes PDF",
+    "Descendant report": "Informe de descendientes",
+    "Child": "Hijo/a",
+    "Grandchild": "Nieto/a",
+    "Descendant": "Descendiente",
+    "Children": "Hijos",
+    "Grandchildren": "Nietos",
+    "Great-grandchildren": "Bisnietos",
+    "Select an Individual record to create a descendant report": "Seleccione un registro Individual para crear un informe de descendientes",
+    "Print this person's descendant report or save it as PDF": "Imprima el informe de descendientes de esta persona o guárdelo como PDF",
+    "Preparing descendant report…": "Preparando el informe de descendientes…",
+    "No configured Family records connect this person to known descendants.": "No hay registros Family configurados que conecten a esta persona con descendientes conocidos."
   },
   "dictionaryLabels": {
     "name": "Nombre completo",
