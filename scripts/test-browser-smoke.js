@@ -283,6 +283,28 @@ async function run() {
   assert.equal(pdfBytes.subarray(0, 4).toString(), "%PDF", "Chromium should generate a valid PDF.");
   assert.ok(pdfBytes.length > 10000, "The JFK ancestry report PDF should contain rendered pages.");
   await reportPage.close();
+
+  // Descendants are a separate export action and traverse child branches from
+  // the same selected Individual, without changing the ancestry report.
+  await page.locator("#export-menu-btn").click();
+  assert.match(await page.locator("#export-descendants-pdf-action").innerText(), /Descendants report PDF/);
+  const descendantsPopupPromise = page.waitForEvent("popup");
+  await page.locator("#export-descendants-pdf-action").click();
+  const descendantsPage = await descendantsPopupPromise;
+  await descendantsPage.waitForFunction(() =>
+    document.body.dataset.reportReady === "true" &&
+    document.documentElement.dataset.printRequested === "true"
+  , { timeout: 15000 });
+  const descendantsText = await descendantsPage.locator("body").innerText();
+  assert.match(descendantsText, /Descendant report/);
+  assert.match(descendantsText, /Children|Child|Grandchildren|Grandchild/,
+    "The descendant report should include the proband's next generation when known.");
+  assert.ok(await descendantsPage.locator(".relationships .record-card").count() > 0,
+    "The descendant report should include the original Family relationship records.");
+  assert.equal(await descendantsPage.locator("svg, canvas").count(), 0,
+    "The descendant report must not render diagrams.");
+  await descendantsPage.close();
+
   await page.evaluate(() => {
     if (window.__ogfReportTestOriginalGetImageUrl) {
       window.OGFApp.getImageUrl = window.__ogfReportTestOriginalGetImageUrl;
