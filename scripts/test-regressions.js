@@ -169,6 +169,7 @@ const cases = [
   ["..1905", "On or before 1905"],
   ["1900..", "On or after 1900"],
   ["1900~", "About 1900"],
+  ["1845~", "About 1845"],
   ["1900?", "Possibly 1900"]
 ];
 
