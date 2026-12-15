@@ -3,7 +3,7 @@ title: A Name Is Not Just a Name: Marriage, Identity and Genealogy
 description: Names follow different cultural traditions and can change over a lifetime. Here is how to preserve a person's own name history while recording the name used in a particular marriage.
 slug: names-and-identity
 category: Names and identity
-date: 2026-12-09
+date: 2026-12-15
 status: published
 image: assets/journal/names-and-identity/cover.webp
 social_image: https://ameros.github.io/open-genealogy-format/assets/journal/names-and-identity/social.jpg
