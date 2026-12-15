@@ -176,7 +176,7 @@
     raw = raw.replace(/,/g, ".").replace(/[;,]$/, "").trim();
     const hemiMatch = raw.match(/^([NSEW])\s*|\s*([NSEW])$/);
     const hemisphere = hemiMatch ? (hemiMatch[1] || hemiMatch[2]) : null;
-    if (hemisphere && ((axis === "lat" && !/[NS]/.test(hemisphere)) || (axis === "lon" && !/[EW]/.test(hemisphere))) return null;
+    if (hemisphere && ((axis === "lat" && !/[NS]/.test(hemisphere)) || (axis === "lon" && !/[EW]/.test(hemisphere)))) return null;
     raw = raw.replace(/^[NSEW]\s*|\s*[NSEW]$/g, "").trim();
     const parts = raw.replace(/[°º]/g, " ").replace(/[′']/g, " ").replace(/[″"]/g, " ")
       .replace(/[DMS]/g, " ").replace(/:/g, " ").trim().split(/\s+/).filter(Boolean);
