@@ -1,3 +1,17 @@
+## [1.13.0] - Unreleased
+
+### Added
+- Added a proband-centred A4 landscape ancestry report PDF, including siblings, related spouses, direct ancestor generations, original Family records, linked Sources and Submitters, and embedded record images.
+- Added a separate descendants report PDF export, traversing descendant branches through the configured Family partner and child fields without generating diagrams.
+- Added report navigation between included records, localized report content across all 11 Viewer languages, and browser regression coverage for both report exports.
+
+### Fixed
+- Translated the Source Network interface and dynamic connection details across all supported Viewer languages, including refresh when the Viewer language changes.
+- Improved the browser smoke test's handling and diagnostics for the separate descendants report export.
+
+### Compatibility
+- OGF format version remains 1, metadata contract version remains 3, and specification version remains 1.4.0. These are Viewer/export and localization improvements; no OGF data migration is required.
+
 ## [1.12.1] - Unreleased
 
 ### Fixed

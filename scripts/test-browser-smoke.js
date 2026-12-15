@@ -98,6 +98,8 @@ async function run() {
     const image = document.querySelector('#card-container img[src*="John_F._Kennedy,_White_House_color_photo_portrait.jpg"]');
     return !!image && image.complete && image.naturalWidth > 0;
   });
+  assert.ok(!(await card.innerText()).includes("John_F._Kennedy,_White_House_color_photo_portrait.jpg"),
+    "A configured image source must not be repeated as a visible field value when its portrait is displayed.");
   assert.ok(await card.locator('a[href*="google.com/maps"]').count() > 0,
     "The selected Individual card should expose its mapped burial place.");
   console.log("Browser smoke: Viewer sample loading, JFK deep link, local portrait and map link passed.");
@@ -149,6 +151,182 @@ async function run() {
     throw new Error("Browser diagnostics reported errors:\n- " + failures.join("\n- "));
   }
   console.log("Browser diagnostics: no page errors, console errors, or failed local requests.");
+
+  // Generate a real PDF from the JFK ancestry report in Chromium. The print
+  // dialog is intercepted, but the PDF bytes are produced by the browser.
+  await page.context().addInitScript(() => {
+    window.print = () => { document.documentElement.dataset.printRequested = "true"; };
+  });
+  await page.goto(baseUrl + "/index.html?sample=en-gedcom&individual=I1604", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() =>
+    document.getElementById("card-container")?.innerText.includes("John F. Kennedy")
+  , { timeout: 30000 });
+  await page.evaluate(async () => { await window.OGF_I18N.loadLanguage("pl"); });
+  assert.equal(await page.evaluate(() => window.OGF_I18N.translate("Generation")), "Pokolenie");
+  assert.equal(await page.evaluate(() => window.OGF_I18N.translate("Grandparents")), "Dziadkowie");
+  await page.waitForFunction(() => {
+    const image = document.querySelector('#card-container img[src*="John_F._Kennedy,_White_House_color_photo_portrait.jpg"]');
+    return !!image && image.complete && image.naturalWidth > 0;
+  });
+  await page.evaluate(async () => {
+    const image = document.querySelector('#card-container img[src*="John_F._Kennedy,_White_House_color_photo_portrait.jpg"]');
+    const blob = await fetch(image.src).then(response => response.blob());
+    const localObjectUrl = URL.createObjectURL(blob);
+    window.__ogfReportTestOriginalGetImageUrl = window.OGFApp.getImageUrl;
+    window.__ogfReportTestLocalObjectUrl = localObjectUrl;
+    window.OGFApp.getImageUrl = doc =>
+      String(doc.id).replace(/^@|@$/g, "") === "I1604"
+        ? localObjectUrl
+        : window.__ogfReportTestOriginalGetImageUrl(doc);
+  });
+  await page.locator("#export-menu-btn").click();
+  assert.match(await page.locator("#export-ancestry-pdf-action").innerText(), /Raport przodków PDF/);
+  const reportPopupPromise = page.waitForEvent("popup");
+  await page.locator("#export-ancestry-pdf-action").click();
+  const reportPage = await reportPopupPromise;
+  await reportPage.waitForFunction(() =>
+    document.body.dataset.reportReady === "true" &&
+    document.documentElement.dataset.printRequested === "true"
+  , { timeout: 15000 });
+  const reportText = await reportPage.locator("body").innerText();
+  assert.match(reportText, /Raport przodków/);
+  assert.match(reportText, /John F\. Kennedy/);
+  assert.match(reportText, /Płeć\s+Male/i);
+  assert.doesNotMatch(reportText, /Płeć\s+M(?:\s|$)|Płeć\s+F(?:\s|$)/,
+    "Configured gender codes should be rendered as their Viewer labels.");
+  assert.match(reportText, /Pokolenie 2 — Rodzice/);
+  assert.ok(!reportText.includes("Generation 2") && !reportText.includes("Grandparents"), "Generation headings should be localized rather than hardcoded in English.");
+  assert.ok(!/@[^@\s]+@/.test(reportText),
+    "Person and Family identifiers should not be printed in the ancestry report.");
+  assert.ok(reportText.includes("Pokazane rodzeństwo:"),
+    "The report should state how many siblings are included out of the known total.");
+  assert.ok(/Pokazane rodzeństwo: [0-9]+ z [0-9]+/.test(reportText),
+    "The sibling count should include both the displayed and known totals.");
+  assert.equal(await reportPage.locator(".field-row dt").first().evaluate(el => getComputedStyle(el).textAlign), "left",
+    "Field labels should be left-aligned like the Viewer card details.");
+  assert.match(reportText, /Uwzględnione pokolenia:/);
+  assert.match(reportText, /Rodzeństwo probanda/);
+  const siblingRoles = await reportPage.locator(".record-roles").allInnerTexts();
+  assert.ok(siblingRoles.some(role => role.includes("Rodzeństwo probanda")), "The proband siblings should be included.");
+  assert.ok(siblingRoles.filter(role => role.includes("Rodzeństwo")).every(role => role === "Rodzeństwo probanda"),
+    "Only siblings of the proband should be included; ancestor siblings must not appear.");
+  await reportPage.waitForFunction(() => {
+    const image = document.querySelector(".record-image img");
+    return !!image && image.complete && image.naturalWidth > 0;
+  }, { timeout: 15000 });
+  assert.ok(await reportPage.locator(".record-image img").count() > 0, "The ancestry report should include the proband portrait.");
+  const mapLink = reportPage.locator(".record-card .map-link").first();
+  assert.ok(await mapLink.count() > 0, "Coordinate pairs should produce a Google Maps link in the ancestry report.");
+  assert.match(await mapLink.getAttribute("href"), /^https:\/\/www\.google\.com\/maps\/place\//,
+    "The ancestry report map link should open the paired coordinates in Google Maps.");
+  assert.equal(await reportPage.locator(".record-image").count(), await reportPage.locator(".record-card").count(),
+    "Every record should reserve the same portrait column, even when no image is available.");
+  assert.ok(await reportPage.locator(".record-image-empty .record-image-placeholder").count() > 0,
+    "Records without portraits should keep an empty portrait column.");
+  const duplicatedImageCaptions = await reportPage.locator(".image-caption").evaluateAll(nodes =>
+    nodes.filter(node => node.closest(".record-card")?.querySelector(".record-fields")?.innerText.includes(node.textContent)).length);
+  assert.equal(duplicatedImageCaptions, 0, "A portrait caption should not be repeated in the same record's data details.");
+  assert.ok(!reportText.includes("John_F._Kennedy,_White_House_color_photo_portrait.jpg"),
+    "A configured image source must not appear as a text field when its portrait is displayed in the PDF.");
+  assert.ok(await reportPage.locator(".person-navigation-link").count() > 0,
+    "Person cards should link to the relevant Family records.");
+  const firstPersonLink = reportPage.locator(".person-navigation-link").first();
+  const targetHash = await firstPersonLink.getAttribute("href");
+  assert.match(targetHash || "", /^#family-/,
+    "Parent, spouse and child navigation should target a Family record, not an Individual card.");
+  assert.equal(await reportPage.locator(targetHash).count(), 1,
+    "Every relationship navigation link should have a matching Family card.");
+  await firstPersonLink.click();
+  assert.equal(await reportPage.evaluate(() => location.hash), targetHash,
+    "Relationship links should navigate to the corresponding Family card.");
+  assert.ok(await reportPage.locator(".relationships .record-card[id^='family-']").count() > 0,
+    "The relationships section should expose Family cards as navigation destinations.");
+  assert.ok(await reportPage.locator(".related-spouses .record-card").count() > 0,
+    "The proband's spouse should be included as a related person so the spouse link has a destination.");
+  assert.match(reportText, /Małżonkowie/);
+  const sourceCard = reportPage.locator(".related-sources .record-card").filter({ hasText: "inaugural address" });
+  assert.equal(await sourceCard.count(), 1,
+    "Sources referenced by included Individual records should have their own cards in the report.");
+  const sourceLink = reportPage.locator(".record-card").filter({ hasText: "John F. Kennedy" }).locator('a[href="#source-S1"]');
+  assert.equal(await sourceLink.count(), 1,
+    "A source citation should link directly to its Source card.");
+  assert.equal(await reportPage.locator("#source-S1").count(), 1,
+    "The source citation destination should exist in the Sources section.");
+  const sourceBacklink = sourceCard.locator('.source-navigation a[href="#person-I1604"]');
+  assert.equal(await sourceBacklink.count(), 1,
+    "A Source card should link back to each included Individual that references it.");
+  assert.match(await sourceCard.locator(".source-navigation").innerText(), /John F\\. Kennedy|John F\. Kennedy/);
+  assert.equal(await sourceCard.locator(".record-image").count(), 1,
+    "Source records should use the same portrait/image area as other report records.");
+  const embeddedImage = await reportPage.locator(".record-image img").first().getAttribute("src");
+  assert.match(embeddedImage, /^data:image\/(?:jpeg|png|webp);base64,/i,
+    "The local portrait should be embedded in the print document, not left as a popup-dependent URL.");
+  const pairCounts = await reportPage.locator(".record-pair").evaluateAll(pairs =>
+    pairs.map(pair => pair.querySelectorAll(".record-card").length));
+  assert.ok(pairCounts.length > 0 && pairCounts.every(count => count >= 1 && count <= 2),
+    "Each print page group should contain one or two complete record cards.");
+  assert.equal(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).breakInside),
+    "avoid", "A record card should not split across printed pages when it can be kept whole.");
+  assert.equal(await reportPage.locator(".record-pair").first().evaluate(el => getComputedStyle(el).breakInside),
+    "auto", "A pair must be allowed to flow when its combined cards do not fit, rather than leaving a large blank area.");
+  assert.ok((await reportPage.locator("body").evaluate(el => getComputedStyle(el).fontFamily)).includes("Poppins"),
+    "The report should inherit OGF typography.");
+  assert.match(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).backgroundColor),
+    /rgb\(245, 248, 250\)/, "Record cards should use the cool Journal surface instead of the pink Viewer backdrop.");
+  assert.match(reportText, /Relacje — oryginalne rekordy Family/);
+  assert.ok(!reportText.includes("@F800@"), "Family record identifiers should not be printed.");
+  assert.equal(await reportPage.locator("svg, canvas").count(), 0, "The ancestry report must not render diagrams.");
+  const pdfPath = path.join(ROOT, "test-results", "ancestry-report-jfk.pdf");
+  fs.mkdirSync(path.dirname(pdfPath), { recursive: true });
+  await reportPage.pdf({ path: pdfPath, format: "A4", landscape: true, printBackground: true });
+  const pdfBytes = fs.readFileSync(pdfPath);
+  assert.equal(pdfBytes.subarray(0, 4).toString(), "%PDF", "Chromium should generate a valid PDF.");
+  assert.ok(pdfBytes.length > 10000, "The JFK ancestry report PDF should contain rendered pages.");
+  await reportPage.close();
+
+  // Descendants are a separate export action and traverse child branches from
+  // the same selected Individual, without changing the ancestry report.
+  const exportMenu = page.locator("#export-menu");
+  if (!(await exportMenu.isVisible())) await page.locator("#export-menu-btn").click();
+  const descendantsAction = page.locator("#export-descendants-pdf-action");
+  assert.match(await descendantsAction.innerText(), /Descendants report PDF|Raport potomków PDF/);
+  const descendantsState = await page.evaluate(() => ({
+    selectedId: window.OGFApp?.getSelectedId?.(),
+    selectedType: window.OGFApp?.getDocs?.().find(doc => doc.id === window.OGFApp?.getSelectedId?.())?.type,
+    disabled: document.getElementById("export-descendants-pdf-action")?.disabled,
+    menuHidden: document.getElementById("export-menu")?.hidden
+  }));
+  assert.equal(descendantsState.selectedType, "Individual",
+    "The selected record should remain an Individual after the ancestry report is closed.");
+  assert.equal(descendantsState.disabled, false,
+    "The separate descendants report action should remain enabled for the selected Individual.");
+  const descendantsPopupPromise = page.waitForEvent("popup");
+  await descendantsAction.click();
+  const descendantsPage = await descendantsPopupPromise;
+  await descendantsPage.waitForFunction(() =>
+    document.body.dataset.reportReady === "true" &&
+    document.documentElement.dataset.printRequested === "true"
+  , { timeout: 15000 });
+  const descendantsText = await descendantsPage.locator("body").innerText();
+  assert.match(descendantsText, /Descendant report|Raport potomków/);
+  assert.match(descendantsText, /Children|Child|Grandchildren|Grandchild|Dzieci|Wnuki/,
+    "The descendant report should include the proband's next generation when known.");
+  assert.ok(await descendantsPage.locator(".relationships .record-card").count() > 0,
+    "The descendant report should include the original Family relationship records.");
+  assert.equal(await descendantsPage.locator("svg, canvas").count(), 0,
+    "The descendant report must not render diagrams.");
+  await descendantsPage.close();
+
+  await page.evaluate(() => {
+    if (window.__ogfReportTestOriginalGetImageUrl) {
+      window.OGFApp.getImageUrl = window.__ogfReportTestOriginalGetImageUrl;
+    }
+    if (window.__ogfReportTestLocalObjectUrl) URL.revokeObjectURL(window.__ogfReportTestLocalObjectUrl);
+    delete window.__ogfReportTestOriginalGetImageUrl;
+    delete window.__ogfReportTestLocalObjectUrl;
+  });
+
+  console.log("Browser smoke: JFK ancestry report content, local object-URL portrait embedding, print pagination, Polish localization and A4 landscape PDF generation passed.");
 }
 
 (async () => {
