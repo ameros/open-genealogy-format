@@ -91,6 +91,43 @@ husband: "@I1@"
 
 YAML lists may be used where a field contains multiple values.
 
+### 3.1 Multiline scalar values
+
+OGF supports YAML literal and folded block scalars for string values. They may
+be used at the document root and inside nested objects and repeated lists.
+
+Use the literal block indicator (`|`) when line breaks are part of the stored
+text. The line breaks are preserved in the scalar value:
+
+```yaml
+source_text: |
+  The register records the family in this parish.
+
+  The entry continues with a separate paragraph.
+```
+
+Use the folded block indicator (`>`) when source lines are wrapped for
+readability but the value should read as continuous prose. Line breaks between
+ordinary non-empty lines are folded into spaces:
+
+```yaml
+source_text: >
+  The register records the family in this parish,
+  including the names of the parents and children.
+```
+
+Both forms represent one scalar string value, not a list or a nested record.
+They may appear wherever a scalar value is valid, including within a repeated
+structured occurrence. Applications that read and write OGF must preserve the
+resulting string content, including meaningful line breaks. Presentation may
+wrap text to fit its display area, but must not silently rewrite the stored
+value.
+
+Block scalar indentation is YAML syntax: the indentation of the content
+determines the scalar's extent, and the enclosing field's indentation must be
+respected. YAML chomping indicators may be accepted by YAML-compatible readers;
+the stored value follows the YAML scalar semantics used by the reader.
+
 ## 4. Record types
 
 The OGF type system is extensible.

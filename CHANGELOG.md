@@ -1,3 +1,17 @@
+## [1.13.1] - Unreleased
+
+### Added
+- Added YAML folded (`>`) and literal (`|`) block scalar parsing for root,
+  nested and repeated values; multiline values serialize as literal blocks.
+- GEDCOM `CONC` and `CONT` now extend the preceding value directly or with a
+  line break, respectively, instead of becoming ordinary OGF fields.
+
+### Changed
+- Updated the GEDCOM import rules to document continuation handling and
+  multiline YAML representation.
+- Date phrasing now applies only to recognized date expressions; parenthetical
+  unreadable source text and non-date prose remain unchanged.
+
 ## [1.13.0] - Unreleased
 
 ### Added

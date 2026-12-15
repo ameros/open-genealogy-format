@@ -34,6 +34,31 @@ Apart from `id` and `type`, field names are chosen by the project. A field can h
 
 OGF does not require one universal set of names for dates, places or relationships. The [field dictionary](../dictionary/) labels your fields, while [metadata](../metadata/) tells the Viewer how to use them.
 
+## Write text across multiple lines
+
+A field can contain a paragraph or several paragraphs. Use YAML's literal block
+indicator (`|`) to keep line breaks in the value:
+
+```yaml
+note: |
+  A family story can be written here.
+
+  Start a new paragraph by leaving a blank line.
+```
+
+Use the folded block indicator (`>`) when you want to wrap a long value across
+several lines in the file but read it as continuous prose:
+
+```yaml
+note: >
+  This sentence is written on more than one line
+  in the file, but is read as one continuous sentence.
+```
+
+In short, `|` keeps the line breaks; `>` folds wrapped lines into spaces.
+Both are still one text value. You can use them inside nested and repeated
+groups as well as for fields directly on a record.
+
 ## The main project documents
 
 - `@meta@` contains Viewer settings.

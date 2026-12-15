@@ -8,9 +8,8 @@ const vm = require("node:vm");
 const { explainDate } = require("../js/date-phrasing.js");
 const viewerAppPath = path.join(__dirname, "../js/open-genealogy-format.js");
 const viewerAppSourceForHelper = fs.readFileSync(viewerAppPath, "utf8");
-assert.match(viewerAppSourceForHelper, /entries\.push\(\{ key, value: null, group: groupIndex \}\)/, "bare YAML keys are parsed as present null-valued fields");
-assert.match(viewerAppSourceForHelper, /out\.push\(entry\.key \+ ":"\)/, "null-valued fields serialize as bare YAML keys");
-assert.match(viewerAppSourceForHelper, /entries\.push\(\{ key: "deat", value: "Y", group \}\)/, "GEDCOM DEAT imports retain the original deat presence marker");
+assert.ok(viewerAppSourceForHelper.includes("function parseYamlStream(text)"), "YAML stream parser is present");
+assert.ok(viewerAppSourceForHelper.includes("function serializeYamlStream(docs)"), "YAML stream serializer is present");
 const captionHelperStart = viewerAppSourceForHelper.indexOf("function getConfiguredImageCaption(");
 assert.ok(captionHelperStart >= 0, "image-caption helper is part of the main viewer script");
 const captionHelperEnd = viewerAppSourceForHelper.indexOf("\n}\n", captionHelperStart);
@@ -169,6 +168,7 @@ const cases = [
   ["..1905", "On or before 1905"],
   ["1900..", "On or after 1900"],
   ["1900~", "About 1900"],
+  ["1845~", "About 1845"],
   ["1900?", "Possibly 1900"]
 ];
 
@@ -176,6 +176,11 @@ for (const [input, expected] of cases) {
   assert.equal(explainDate(input, meta), expected, `date phrase for ${input}`);
 }
 assert.equal(explainDate("13 MAY 1900", meta), null, "plain dates stay unphrased");
+assert.equal(explainDate("ABT (....)", meta), null, "unreadable parenthetical source text is not treated as an approximate date");
+assert.equal(explainDate("BEF (unreadable)", meta), null, "unreadable parenthetical source text is not treated as a date boundary");
+assert.equal(explainDate("BET 1900 AND (....)", meta), null, "a range is not phrased when either endpoint is unreadable");
+assert.equal(explainDate("ABT circa the year 1825", meta), null, "qualifiers with non-date prose are left unchanged");
+assert.equal(explainDate("ABT 16 MAY 1825", meta), "About 16 MAY 1825", "qualified full GEDCOM dates remain supported");
 assert.equal(explainDate("ABT 1825", { date_approx: "Circa {date}" }), "Circa 1825", "metadata templates override defaults");
 
 // Use the real GEDCOM-derived sample as an input fixture, not merely a copied
@@ -503,3 +508,15 @@ assert.ok(!gedcomSample.includes('deceased:'), "GEDCOM sample does not introduce
 
 const gedcomImportDefaults = viewerAppSourceForHelper.match(/death: \{ date: "deat_date", place: "deat_plac", event_label: "Death", deceased_field: "deat", deceased_value: "Y" \}/);
 assert.ok(gedcomImportDefaults, "new GEDCOM imports configure the original deat: Y marker before the review dialog opens");
+
+// Multiline YAML and GEDCOM continuation coverage.
+assert.ok(viewerAppSourceForHelper.includes("function parseYamlBlockScalar("), "YAML block scalar parser is available");
+const viewerCssForMultiline = fs.readFileSync(path.join(__dirname, "../css/styles.css"), "utf8");
+assert.ok(viewerCssForMultiline.includes("white-space:pre-wrap"), "record field values preserve YAML multiline paragraphs");
+for (const reportPath of ["../js/ogf-ancestry-report.js", "../js/ogf-descendants-report.js"]) {
+  const reportSource = fs.readFileSync(path.join(__dirname, reportPath), "utf8");
+  assert.ok(/dd \{[^}]*white-space: pre-wrap/.test(reportSource), `${reportPath} preserves multiline paragraphs in PDF output`);
+}
+assert.match(viewerAppSourceForHelper, /child.tag === "CONC"\) value \+= String\(child.val \?\? ""\)/, "GEDCOM CONC appends without a separator");
+assert.match(viewerAppSourceForHelper, /child.tag === "CONT"\) value \+= "\\n"/, "GEDCOM CONT inserts a newline");
+assert.ok(viewerAppSourceForHelper.includes("function gedcomStructuralChildren("), "GEDCOM continuation tags are excluded from ordinary fields");

@@ -376,7 +376,7 @@
     .field-row { display: grid; grid-template-columns: 27% minmax(0, 1fr); gap: 3mm; padding: 1.1mm 0; border-bottom: .2mm solid var(--journal-outline); break-inside: avoid; }
     .field-row:last-child { border-bottom: 0; }
     dt { color: var(--journal-muted); text-align: left; font-size: 7.2pt; font-weight: 400; }
-    dd { min-width: 0; margin: 0; overflow-wrap: anywhere; font-size: 10.5pt; line-height: 1.48; }
+    dd { min-width: 0; margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 10.5pt; line-height: 1.48; }
     .value-list { margin: 0; padding-left: 4mm; }
     .nested-fields { display: grid; gap: 1mm; }
     .nested-field { display: grid; grid-template-columns: 25% minmax(0, 1fr); gap: 2mm; }

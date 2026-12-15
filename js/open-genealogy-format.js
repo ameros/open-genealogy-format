@@ -705,205 +705,65 @@ function dictionaryValueLabel(key, value) {
 }
 
 
+function parseYamlBlockScalar(lines, startIndex, parentIndent, indicator) {
+  const style = indicator[0];
+  const nextContent = from => { for (let i=from;i<lines.length;i++) if(lines[i].trim()&&!lines[i].trim().startsWith("#")) return i; return lines.length; };
+  const first=nextContent(startIndex), contentIndent=first<lines.length?(lines[first].match(/^\s*/)||[""])[0].length:parentIndent+1;
+  const collected=[]; let i=startIndex;
+  for(;i<lines.length;i++){const line=lines[i],indent=(line.match(/^\s*/)||[""])[0].length;if(line.trim()&&indent<=parentIndent)break;if(line.trim()&&indent<contentIndent)break;collected.push(line.trim()?line.slice(contentIndent):"");}
+  while(collected.length&&collected[collected.length-1]==="")collected.pop();
+  if(style==="|")return[collected.join("\n"),i];
+  let folded="";for(let n=0;n<collected.length;n++){if(n)folded+=collected[n-1]===""||collected[n]===""?"\n":" ";folded+=collected[n];}
+  return[folded,i];
+}
+
 function parseNestedYamlValue(lines, startIndex, parentIndent) {
-  const nextContent = from => {
-    for (let i = from; i < lines.length; i++) {
-      const trimmed = lines[i].trim();
-      if (!trimmed || trimmed.startsWith("#")) continue;
-      return i;
-    }
-    return lines.length;
-  };
-  const first = nextContent(startIndex);
-  if (first >= lines.length) return [{}, startIndex];
-  const firstIndent = (lines[first].match(/^\s*/) || [""])[0].length;
-  if (firstIndent <= parentIndent) return [{}, startIndex];
-
-  function parseBlock(index, indent) {
-    const isList = /^-\s*(.*)$/.test(lines[index].trim());
-    const result = isList ? [] : {};
-    let i = index;
-    while (i < lines.length) {
-      i = nextContent(i);
-      if (i >= lines.length) break;
-      const line = lines[i];
-      const currentIndent = (line.match(/^\s*/) || [""])[0].length;
-      if (currentIndent < indent) break;
-      if (currentIndent > indent) break;
-      const trimmed = line.trim();
-
-      if (isList) {
-        const listItem = trimmed.match(/^-\s*(.*)$/);
-        if (!listItem) break;
-        const raw = listItem[1].trim();
-        if (raw) {
-          const colon = raw.indexOf(":");
-          if (colon > 0) {
-            const itemObject = {};
-            const itemKey = raw.slice(0, colon).trim();
-            const itemRawValue = raw.slice(colon + 1).trim();
-            itemObject[itemKey] = itemRawValue ? parseInlineYamlValue(itemRawValue) : {};
-            const child = nextContent(i + 1);
-            if (child < lines.length && (lines[child].match(/^\s*/) || [""])[0].length > indent) {
-              const [continuation, next] = parseBlock(child, (lines[child].match(/^\s*/) || [""])[0].length);
-              if (continuation && typeof continuation === "object" && !Array.isArray(continuation)) {
-                Object.assign(itemObject, continuation);
-              }
-              i = next;
-            } else {
-              i++;
-            }
-            result.push(itemObject);
-            continue;
-          }
+  const nextContent=from=>{for(let i=from;i<lines.length;i++){const t=lines[i].trim();if(!t||t.startsWith("#"))continue;return i;}return lines.length;};
+  const first=nextContent(startIndex);if(first>=lines.length)return[{},startIndex];
+  const firstIndent=(lines[first].match(/^\s*/)||[""])[0].length;if(firstIndent<=parentIndent)return[{},startIndex];
+  function parseBlock(index,indent){
+    const isList=/^-\s*(.*)$/.test(lines[index].trim()),result=isList?[]:{};let i=index;
+    while(i<lines.length){i=nextContent(i);if(i>=lines.length)break;const line=lines[i],currentIndent=(line.match(/^\s*/)||[""])[0].length;if(currentIndent!==indent)break;const trimmed=line.trim();
+      if(isList){const m=trimmed.match(/^-\s*(.*)$/);if(!m)break;const raw=m[1].trim();
+        if(raw){const colon=raw.indexOf(":");if(colon>0){const obj={},k=raw.slice(0,colon).trim(),rv=raw.slice(colon+1).trim();
+          if(/^[|>][+-]?$/.test(rv)){const[v,next]=parseYamlBlockScalar(lines,i+1,indent,rv);obj[k]=v;i=next;}
+          else{obj[k]=rv?parseInlineYamlValue(rv):{};const child=nextContent(i+1);if(child<lines.length&&(lines[child].match(/^\s*/)||[""])[0].length>indent){const[more,next]=parseBlock(child,(lines[child].match(/^\s*/)||[""])[0].length);if(more&&typeof more==="object"&&!Array.isArray(more))Object.assign(obj,more);i=next;}else i++;}
+          result.push(obj);continue;}
+          if(/^[|>][+-]?$/.test(raw)){const[v,next]=parseYamlBlockScalar(lines,i+1,indent,raw);result.push(v);i=next;continue;}
           result.push(parseInlineYamlValue(raw));
-        } else {
-          const child = nextContent(i + 1);
-          if (child < lines.length && (lines[child].match(/^\s*/) || [""])[0].length > indent) {
-            const [value, next] = parseBlock(child, (lines[child].match(/^\s*/) || [""])[0].length);
-            result.push(value);
-            i = next;
-            continue;
-          }
-          result.push("");
-        }
-        i++;
-        continue;
+        }else{const child=nextContent(i+1);if(child<lines.length&&(lines[child].match(/^\s*/)||[""])[0].length>indent){const[v,next]=parseBlock(child,(lines[child].match(/^\s*/)||[""])[0].length);result.push(v);i=next;continue;}result.push("");}
+        i++;continue;
       }
-
-      if (trimmed.startsWith("- ")) break;
-      const colon = trimmed.indexOf(":");
-      if (colon <= 0) { i++; continue; }
-      const key = trimmed.slice(0, colon).trim();
-      const raw = trimmed.slice(colon + 1).trim();
-      if (raw !== "") {
-        result[key] = parseInlineYamlValue(raw);
-        i++;
-      } else {
-        const child = nextContent(i + 1);
-        if (child < lines.length && (lines[child].match(/^\s*/) || [""])[0].length > indent) {
-          const [value, next] = parseBlock(child, (lines[child].match(/^\s*/) || [""])[0].length);
-          result[key] = value;
-          i = next;
-        } else {
-          result[key] = {};
-          i++;
-        }
-      }
-    }
-    return [result, i];
-  }
-  return parseBlock(first, firstIndent);
+      if(trimmed.startsWith("- "))break;const colon=trimmed.indexOf(":");if(colon<=0){i++;continue;}const k=trimmed.slice(0,colon).trim(),raw=trimmed.slice(colon+1).trim();
+      if(/^[|>][+-]?$/.test(raw)){const[v,next]=parseYamlBlockScalar(lines,i+1,indent,raw);result[k]=v;i=next;}
+      else if(raw){result[k]=parseInlineYamlValue(raw);i++;}
+      else{const child=nextContent(i+1);if(child<lines.length&&(lines[child].match(/^\s*/)||[""])[0].length>indent){const[v,next]=parseBlock(child,(lines[child].match(/^\s*/)||[""])[0].length);result[k]=v;i=next;}else{result[k]={};i++;}}
+    }return[result,i];
+  }return parseBlock(first,firstIndent);
 }
 
-function appendYamlNestedValue(out, key, value, indent = 0) {
-  const pad = " ".repeat(indent);
-  if (Array.isArray(value)) {
-    if (value.length === 0) { out.push(pad + key + ": []"); return; }
-    out.push(pad + key + ":");
-    for (const item of value) {
-      if (item && typeof item === "object" && !Array.isArray(item)) {
-        out.push(pad + "  -");
-        for (const [childKey, childValue] of Object.entries(item)) {
-          appendYamlNestedValue(out, childKey, childValue, indent + 4);
-        }
-      } else {
-        out.push(pad + "  - " + formatScalar(item));
-      }
-    }
-  } else if (value && typeof value === "object") {
-    if (Object.keys(value).length === 0) { out.push(pad + key + ": {}"); return; }
-    out.push(pad + key + ":");
-    for (const [childKey, childValue] of Object.entries(value)) {
-      appendYamlNestedValue(out, childKey, childValue, indent + 2);
-    }
-  } else {
-    out.push(pad + key + ": " + formatScalar(value));
-  }
+function appendYamlNestedValue(out,key,value,indent=0){
+  const pad=" ".repeat(indent),scalar=(prefix,v)=>{const text=String(v??"");if(text.includes("\n")){out.push(prefix+"|");for(const line of text.split("\n"))out.push(pad+"  "+line);}else out.push(prefix+formatScalar(v));};
+  if(Array.isArray(value)){if(!value.length){out.push(pad+key+": []");return;}out.push(pad+key+":");for(const item of value){if(item&&typeof item==="object"&&!Array.isArray(item)){out.push(pad+"  -");for(const[k,v]of Object.entries(item))appendYamlNestedValue(out,k,v,indent+4);}else scalar(pad+"  - ",item);}}
+  else if(value&&typeof value==="object"){if(!Object.keys(value).length){out.push(pad+key+": {}");return;}out.push(pad+key+":");for(const[k,v]of Object.entries(value))appendYamlNestedValue(out,k,v,indent+2);}
+  else scalar(pad+key+": ",value);
 }
 
-function parseYamlStream(text) {
-  const chunks = text.split(/^---\s*$/gm);
-  const docs = [];
-
-  for (const rawChunk of chunks) {
-    if (!rawChunk || !rawChunk.trim()) continue;
-    const lines = rawChunk.split(/\r?\n/);
-    const entries = [];
-    let currentKey = null;
-    let groupIndex = 0;
-
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
-      const trimmed = line.trim();
-      if (!trimmed) {
-        if (entries.length > 0) groupIndex++;
-        continue;
-      }
-      if (trimmed.startsWith("#")) continue;
-
-      const listMatch = line.match(/^\s*-\s+(.*)$/);
-      if (listMatch && currentKey !== null) {
-        const last = entries[entries.length - 1];
-        if (!Array.isArray(last.value)) last.value = [];
-        last.value.push(unquote(listMatch[1]));
-        continue;
-      }
-
-      const kvIdx = line.indexOf(":");
-      if (kvIdx > 0) {
-        const key = line.slice(0, kvIdx).trim();
-        const rawVal = line.slice(kvIdx + 1).trim();
-        currentKey = key;
-        const isMetaDocument = entries.some(entry =>
-          (entry.key === "id" && entry.value === "@meta@") ||
-          (entry.key === "type" && entry.value === "Meta")
-        );
-        if (rawVal === "") {
-          // Parse nested objects/lists for every document, not only @meta@.
-          // This is required for repeated structured GEDCOM occurrences.
-          const [nestedValue, nextIndex] = parseNestedYamlValue(lines, i + 1, (line.match(/^\s*/) || [""])[0].length);
-          if (nextIndex > i + 1) {
-            entries.push({ key, value: nestedValue, group: groupIndex });
-            i = nextIndex - 1;
-          } else {
-            // A key without a value or nested block is YAML null, not an empty list.
-            entries.push({ key, value: null, group: groupIndex });
-          }
-        } else {
-          entries.push({ key, value: unquote(rawVal), group: groupIndex });
-        }
-      }
+function parseYamlStream(text){
+  const chunks=text.split(/^---\s*$/gm),docs=[];
+  for(const rawChunk of chunks){if(!rawChunk||!rawChunk.trim())continue;const lines=rawChunk.split(/\r?\n/),entries=[];let groupIndex=0;
+    for(let i=0;i<lines.length;i++){const line=lines[i],trimmed=line.trim();if(!trimmed){if(entries.length)groupIndex++;continue;}if(trimmed.startsWith("#"))continue;
+      const kv=line.indexOf(":");if(kv<=0)continue;const key=line.slice(0,kv).trim(),raw=line.slice(kv+1).trim();
+      if(/^[|>][+-]?$/.test(raw)){const[value,next]=parseYamlBlockScalar(lines,i+1,(line.match(/^\s*/)||[""])[0].length,raw);entries.push({key,value,group:groupIndex});i=next-1;}
+      else if(!raw){const[value,next]=parseNestedYamlValue(lines,i+1,(line.match(/^\s*/)||[""])[0].length);if(next>i+1){entries.push({key,value,group:groupIndex});i=next-1;}else entries.push({key,value:null,group:groupIndex});}
+      else entries.push({key,value:unquote(raw),group:groupIndex});
     }
-
-    if (entries.length > 0) {
-      const map = {};
-      entries.forEach(e => { map[e.key] = e.value; });
-      docs.push({ id: map.id || "", type: map.type || "Record", entries, map });
-    }
-  }
-  return docs;
+    if(entries.length){const map={};entries.forEach(e=>map[e.key]=e.value);docs.push({id:map.id||"",type:map.type||"Record",entries,map});}
+  }return docs;
 }
 
-function serializeYamlStream(docs) {
-  return docs.map(doc => {
-    const out = ["---"];
-    let prevGroup = null;
-    for (const entry of doc.entries) {
-      if (prevGroup !== null && entry.group !== prevGroup) {
-        out.push("");
-      }
-      prevGroup = entry.group;
-      if (entry.value === null || entry.value === undefined) {
-        out.push(entry.key + ":");
-      } else if (entry.value && typeof entry.value === "object") {
-        appendYamlNestedValue(out, entry.key, entry.value);
-      } else {
-        out.push(entry.key + ": " + formatScalar(entry.value));
-      }
-    }
-    return out.join("\n");
-  }).join("\n") + "\n";
+function serializeYamlStream(docs){
+  return docs.map(doc=>{const out=["---"];let prevGroup=null;for(const entry of doc.entries){if(prevGroup!==null&&entry.group!==prevGroup)out.push("");prevGroup=entry.group;if(entry.value===null||entry.value===undefined)out.push(entry.key+":");else appendYamlNestedValue(out,entry.key,entry.value);}return out.join("\n");}).join("\n")+"\n";
 }
 
 function formatScalar(val) {
@@ -2482,13 +2342,25 @@ function convertGedcomToOgf(gedText) {
       entries.push({ key, value, group });
     }
 
+    function gedcomNodeValue(node) {
+      let value = String(node?.val ?? "");
+      for (const child of node?.children || []) {
+        if (child.tag === "CONC") value += String(child.val ?? "");
+        else if (child.tag === "CONT") value += "\n" + String(child.val ?? "");
+      }
+      return value;
+    }
+    function gedcomStructuralChildren(node) {
+      return (node?.children || []).filter(child => child.tag !== "CONC" && child.tag !== "CONT");
+    }
+
     function buildStructuredOccurrence(node) {
       const occurrence = {};
       // Preserve a value carried by a structured parent without inventing a
       // semantic GEDCOM-to-OGF field name.
-      if (node.val !== "") occurrence.value = node.val;
+      if (gedcomNodeValue(node) !== "") occurrence.value = gedcomNodeValue(node);
       const childGroups = new Map();
-      for (const child of node.children || []) {
+      for (const child of gedcomStructuralChildren(node)) {
         if (!childGroups.has(child.tag)) childGroups.set(child.tag, []);
         childGroups.get(child.tag).push(child);
       }
@@ -2496,13 +2368,13 @@ function convertGedcomToOgf(gedText) {
         const childKey = cleanTag(childTag);
         if (occurrences.length > 1) {
           occurrence[childKey] = occurrences.map(child =>
-            child.children && child.children.length ? buildStructuredOccurrence(child) : child.val
+            gedcomStructuralChildren(child).length ? buildStructuredOccurrence(child) : gedcomNodeValue(child)
           );
         } else {
           const child = occurrences[0];
-          occurrence[childKey] = child.children && child.children.length
+          occurrence[childKey] = gedcomStructuralChildren(child).length
             ? buildStructuredOccurrence(child)
-            : child.val;
+            : gedcomNodeValue(child);
         }
       }
       return occurrence;
@@ -2511,11 +2383,12 @@ function convertGedcomToOgf(gedText) {
     function emitGedcomChildren(children, parentPath) {
       const childGroups = new Map();
       for (const child of children || []) {
+        if (child.tag === "CONC" || child.tag === "CONT") continue;
         if (!childGroups.has(child.tag)) childGroups.set(child.tag, []);
         childGroups.get(child.tag).push(child);
       }
       for (const [childTag, occurrences] of childGroups) {
-        if (occurrences.length > 1 && occurrences.some(node => node.children && node.children.length)) {
+        if (occurrences.length > 1 && occurrences.some(node => gedcomStructuralChildren(node).length)) {
           const groupedKey = parentPath
             ? `${parentPath.toLowerCase().replace(/\./g, "_")}_${cleanTag(childTag)}`
             : cleanTag(childTag);
@@ -2540,7 +2413,7 @@ function convertGedcomToOgf(gedText) {
       // They are syntax markers, not part of the person's display name.
       // Remove them only from the top-level NAME value on INDI records;
       // keep all other GEDCOM values and NAME subfields unchanged.
-      let value = node.val;
+      let value = gedcomNodeValue(node);
       if (rec.tag === "INDI" && parentPath === "" && node.tag === "NAME") {
         value = value.replace(/\//g, "").trim();
       }
@@ -2575,7 +2448,7 @@ function convertGedcomToOgf(gedText) {
       // A valueless structural parent (e.g. BIRT) is only a path component;
       // do not create an extra empty OGF field for it. Keep values on parents
       // when present (e.g. NAME), and preserve empty leaf values.
-      if (value !== null && (value !== "" || node.children.length === 0)) {
+      if (value !== null && (value !== "" || gedcomStructuralChildren(node).length === 0)) {
         addEntry(key, value);
       }
 
@@ -2587,7 +2460,7 @@ function convertGedcomToOgf(gedText) {
         for (const filePath of objectFiles) addEntry("obje_file", filePath);
       }
 
-      emitGedcomChildren(node.children, gedcomPath);
+      emitGedcomChildren(gedcomStructuralChildren(node), gedcomPath);
     }
 
     // Group repeated structured root tags as ordered lists of occurrence

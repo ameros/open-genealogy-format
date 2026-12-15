@@ -162,7 +162,20 @@ Values are preserved, subject only to explicitly documented structural
 handling such as removal of GEDCOM name-delimiter slashes from a top-level
 personal name.
 
-### 5.3 Structural parents
+### 5.3 Multiline values and GEDCOM continuations
+
+YAML block scalars are supported for scalar values at the document root and
+inside nested objects and repeated lists. Folded style (`>`) joins wrapped
+source lines with spaces for continuous paragraph display. Literal style
+(`|`) preserves line breaks in the stored value.
+
+During GEDCOM import, `CONC` appends its text directly to the immediately
+preceding value without inserting a separator. `CONT` appends a newline and
+then its text. Both tags are continuation syntax, not OGF fields; the importer
+must not emit `conc` or `cont` keys. Continuations work for root values,
+nested values and repeated structured occurrences while preserving source order.
+
+### 5.4 Structural parents
 
 A structural parent that has child tags but no own value must not produce an
 empty field when it occurs once.
