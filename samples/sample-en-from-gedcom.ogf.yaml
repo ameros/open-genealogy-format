@@ -408,13 +408,13 @@ deat_plac: Kossuth, Alcom Co., MS
 
 refn: Clinton-11
 
-note: Hattie Hayes has conflicting dates and places of birth.
-note_cont:
-  - Her death certificate says that she was born 26 July 1863
-  - which is clearly impossible as her son Robert E. Ayers
-  - reported in 1900 that his date of birth was Feb. 1871.
-  - In the 1900 U.S. census her middle initial was "A" but
-  - the 1870 U.S. census reports a Hattie J. Ayers aged 19,
+note: >
+  Hattie Hayes has conflicting dates and places of birth.
+  Her death certificate says that she was born 26 July 1863
+  which is clearly impossible as her son Robert E. Ayers
+  reported in 1900 that his date of birth was Feb. 1871.
+  In the 1900 U.S. census her middle initial was "A" but
+  the 1870 U.S. census reports a Hattie J. Ayers aged 19,
 ---
 id: "@I19@"
 type: Individual
@@ -442,12 +442,14 @@ buri_plac: Red Level Cem., AL
 
 refn: Clinton-12
 
-note: A family story says that James M. Cassidy and his brother
-note_cont:
-  - Noah Cassidy traveled by train to Alabama to visit relatives.
-  - It was very hot on the train and when they arrived the
-  - weather was cold.
-  - James developed pneumonia and died at Red Level shortly thereafter.
+note: >
+  A family story says that James M. Cassidy and his brother
+  Noah Cassidy traveled by train to Alabama to visit relatives.
+  It was very hot on the train and when they arrived the
+  weather was cold.
+  James developed pneumonia and died at Red Level shortly thereafter.
+
+deat: Y
 ---
 id: "@I21@"
 type: Individual
@@ -483,8 +485,9 @@ buri_plac: Oak Grove Cem., DeRoan Twp., Hempstead C
 
 refn: Clinton-14
 
-note: In the 1900 census, he is listed as Lemar N. Grisham with
-note_cont: a date of birth of Sept. 1879.
+note: >
+  In the 1900 census, he is listed as Lemar N. Grisham with
+  a date of birth of Sept. 1879..
 ---
 id: "@I23@"
 type: Individual
@@ -520,12 +523,12 @@ buri_plac: Lowry Cemetery, Tippah Co., MS
 
 refn: Clinton-16
 
-note: Thomas Jefferson Blythe served as a Private in the 34th
-note_cont:
-  - Mississippi Infantry, Confederate States of America from
-  - 1862 through 1865. He was a resident of Marshall County,
-  - Mississippi in the 1850 U.S. census and at Tippah County,
-  - Mississippi in the 1860 census.
+note: |
+  Thomas Jefferson Blythe served as a Private in the 34th
+  Mississippi Infantry, Confederate States of America from
+  1862 through 1865. He was a resident of Marshall County,
+  Mississippi in the 1850 U.S. census and at Tippah County,
+  Mississippi in the 1860 census.
 ---
 id: "@I25@"
 type: Individual
@@ -541,8 +544,9 @@ deat_date: ABT 1865
 
 refn: Clinton-17
 
-note: Esther Elvira Baum died "during the Civil War" according to
-note_cont: the obituary of her son Henry Patton Foote Blythe.
+note: >
+  Esther Elvira Baum died "during the Civil War" according to
+  the obituary of her son Henry Patton Foote Blythe.
 ---
 id: "@I26@"
 type: Individual
@@ -570,13 +574,15 @@ deat_plac: Parker Co., TX
 
 refn: Clinton-18
 
-note: He served as a Private in H 23 Mississippi Infantry, C.S.A.,
-note_cont:
-  - enlisting 19 Sep 1861 and served until discharged from a
-  - Union prison 19 June 1865. With his regiment he was captured
-  - at the Battle of Fort Donelson, 19 feb. 1862; exchanged
-  - at Vicksburg 3 Sep 1862 and captured near Nashville 15 Dec 1864.
-  - Both times he was imprisoned at Camp Douglas near Chicago.
+note: >
+  He served as a Private in H 23 Mississippi Infantry, C.S.A.,
+  enlisting 19 Sep 1861 and served until discharged from a
+  Union prison 19 June 1865. With his regiment he was captured
+  at the Battle of Fort Donelson, 19 feb. 1862; exchanged
+  at Vicksburg 3 Sep 1862 and captured near Nashville 15 Dec 1864.
+  Both times he was imprisoned at Camp Douglas near Chicago.
+
+deat: Y
 ---
 id: "@I28@"
 type: Individual
@@ -808,11 +814,13 @@ buri_plac: Chewalla Baptist, Marshall Co., MS
 
 refn: Clinton-34
 
-note: The earliest record of Moses Baum is in Rutherford
-note_cont:
-  - "County, Tennessee in 1827: indictments for \"riot\" were"
-  - found against Samuel Green, Samuel Wilson, Moses Baum
-  - and Thomas Baum who were fined $10 apiece.
+note: >
+  The earliest record of Moses Baum is in Rutherford
+  County, Tennessee in 1827: indictments for "riot" were
+  found against Samuel Green, Samuel Wilson, Moses Baum
+  and Thomas Baum who were fined $10 apiece.
+
+deat: Y
 ---
 id: "@I44@"
 type: Individual
@@ -829,8 +837,11 @@ deat_plac: Marshall Co., MS
 
 refn: Clinton-35
 
-note: R. A. Pierce suggests that Mary may have been the daughter
-note_cont: of Ephraim Farr, a Rutherford Co. neighbor of Lemeul Baum.
+note: >
+  R. A. Pierce suggests that Mary may have been the daughter
+  of Ephraim Farr, a Rutherford Co. neighbor of Lemeul Baum.
+
+deat: Y
 ---
 id: "@I45@"
 type: Individual
@@ -1435,14 +1446,14 @@ birt_quay: 2
 
 refn: Reagan-1
 
-note: Won the 1980 election over president Jimmy Carter and John Anderson by a
-note_cont:
-  - popular vote of 43,899,248 to 35,481,435 and 5,719,437, and an electoral vote
-  - of 489 to 49 and 0. Was reelected in 1984 over Walter F. Mondale by a popular
-  - vote of 54,450,603 to 37,573,671 and an electoral vote of 525 to 13. His
-  - successor George Bush was his vice-president during both terms. Was an actor
-  - before he became a public official. Was shot on March 30, 1981 by John W.
-  - Hinckley Jr., but recovered within two months.
+note: >
+  Won the 1980 election over president Jimmy Carter and John Anderson by a
+  popular vote of 43,899,248 to 35,481,435 and 5,719,437, and an electoral vote
+  of 489 to 49 and 0. Was reelected in 1984 over Walter F. Mondale by a popular
+  vote of 54,450,603 to 37,573,671 and an electoral vote of 525 to 13. His
+  successor George Bush was his vice-president during both terms. Was an actor
+  before he became a public official. Was shot on March 30, 1981 by John W.
+  Hinckley Jr., but recovered within two months.
 ---
 id: "@I90@"
 type: Individual
@@ -2553,14 +2564,16 @@ buri_plac: Yorba Linda, California
 
 refn: Nixon-1
 
-note: Graduated Whittier College 1934, graduated Duke Law School 1937, Congressman,
-note_cont:
-  - Senator, Vice-President. Was elected over Hubert Humphrey and George C.
-  - Wallace in 1968 by a popular vote of 31,785,480 to 31,275,166 and 9,906,473,
-  - and an electoral vote of 301 to 191 and 46. Spiro T. Agnew was his vice-
-  - president during his first term. Reelected in 1972 over George S. McGovern
-  - and John J. Schmitz by votes of 47,170,179 to 29,171,791 and 1,090,673, and
-  - 520 to 17 and 0. Now his successor Gerald R. Ford became vice-president.
+note: >
+  Graduated Whittier College 1934, graduated Duke Law School 1937, Congressman,
+  Senator, Vice-President. Was elected over Hubert Humphrey and George C.
+  Wallace in 1968 by a popular vote of 31,785,480 to 31,275,166 and 9,906,473,
+  and an electoral vote of 301 to 191 and 46. Spiro T. Agnew was his vice-
+  president during his first term. Reelected in 1972 over George S. McGovern
+  and John J. Schmitz by votes of 47,170,179 to 29,171,791 and 1,090,673, and
+  520 to 17 and 0. Now his successor Gerald R. Ford became vice-president.
+
+deat: Y
 ---
 id: "@I186@"
 type: Individual
@@ -4301,14 +4314,16 @@ buri_plac: Oak Ridge Cemetary,Springfield, Illinois
 
 refn: Lincoln-1
 
-note: Won the 1860 election over the two democratic candidates Stephen A. Douglas
-note_cont:
-  - and John C. Breckinridge by a popular vote of 1,865,593 to 1,382,713 and
-  - 848,356 and an electoral vote of 180 to 12 and 72. Was reelected in 1864 over
-  - George B. McClellan by votes of 2,206,938 to 1,803,787 and 212 to 21. Hannibal
-  - Hamlin served as vice-president during his first term 1861-1865, Andrew
-  - Johnson during his second term until his assassination by John Wilkes Booth
-  - on Good Friday, April 14, 1865 at Ford's Theater. Called "Honest Abe".
+note: >
+  Won the 1860 election over the two democratic candidates Stephen A. Douglas
+  and John C. Breckinridge by a popular vote of 1,865,593 to 1,382,713 and
+  848,356 and an electoral vote of 180 to 12 and 72. Was reelected in 1864 over
+  George B. McClellan by votes of 2,206,938 to 1,803,787 and 212 to 21. Hannibal
+  Hamlin served as vice-president during his first term 1861-1865, Andrew
+  Johnson during his second term until his assassination by John Wilkes Booth
+  on Good Friday, April 14, 1865 at Ford's Theater. Called "Honest Abe".
+
+deat: Y
 ---
 id: "@I328@"
 type: Individual
@@ -4742,8 +4757,11 @@ deat_quay: 2
 
 refn: Lincoln-34
 
-note: Richard Salter was a lawyer, judge and colonial legislator of Monmouth County,
-note_cont: NJ.
+note: >
+  Richard Salter was a lawyer, judge and colonial legislator of Monmouth County,
+  NJ.
+
+deat: Y
 ---
 id: "@I357@"
 type: Individual
@@ -4770,8 +4788,9 @@ sex: M
 
 refn: Lincoln-36
 
-note: Birth place unknown, but lived in Marcus Hook, PA and was a member of the
-note_cont: Quaker Meeting in Concord, PA.
+note: >
+  Birth place unknown, but lived in Marcus Hook, PA and was a member of the
+  Quaker Meeting in Concord, PA.
 ---
 id: "@I359@"
 type: Individual
@@ -5093,11 +5112,13 @@ deat_quay: 2
 
 refn: Lincoln-130
 
-note: Rev. John Lyford was a graduate of Magdalen College (A.B. 1597, A.M. 1602) and
-note_cont:
-  - was first a minister at Leverlegkish, near Laughgaid, Armagh, Ireland. He
-  - later preached at Plymouth, Massachusetts and even later at Hull, Cape Ann and
-  - Salem, Massachusetts and finally in Virginia.
+note: >
+  Rev. John Lyford was a graduate of Magdalen College (A.B. 1597, A.M. 1602) and
+  was first a minister at Leverlegkish, near Laughgaid, Armagh, Ireland. He
+  later preached at Plymouth, Massachusetts and even later at Hull, Cape Ann and
+  Salem, Massachusetts and finally in Virginia.
+
+deat: Y
 ---
 id: "@I383@"
 type: Individual
@@ -5203,8 +5224,11 @@ deat_quay: 2
 
 refn: Lincoln-142
 
-note: Was minister of the First Baptist Church at Newport, RI. Emigrated from
-note_cont: Didsbury, Lancashire, England to Newport in 1630.
+note: >
+  Was minister of the First Baptist Church at Newport, RI. Emigrated from
+  Didsbury, Lancashire, England to Newport in 1630.
+
+deat: Y
 ---
 id: "@I391@"
 type: Individual
@@ -5398,12 +5422,14 @@ buri_plac: Mount Vernon, Fairfax Co., Virginia
 
 refn: Washington-1
 
-note: Was elected without opponent by 69 electoral votes. Was in office from
-note_cont:
-  - 1789 to 1797 (two terms). His vice-president was his successor John Adams.
-  - Refused to run for a third term and - thereby - inofficially instituted the
-  - 2-term rule for american presidents, the only exception being Franklin Delano
-  - Roosevelt.
+note: >
+  Was elected without opponent by 69 electoral votes. Was in office from
+  1789 to 1797 (two terms). His vice-president was his successor John Adams.
+  Refused to run for a third term and - thereby - inofficially instituted the
+  2-term rule for american presidents, the only exception being Franklin Delano
+  Roosevelt.
+
+deat: Y
 ---
 id: "@I407@"
 type: Individual
@@ -5652,8 +5678,11 @@ buri_quay: 0
 
 refn: Washington-16
 
-note: Rector of Purleigh and Little Braxted, Essex, Fellow
-note_cont: and Lecturer of Brasenose College.
+note: >
+  Rector of Purleigh and Little Braxted, Essex, Fellow
+  and Lecturer of Brasenose College.
+
+deat: Y
 ---
 id: "@I421@"
 type: Individual
@@ -5753,8 +5782,11 @@ deat_quay: 2
 
 refn: Washington-22
 
-note: Secretary of the Colony and Acting Governor
-note_cont: of Virginia (1638-39)
+note: >
+  Secretary of the Colony and Acting Governor
+  of Virginia (1638-39)
+
+deat: Y
 ---
 id: "@I427@"
 type: Individual
@@ -5906,8 +5938,11 @@ deat_quay: 2
 
 refn: Washington-46
 
-note: French Huguenot settler of Elizabeth City, Charles City
-note_cont: and York County, VA
+note: >
+  French Huguenot settler of Elizabeth City, Charles City
+  and York County, VA
+
+deat: Y
 ---
 id: "@I437@"
 type: Individual
@@ -6117,10 +6152,12 @@ buri_quay: 2
 
 refn: Washington-90
 
-note: Of Haines Hill, Hurst, Berkshire & Westminster.
-note_cont:
-  - Clerk of the Signet & Deputy Clerk of the Privy Council,
-  - knighted 23 July 1603
+note: >
+  Of Haines Hill, Hurst, Berkshire & Westminster.
+  Clerk of the Signet & Deputy Clerk of the Privy Council,
+  knighted 23 July 1603
+
+deat: Y
 ---
 id: "@I454@"
 type: Individual
@@ -6145,8 +6182,9 @@ occu: Sir
 
 refn: Washington-182
 
-note: Royal Champion at the coronations of Edward VI, Mary I
-note_cont: and Elizabeth I. M.P. for Lincolnshire.
+note: >
+  Royal Champion at the coronations of Edward VI, Mary I
+  and Elizabeth I. M.P. for Lincolnshire.
 ---
 id: "@I456@"
 type: Individual
@@ -7958,8 +7996,11 @@ deat_quay: 2
 
 refn: Washing-136464
 
-note: of Helmsley
-note_cont: One of the original Sureties of the Magna Carta
+note: >
+  of Helmsley
+  One of the original Sureties of the Magna Carta
+
+deat: Y
 ---
 id: "@I608@"
 type: Individual
@@ -7985,8 +8026,11 @@ deat_quay: 2
 
 refn: Washing-136468
 
-note: of Belvoir, Leicester
-note_cont: One of the original Magna Carta Sureties
+note: >
+  of Belvoir, Leicester
+  One of the original Magna Carta Sureties
+
+deat: Y
 ---
 id: "@I610@"
 type: Individual
@@ -8971,13 +9015,13 @@ birt_quay: 2
 
 refn: Bush-1
 
-note: Was vice-president under Ronald Reagan and won the 1988 Election over Michael
-note_cont:
-  - S. Dukakis by a popular vote of 47,917,341 to 41,013,030 and an electoral vote
-  - of 426 to 112. J. Danforth Quayle was his vice-president. Lost the 1992
-  - election to Bill Clinton. Had served as US Representative to the United
-  - Nations under Richard Nixon. Became director of the Central Intelligence
-  - Agency in 1976 and vice-president in 1980.
+note: >
+  Was vice-president under Ronald Reagan and won the 1988 Election over Michael
+  S. Dukakis by a popular vote of 47,917,341 to 41,013,030 and an electoral vote
+  of 426 to 112. J. Danforth Quayle was his vice-president. Lost the 1992
+  election to Bill Clinton. Had served as US Representative to the United
+  Nations under Richard Nixon. Became director of the Central Intelligence
+  Agency in 1976 and vice-president in 1980.
 ---
 id: "@I699@"
 type: Individual
@@ -12472,8 +12516,11 @@ deat_quay: 2
 
 refn: Bush-154
 
-note: There is some confusion on the name of this person. His first name was
-note_cont: either Baltis or Balthazar. His last name was spelled Fout or Fought or
+note: >
+  There is some confusion on the name of this person. His first name was
+  either Baltis or Balthazar. His last name was spelled Fout or Fought or
+
+deat: Y
 ---
 id: "@I960@"
 type: Individual
@@ -16899,12 +16946,14 @@ buri_plac: Harrison Tomb, North Bend, Ohio
 
 refn: Harrison-4
 
-note: Was elected in 1840 over his predecessor Martin Van Buren by a popular vote of
-note_cont:
-  - 1,274,624 to 1,127,781 and an electoral vote of 234 to 60. Chose as vice-
-  - president John Tyler, who succeeded him after a single month in office. Was
-  - the oldest man to be elected president, the first to die in office, and served
-  - the shortest time as president.
+note: >
+  Was elected in 1840 over his predecessor Martin Van Buren by a popular vote of
+  1,274,624 to 1,127,781 and an electoral vote of 234 to 60. Chose as vice-
+  president John Tyler, who succeeded him after a single month in office. Was
+  the oldest man to be elected president, the first to die in office, and served
+  the shortest time as president.
+
+deat: Y
 ---
 id: "@I1476@"
 type: Individual
@@ -16925,11 +16974,13 @@ buri_plac: Crown Hill Cem., Indianapolis, Indiana
 
 refn: Harrison-1
 
-note: Won the 1888 electoral vote by 233 to 168 for his predecessor and successor
-note_cont:
-  - Grover Cleveland, even though Cleveland had won the popular vote by 5,537,857
-  - to 5,447,129. Lost the 1892 election to Cleveland. Chose Levi P. Morton to
-  - be his vice-president.
+note: >
+  Won the 1888 electoral vote by 233 to 168 for his predecessor and successor
+  Grover Cleveland, even though Cleveland had won the popular vote by 5,537,857
+  to 5,447,129. Lost the 1892 election to Cleveland. Chose Levi P. Morton to
+  be his vice-president.
+
+deat: Y
 ---
 id: "@I1477@"
 type: Individual
@@ -17668,13 +17719,15 @@ buri_plac: Greenville, Tennessee
 
 refn: AJohnson-1
 
-note: Was never elected; became president upon the assassination of Abraham Lincoln.
-note_cont:
-  - Was in office 1865-1869. Is the only man in american history to attain all 4
-  - kinds of public office - legislative, judicial, military, and executive - and
-  - was both Vice-President and President, yet he had no formal schooling. He was
-  - a tailor by trade, and his wife taught him to read and write. Only president
-  - to be impeached, but acquitted.
+note: >
+  Was never elected; became president upon the assassination of Abraham Lincoln.
+  Was in office 1865-1869. Is the only man in american history to attain all 4
+  kinds of public office - legislative, judicial, military, and executive - and
+  was both Vice-President and President, yet he had no formal schooling. He was
+  a tailor by trade, and his wife taught him to read and write. Only president
+  to be impeached, but acquitted.
+
+deat: Y
 ---
 id: "@I1545@"
 type: Individual
@@ -17873,14 +17926,16 @@ buri_plac: Youngs Mem. Cem.,Oyster Bay,Long Island,
 
 refn: Roosevelt-1
 
-note: Ascended to the presidency through the death of William McKinley. Won the
-note_cont:
-  - 1904 election over Alton B. Parker by a popular vote of 7,628,461 to
-  - 5,084,223 and an electoral vote of 336 to 140. Nickname "Teddy"; a cartoon
-  - of Roosevelt in The Washington Post depicting the tenderhearted President
-  - refusing to shoot a bear cub inspiring the "teddy bear". Became the first
-  - American to receive the Nobel Piece Prize. Made another bid for the high
-  - office in 1912, because he was dissatisfied with William Taft's performance.
+note: >
+  Ascended to the presidency through the death of William McKinley. Won the
+  1904 election over Alton B. Parker by a popular vote of 7,628,461 to
+  5,084,223 and an electoral vote of 336 to 140. Nickname "Teddy"; a cartoon
+  of Roosevelt in The Washington Post depicting the tenderhearted President
+  refusing to shoot a bear cub inspiring the "teddy bear". Became the first
+  American to receive the Nobel Piece Prize. Made another bid for the high
+  office in 1912, because he was dissatisfied with William Taft's performance.
+
+deat: Y
 ---
 id: "@I1561@"
 type: Individual
@@ -18157,14 +18212,16 @@ buri_plac: Abilene, Kansas
 
 refn: Eisenhower-1
 
-note: Defeated Adlai E. Stevenson in the 1952 and 1956 elections. The 1952 popular
-note_cont:
-  - vote was 33,936,234 to 27,314,992, the electoral vote 442 to 89. The 1956
-  - votes were 35,590,472 to 26,022,752 and 457 to 73 (one democratic elector
-  - voted for Walter B. Jones of Alabama). His vice-president was the 37th
-  - president, Richard M. Nixon, who lost the close 1960 election to John F.
-  - Kennedy. Eisenhower was Supreme Allied Commander to Europe during WW II.
-  - Called "Ike".
+note: >
+  Defeated Adlai E. Stevenson in the 1952 and 1956 elections. The 1952 popular
+  vote was 33,936,234 to 27,314,992, the electoral vote 442 to 89. The 1956
+  votes were 35,590,472 to 26,022,752 and 457 to 73 (one democratic elector
+  voted for Walter B. Jones of Alabama). His vice-president was the 37th
+  president, Richard M. Nixon, who lost the close 1960 election to John F.
+  Kennedy. Eisenhower was Supreme Allied Commander to Europe during WW II.
+  Called "Ike".
+
+deat: Y
 ---
 id: "@I1584@"
 type: Individual
@@ -18378,13 +18435,13 @@ birt_plac: Brookline, Massachusetts
 
 refn: Kennedy-1
 
-note: Won the close 1960 election over then vice-president Richard Nixon by a
-note_cont:
-  - popular vote of 34,226,731 to 34,108,157 and an electoral vote of 303 to 219
-  - (14 democratic electors and one republican elector voted for Virginia Senator
-  - Harry F. Byrd). Was succeeded by his vice-president Lyndon B. Johnson. Well
-  - remembered is the sentence "... ask not what your country can do for you - ask
-  - what you can do for your country" in his inaugural speech.
+note: >
+  Won the close 1960 election over then vice-president Richard Nixon by a
+  popular vote of 34,226,731 to 34,108,157 and an electoral vote of 303 to 219
+  (14 democratic electors and one republican elector voted for Virginia Senator
+  Harry F. Byrd). Was succeeded by his vice-president Lyndon B. Johnson. Well
+  remembered is the sentence "... ask not what your country can do for you - ask
+  what you can do for your country" in his inaugural speech.
 
 obje_file: usa-presidents/individuals/Kennedy-John-1604/John_F._Kennedy,_White_House_color_photo_portrait.jpg
 obje_titl: John F Kennedy / Cecil Stoughton, White House / public domain
@@ -18989,11 +19046,11 @@ birt_plac: Omaha, Nebraska
 
 refn: Ford-1
 
-note: Became President when Richard Nixon resigned on August 9, 1974 following the
-note_cont:
-  - Watergate scandal. The only man in the US history who has held the office
-  - of president and vice-president without being elected to either office. Was
-  - narrowly defeated in the 1976 election by Jimmy Carter.
+note: >
+  Became President when Richard Nixon resigned on August 9, 1974 following the
+  Watergate scandal. The only man in the US history who has held the office
+  of president and vice-president without being elected to either office. Was
+  narrowly defeated in the 1976 election by Jimmy Carter.
 ---
 id: "@I1656@"
 type: Individual
@@ -19157,12 +19214,12 @@ birt_plac: Plains, Georgia
 
 refn: Carter-1
 
-note: Won the 1976 election over president Gerald Ford and Eugene J. McCarthy by a
-note_cont:
-  - popular vote of 41,426,405 to 39,147,402 and 749,400, and an electoral vote of
-  - 297 to 240 and 0 (one republican elector voted for former California govenor
-  - and later president Ronald W. Reagan). Walter Mondale was his vice-president.
-  - Lost the 1980 election to Ronald Reagan.
+note: >
+  Won the 1976 election over president Gerald Ford and Eugene J. McCarthy by a
+  popular vote of 41,426,405 to 39,147,402 and 749,400, and an electoral vote of
+  297 to 240 and 0 (one republican elector voted for former California govenor
+  and later president Ronald W. Reagan). Walter Mondale was his vice-president.
+  Lost the 1980 election to Ronald Reagan.
 ---
 id: "@I1672@"
 type: Individual
@@ -19309,10 +19366,12 @@ buri_plac: Hollywood Cemetary, Richmond, Virginia
 
 refn: Tyler-1
 
-note: Was never elected to office; attained the presidency through the death of his
-note_cont:
-  - predecessor William Henry Harrison, whose vice-president he was. Samuel L.
-  - Southard, president pro tempore of the Senate served as his vice-president.
+note: >
+  Was never elected to office; attained the presidency through the death of his
+  predecessor William Henry Harrison, whose vice-president he was. Samuel L.
+  Southard, president pro tempore of the Senate served as his vice-president.
+
+deat: Y
 ---
 id: "@I1686@"
 type: Individual
@@ -19852,13 +19911,15 @@ buri_plac: Princeton, New Jersey
 
 refn: Cleveland-1
 
-note: Won the 1884 election over James G. Blaine by a popular vote of 4,879,507 to
-note_cont:
-  - 4,850,293 and an electoral vote of 219 to 182. Lost the 1888 election to
-  - Bejamin Harrison, but won again in 1892 over Harrison and James Weaver by
-  - votes of 5,555,426 to 5,182,690 and 1,029,846, and 277 to 145 and 22. Was the
-  - only president to married in the White House, and the only president to be
-  - elected to non-consecutive terms.
+note: >
+  Won the 1884 election over James G. Blaine by a popular vote of 4,879,507 to
+  4,850,293 and an electoral vote of 219 to 182. Lost the 1888 election to
+  Bejamin Harrison, but won again in 1892 over Harrison and James Weaver by
+  votes of 5,555,426 to 5,182,690 and 1,029,846, and 277 to 145 and 22. Was the
+  only president to married in the White House, and the only president to be
+  elected to non-consecutive terms.
+
+deat: Y
 ---
 id: "@I1736@"
 type: Individual
@@ -19873,11 +19934,13 @@ birt_plac: Buffalo, New York
 deat_date: 29 OCT 1947
 deat_plac: Baltimore, Maryland
 
-note: Benjamin Harrison won the 1888 election, but Mrs. Cleveland told the servants
-note_cont:
-  - to take good care of the White House. "I want everything just the way it is
-  - now when we come back," she said. "That will be exactly four years from now."
-  - She was right ...
+note: >
+  Benjamin Harrison won the 1888 election, but Mrs. Cleveland told the servants
+  to take good care of the White House. "I want everything just the way it is
+  now when we come back," she said. "That will be exactly four years from now."
+  She was right ...
+
+deat: Y
 ---
 id: "@I1737@"
 type: Individual
@@ -20177,14 +20240,16 @@ buri_plac: Truman Library, Independence, Missouri
 
 refn: Truman-1
 
-note: Succeeded to the presidency upon the sudden death of Franklin D. Roosevelt on
-note_cont:
-  - April 12, 1945. Was reelected in 1948 over Thomas E. Dewey, Strom Thurmond,
-  - and Henry A. Wallace by a popular vote of 24,179,345 to 21,991,291, 1,176,125,
-  - and 1,157,326, and an electoral vote of 303 to 189, 39, and 0. Was sometimes
-  - called "Give-'em-hell-Harry". Coined the phrases "If you can't stand the
-  - heat, get out of the kitchen." and "The buck stops here." Gave the order to
-  - drop the atomic bomb on Hiroshima.
+note: >
+  Succeeded to the presidency upon the sudden death of Franklin D. Roosevelt on
+  April 12, 1945. Was reelected in 1948 over Thomas E. Dewey, Strom Thurmond,
+  and Henry A. Wallace by a popular vote of 24,179,345 to 21,991,291, 1,176,125,
+  and 1,157,326, and an electoral vote of 303 to 189, 39, and 0. Was sometimes
+  called "Give-'em-hell-Harry". Coined the phrases "If you can't stand the
+  heat, get out of the kitchen." and "The buck stops here." Gave the order to
+  drop the atomic bomb on Hiroshima.
+
+deat: Y
 ---
 id: "@I1764@"
 type: Individual
@@ -20442,14 +20507,16 @@ buri_plac: Hyde Park, New York
 
 refn: FDR-1
 
-note: Soundly defeated Herbert Hoover in the 1932 election by a popular vote of
-note_cont:
-  - 22,809,638 to 15,758,901 and an electoral vote of 472 to 59. Was reelected in
-  - 1936 over Alfred Landon by votes of 27,752,869 to 16,674,665 and 523 to 8,
-  - again in 1940 over Wendell L. Willkie by votes of 27,307,819 to 22,321,018 and
-  - 449 to 82, and yet again in 1944 over Thomas E. Dewey by votes of 25,606,585
-  - to 22,014,745 and 432 to 99; the only president elected 4 times. Since age 39
-  - his legs were paralyzed. Garner, Wallace, and Truman were his vice-presidents.
+note: >
+  Soundly defeated Herbert Hoover in the 1932 election by a popular vote of
+  22,809,638 to 15,758,901 and an electoral vote of 472 to 59. Was reelected in
+  1936 over Alfred Landon by votes of 27,752,869 to 16,674,665 and 523 to 8,
+  again in 1940 over Wendell L. Willkie by votes of 27,307,819 to 22,321,018 and
+  449 to 82, and yet again in 1944 over Thomas E. Dewey by votes of 25,606,585
+  to 22,014,745 and 432 to 99; the only president elected 4 times. Since age 39
+  his legs were paralyzed. Garner, Wallace, and Truman were his vice-presidents.
+
+deat: Y
 ---
 id: "@I1788@"
 type: Individual
@@ -20464,10 +20531,12 @@ birt_plac: New York City, New York
 deat_date: 7 NOV 1962
 deat_plac: New York City, New York
 
-note: Niece of President Theodere Roosevelt and fifth cousin of her husband. After
-note_cont:
-  - FDRs death she was appointed the US representative to the United Nations,
-  - where she served for 16 years.
+note: >
+  Niece of President Theodere Roosevelt and fifth cousin of her husband. After
+  FDRs death she was appointed the US representative to the United Nations,
+  where she served for 16 years.
+
+deat: Y
 ---
 id: "@I1789@"
 type: Individual
@@ -20784,12 +20853,14 @@ buri_plac: Hoover Cemetery, West Branch, Iowa
 
 refn: Hoover-1
 
-note: Won the 1928 election over Alfred E. Smith by a popular vote of 21,391,993 to
-note_cont:
-  - 15,016,169 and an electoral vote of 444 to 87, but lost the 1932 election to
-  - Fraklin Roosevelt. Charles Curtis served as his vice-president. The first
-  - president born west of the Mississippi River. During his term the great
-  - depression of 1929 happened, and he was largely blamed for its consequences.
+note: >
+  Won the 1928 election over Alfred E. Smith by a popular vote of 21,391,993 to
+  15,016,169 and an electoral vote of 444 to 87, but lost the 1932 election to
+  Fraklin Roosevelt. Charles Curtis served as his vice-president. The first
+  president born west of the Mississippi River. During his term the great
+  depression of 1929 happened, and he was largely blamed for its consequences.
+
+deat: Y
 ---
 id: "@I1819@"
 type: Individual
@@ -20928,13 +20999,15 @@ buri_plac: Washington Cath., Washington D.C.
 
 refn: Wilson-1
 
-note: Because the Republikan Party was split Wilson won the 1912 election over both
-note_cont:
-  - Theodore Roosevelt and William Taft by a popular vote of 6,296,547 to
-  - 4,118,571 and 3,486,720, and an electoral vote of 435 to 88 and 8. Won in
-  - 1912 reelection over Charles E. Hughes by votes of 9, 127,695 to 8,533,507
-  - and 277 to 254. Thomas R. Marshall served as his vice-president during both
-  - terms. Tried to keep the USA out of World War I.
+note: >
+  Because the Republikan Party was split Wilson won the 1912 election over both
+  Theodore Roosevelt and William Taft by a popular vote of 6,296,547 to
+  4,118,571 and 3,486,720, and an electoral vote of 435 to 88 and 8. Won in
+  1912 reelection over Charles E. Hughes by votes of 9, 127,695 to 8,533,507
+  and 277 to 254. Thomas R. Marshall served as his vice-president during both
+  terms. Tried to keep the USA out of World War I.
+
+deat: Y
 ---
 id: "@I1831@"
 type: Individual
@@ -21115,14 +21188,16 @@ buri_plac: Plymouth, Vermont
 
 refn: Coolidge-1
 
-note: Succeeded to the presidency upon the death of Warren Harding. Was reelected
-note_cont:
-  - in 1924 over John W. Davis and Robert M. LaFollette by a popular vote of
-  - 15,718,211 to 8,385,283 and 4,831,289, and an electoral vot of 382 to 136 and
-  - 13.Charles G. Dawes was his vice-president. On August 3, 1923 he was
-  - administered the oath of office by his father, a notary public. This historic
-  - event took place in the Vermont farmhouse home at 2:00 a.m., by the light of
-  - kerosene lamps. Called "Silent Cal".
+note: >
+  Succeeded to the presidency upon the death of Warren Harding. Was reelected
+  in 1924 over John W. Davis and Robert M. LaFollette by a popular vote of
+  15,718,211 to 8,385,283 and 4,831,289, and an electoral vot of 382 to 136 and
+  13.Charles G. Dawes was his vice-president. On August 3, 1923 he was
+  administered the oath of office by his father, a notary public. This historic
+  event took place in the Vermont farmhouse home at 2:00 a.m., by the light of
+  kerosene lamps. Called "Silent Cal".
+
+deat: Y
 ---
 id: "@I1845@"
 type: Individual
@@ -21247,14 +21322,16 @@ buri_plac: Nashville, Tennessee
 
 refn: Polk-1
 
-note: Was elected over Henry Clay by a popular vote of 1,338,464 to 1,300,097 and an
-note_cont:
-  - electoral vote of 170 to 105. George M. Dallas served as his vice-president.
-  - Occasionally called "Little Hickory". During his presidency the USA grew by
-  - 800,000 square miles, including California, New Mexico, Arizona and Texas;
-  - the boundaries between Canada and the USA were set where they are today. Polk
-  - did not seek a second term and, worn out from his hard work, died three months
-  - after leaving office.
+note: >
+  Was elected over Henry Clay by a popular vote of 1,338,464 to 1,300,097 and an
+  electoral vote of 170 to 105. George M. Dallas served as his vice-president.
+  Occasionally called "Little Hickory". During his presidency the USA grew by
+  800,000 square miles, including California, New Mexico, Arizona and Texas;
+  the boundaries between Canada and the USA were set where they are today. Polk
+  did not seek a second term and, worn out from his hard work, died three months
+  after leaving office.
+
+deat: Y
 ---
 id: "@I1877@"
 type: Individual
@@ -21469,11 +21546,13 @@ buri_plac: Louisville, Jefferson Co., Kentucky
 
 refn: Taylor-1
 
-note: Elected in 1848 over Lewis Cass by a popular vote of 1,360,967 to 1,222,342
-note_cont:
-  - and an electoral vote of 163 to 127. Chose Millard Fillmore as vice-president.
-  - Died in office, while Congress was in session.
-  - Was a second cousin of James Madison.
+note: >
+  Elected in 1848 over Lewis Cass by a popular vote of 1,360,967 to 1,222,342
+  and an electoral vote of 163 to 127. Chose Millard Fillmore as vice-president.
+  Died in office, while Congress was in session.
+  Was a second cousin of James Madison.
+
+deat: Y
 ---
 id: "@I1898@"
 type: Individual
@@ -21793,14 +21872,16 @@ buri_plac: Lancaster, Pennsylvania
 
 refn: Buchanan-1
 
-note: Was elected in 1856 over John C. Fr�mont and Millard Fillmore by a popular
-note_cont:
-  - vote of 1,832,955 to 1,339,932 and 871,731 and an electoral vote of 174 to
-  - 114 and 8. John C. Breckinridge served as his vice-president. In 1819, as a
-  - young and successful lawyer, Buchanan fell in love with Anne Coleman, daughter
-  - of a Lancaster millionaire. Her parents disapproved. Because of rumors Anne
-  - broke the engagement. She died in December of that same year. Buchanan vowed
-  - never to marry. Called "Old Buck".
+note: >
+  Was elected in 1856 over John C. Fr�mont and Millard Fillmore by a popular
+  vote of 1,832,955 to 1,339,932 and 871,731 and an electoral vote of 174 to
+  114 and 8. John C. Breckinridge served as his vice-president. In 1819, as a
+  young and successful lawyer, Buchanan fell in love with Anne Coleman, daughter
+  of a Lancaster millionaire. Her parents disapproved. Because of rumors Anne
+  broke the engagement. She died in December of that same year. Buchanan vowed
+  never to marry. Called "Old Buck".
+
+deat: Y
 ---
 id: "@I1927@"
 type: Individual
@@ -22012,11 +22093,13 @@ buri_plac: North Cemetary, Concord, New Hampshire
 
 refn: Pierce-1
 
-note: Won the 1852 election over Winfield Scott by a popular vote of 1,601,117 to
-note_cont:
-  - 1,385,453 and an electoral vote of 254 to 42. William R. King was his vice-
-  - president. Was the only president to complete his term without making any
-  - changes in his Cabinet.
+note: >
+  Won the 1852 election over Winfield Scott by a popular vote of 1,601,117 to
+  1,385,453 and an electoral vote of 254 to 42. William R. King was his vice-
+  president. Was the only president to complete his term without making any
+  changes in his Cabinet.
+
+deat: Y
 ---
 id: "@I1947@"
 type: Individual
@@ -22256,11 +22339,13 @@ buri_plac: Albany, New York
 
 refn: Arthur-1
 
-note: Was never elected; succeeded James A. Garfield after his death following
-note_cont:
-  - assassination 80 days earlier. His vice-presidents were Thomas F. Bayard,
-  - David Davis, and George F. Edmunds, all Presidents per tempore of the Senat.
-  - Was not nominated by his party in 1884.
+note: >
+  Was never elected; succeeded James A. Garfield after his death following
+  assassination 80 days earlier. His vice-presidents were Thomas F. Bayard,
+  David Davis, and George F. Edmunds, all Presidents per tempore of the Senat.
+  Was not nominated by his party in 1884.
+
+deat: Y
 ---
 id: "@I1968@"
 type: Individual
@@ -22484,12 +22569,14 @@ buri_plac: Grant's Tomb, Riverside Park, New York
 
 refn: Grant-1
 
-note: Was elected in 1868 over Horatio Seymour by a popular vote of 3,013,421 to
-note_cont:
-  - 2,706,829 and an electoral vote of 214 to 80. Won reelection in 1872 by votes
-  - of 3,596,745 to 2,843,446 and 286 to 0 over Horace Greeley. Became known in
-  - 1862 as "Unconditional Surrender Grant". In 1864, Lt. General Grant was given
-  - command of the northern army; accepted General Lee's surrender at Appomattox.
+note: >
+  Was elected in 1868 over Horatio Seymour by a popular vote of 3,013,421 to
+  2,706,829 and an electoral vote of 214 to 80. Won reelection in 1872 by votes
+  of 3,596,745 to 2,843,446 and 286 to 0 over Horace Greeley. Became known in
+  1862 as "Unconditional Surrender Grant". In 1864, Lt. General Grant was given
+  command of the northern army; accepted General Lee's surrender at Appomattox.
+
+deat: Y
 ---
 id: "@I1988@"
 type: Individual
@@ -22769,12 +22856,14 @@ buri_plac: Lakeview Cem., Cleveland, Ohio
 
 refn: Garfield-1
 
-note: Won the 1880 election over Winfield S. Hancock by a popular vote of 4,453,295
-note_cont:
-  - to 4,414,082 and an electoral vote of 214 to 155. Chester A. Arthur became
-  - his vice-president and successor upon his murder. Was the last president to
-  - have been born in a log cabin, the fourth president to die in office, and the
-  - second to be assassinated (by Guiteau).
+note: >
+  Won the 1880 election over Winfield S. Hancock by a popular vote of 4,453,295
+  to 4,414,082 and an electoral vote of 214 to 155. Chester A. Arthur became
+  his vice-president and successor upon his murder. Was the last president to
+  have been born in a log cabin, the fourth president to die in office, and the
+  second to be assassinated (by Guiteau).
+
+deat: Y
 ---
 id: "@I2011@"
 type: Individual
@@ -23058,11 +23147,13 @@ buri_plac: Spiegel Grove, Fremont, Ohio
 
 refn: Hayes-1
 
-note: Won the most memorable and controversial election in 1876 over Samuel J.
-note_cont:
-  - Tilden. Tilden won the popular vote by 4,284,020 to 4,036,572, but Hayes won
-  - the electoral vote by the smallest possible margin of 185 to 184. William A.
-  - Wheeler was his vice-president. Hayes declined to run for a second term.
+note: >
+  Won the most memorable and controversial election in 1876 over Samuel J.
+  Tilden. Tilden won the popular vote by 4,284,020 to 4,036,572, but Hayes won
+  the electoral vote by the smallest possible margin of 185 to 184. William A.
+  Wheeler was his vice-president. Hayes declined to run for a second term.
+
+deat: Y
 ---
 id: "@I2035@"
 type: Individual
@@ -23079,10 +23170,12 @@ deat_plac: Fremont, Ohio
 
 buri_plac: Spiegel Grove, Fremont, Ohio
 
-note: As First Lady prohibited the serving of liquor in the White House - a move
-note_cont:
-  - which subjected her and her family to considerable crticism and earned her
-  - the nichname "lemonade Lucy".
+note: >
+  As First Lady prohibited the serving of liquor in the White House - a move
+  which subjected her and her family to considerable crticism and earned her
+  the nichname "lemonade Lucy".
+
+deat: Y
 ---
 id: "@I2036@"
 type: Individual
@@ -23349,12 +23442,14 @@ buri_plac: Canton, Ohio
 
 refn: McKinley-1
 
-note: Won the 1896 and 1900 elections over William J. Bryan by popular votes of
-note_cont:
-  - 7,102,246 to 6,492,559 and 7,218,491 to 6,356,734 and electoral votes of 271
-  - to 176 and 292 to 155. Shortly after his second inauguration, he was assassi-
-  - nated by Czolgosz. During his first term Garret A. Hobart served as his vice-
-  - president, during his second his successor Theodor Roosevelt.
+note: >
+  Won the 1896 and 1900 elections over William J. Bryan by popular votes of
+  7,102,246 to 6,492,559 and 7,218,491 to 6,356,734 and electoral votes of 271
+  to 176 and 292 to 155. Shortly after his second inauguration, he was assassi-
+  nated by Czolgosz. During his first term Garret A. Hobart served as his vice-
+  president, during his second his successor Theodor Roosevelt.
+
+deat: Y
 ---
 id: "@I2057@"
 type: Individual
@@ -23371,11 +23466,13 @@ deat_plac: Canton, Ohio
 
 buri_plac: Canton, Ohio
 
-note: Fragile and petite, she was a cashier in her father's bank when she met
-note_cont:
-  - McKinley, thus making her the first career woman to become First Lady.
-  - Because she was nearly an invalid, Mrs. Garret A. Hobart, wife of the vice-
-  - president, performed many of the duties in the White House as "Second Lady".
+note: >
+  Fragile and petite, she was a cashier in her father's bank when she met
+  McKinley, thus making her the first career woman to become First Lady.
+  Because she was nearly an invalid, Mrs. Garret A. Hobart, wife of the vice-
+  president, performed many of the duties in the White House as "Second Lady".
+
+deat: Y
 ---
 id: "@I2058@"
 type: Individual
@@ -23571,12 +23668,14 @@ buri_plac: Arlington Cem., Arlington, Virginia
 
 refn: Taft-1
 
-note: Won the Republican Nomination upon Roosevelts recommendation. Won the 1908
-note_cont:
-  - election over William J. Bryan by a popular vote of 7,675,320 to 6,412,294
-  - and an electoral vote of 321 to 162. James S. Sherman was his vice-president.
-  - On June 30, 1921 he became Chief Justice of the Supreme Court. Because of
-  - his weight of 332 pounds he was nich-named "Big Bill".
+note: >
+  Won the Republican Nomination upon Roosevelts recommendation. Won the 1908
+  election over William J. Bryan by a popular vote of 7,675,320 to 6,412,294
+  and an electoral vote of 321 to 162. James S. Sherman was his vice-president.
+  On June 30, 1921 he became Chief Justice of the Supreme Court. Because of
+  his weight of 332 pounds he was nich-named "Big Bill".
+
+deat: Y
 ---
 id: "@I2076@"
 type: Individual
@@ -23593,8 +23692,11 @@ deat_plac: Washington D.C.
 
 buri_plac: Arlington Cem., Arlington, Virginia
 
-note: Conceived the idea of the thousands of flowering Japanese cherry trees in
-note_cont: Potomac Park.
+note: >
+  Conceived the idea of the thousands of flowering Japanese cherry trees in
+  Potomac Park.
+
+deat: Y
 ---
 id: "@I2077@"
 type: Individual
@@ -23811,11 +23913,13 @@ buri_plac: Marion, Ohio
 
 refn: Harding-1
 
-note: Won the 1920 election - the first in which women participated - over James M.
-note_cont:
-  - Cox and Eugene V. Debs by a popular vote of 16,143,407 to 9,130,328 and
-  - 919,799, and an electoral vote of 404 to 127 and 0. Chose as vice-president
-  - his successor Calvin Coolidge.
+note: >
+  Won the 1920 election - the first in which women participated - over James M.
+  Cox and Eugene V. Debs by a popular vote of 16,143,407 to 9,130,328 and
+  919,799, and an electoral vote of 404 to 127 and 0. Chose as vice-president
+  his successor Calvin Coolidge.
+
+deat: Y
 ---
 id: "@I2096@"
 type: Individual
@@ -24011,13 +24115,15 @@ buri_plac: Quincy Cong. Ch., Quincy, Massachusetts
 
 refn: Adams-2
 
-note: Was elected by the narrow margin of 71 to 68 over his vice-president and
-note_cont:
-  - successor Thomas Jefferson. Presided from 1797 to 1801. Was the first
-  - president to live in Washington, D.C. Died on the same day a few hours
-  - after Thomas Jefferson. Was responsible for appointing George Washington
-  - Commander-in-Chief of the Army. Insisted that Thomas Jefferson write the
-  - draft for the declaration of independence.
+note: >
+  Was elected by the narrow margin of 71 to 68 over his vice-president and
+  successor Thomas Jefferson. Presided from 1797 to 1801. Was the first
+  president to live in Washington, D.C. Died on the same day a few hours
+  after Thomas Jefferson. Was responsible for appointing George Washington
+  Commander-in-Chief of the Army. Insisted that Thomas Jefferson write the
+  draft for the declaration of independence.
+
+deat: Y
 ---
 id: "@I2114@"
 type: Individual
@@ -24038,13 +24144,15 @@ buri_plac: Quincy, Massachusetts
 
 refn: Adams-1
 
-note: Was elected in 1824 by a popular vote of 108,740 and an electoral vote of 84.
-note_cont:
-  - Andrew Jackson - his successor - hat garnerd 153,544 popular and 99 electoral
-  - votes. However, no candidate had a majority, and election was decided in the
-  - House of Representatives. During his single term 1825-1829 John C. Calhoun
-  - served as his vice-president. Was elected in 1830 as Representative for
-  - Massachusetts ans served 17 years in Congress.
+note: >
+  Was elected in 1824 by a popular vote of 108,740 and an electoral vote of 84.
+  Andrew Jackson - his successor - hat garnerd 153,544 popular and 99 electoral
+  votes. However, no candidate had a majority, and election was decided in the
+  House of Representatives. During his single term 1825-1829 John C. Calhoun
+  served as his vice-president. Was elected in 1830 as Representative for
+  Massachusetts ans served 17 years in Congress.
+
+deat: Y
 ---
 id: "@I2115@"
 type: Individual
@@ -24425,14 +24533,16 @@ buri_plac: Monticello, Charlottesville, Virginia
 
 refn: Jefferson-1
 
-note: Was elected in 1800 by 73 electoral votes versus 73 for Aaron Burr and 65 for
-note_cont:
-  - his predecessor John Adams. Electors had two votes back then. In 1804 he
-  - defeated Charley Pinckney by 162 to 14 electoral votes. Served two terms
-  - from 1801 to 1809. During his first term Aaron Burr served as vice-president,
-  - during his second George Clinton. Under Jefferson the Louisiana Purchase was
-  - made, the biggest land bargain in history; Congress approved it and transfer
-  - of ownership from France completed at New Orleans on Dec. 20, 1803.
+note: >
+  Was elected in 1800 by 73 electoral votes versus 73 for Aaron Burr and 65 for
+  his predecessor John Adams. Electors had two votes back then. In 1804 he
+  defeated Charley Pinckney by 162 to 14 electoral votes. Served two terms
+  from 1801 to 1809. During his first term Aaron Burr served as vice-president,
+  during his second George Clinton. Under Jefferson the Louisiana Purchase was
+  made, the biggest land bargain in history; Congress approved it and transfer
+  of ownership from France completed at New Orleans on Dec. 20, 1803.
+
+deat: Y
 ---
 id: "@I2144@"
 type: Individual
@@ -24779,12 +24889,14 @@ buri_plac: Montpelier, Orange Co., Virginia
 
 refn: Madison-1
 
-note: Was elected in 1808 by 122 to 47 electoral votes over Charles Pinckney. Was
-note_cont:
-  - reelected in 1812 by 128 to 89 electoral votes over De Witt Clinton. During
-  - his first term 1809-1812 George Clinton served as vice-president; during his
-  - second 1813-1814 Elbridge Gerry. From 1814 to 1817 the speaker of the House
-  - of Representatives served as vice-president.
+note: >
+  Was elected in 1808 by 122 to 47 electoral votes over Charles Pinckney. Was
+  reelected in 1812 by 128 to 89 electoral votes over De Witt Clinton. During
+  his first term 1809-1812 George Clinton served as vice-president; during his
+  second 1813-1814 Elbridge Gerry. From 1814 to 1817 the speaker of the House
+  of Representatives served as vice-president.
+
+deat: Y
 ---
 id: "@I2173@"
 type: Individual
@@ -24981,13 +25093,15 @@ buri_plac: Hollywood Cem., Virginia
 
 refn: Monroe-1
 
-note: Was elected in 1816 by 183 to 34 electoral votes over Rufus King. Reelected
-note_cont:
-  - in 1820 by 231 to 1 electoral votes over John Quincy Adams, his successor.
-  - During both terms Daniel D. Tompkins served as vice-president. Was the first
-  - president to take the oath on a raised portico in front of the Capitol. The
-  - dissenter in the 1820 election thought only George Washington deserved to be
-  - unanimously elected. Was the third president to die on the Fourth of July.
+note: >
+  Was elected in 1816 by 183 to 34 electoral votes over Rufus King. Reelected
+  in 1820 by 231 to 1 electoral votes over John Quincy Adams, his successor.
+  During both terms Daniel D. Tompkins served as vice-president. Was the first
+  president to take the oath on a raised portico in front of the Capitol. The
+  dissenter in the 1820 election thought only George Washington deserved to be
+  unanimously elected. Was the third president to die on the Fourth of July.
+
+deat: Y
 ---
 id: "@I2190@"
 type: Individual
@@ -25178,12 +25292,14 @@ buri_plac: Hermitage Garden, Nashville, Tennessee
 
 refn: Jackson-1
 
-note: Was elected over John Quincy Adams by a popular vote of 647,286 to 508,064
-note_cont:
-  - and an electoral vote of 178 to 83. Was reelected 1832 over Henry Clay by a
-  - popular vote of 687,502 to 530,189 and an electoral vote of 219 to 49. During
-  - his first term 1829-1832 John C. Calhoun served as vice-president, during his
-  - second 1833-1837 his successor Martin Van Buren. Called "Old Hickory".
+note: >
+  Was elected over John Quincy Adams by a popular vote of 647,286 to 508,064
+  and an electoral vote of 178 to 83. Was reelected 1832 over Henry Clay by a
+  popular vote of 687,502 to 530,189 and an electoral vote of 219 to 49. During
+  his first term 1829-1832 John C. Calhoun served as vice-president, during his
+  second 1833-1837 his successor Martin Van Buren. Called "Old Hickory".
+
+deat: Y
 ---
 id: "@I2208@"
 type: Individual
@@ -25543,10 +25659,10 @@ sex: M
 
 birt_date: 1887
 
-note: Possibly was the best-advertised youngster ever in the White House. Because
-note_cont:
-  - he was the grandson of a President who was in turn the grandson of a President
-  - the newspapers seized upon him.
+note: >
+  Possibly was the best-advertised youngster ever in the White House. Because
+  he was the grandson of a President who was in turn the grandson of a President
+  the newspapers seized upon him.
 ---
 id: "@I2239@"
 type: Individual
@@ -25574,12 +25690,14 @@ buri_plac: L.B.J. Ranch, Stonewall, Texas
 
 refn: Johnson-1
 
-note: The assassination of president John F. Kennedy on November 22, 1963, brought
-note_cont:
-  - him unexpectedly to the presidency. Took the oath of office in the same plane
-  - which carried the body of JFK back to Washington. Was reelected in 1964 over
-  - Barry Goldwater by a popular vote of 43,129,566 to 27,178,188 and an electoral
-  - vote of 486 to 52. Hubert M. Humphrey was his vice-president.
+note: >
+  The assassination of president John F. Kennedy on November 22, 1963, brought
+  him unexpectedly to the presidency. Took the oath of office in the same plane
+  which carried the body of JFK back to Washington. Was reelected in 1964 over
+  Barry Goldwater by a popular vote of 43,129,566 to 27,178,188 and an electoral
+  vote of 486 to 52. Hubert M. Humphrey was his vice-president.
+
+deat: Y
 ---
 id: "@I2241@"
 type: Individual
@@ -25764,8 +25882,11 @@ deat_plac: Buffalo, New York
 
 refn: Fillmore-1
 
-note: Was never elected to office. Succeeded Zachary Taylor upon his death in 1850.
-note_cont: Ran again unsuccessfully for the presidency in 1856.
+note: >
+  Was never elected to office. Succeeded Zachary Taylor upon his death in 1850.
+  Ran again unsuccessfully for the presidency in 1856.
+
+deat: Y
 ---
 id: "@I2260@"
 type: Individual
