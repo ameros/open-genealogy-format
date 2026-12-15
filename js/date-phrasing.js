@@ -13,10 +13,10 @@
     const isDateExpression = candidate => {
       const date = String(candidate || "").trim();
       if (!date || /[()]/.test(date)) return false;
-      const normalized = date.replace(/^@#D[^@]+@\\s*/i, "");
+      const normalized = date.replace(/^@#D[^@]+@\s*/i, "");
       const month = "(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)";
       return new RegExp(
-        "^(?:\\d{1,4}(?:-\\d{2}(?:-\\d{2})?)?|\\d{1,2}\\s+" + month + "(?:\\s+\\d{1,4})?|" + month + "(?:\\s+\\d{1,4})?|\\d{1,4}/\\d{1,4})(?:[?~])?$",
+        "^(?:\d{1,4}(?:-\d{2}(?:-\d{2})?)?|\d{1,2}\s+" + month + "(?:\s+\d{1,4})?|" + month + "(?:\s+\d{1,4})?|\d{1,4}/\d{1,4})(?:[?~])?$",
         "i"
       ).test(normalized);
     };
@@ -31,31 +31,31 @@
     // GEDCOM 5.5.1 date qualifiers. Keep the original value in the record;
     // these templates affect presentation only.
     let match = source.match(/^ABT\s+(.+)$/i);
-    if (match) return phrase("date_approx", "About {date}", { date: match[1] });
+    if (match && isDateExpression(match[1])) return phrase("date_approx", "About {date}", { date: match[1] });
 
     match = source.match(/^CAL\s+(.+)$/i);
-    if (match) return phrase("date_calculated", "Calculated {date}", { date: match[1] });
+    if (match && isDateExpression(match[1])) return phrase("date_calculated", "Calculated {date}", { date: match[1] });
 
     match = source.match(/^EST\s+(.+)$/i);
-    if (match) return phrase("date_estimated", "Estimated {date}", { date: match[1] });
+    if (match && isDateExpression(match[1])) return phrase("date_estimated", "Estimated {date}", { date: match[1] });
 
     match = source.match(/^BEF\s+(.+)$/i);
-    if (match) return phrase("date_before", "On or before {date}", { date: match[1] });
+    if (match && isDateExpression(match[1])) return phrase("date_before", "On or before {date}", { date: match[1] });
 
     match = source.match(/^AFT\s+(.+)$/i);
-    if (match) return phrase("date_after", "On or after {date}", { date: match[1] });
+    if (match && isDateExpression(match[1])) return phrase("date_after", "On or after {date}", { date: match[1] });
 
     match = source.match(/^BET\s+(.+?)\s+AND\s+(.+)$/i);
     if (match && isDateExpression(match[1]) && isDateExpression(match[2])) return phrase("date_range", "Between {start} and {end}", { start: match[1], end: match[2] });
 
     match = source.match(/^FROM\s+(.+?)\s+TO\s+(.+)$/i);
-    if (match) return phrase("date_range", "Between {start} and {end}", { start: match[1], end: match[2] });
+    if (match && isDateExpression(match[1]) && isDateExpression(match[2])) return phrase("date_range", "Between {start} and {end}", { start: match[1], end: match[2] });
 
     match = source.match(/^FROM\s+(.+)$/i);
-    if (match) return phrase("date_from", "From {date}", { date: match[1] });
+    if (match && isDateExpression(match[1])) return phrase("date_from", "From {date}", { date: match[1] });
 
     match = source.match(/^TO\s+(.+)$/i);
-    if (match) return phrase("date_to", "Until {date}", { date: match[1] });
+    if (match && isDateExpression(match[1])) return phrase("date_to", "Until {date}", { date: match[1] });
 
     // Existing EDTF-style expressions remain supported.
     if (source.includes("..")) {
