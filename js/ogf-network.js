@@ -21,6 +21,7 @@
   let cachedReferenceIndex = null;
   let cachedGraphIndex = null;
 
+  const t = (key, values = {}) => Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), window.OGF_I18N?.translate(key) || key);
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   })[c]);
@@ -95,8 +96,8 @@
     const canOpen = !!selected && ['Individual', 'Family', 'Source'].includes(selected.type);
     button.hidden = !canOpen;
     button.disabled = !canOpen;
-    if (selected?.type === 'Source') button.title = 'Open source network';
-    else if (selected && ['Individual', 'Family'].includes(selected.type)) button.title = 'Open family tree / source network';
+    if (selected?.type === 'Source') button.title = t('Open source network');
+    else if (selected && ['Individual', 'Family'].includes(selected.type)) button.title = t('Open family tree / source network');
     button.setAttribute('aria-label', button.title);
     button.setAttribute('aria-label', button.title);
   }
@@ -126,7 +127,7 @@
 
   function renderInspector(node) {
     if (!node?.doc) {
-      inspector.innerHTML = '<div class="source-network-empty">Select a node to inspect its connections.</div>';
+      inspector.innerHTML = `<div class="source-network-empty">${escapeHtml(t('Select a node to inspect its connections.'))}</div>`;
       document.getElementById('source-network-open-record').disabled = true;
       return;
     }
@@ -136,18 +137,18 @@
       <div class="source-network-node-type">${escapeHtml(doc.type)}</div>
       <h3>${escapeHtml(labelFor(doc))}</h3>
       <div class="source-network-record-id">${escapeHtml(doc.id)}</div>
-      <p>Source connections: ${related.length}</p>
+      <p>${escapeHtml(t('Source connections: {count}', { count: related.length }))}</p>
       <div class="source-network-relationships">
         ${related.map(link => {
           const otherId = link.source === node.id ? link.target : link.source;
           const other = docsById.get(otherId);
-          const relation = link.source === node.id ? 'Incoming reference' : 'Outgoing reference';
+          const relation = link.source === node.id ? t('Incoming reference') : t('Outgoing reference');
           const group = link.group?.fields || [];
           const groupMarkup = group.length
             ? `<dl class="source-network-group">${group.map(field => `<div><dt>${escapeHtml(field.key)}</dt><dd>${escapeHtml(field.value)}</dd></div>`).join('')}</dl>`
-            : `<small class="source-network-group-empty">Reference field: ${escapeHtml(link.label)}</small>`;
+            : `<small class="source-network-group-empty">${escapeHtml(t('Reference field: {path}', { path: link.label }))}</small>`;
           return `<div><span>${escapeHtml(relation)}</span><strong>${escapeHtml(other ? labelFor(other) : otherId)}</strong><small>${escapeHtml(other?.type || '')}</small>${groupMarkup}</div>`;
-        }).join('') || '<span>Source references: none</span>'}
+        }).join('') || `<span>${escapeHtml(t('Source references: none'))}</span>`}
       </div>`;
     document.getElementById('source-network-open-record').disabled = false;
   }
@@ -176,14 +177,14 @@
     svg.call(zoom).on('dblclick.zoom', null);
 
     if (!visibleNodes.length) {
-      status.textContent = 'No source network could be built for this record.';
+      status.textContent = t('No source network could be built for this record.');
       renderInspector(null);
       return;
     }
     if (!visibleLinks.length) {
-      status.textContent = 'Source references: none. Add references to events or records to build this network.';
+      status.textContent = t('Source references: none. Add references to events or records to build this network.');
     } else {
-      status.textContent = `Records: ${visibleNodes.length} · Source references: ${visibleLinks.length}. Select a node to re-centre; scroll or pinch to zoom.`;
+      status.textContent = t('Records: {records} · Source references: {references}. Select a node to re-centre; scroll or pinch to zoom.', { records: visibleNodes.length, references: visibleLinks.length });
     }
 
     // Use a deterministic radial layout instead of a force simulation.
