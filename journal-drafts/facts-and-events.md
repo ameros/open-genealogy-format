@@ -134,9 +134,10 @@ The same idea applies to family records. The metadata can identify the fields us
 
 The configuration does not rename fields or change their values. It only tells the Viewer what to look at when it builds the timeline. If a researcher calls a group a fact, an event, a residence or something else, that choice does not have to determine how the timeline works. What matters is that the date field is identified and the related information remains grouped with it.
 
-## Try the examples
+## Explore more
 
-The [Person Timeline sample](../../index.html?sample=en-person-timeline&individual=I-T1) shows several kinds of dated information together: birth and death fields, a baptism group, repeated residences, general events and family dates. Its [YAML source](../../samples/sample-en-person-timeline.ogf.yaml) shows the corresponding metadata configuration. The [Repeated Events sample](../../index.html?sample=en-repeated-events&individual=I-1) focuses on keeping each repeated occurrence and its own details separate; its [YAML source](../../samples/sample-en-repeated-events.ogf.yaml) makes the grouping visible.
-
-For the underlying rules, see the [GEDCOM 5.5.1 specification](https://edge.fscdn.org/assets/img/documents/ged551-86e5da89bae6ec7ba6f10e6794275d7e.pdf), especially the [change introducing the generic FACT tag](https://edge.fscdn.org/assets/img/documents/ged551-86e5da89bae6ec7ba6f10e6794275d7e.pdf#page=6), its [event and attribute structures](https://edge.fscdn.org/assets/img/documents/ged551-86e5da89bae6ec7ba6f10e6794275d7e.pdf#page=35), and its [date definitions](https://edge.fscdn.org/assets/img/documents/ged551-86e5da89bae6ec7ba6f10e6794275d7e.pdf#page=47). The [OGF specification](../../specs/SPECIFICATION.md) describes the open field model, and the [OGF Learning Guide](../../learn/) explains how metadata and the field dictionary work.
-
+- [Open the Person Timeline sample](../../index.html?sample=en-person-timeline&individual=I-T1) to see birth, death, baptism, repeated residences, general events and family dates together. Its [YAML source](../../samples/sample-en-person-timeline.ogf.yaml) shows the metadata configuration.
+- [Open the Repeated Events sample](../../index.html?sample=en-repeated-events&individual=I-1) to see how each occurrence keeps its own details. The [YAML source](../../samples/sample-en-repeated-events.ogf.yaml) shows the structure.
+- [GEDCOM 5.5.1 specification](https://edge.fscdn.org/assets/img/documents/ged551-86e5da89bae6ec7ba6f10e6794275d7e.pdf) for the generic FACT tag, event and attribute structures, and date definitions.
+- [OGF specification](../../specs/SPECIFICATION.md) for the open field model.
+- [OGF Learning Guide](../../learn/) for a practical introduction to metadata and the field dictionary.
