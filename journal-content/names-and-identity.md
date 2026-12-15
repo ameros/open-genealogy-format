@@ -55,7 +55,7 @@ The sample also includes the other side of the story. Jack White's Individual re
 
 ## The data and the display name are not the same thing
 
-There is another part to this in OGF and OGV. The data can be stored in the context that makes sense for the research, while the Viewer can be configured to decide how that record should be presented.
+This is the kind of problem I wanted OGF and OGV to address. OGF gives the data model room to represent names in the contexts where they belong, while OGV provides ways to present that information clearly. Together, they let me put this idea into practice without forcing every name into one predefined structure.
 
 In the sample, the metadata sets the Family title and the labels used for spouse references:
 

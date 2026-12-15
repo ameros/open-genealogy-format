@@ -50,7 +50,7 @@ wife: &quot;@I1@&quot;</code></pre>
 <p>That is the part I found useful: the name can sit beside the relationship it belongs to, without creating another person or turning a marriage-specific name into the person&#39;s general name.</p>
 <p>The sample also includes the other side of the story. Jack White&#39;s Individual record keeps his birth name, John Anthony Gillis, while the Family record includes <code>husb_name: Jack White</code>. A surname change is not limited to wives, and the same arrangement can be used either way.</p>
 <h2 id="the-data-and-the-display-name-are-not-the-same-thing">The data and the display name are not the same thing</h2>
-<p>There is another part to this in OGF and OGV. The data can be stored in the context that makes sense for the research, while the Viewer can be configured to decide how that record should be presented.</p>
+<p>This is the kind of problem I wanted OGF and OGV to address. OGF gives the data model room to represent names in the contexts where they belong, while OGV provides ways to present that information clearly. Together, they let me put this idea into practice without forcing every name into one predefined structure.</p>
 <p>In the sample, the metadata sets the Family title and the labels used for spouse references:</p>
 <pre><code>family_display_field: &quot;{wife_name || $wife.name} &amp; {husb_name || $husb.name}&quot;
 reference_display:
