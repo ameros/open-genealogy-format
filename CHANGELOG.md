@@ -9,6 +9,8 @@
 ### Changed
 - Updated the GEDCOM import rules to document continuation handling and
   multiline YAML representation.
+- Date phrasing now applies only to recognized date expressions; parenthetical
+  unreadable source text and non-date prose remain unchanged.
 
 ## [1.13.0] - Unreleased
 
