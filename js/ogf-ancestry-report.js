@@ -474,7 +474,7 @@
       '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">' +
       "<title>" + escapeHtml(t("Ancestry report")) + " — " + escapeHtml(title) + "</title><style>" + themeCss + printStyles + "</style></head>" +
       '<body data-report-ready="false"><main>' +
-      '<header class="report-header"><p class="eyebrow">Open Genealogy Format</p><h1>' + escapeHtml(t("Ancestry report")) + '</h1><p>' +
+      '<header class="report-header"><p class="eyebrow"><a href="https://ameros.github.io/open-genealogy-format/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Open Genealogy Format</a></p><h1>' + escapeHtml(t("Ancestry report")) + '</h1><p>' +
       escapeHtml(title) + '</p><p class="report-note">' + escapeHtml(t("Generations included")) + ": " + data.generations.length +
       ((data.siblingCounts?.total || 0) > 0 ? " · " + escapeHtml(t("Siblings shown: {shown} of {total}")
         .replace("{shown}", data.siblingCounts.shown).replace("{total}", data.siblingCounts.total)) : "") + "</p></header>" +
@@ -482,7 +482,7 @@
       '<section class="relationships"><h2>' + escapeHtml(t("Relationships — original Family records")) + '</h2>' +
       '<p class="section-intro">' + escapeHtml(t("The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.")) + '</p>' +
       relationshipsMarkup + "</section>" + submitterMarkup + sourceMarkup +
-      '<footer>' + escapeHtml(t("Generated from the current OGF project")) + "</footer></main><script>" +
+      '<footer><a href="https://ameros.github.io/open-genealogy-format/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">' + escapeHtml(t("Generated from the current OGF project")) + "</a></footer></main><script>" +
       'const images = [...document.images];' +
       'for (const image of images) image.addEventListener("error", () => {' +
       'const fallback = image.dataset.fallbackSrc;' +
