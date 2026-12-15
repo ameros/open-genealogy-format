@@ -176,6 +176,11 @@ for (const [input, expected] of cases) {
   assert.equal(explainDate(input, meta), expected, `date phrase for ${input}`);
 }
 assert.equal(explainDate("13 MAY 1900", meta), null, "plain dates stay unphrased");
+assert.equal(explainDate("ABT (....)", meta), null, "unreadable parenthetical source text is not treated as an approximate date");
+assert.equal(explainDate("BEF (unreadable)", meta), null, "unreadable parenthetical source text is not treated as a date boundary");
+assert.equal(explainDate("BET 1900 AND (....)", meta), null, "a range is not phrased when either endpoint is unreadable");
+assert.equal(explainDate("ABT circa the year 1825", meta), null, "qualifiers with non-date prose are left unchanged");
+assert.equal(explainDate("ABT 16 MAY 1825", meta), "About 16 MAY 1825", "qualified full GEDCOM dates remain supported");
 assert.equal(explainDate("ABT 1825", { date_approx: "Circa {date}" }), "Circa 1825", "metadata templates override defaults");
 
 // Use the real GEDCOM-derived sample as an input fixture, not merely a copied
