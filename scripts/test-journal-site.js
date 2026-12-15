@@ -43,7 +43,7 @@ assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-s
 assert.ok(index.indexOf("names-and-identity/") < index.indexOf("organising-files/") && index.indexOf("names-and-identity/") < index.indexOf("gedcom-shared-standard/"), "the article with the newest publication date is listed first");
 assert.ok(fs.existsSync(path.join(OUTPUT, "names-and-identity", "index.html")), "the names article has a generated public page");
 assert.ok(index.includes("datetime=\"2026-12-15\">December 15, 2026"), "the names article displays its updated publication date");
-assert.ok(index.includes("The Challenge of Names in Genealogy") && index.includes("4 min read"), "the names article card shows its current title and reading time");
+assert.ok(index.includes("The Challenge of Names in Genealogy") && index.includes("5 min read"), "the names article card shows its current title and reading time");
 assert.ok(fs.readFileSync(path.join(SOURCE, "names-and-identity.md"), "utf8").includes("date: 2026-12-15"), "the names article source has today's publication date");
 const namesSource = fs.readFileSync(path.join(SOURCE, "names-and-identity.md"), "utf8");
 assert.ok(namesSource.includes("I first ran into this while trying to sort out my grandmother's names and marriages"), "the names article opens with the author's personal experience");
