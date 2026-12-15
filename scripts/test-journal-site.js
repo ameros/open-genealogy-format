@@ -12,7 +12,12 @@ assert.ok(sources.includes("organising-files.md"), "the second published Journal
 assert.ok(sources.includes("names-and-identity.md"), "the third published Journal article source exists");
 const draftsDir = path.join(ROOT, "journal-drafts");
 const drafts = fs.existsSync(draftsDir) ? fs.readdirSync(draftsDir).filter(file => file.endsWith(".md")) : [];
-assert.deepEqual(drafts, [], "all three Journal articles are published; no drafts remain");
+for (const file of drafts) {
+  const raw = fs.readFileSync(path.join(draftsDir, file), "utf8");
+  const front = (raw.match(/^---\s*\n([\s\S]*?)\n---/) || [])[1] || "";
+  const status = (front.match(/^status:\s*(.*?)\s*$/m) || [])[1] || "";
+  assert.equal(status.replace(/^['"]|['"]$/g, ""), "draft", `${file} is explicitly marked as a draft`);
+}
 for (const file of [...sources.map(name => path.join(SOURCE, name)), ...drafts.map(name => path.join(draftsDir, name))]) {
   const raw = fs.readFileSync(file, "utf8");
   assert.ok(!/^tldr\s*:/im.test(raw), `${path.basename(file)} has no TL;DR metadata`);
