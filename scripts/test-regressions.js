@@ -503,3 +503,9 @@ assert.ok(!gedcomSample.includes('deceased:'), "GEDCOM sample does not introduce
 
 const gedcomImportDefaults = viewerAppSourceForHelper.match(/death: \{ date: "deat_date", place: "deat_plac", event_label: "Death", deceased_field: "deat", deceased_value: "Y" \}/);
 assert.ok(gedcomImportDefaults, "new GEDCOM imports configure the original deat: Y marker before the review dialog opens");
+
+// Multiline YAML and GEDCOM continuation coverage.
+assert.match(viewerAppSourceForHelper, /function parseYamlBlockScalar\\(/, "YAML block scalar parser is available");
+assert.match(viewerAppSourceForHelper, /child.tag === "CONC"\) value \+= String\(child.val \?\? ""\)/, "GEDCOM CONC appends without a separator");
+assert.match(viewerAppSourceForHelper, /child.tag === "CONT"\) value \+= "\\n"/, "GEDCOM CONT inserts a newline");
+assert.match(viewerAppSourceForHelper, /function gedcomStructuralChildren\\(/, "GEDCOM continuation tags are excluded from ordinary fields");
