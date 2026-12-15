@@ -287,7 +287,7 @@ async function run() {
   // Descendants are a separate export action and traverse child branches from
   // the same selected Individual, without changing the ancestry report.
   await page.locator("#export-menu-btn").click();
-  assert.match(await page.locator("#export-descendants-pdf-action").innerText(), /Descendants report PDF/);
+  assert.match(await page.locator("#export-descendants-pdf-action").innerText(), /Descendants report PDF|Raport potomków PDF/);
   const descendantsPopupPromise = page.waitForEvent("popup");
   await page.locator("#export-descendants-pdf-action").click();
   const descendantsPage = await descendantsPopupPromise;
