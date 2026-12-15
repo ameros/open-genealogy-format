@@ -90,7 +90,7 @@ In the last example, the two residences are separate occurrences. Each date stay
 
 ## Configuring the timeline in OGF
 
-This is the approach I used in Open Genealogy Format (OGF) and the Open Genealogy Viewer. The data can use the field names and grouping that make sense to the researcher. The metadata tells the Viewer which date fields to interpret for the timeline.
+This is the approach I used in Open Genealogy Format (OGF) and the OGF Viewer. The data can use the field names and grouping that make sense to the researcher. The metadata tells the Viewer which date fields to interpret for the timeline.
 
 The configuration lives under the `tree` section of the `@meta@` document. Birth, death and burial can be mapped explicitly, while `additional_dates` identifies other date-bearing fields:
 
@@ -128,11 +128,9 @@ tree:
       event_label: Divorce
 ```
 
-A date path can point to a simple field or to a nested field. When it points inside a repeated list, the Viewer finds each occurrence and keeps its sibling details together. An `event_label` gives the entry a display label; `event_field` lets the label come from the data itself, as it does when different entries in a repeated list have different types.
+A date path can point to a simple field or to a nested field. When it points inside a repeated list, the Viewer finds each occurrence and keeps its sibling details together. An `event_label` gives the entry a display label; `event_field` lets the label come from the data itself. In the Person Timeline sample, for example, `even.type` supplies labels such as Employment and Community role for the generic `even` list.
 
-The same idea applies to family records. The metadata can identify the fields used for marriage and divorce dates, and the Viewer can include those dates in the timeline of the relevant person.
-
-The configuration does not rename fields or change their values. It only tells the Viewer what to look at when it builds the timeline. If a researcher calls a group a fact, an event, a residence or something else, that choice does not have to determine how the timeline works. What matters is that the date field is identified and the related information remains grouped with it.
+The same mapping works for family records, where marriage and divorce dates can be included in a person's timeline. These settings leave the records untouched; they simply tell the Viewer which dated groups to include.
 
 ## Explore more
 
