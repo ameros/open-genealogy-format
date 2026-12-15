@@ -50,7 +50,7 @@ assert.ok(namesSource.includes("I first ran into this while trying to sort out m
 assert.ok(namesSource.includes("wife_name: Jacqueline Kennedy") && namesSource.includes("family_display_field:"), "the names article shows the Family-node example and its display configuration");
 assert.ok(namesSource.includes("Open Genealogy Viewer (OGV)") && namesSource.includes("configure the display name"), "the names article introduces the Viewer by its full name and explains configurable display names");
 assert.ok(namesSource.includes("Because this second Family record has no") && namesSource.includes("falls back to that Individual name"), "the names article explains the second Family record's display-name fallback");
-assert.ok(namesSource.includes("A stage name, professional name or other personal variant"), "the names article distinguishes relationship names from personal name variants");
+assert.ok(namesSource.includes("under whatever field key you find useful") && namesSource.includes("[field dictionary](../../learn/dictionary/)") && namesSource.includes("The dictionary's order and grouping are preserved"), "the names article explains custom name fields and dictionary-controlled labels, order and grouping");
 assert.ok(namesSource.includes("## Explore more") && namesSource.includes("[OGF Learning Guide]"), "the names article groups further links in its Explore more section");
 const namesPage = fs.readFileSync(path.join(OUTPUT, "names-and-identity", "index.html"), "utf8");
 assert.match(namesPage, /<section class="article-end"><h2 id="explore-more">Explore more<\/h2>/, "the names article renders Explore more as a callout");
