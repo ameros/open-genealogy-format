@@ -11,7 +11,7 @@ assert.ok(sources.includes("gedcom-shared-standard.md"), "the first Journal arti
 assert.ok(sources.includes("organising-files.md"), "the second published Journal article source exists");
 assert.ok(sources.includes("names-and-identity.md"), "the third published Journal article source exists");
 const draftsDir = path.join(ROOT, "journal-drafts");
-const drafts = fs.readdirSync(draftsDir).filter(file => file.endsWith(".md"));
+const drafts = fs.existsSync(draftsDir) ? fs.readdirSync(draftsDir).filter(file => file.endsWith(".md")) : [];
 assert.deepEqual(drafts, [], "all three Journal articles are published; no drafts remain");
 for (const file of [...sources.map(name => path.join(SOURCE, name)), ...drafts.map(name => path.join(draftsDir, name))]) {
   const raw = fs.readFileSync(file, "utf8");
