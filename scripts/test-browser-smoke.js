@@ -244,6 +244,16 @@ async function run() {
   assert.ok(await reportPage.locator(".related-spouses .record-card").count() > 0,
     "The proband's spouse should be included as a related person so the spouse link has a destination.");
   assert.match(reportText, /Małżonkowie/);
+  const sourceCard = reportPage.locator(".related-sources .record-card").filter({ hasText: "inaugural address" });
+  assert.equal(await sourceCard.count(), 1,
+    "Sources referenced by included Individual records should have their own cards in the report.");
+  const sourceLink = reportPage.locator(".record-card").filter({ hasText: "John F. Kennedy" }).locator('a[href="#source-S1"]');
+  assert.equal(await sourceLink.count(), 1,
+    "A source citation should link directly to its Source card.");
+  assert.equal(await reportPage.locator("#source-S1").count(), 1,
+    "The source citation destination should exist in the Sources section.");
+  assert.equal(await sourceCard.locator(".record-image").count(), 1,
+    "Source records should use the same portrait/image area as other report records.");
   const embeddedImage = await reportPage.locator(".record-image img").first().getAttribute("src");
   assert.match(embeddedImage, /^data:image\/(?:jpeg|png|webp);base64,/i,
     "The local portrait should be embedded in the print document, not left as a popup-dependent URL.");
