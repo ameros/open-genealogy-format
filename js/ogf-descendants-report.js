@@ -259,12 +259,42 @@
       (caption ? '<p class="image-caption">' + escapeHtml(caption) + "</p>" : "") + "</aside>";
   }
 
+  function personGenderSymbol(doc, meta) {
+    if (!doc || doc.type !== ((meta.tree || {}).individual_type || "Individual")) return "";
+    const gender = meta.gender || meta.gender_mapping;
+    if (!gender || typeof gender.field !== "string" || !gender.field.trim()) return "";
+    const field = gender.field.trim();
+    const parts = field.split(".");
+    let value = doc.map || {};
+    for (const part of parts) value = value && typeof value === "object" ? value[part] : undefined;
+    if (value === undefined || value === null || value === "") return "";
+    const code = String(value).trim();
+    const label = gender.labels && Object.prototype.hasOwnProperty.call(gender.labels, code)
+      ? String(gender.labels[code]).trim().toLowerCase() : "";
+    const normalized = (label || code).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+    if (/^(m|male|man|masculine|masculino|masculin|mezczyzna|mezczyzna)$/.test(normalized) ||
+        /\\b(male|man|masculine|mezczyzna)\\b/.test(normalized)) return "♂";
+    if (/^(f|female|woman|feminine|feminino|feminin|kobieta)$/.test(normalized) ||
+        /\\b(female|woman|feminine|kobieta)\\b/.test(normalized)) return "♀";
+    return "";
+  }
+
+  function configuredExcludedFields(meta) {
+    const individual = meta.tree?.individual || {};
+    const death = individual.death || {};
+    const marker = typeof death.deceased_field === "string" ? death.deceased_field.trim() : "";
+    const gender = meta.gender || meta.gender_mapping;
+    const genderField = gender && typeof gender.field === "string" ? gender.field.trim() : "";
+    return [...new Set([marker, genderField].filter(Boolean).map(path => path.split(".")[0]))];
+  }
+
   function recordMarkup(doc, roles, data) {
     let hasImage = false;
     try { hasImage = Boolean(app.getImageUrl?.(doc)); } catch (_) {}
-    const excludedKeys = hasImage
-      ? [...configuredImageFieldKeys(data.meta), ...(data.meta.image_caption ? [data.meta.image_caption] : [])]
-      : [];
+    const excludedKeys = [
+      ...configuredExcludedFields(data.meta),
+      ...(hasImage ? [...configuredImageFieldKeys(data.meta), ...(data.meta.image_caption ? [data.meta.image_caption] : [])] : [])
+    ];
     const mapLinks = coordinateMapLinks(doc);
     const rows = recordEntries(doc, data.dictionary, excludedKeys).map(entry => {
       const mapUrl = mapLinks.get(entry.key);
@@ -298,6 +328,9 @@
     const anchor = recordAnchor(doc);
     return '<article class="record-card" id="' + escapeHtml(anchor) + '">' + imageMarkup(doc, data.meta, data.imageSources) +
       '<div class="record-content"><header><h3>' + escapeHtml(displayTitle(doc)) +
+      (personGenderSymbol(doc, data.meta) ? ' <span class="person-gender" aria-label="' +
+        (personGenderSymbol(doc, data.meta) === "♂" ? "Male" : "Female") + '">' +
+        personGenderSymbol(doc, data.meta) + '</span>' : "") +
       '</h3>' + roleLine + navigation + sourceNavigation + '</header><dl class="record-fields">' + rows + "</dl></div></article>";
   }
 
@@ -307,7 +340,7 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; color: var(--journal-text); background: #fff; font: 300 10pt/1.45 var(--font-body, "Poppins", "Outfit", system-ui, sans-serif); }
     main { width: 100%; }
-    .report-header { padding: 0 0 6mm; border-bottom: 1px solid var(--journal-outline); margin-bottom: 6mm; }
+    .person-gender { display: inline-block; margin-left: 1.5mm; font-size: .9em; font-weight: 500; vertical-align: baseline; }\n    .report-header { padding: 0 0 6mm; border-bottom: 1px solid var(--journal-outline); margin-bottom: 6mm; }
     .eyebrow { margin: 0 0 1.5mm; color: var(--action); text-transform: uppercase; letter-spacing: .12em; font-size: 7pt; font-weight: 600; }
     h1 { margin: 0; color: var(--journal-text); font-size: 21pt; font-weight: 500; }
     .report-header > p:not(.eyebrow) { margin: 1mm 0 0; font-size: 11pt; }
