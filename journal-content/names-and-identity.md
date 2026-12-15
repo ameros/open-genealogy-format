@@ -1,5 +1,5 @@
 ---
-title: My grandmother's names
+title: The Challenge of Names in Genealogy
 description: What I learned while trying to record the names my grandmother used through her marriages.
 slug: names-and-identity
 category: Names and identity
