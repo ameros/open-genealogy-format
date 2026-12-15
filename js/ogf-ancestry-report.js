@@ -211,17 +211,17 @@
     return links;
   }
 
-  function formatValue(value, byId, dictionary, reportPersonIds = new Set(), fieldKey = "", meta = {}) {
+  function formatValue(value, byId, dictionary, reportRecordIds = new Set(), fieldKey = "", meta = {}) {
     if (value === null || value === undefined || value === "") return '<span class="empty-value">—</span>';
     if (Array.isArray(value)) {
       if (!value.length) return '<span class="empty-value">—</span>';
-      return '<ul class="value-list">' + value.map(item => "<li>" + formatValue(item, byId, dictionary, reportPersonIds, fieldKey, meta) + "</li>").join("") + "</ul>";
+      return '<ul class="value-list">' + value.map(item => "<li>" + formatValue(item, byId, dictionary, reportRecordIds, fieldKey, meta) + "</li>").join("") + "</ul>";
     }
     if (typeof value === "object") {
       const rows = Object.entries(value).map(([key, child]) => {
         const childPath = fieldKey ? fieldKey + "." + key : key;
         return '<div class="nested-field"><span class="nested-label">' + escapeHtml(fieldLabel(key, dictionary, fieldKey)) +
-          '</span><div>' + formatValue(child, byId, dictionary, reportPersonIds, childPath, meta) + "</div></div>";
+          '</span><div>' + formatValue(child, byId, dictionary, reportRecordIds, childPath, meta) + "</div></div>";
       }).join("");
       return '<div class="nested-fields">' + rows + "</div>";
     }
@@ -233,7 +233,7 @@
     for (const match of references) {
       output += escapeHtml(text.slice(offset, match.index));
       const target = byId.get(match[1]);
-      if (target && reportPersonIds.has(match[1])) {
+      if (target && reportRecordIds.has(match[1])) {
         output += '<a class="reference-link" href="#' + escapeHtml(recordAnchor(target)) + '">' + escapeHtml(displayTitle(target)) + "</a>";
       } else if (target) {
         output += escapeHtml(displayTitle(target));
