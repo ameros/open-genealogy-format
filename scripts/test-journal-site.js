@@ -43,8 +43,13 @@ assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-s
 assert.ok(index.indexOf("names-and-identity/") < index.indexOf("organising-files/") && index.indexOf("names-and-identity/") < index.indexOf("gedcom-shared-standard/"), "the article with the newest publication date is listed first");
 assert.ok(fs.existsSync(path.join(OUTPUT, "names-and-identity", "index.html")), "the names article has a generated public page");
 assert.ok(index.includes("datetime=\"2026-12-15\">December 15, 2026"), "the names article displays its updated publication date");
-assert.ok(index.includes("One Person, Many Names: A Genealogy Data Problem") && index.includes("5 min read"), "the names article card shows its current title and reading time");
+assert.ok(index.includes("My grandmother&#39;s names") && index.includes("4 min read"), "the names article card shows its current title and reading time");
 assert.ok(fs.readFileSync(path.join(SOURCE, "names-and-identity.md"), "utf8").includes("date: 2026-12-15"), "the names article source has today's publication date");
+const namesSource = fs.readFileSync(path.join(SOURCE, "names-and-identity.md"), "utf8");
+assert.ok(namesSource.includes("I first ran into this while trying to sort out my grandmother's names and marriages"), "the names article opens with the author's personal experience");
+assert.ok(namesSource.includes("wife_name: Jacqueline Kennedy") && namesSource.includes("family_display_field:"), "the names article shows the Family-node example and its display configuration");
+assert.ok(namesSource.includes("OGF and OGV") && namesSource.includes("configure the display name"), "the names article explains configurable display names");
+assert.ok(namesSource.includes("[Bill Clinton]") && namesSource.includes("[Jack White]") && namesSource.includes("[Jacqueline Bouvier]"), "the names article links its three public examples");
 assert.ok(fs.existsSync(path.join(ROOT, "assets/journal/gedcom-shared-standard/cover.webp")), "Journal index cover asset exists");
 for (const match of index.matchAll(/href="([^\"]+)"/g)) {
   const href = match[1];
