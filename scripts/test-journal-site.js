@@ -14,8 +14,8 @@ const draftsDir = path.join(ROOT, "journal-drafts");
 const drafts = fs.existsSync(draftsDir) ? fs.readdirSync(draftsDir).filter(file => file.endsWith(".md")) : [];
 for (const file of drafts) {
   const raw = fs.readFileSync(path.join(draftsDir, file), "utf8");
-  const front = (raw.match(/^---\\s*\\n([\\s\\S]*?)\\n---/) || [])[1] || "";
-  const status = (front.match(/^status:\\s*(.*?)\\s*$/m) || [])[1] || "";
+  const front = (raw.match(/^---\s*\n([\s\S]*?)\n---/) || [])[1] || "";
+  const status = (front.match(/^status:\s*(.*?)\s*$/m) || [])[1] || "";
   assert.equal(status.replace(/^['"]|['"]$/g, ""), "draft", `${file} is explicitly marked as a draft`);
 }
 for (const file of [...sources.map(name => path.join(SOURCE, name)), ...drafts.map(name => path.join(draftsDir, name))]) {
