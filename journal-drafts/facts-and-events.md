@@ -68,22 +68,22 @@ employment_role: Clerk
 It also works with a structured group:
 
 ```yaml
-baptism:
+bapt:
   date: "28 MAR 1870"
-  place: St Mary's, London
+  plac: St Mary's, London
   officiant: Reverend Thomas Green
 ```
 
 And it works with a list of repeated groups, where every occurrence keeps its own details:
 
 ```yaml
-residence:
+resi:
   - date: "1885"
-    place: London
-    address: 12 High Street
+    plac: London
+    addr: 12 High Street
   - date: "1905"
-    place: Manchester
-    address: 8 Market Street
+    plac: Manchester
+    addr: 8 Market Street
 ```
 
 In the last example, the two residences are separate occurrences. Each date stays connected to the place and address recorded alongside it. The timeline can show both without turning them into a new set of artificial event records.
@@ -110,12 +110,20 @@ tree:
       place: burial_place
       event_label: Burial
     additional_dates:
-      - date: baptism.date
+      - date: bapt.date
         event_label: Baptism
-      - date: residence.date
+      - date: resi.date
         event_label: Residence
-      - date: recorded_event.date
-        event_field: recorded_event.type
+      - date: even.date
+        event_field: even.type
+  family:
+    marriage:
+      date: marr_date
+      place: marr_plac
+      event_label: Marriage
+    divorce:
+      date: div_date
+      event_label: Divorce
 ```
 
 A date path can point to a simple field or to a nested field. When it points inside a repeated list, the Viewer finds each occurrence and keeps its sibling details together. An `event_label` gives the entry a display label; `event_field` lets the label come from the data itself, as it does when different entries in a repeated list have different types.
