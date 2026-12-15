@@ -110,6 +110,8 @@ tree:
       place: burial_place
       event_label: Burial
     additional_dates:
+      - date: employment_date
+        event_label: Employment
       - date: bapt.date
         event_label: Baptism
       - date: resi.date
