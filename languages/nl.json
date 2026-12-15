@@ -161,7 +161,19 @@
     "Generations included": "Opgenomen generaties",
     "Spouses": "Echtgenoten",
     "Spouse": "Echtgenoot",
-    "Siblings shown: {shown} of {total}": "Getoonde broers en zussen: {shown} van {total}"
+    "Siblings shown: {shown} of {total}": "Getoonde broers en zussen: {shown} van {total}",
+    "Descendants report PDF": "Afstammelingenrapport als PDF",
+    "Descendant report": "Afstammelingenrapport",
+    "Child": "Kind",
+    "Grandchild": "Kleinkind",
+    "Descendant": "Afstammeling",
+    "Children": "Kinderen",
+    "Grandchildren": "Kleinkinderen",
+    "Great-grandchildren": "Achterkleinkinderen",
+    "Select an Individual record to create a descendant report": "Selecteer een Individual-record om een afstammelingenrapport te maken",
+    "Print this person's descendant report or save it as PDF": "Druk het afstammelingenrapport van deze persoon af of sla het op als PDF",
+    "Preparing descendant report…": "Afstammelingenrapport voorbereiden…",
+    "No configured Family records connect this person to known descendants.": "Er zijn geen geconfigureerde Family-records die deze persoon verbinden met bekende afstammelingen."
   },
   "dictionaryLabels": {
     "name": "Volledige naam",
