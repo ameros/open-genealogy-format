@@ -191,9 +191,12 @@ async function run() {
   const reportText = await reportPage.locator("body").innerText();
   assert.match(reportText, /Raport przodków/);
   assert.match(reportText, /John F\. Kennedy/);
-  assert.match(reportText, /Płeć\s+Male/i);
-  assert.doesNotMatch(reportText, /Płeć\s+M(?:\s|$)|Płeć\s+F(?:\s|$)/,
-    "Configured gender codes should be rendered as their Viewer labels.");
+  assert.match(reportText, /John F\. Kennedy\s+♂/,
+    "The configured male gender should appear as a symbol beside the person’s name.");
+  assert.doesNotMatch(reportText, /Płeć\s+|Sex\s+Male|Sex\s+Female/i,
+    "The configured gender field should not be printed as a text detail.");
+  assert.doesNotMatch(reportText, /Deat\s+Y(?:\s|$)/i,
+    "The configured deceased boolean marker should not be printed as a text detail.");
   assert.match(reportText, /Pokolenie 2 — Rodzice/);
   assert.ok(!reportText.includes("Generation 2") && !reportText.includes("Grandparents"), "Generation headings should be localized rather than hardcoded in English.");
   assert.ok(!/@[^@\s]+@/.test(reportText),
