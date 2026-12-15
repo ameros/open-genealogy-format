@@ -7,6 +7,19 @@
     const source = value.trim();
     if (!source) return null;
     const rules = meta && typeof meta === "object" ? meta : {};
+
+    // Only phrase recognizable date payloads. Parentheses in source
+    // transcriptions commonly mark unreadable text, not date notation.
+    const isDateExpression = candidate => {
+      const date = String(candidate || "").trim();
+      if (!date || /[()]/.test(date)) return false;
+      const normalized = date.replace(/^@#D[^@]+@\\s*/i, "");
+      const month = "(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)";
+      return new RegExp(
+        "^(?:\\d{1,4}(?:-\\d{2}(?:-\\d{2})?)?|\\d{1,2}\\s+" + month + "(?:\\s+\\d{1,4})?|" + month + "(?:\\s+\\d{1,4})?|\\d{1,4}/\\d{1,4})(?:[?~])?$",
+        "i"
+      ).test(normalized);
+    };
     const phrase = (key, fallback, replacements) => {
       let result = String(rules[key] || fallback);
       for (const [token, replacement] of Object.entries(replacements || {})) {
@@ -33,7 +46,7 @@
     if (match) return phrase("date_after", "On or after {date}", { date: match[1] });
 
     match = source.match(/^BET\s+(.+?)\s+AND\s+(.+)$/i);
-    if (match) return phrase("date_range", "Between {start} and {end}", { start: match[1], end: match[2] });
+    if (match && isDateExpression(match[1]) && isDateExpression(match[2])) return phrase("date_range", "Between {start} and {end}", { start: match[1], end: match[2] });
 
     match = source.match(/^FROM\s+(.+?)\s+TO\s+(.+)$/i);
     if (match) return phrase("date_range", "Between {start} and {end}", { start: match[1], end: match[2] });
@@ -47,14 +60,14 @@
     // Existing EDTF-style expressions remain supported.
     if (source.includes("..")) {
       const [start, end] = source.split("..", 2);
-      if (start && end) return phrase("date_range", "Between {start} and {end}", { start, end });
-      if (!start && end) return phrase("date_before", "On or before {date}", { date: end });
-      if (start && !end) return phrase("date_after", "On or after {date}", { date: start });
+      if (start && end && isDateExpression(start) && isDateExpression(end)) return phrase("date_range", "Between {start} and {end}", { start, end });
+      if (!start && end && isDateExpression(end)) return phrase("date_before", "On or before {date}", { date: end });
+      if (start && !end && isDateExpression(start)) return phrase("date_after", "On or after {date}", { date: start });
     }
-    if (source.endsWith("~")) {
+    if (source.endsWith("~") && isDateExpression(source.slice(0, -1))) {
       return phrase("date_approx", "About {date}", { date: source.slice(0, -1) });
     }
-    if (source.endsWith("?")) {
+    if (source.endsWith("?") && isDateExpression(source.slice(0, -1))) {
       return phrase("date_uncertain", "Possibly {date}", { date: source.slice(0, -1) });
     }
     return null;
