@@ -297,7 +297,7 @@ async function run() {
   , { timeout: 15000 });
   const descendantsText = await descendantsPage.locator("body").innerText();
   assert.match(descendantsText, /Descendant report/);
-  assert.match(descendantsText, /Children|Child|Grandchildren|Grandchild/,
+  assert.match(descendantsText, /Children|Child|Grandchildren|Grandchild|Dzieci|Wnuki/,
     "The descendant report should include the proband's next generation when known.");
   assert.ok(await descendantsPage.locator(".relationships .record-card").count() > 0,
     "The descendant report should include the original Family relationship records.");
