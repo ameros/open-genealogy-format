@@ -351,6 +351,10 @@
       render(selectedId);
     }
   });
+  document.addEventListener('ogf:language-changed', () => {
+    setAvailability();
+    if (!overlay.hidden && selectedId) render(selectedId);
+  });
   window.OGFSourceNetwork = { updateAvailability: setAvailability, open, close, render };
   setAvailability();
 })();
