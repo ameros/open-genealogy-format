@@ -9,9 +9,10 @@ const OUTPUT = path.join(ROOT, "journal");
 const sources = fs.readdirSync(SOURCE).filter(file => file.endsWith(".md"));
 assert.ok(sources.includes("gedcom-shared-standard.md"), "the first Journal article source exists");
 assert.ok(sources.includes("organising-files.md"), "the second published Journal article source exists");
+assert.ok(sources.includes("names-and-identity.md"), "the third published Journal article source exists");
 const draftsDir = path.join(ROOT, "journal-drafts");
 const drafts = fs.readdirSync(draftsDir).filter(file => file.endsWith(".md"));
-assert.deepEqual(drafts, ["names-and-identity.md"], "Names and Identity is the single Journal draft");
+assert.deepEqual(drafts, [], "all three Journal articles are published; no drafts remain");
 for (const file of [...sources.map(name => path.join(SOURCE, name)), ...drafts.map(name => path.join(draftsDir, name))]) {
   const raw = fs.readFileSync(file, "utf8");
   assert.ok(!/^tldr\s*:/im.test(raw), `${path.basename(file)} has no TL;DR metadata`);
@@ -38,9 +39,9 @@ assert.match(index, /"@type":"Blog"/, "Journal index has Blog structured data");
 assert.ok(index.includes("/css/editorial.css"), "Journal uses the same Greens-n-Roses stylesheet as Learn");
 assert.ok(index.includes("Learning Guide") && index.includes("OGF Viewer"), "Journal index links to the Guide and Viewer");
 assert.ok(index.includes("journal-home-intro") && !index.includes("class=\"journal-hero\""), "Journal home uses a compact introduction without a separate oversized hero image");
-assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/"), "Journal home lists both published articles");
-assert.ok(!index.includes("names-and-identity/"), "the draft is not listed on the Journal home page");
-assert.ok(!fs.existsSync(path.join(OUTPUT, "names-and-identity")), "the draft has no generated public page");
+assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/") && index.includes("names-and-identity/"), "Journal home lists all three published articles");
+assert.ok(index.indexOf("gedcom-shared-standard/") < index.indexOf("names-and-identity/"), "same-day articles are listed alphabetically");
+assert.ok(fs.existsSync(path.join(OUTPUT, "names-and-identity", "index.html")), "the names article has a generated public page");
 assert.ok(fs.existsSync(path.join(ROOT, "assets/journal/gedcom-shared-standard/cover.webp")), "Journal index cover asset exists");
 for (const match of index.matchAll(/href="([^\"]+)"/g)) {
   const href = match[1];
