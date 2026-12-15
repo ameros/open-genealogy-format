@@ -130,6 +130,13 @@
       .filter(doc => doc && doc.type === "Submitter");
     const sources = linkedRecordIds.map(id => byId.get(id))
       .filter(doc => doc && doc.type === "Source");
+    const sourceReferences = new Map(sources.map(source => [plainId(source.id), []]));
+    for (const doc of [...reportPeople, ...reportFamilies]) {
+      for (const sourceId of referenceIds(doc.map || {})) {
+        const references = sourceReferences.get(sourceId);
+        if (references && !references.some(item => plainId(item.id) === plainId(doc.id))) references.push(doc);
+      }
+    }
     return {
       generations,
       families: reportFamilies,
@@ -137,6 +144,7 @@
       relatedSpouses: relatedSpouseIds.map(id => byId.get(id)),
       submitters,
       sources,
+      sourceReferences,
       dictionary, meta, byId, familyLinksByPerson
     };
   }
@@ -318,10 +326,19 @@
         targets.map(id => '<a class="person-navigation-link" href="#' + escapeHtml(familyAnchor(id)) + '">' +
           escapeHtml(displayTitle(data.byId.get(id))) + "</a>").join(" · ") + "</div>" : "";
     }).join("") : "";
+    const sourceBacklinks = doc.type === "Source"
+      ? (data.sourceReferences?.get(plainId(doc.id)) || [])
+      : [];
+    const sourceNavigation = sourceBacklinks.length
+      ? '<div class="source-navigation"><span>' + escapeHtml(t("Incoming references")) + ":</span> " +
+        sourceBacklinks.map(target => '<a class="source-navigation-link" href="#' +
+          escapeHtml(recordAnchor(target)) + '">' + escapeHtml(displayTitle(target)) + "</a>").join(" · ") +
+        "</div>"
+      : "";
     const anchor = recordAnchor(doc);
     return '<article class="record-card" id="' + escapeHtml(anchor) + '">' + imageMarkup(doc, data.meta, data.imageSources) +
       '<div class="record-content"><header><h3>' + escapeHtml(displayTitle(doc)) +
-      '</h3>' + roleLine + navigation + '</header><dl class="record-fields">' + rows + "</dl></div></article>";
+      '</h3>' + roleLine + navigation + sourceNavigation + '</header><dl class="record-fields">' + rows + "</dl></div></article>";
   }
 
   const printStyles = `
@@ -352,7 +369,9 @@
     .record-roles { margin: 1mm 0 0; color: var(--action); font-size: 8pt; }
     .person-navigation { display: flex; flex-wrap: wrap; gap: 1.5mm 2mm; margin-top: 1.2mm; color: var(--journal-muted); font-size: 8pt; }
     .person-navigation a, .reference-link { color: var(--action); text-decoration: underline; text-underline-offset: 1px; }
-    .person-navigation a { font-weight: 500; }
+    .person-navigation a, .source-navigation a { font-weight: 500; }
+    .source-navigation { display: flex; flex-wrap: wrap; gap: 1.5mm 2mm; margin-top: 1.2mm; color: var(--journal-muted); font-size: 8pt; }
+    .source-navigation a { color: var(--action); text-decoration: underline; text-underline-offset: 1px; }
     .record-fields { margin: 0; }
     .field-row { display: grid; grid-template-columns: 27% minmax(0, 1fr); gap: 3mm; padding: 1.1mm 0; border-bottom: .2mm solid var(--journal-outline); break-inside: avoid; }
     .field-row:last-child { border-bottom: 0; }
