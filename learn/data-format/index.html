@@ -47,6 +47,17 @@ partner: &quot;@I1@&quot;</code></pre>
 <h2 id="fields-are-flexible">Fields are flexible</h2>
 <p>Apart from <code>id</code> and <code>type</code>, field names are chosen by the project. A field can hold one value, a list or a group of related values. For example, a repeated <code>event</code> group can keep each event&#39;s date and place together.</p>
 <p>OGF does not require one universal set of names for dates, places or relationships. The <a href="../dictionary/">field dictionary</a> labels your fields, while <a href="../metadata/">metadata</a> tells the Viewer how to use them.</p>
+<h2 id="write-text-across-multiple-lines">Write text across multiple lines</h2>
+<p>A field can contain a paragraph or several paragraphs. Use YAML&#39;s literal block indicator (<code>|</code>) to keep line breaks in the value:</p>
+<pre><code>note: |
+  A family story can be written here.
+
+  Start a new paragraph by leaving a blank line.</code></pre>
+<p>Use the folded block indicator (<code>&gt;</code>) when you want to wrap a long value across several lines in the file but read it as continuous prose:</p>
+<pre><code>note: &gt;
+  This sentence is written on more than one line
+  in the file, but is read as one continuous sentence.</code></pre>
+<p>In short, <code>|</code> keeps the line breaks; <code>&gt;</code> folds wrapped lines into spaces. Both are still one text value. You can use them inside nested and repeated groups as well as for fields directly on a record.</p>
 <h2 id="the-main-project-documents">The main project documents</h2>
 <ul><li><code>@meta@</code> contains Viewer settings.</li><li><code>@dictionary@</code> contains field labels and descriptions.</li><li>Other documents contain your records.</li></ul>
 <p>For the exact format rules, see the <a href="https://github.com/ameros/open-genealogy-format/blob/main/specs/SPECIFICATION.md" target="_blank" rel="noopener noreferrer">OGF specification</a>. To see a complete project, open <a href="../samples/">Learn from the samples</a>.</p><nav class="article-pagination" aria-label="Learning page navigation"><a class="previous" href="../metadata/"><span>Previous</span><strong>Project settings (metadata)</strong></a><a class="next" href="../explore-your-data/"><span>Next</span><strong>Three ways to explore your data →</strong></a></nav></article></main></div>
