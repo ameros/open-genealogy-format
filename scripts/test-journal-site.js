@@ -9,9 +9,10 @@ const OUTPUT = path.join(ROOT, "journal");
 const sources = fs.readdirSync(SOURCE).filter(file => file.endsWith(".md"));
 assert.ok(sources.includes("gedcom-shared-standard.md"), "the first Journal article source exists");
 assert.ok(sources.includes("organising-files.md"), "the second published Journal article source exists");
+assert.ok(sources.includes("names-and-identity.md"), "the third published Journal article source exists");
 const draftsDir = path.join(ROOT, "journal-drafts");
-const drafts = fs.readdirSync(draftsDir).filter(file => file.endsWith(".md"));
-assert.deepEqual(drafts, ["names-and-identity.md"], "Names and Identity is the single Journal draft");
+const drafts = fs.existsSync(draftsDir) ? fs.readdirSync(draftsDir).filter(file => file.endsWith(".md")) : [];
+assert.deepEqual(drafts, [], "all three Journal articles are published; no drafts remain");
 for (const file of [...sources.map(name => path.join(SOURCE, name)), ...drafts.map(name => path.join(draftsDir, name))]) {
   const raw = fs.readFileSync(file, "utf8");
   assert.ok(!/^tldr\s*:/im.test(raw), `${path.basename(file)} has no TL;DR metadata`);
@@ -38,9 +39,23 @@ assert.match(index, /"@type":"Blog"/, "Journal index has Blog structured data");
 assert.ok(index.includes("/css/editorial.css"), "Journal uses the same Greens-n-Roses stylesheet as Learn");
 assert.ok(index.includes("Learning Guide") && index.includes("OGF Viewer"), "Journal index links to the Guide and Viewer");
 assert.ok(index.includes("journal-home-intro") && !index.includes("class=\"journal-hero\""), "Journal home uses a compact introduction without a separate oversized hero image");
-assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/"), "Journal home lists both published articles");
-assert.ok(!index.includes("names-and-identity/"), "the draft is not listed on the Journal home page");
-assert.ok(!fs.existsSync(path.join(OUTPUT, "names-and-identity")), "the draft has no generated public page");
+assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/") && index.includes("names-and-identity/"), "Journal home lists all three published articles");
+assert.ok(index.indexOf("names-and-identity/") < index.indexOf("organising-files/") && index.indexOf("names-and-identity/") < index.indexOf("gedcom-shared-standard/"), "the article with the newest publication date is listed first");
+assert.ok(fs.existsSync(path.join(OUTPUT, "names-and-identity", "index.html")), "the names article has a generated public page");
+assert.ok(index.includes("datetime=\"2026-12-15\">December 15, 2026"), "the names article displays its updated publication date");
+assert.ok(index.includes("The Challenge of Names in Genealogy") && index.includes("5 min read"), "the names article card shows its current title and reading time");
+assert.ok(fs.readFileSync(path.join(SOURCE, "names-and-identity.md"), "utf8").includes("date: 2026-12-15"), "the names article source has today's publication date");
+const namesSource = fs.readFileSync(path.join(SOURCE, "names-and-identity.md"), "utf8");
+assert.ok(namesSource.includes("I first ran into this while trying to sort out my grandmother's names and marriages"), "the names article opens with the author's personal experience");
+assert.ok(namesSource.includes("wife_name: Jacqueline Kennedy") && namesSource.includes("family_display_field:"), "the names article shows the Family-node example and its display configuration");
+assert.ok(namesSource.includes("Open Genealogy Viewer (OGV)") && namesSource.includes("configure the display name"), "the names article introduces the Viewer by its full name and explains configurable display names");
+assert.ok(namesSource.includes("Because this second Family record has no") && namesSource.includes("falls back to that Individual name"), "the names article explains the second Family record's display-name fallback");
+assert.ok(namesSource.includes("under whatever field key you find useful") && namesSource.includes("[field dictionary](../../learn/dictionary/)") && namesSource.includes("The dictionary's order and grouping are preserved"), "the names article explains custom name fields and dictionary-controlled labels, order and grouping");
+assert.ok(namesSource.includes("## Explore more") && namesSource.includes("[OGF Learning Guide]"), "the names article groups further links in its Explore more section");
+const namesPage = fs.readFileSync(path.join(OUTPUT, "names-and-identity", "index.html"), "utf8");
+assert.match(namesPage, /<section class="article-end"><h2 id="explore-more">Explore more<\/h2>/, "the names article renders Explore more as a callout");
+assert.ok(!namesPage.includes("Explore the Learning Guide</a>.</div></footer>"), "the Learning Guide link is no longer repeated in the footer");
+assert.ok(namesSource.includes("[Bill Clinton]") && namesSource.includes("[Jack White]") && namesSource.includes("[Jacqueline Bouvier]"), "the names article links its three public examples");
 assert.ok(fs.existsSync(path.join(ROOT, "assets/journal/gedcom-shared-standard/cover.webp")), "Journal index cover asset exists");
 for (const match of index.matchAll(/href="([^\"]+)"/g)) {
   const href = match[1];
@@ -65,6 +80,8 @@ for (const article of published) {
     assert.equal(html.split(portraitExample).length - 1, 1, "organising-files renders the portrait relative-path example exactly once");
   }
   assert.ok(html.includes("/css/editorial.css"), `${article.slug} uses the shared editorial stylesheet`);
+  assert.match(html, /<span>\d+ min read<\/span>/, `${article.slug} displays a calculated reading time`);
+  assert.ok(!html.includes("Keep exploring"), `${article.slug} has no generic promotional ending`);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${article.slug} has one main heading`);
   assert.ok(html.includes('<div class="journal-cover-window"'), `${article.slug} has a bounded cover viewport`);
   assert.ok(html.indexOf('<div class="journal-cover-window"') < html.indexOf('<header class="journal-article-heading"'), `${article.slug} places the cover above the title`);
