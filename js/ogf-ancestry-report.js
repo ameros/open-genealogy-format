@@ -124,16 +124,19 @@
     }
     const reportPeople = [...seenPeople, ...relatedSpouseIds].map(id => byId.get(id)).filter(Boolean);
     const reportFamilies = families.filter(family => relationshipIds.has(family.id)).map(family => family.doc);
-    const submitterIds = [...new Set([...reportPeople, ...reportFamilies]
+    const linkedRecordIds = [...new Set([...reportPeople, ...reportFamilies]
       .flatMap(doc => referenceIds(doc.map || {})))];
-    const submitters = submitterIds.map(id => byId.get(id))
+    const submitters = linkedRecordIds.map(id => byId.get(id))
       .filter(doc => doc && doc.type === "Submitter");
+    const sources = linkedRecordIds.map(id => byId.get(id))
+      .filter(doc => doc && doc.type === "Source");
     return {
       generations,
       families: reportFamilies,
       siblingCounts,
       relatedSpouses: relatedSpouseIds.map(id => byId.get(id)),
       submitters,
+      sources,
       dictionary, meta, byId, familyLinksByPerson
     };
   }
@@ -163,6 +166,7 @@
     if (!doc) return "";
     if (doc.type === "Family") return familyAnchor(doc.id);
     if (doc.type === "Submitter") return "submitter-" + encodeURIComponent(plainId(doc.id));
+    if (doc.type === "Source") return "source-" + encodeURIComponent(plainId(doc.id));
     return personAnchor(doc.id);
   }
 
@@ -362,7 +366,7 @@
     .reference-id { color: var(--action); font: 8.5pt ui-monospace, SFMono-Regular, Menlo, monospace; }
     .reference-name { color: var(--journal-muted); }
     .related-spouses { break-before: page; page-break-before: always; }
-    .relationships, .related-submitters { break-before: page; page-break-before: always; }
+    .relationships, .related-submitters, .related-sources { break-before: page; page-break-before: always; }
     .map-link { margin-left: 2mm; font-size: 8pt; }
     .section-intro, .empty-state { color: var(--journal-muted); font-size: 8.5pt; }
     footer { margin-top: 8mm; padding-top: 2mm; border-top: .2mm solid var(--journal-outline); color: var(--journal-muted); font-size: 7pt; }
@@ -379,7 +383,8 @@
     data.reportRecordIds = new Set([
       ...data.reportPersonIds,
       ...data.familyIds,
-      ...(data.submitters || []).map(doc => plainId(doc.id))
+      ...(data.submitters || []).map(doc => plainId(doc.id)),
+      ...(data.sources || []).map(doc => plainId(doc.id))
     ]);
     const generationNames = ["Proband and siblings", "Parents", "Grandparents"];
     const generationPairs = [];
@@ -430,6 +435,13 @@
           recordMarkup(doc, [t("Submitter")], data) + '</div>'
         ).join("") + '</section>'
       : "";
+    const sourceMarkup = (data.sources || []).length
+      ? '<section class="related-sources"><h2>' + escapeHtml(t("Sources")) + '</h2>' +
+        (data.sources || []).map((doc, index) =>
+          '<div class="record-pair' + (index === data.sources.length - 1 ? ' last-pair' : '') + '">' +
+          recordMarkup(doc, [t("Source")], data) + '</div>'
+        ).join("") + '</section>'
+      : "";
     const title = displayTitle(proband);
     const themeTokens = ["--aura", "--onAura", "--auraVariant", "--onAuraVariant", "--auraSoft", "--onAuraSoft", "--auraOutline", "--action", "--onAction", "--actionSoft", "--onActionSoft", "--accent", "--onAccent", "--accentSoft", "--onAccentSoft", "--muted", "--font-body"];
     const computedTheme = getComputedStyle(document.documentElement);
@@ -450,7 +462,7 @@
       generationMarkup + spouseMarkup +
       '<section class="relationships"><h2>' + escapeHtml(t("Relationships — original Family records")) + '</h2>' +
       '<p class="section-intro">' + escapeHtml(t("The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.")) + '</p>' +
-      relationshipsMarkup + "</section>" + submitterMarkup +
+      relationshipsMarkup + "</section>" + submitterMarkup + sourceMarkup +
       '<footer>' + escapeHtml(t("Generated from the current OGF project")) + "</footer></main><script>" +
       'const images = [...document.images];' +
       'for (const image of images) image.addEventListener("error", () => {' +
@@ -495,7 +507,8 @@
         ...data.generations.flatMap(generation => generation.people.map(person => person.doc)),
         ...data.families,
         ...(data.relatedSpouses || []),
-        ...(data.submitters || [])
+        ...(data.submitters || []),
+        ...(data.sources || [])
       ];
       data.imageSources = new Map();
       const unique = [...new Map(records.map(doc => [plainId(doc.id), doc])).values()];
