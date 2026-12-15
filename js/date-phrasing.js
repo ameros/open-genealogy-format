@@ -16,7 +16,25 @@
       const normalized = date.replace(/^@#D[^@]+@\s*/i, "");
       const month = "(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)";
       return new RegExp(
-        "^(?:\d{1,4}(?:-\d{2}(?:-\d{2})?)?|\d{1,2}\s+" + month + "(?:\s+\d{1,4})?|" + month + "(?:\s+\d{1,4})?|\d{1,4}/\d{1,4})(?:[?~])?$",
+        String.raw`^(?:\d{1,4}(?:-\d{2}(?:-\d{2})?)?|\d{1,2}\s+${month}(?:\s+\d{1,4})?|${month}(?:\s+\d{1,4})?|\d{1,4}/\d{1,4})(?:[?~])?/* Shared date-phrase formatter. Stored date values are never modified. */
+(function (root) {
+  "use strict";
+
+  function explainDate(value, meta) {
+    if (typeof value !== "string") return null;
+    const source = value.trim();
+    if (!source) return null;
+    const rules = meta && typeof meta === "object" ? meta : {};
+
+    // Only phrase recognizable date payloads. Parentheses in source
+    // transcriptions commonly mark unreadable text, not date notation.
+    const isDateExpression = candidate => {
+      const date = String(candidate || "").trim();
+      if (!date || /[()]/.test(date)) return false;
+      const normalized = date.replace(/^@#D[^@]+@\s*/i, "");
+      const month = "(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)";
+      return new RegExp(
+,
         "i"
       ).test(normalized);
     };
