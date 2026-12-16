@@ -77,7 +77,7 @@
     const directLineIds = new Set();
     let currentAncestors = [plainId(proband.id)];
     let generationIndex = 0;
-    while (currentAncestors.length && generationIndex < 20) {
+    while (currentAncestors.length) {
       const roles = new Map();
       const addRole = (id, role) => {
         if (!byId.has(id)) return;
