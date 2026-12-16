@@ -1,8 +1,11 @@
-## [1.15.0] - Unreleased
+## [1.15.1] - Unreleased
 
 ### Added
 - Added a combined proband family PDF book, bringing the selected person, direct ancestors and direct descendants together in one export.
 - Added browser regression coverage for the combined book, including generation sections, navigation, valid links and PDF generation.
+
+### Fixed
+- Corrected the starter Family display template to use the `husb` relationship key, ensuring both partners appear in the Family display name.
 
 ## [1.14.0] - Unreleased
 
