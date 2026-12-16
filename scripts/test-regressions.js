@@ -60,6 +60,22 @@ assert.equal(displayHelpers.resolveDisplayTemplate({ map: { husband_id: "@husban
 assert.equal(displayHelpers.resolveDisplayTemplate({ map: { husband_id: "@husband@", wife_id: "@missing@" } }, "{wife_name || $wife_id.name || unknown_name}", displayPeople), "", "all unresolved alternatives contribute no text");
 assert.equal(displayHelpers.resolveDisplayTemplate({ map: { value: 0 } }, "{value || missing}", displayPeople), "0", "zero is a valid display value, not a fallback trigger");
 assert.equal(displayHelpers.resolveDisplayTemplate({ map: { wife_name: "Anna" } }, "{missing || wife_name || other}", displayPeople), "Anna", "multiple alternatives resolve left to right");
+const defaultMetaSource = fs.readFileSync(path.join(__dirname, "../defaults/meta.yaml"), "utf8");
+assert.ok(
+  defaultMetaSource.includes('family_display_field: "{$wife.name} & {$husb.name}"'),
+  "starter metadata uses the same husb/wife relationship keys as the built-in viewer defaults"
+);
+const simpleFamilyPeople = {
+  "@H1@": { id: "@H1@", type: "Individual", map: { name: "Husband Name" } },
+  "@W1@": { id: "@W1@", type: "Individual", map: { name: "Wife Name" } }
+};
+const simpleFamily = { id: "@F1@", type: "Family", map: { husb: "@H1@", wife: "@W1@" } };
+assert.equal(
+  displayHelpers.resolveDisplayTemplate(simpleFamily, "{$wife.name} & {$husb.name}", simpleFamilyPeople),
+  "Wife Name & Husband Name",
+  "default Family display template resolves both newly created husb and wife references"
+);
+
 
 // Reference labels use a field-specific display template while retaining the
 // original target record and its navigation identity.
