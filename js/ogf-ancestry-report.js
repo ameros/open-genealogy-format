@@ -118,9 +118,12 @@
       .filter(family => family.partners.includes(probandId))
       .flatMap(family => family.partners)
       .filter(id => id !== probandId && byId.get(id)?.type === individualType && !seenPeople.has(id)))];
-    const reportIds = new Set([...seenPeople, ...relatedSpouseIds]);
+    // Ancestry reports include each direct-line person's family of origin,
+    // plus the proband's own unions. A spouse's other marriages are outside
+    // the direct-ancestry context and must not expand the report.
     for (const family of families) {
-      if (family.partners.some(id => reportIds.has(id)) || family.children.some(id => reportIds.has(id))) {
+      if (family.children.some(id => directLineIds.has(id)) ||
+          family.partners.includes(probandId)) {
         relationshipIds.add(family.id);
       }
     }
