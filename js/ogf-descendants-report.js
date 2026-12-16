@@ -316,6 +316,8 @@
       : familyY + familyRadius + 18;
     const esc = escapeHtml;
     const imageHref = person => {
+      const embedded = data.imageSources?.get(plainId(person.id));
+      if (embedded) return embedded;
       try {
         const url = app.getImageUrl?.(person);
         return url ? new URL(app.getImageDisplayUrl?.(url) || url, document.baseURI).href : "";
@@ -373,7 +375,6 @@
       const nodeContent = '<rect class="ogf-tree-person-shape" x="' + x + '" y="' + y + '" width="' + personWidth +
         '" height="' + personHeight + '" rx="8"/>' +
         (image ? '<image href="' + esc(image) + '" xlink:href="' + esc(image) +
-          '" data-ogf-original-src="' + esc(app.getImageUrl?.(person) || image) +
           '" x="' + (x + 9) + '" y="' + (y + 8) +
           '" width="38" height="50" preserveAspectRatio="xMidYMid slice"/>' : "") +
         text + dates;
@@ -674,12 +675,20 @@
       'if (fallback && !image.dataset.fallbackTried) { image.dataset.fallbackTried = "true"; image.src = fallback; }' +
       '}, { once: true });' +
       'window.addEventListener("load", async () => {' +
-      'await Promise.race([Promise.all(images.map(image => new Promise(resolve => {' +
-      'if (image.complete && image.naturalWidth > 0) return resolve();' +
+      'const imageTimeout = new Promise(resolve => setTimeout(resolve, 15000));' +
+      'const htmlImagesReady = Promise.all(images.map(image => new Promise(resolve => {' +
+      'if (image.complete) return resolve();' +
       'image.addEventListener("load", resolve, { once: true }); image.addEventListener("error", resolve, { once: true });' +
-      '}))), new Promise(resolve => setTimeout(resolve, 10000))]);' +
+      '})));' +
+      'const svgImageUrls = [...document.querySelectorAll("svg image")].map(image => image.getAttribute("href") || image.getAttributeNS("http://www.w3.org/1999/xlink", "href")).filter(Boolean);' +
+      'const svgImagesReady = Promise.all(svgImageUrls.map(url => new Promise(resolve => {' +
+      'const probe = new Image(); probe.onload = resolve; probe.onerror = resolve; probe.src = url;' +
+      'if (probe.complete) resolve();' +
+      '})));' +
+      'await Promise.race([Promise.all([htmlImagesReady, svgImagesReady]), imageTimeout]);' +
       'await Promise.all(images.map(image => image.decode ? image.decode().catch(() => {}) : Promise.resolve()));' +
       'try { await document.fonts.ready; } catch (_) {}' +
+      'document.body.dataset.reportImageCount = String(images.length + svgImageUrls.length);' +
       'document.body.dataset.reportReady = "true"; setTimeout(() => window.print(), 250);' +
       '});</script></body></html>';
   }
