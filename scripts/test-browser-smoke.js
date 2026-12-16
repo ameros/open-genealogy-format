@@ -71,15 +71,15 @@ async function assertNoLocalExternalLinks(reportPage, label) {
       let url;
       try { url = new URL(link.href, document.baseURI); } catch (_) { return true; }
       if (!["http:", "https:"].includes(url.protocol)) return true;
-      const host = url.hostname.toLowerCase().replace(/\\.$/, "");
-      if (host === "localhost" || /\\.(localhost|local|internal|test|invalid)$/.test(host)) return true;
-      if (/^(127\\.|10\\.|192\\.168\\.|169\\.254\\.)/.test(host) ||
-          /^172\\.(1[6-9]|2[0-9]|3[01])\\./.test(host) || host === "0.0.0.0" || host === "::1") return true;
+      const host = url.hostname.toLowerCase().replace(/\.$/, "");
+      if (host === "localhost" || /\.(localhost|local|internal|test|invalid)$/.test(host)) return true;
+      if (/^(127\.|10\.|192\.168\.|169\.254\.)/.test(host) ||
+          /^172\.(1[6-9]|2[0-9]|3[01])\./.test(host) || host === "0.0.0.0" || host === "::1") return true;
       if (url.searchParams.has("_ijt") || url.searchParams.has("_ij_reload") ||
           url.search.toLowerCase().includes("reload_on_save")) return true;
       const isOgfViewerDeepLink = host === "ameros.github.io" &&
         url.pathname.startsWith("/open-genealogy-format/") &&
-        (url.pathname.replace(/\\/$/, "").endsWith("/index.html") ||
+        (url.pathname.replace(/\/$/, "").endsWith("/index.html") ||
           url.search.length > 0 || url.hash.length > 0);
       if (isOgfViewerDeepLink) return true;
       return false;
