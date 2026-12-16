@@ -1,9 +1,52 @@
 #!/usr/bin/env python3
 """Validate link annotations in Chromium-generated OGF report PDFs."""
 from pathlib import Path
+import ipaddress
 import sys
+from urllib.parse import urlsplit, parse_qsl
 
 from pypdf import PdfReader
+
+
+def validate_external_uri(uri: str, pdf_name: str, page_number: int) -> None:
+    """Reject local development URLs and non-web URI schemes in exported PDFs."""
+    try:
+        parsed = urlsplit(str(uri))
+        host = (parsed.hostname or "").rstrip(".").lower()
+        _ = parsed.port
+    except ValueError as error:
+        raise AssertionError(
+            f"{pdf_name}: malformed external URI {uri!r} on page {page_number}: {error}"
+        ) from error
+
+    if parsed.scheme.lower() not in ("http", "https") or not host:
+        raise AssertionError(
+            f"{pdf_name}: non-web or hostless URI {uri!r} on page {page_number}"
+        )
+
+    local_names = ("localhost", "local", "internal", "test", "invalid")
+    if host == "localhost" or any(host.endswith("." + suffix) for suffix in local_names):
+        raise AssertionError(
+            f"{pdf_name}: local development host {host!r} in URI {uri!r} on page {page_number}"
+        )
+
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        address = None
+    if address is not None and (
+        address.is_private or address.is_loopback or address.is_link_local or
+        address.is_unspecified or address.is_reserved
+    ):
+        raise AssertionError(
+            f"{pdf_name}: non-public IP address {host!r} in URI {uri!r} on page {page_number}"
+        )
+
+    dev_query_keys = {key.lower() for key, _ in parse_qsl(parsed.query, keep_blank_values=True)}
+    if dev_query_keys.intersection({"_ijt", "_ij_reload"}) or "reload_on_save" in parsed.query.lower():
+        raise AssertionError(
+            f"{pdf_name}: IDE/live-reload URL found in PDF on page {page_number}: {uri!r}"
+        )
 
 
 def validate_pdf(path: Path) -> tuple[int, int]:
@@ -32,6 +75,7 @@ def validate_pdf(path: Path) -> tuple[int, int]:
                         raise AssertionError(
                             f"{path.name}: empty URI link on page {page_number}"
                         )
+                    validate_external_uri(str(uri), path.name, page_number)
                     external += 1
                     continue
                 if action_type == "/GoTo":
