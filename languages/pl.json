@@ -213,9 +213,9 @@
     "Print this person's descendant report or save it as PDF": "Wydrukuj raport potomków tej osoby lub zapisz go jako PDF",
     "Preparing descendant report…": "Przygotowywanie raportu potomków…",
     "No configured Family records connect this person to known descendants.": "Brak skonfigurowanych rekordów Family łączących tę osobę ze znanymi potomkami.",
-    "is the person through whose eyes we begin to look at the family's history": "to osoba, której oczami zaczynamy spoglądać na historię rodziny",
+    "is the person through whose eyes we begin to look at the family's history": "to osoba, której oczami zaczynamy spoglądać na historię rodziny.",
     "Contents": "Spis treści",
-    "This book brings together the proband’s direct ancestors and direct descendants.": "Ta książka łączy bezpośrednich przodków i potomków probanda."
+    "This book brings together the proband’s direct ancestors and direct descendants.": "Ta książka łączy bezpośrednich przodków i potomków probanta."
   },
   "dictionaryLabels": {
     "name": "Imię i nazwisko",
