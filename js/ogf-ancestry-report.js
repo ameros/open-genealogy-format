@@ -360,14 +360,7 @@
       ? childY + Math.max(1, rows) * personHeight + Math.max(0, rows - 1) * 34 + 14
       : familyY + familyRadius + 18;
     const esc = escapeHtml;
-    const imageHref = person => {
-      const embedded = data.imageSources?.get(plainId(person.id));
-      if (embedded) return embedded;
-      try {
-        const url = app.getImageUrl?.(person);
-        return url ? new URL(app.getImageDisplayUrl?.(url) || url, document.baseURI).href : "";
-      } catch (_) { return ""; }
-    };
+    const imageHref = person => data.imageSources?.get(plainId(person.id)) || "";
     const genderClass = person => {
       try { return app.getGenderClass?.(person) || "unknown"; }
       catch (_) { return "unknown"; }
@@ -761,9 +754,17 @@
       '</title></head><body style="font:14px sans-serif;padding:24px">' + escapeHtml(t("Preparing ancestry report…")) + '</body></html>');
     popup.document.close();
     (async () => {
+      const familyConfig = app.getMeta?.()?.tree?.family || {};
+      const familyPersonFields = [
+        ...configuredFields(familyConfig.partners),
+        ...configuredFields(familyConfig.children)
+      ];
+      const familyPeople = (data.families || []).flatMap(family =>
+        fieldReferences(family, familyPersonFields).map(id => data.byId.get(id)).filter(Boolean));
       const records = [
         ...data.generations.flatMap(generation => generation.people.map(person => person.doc)),
         ...data.families,
+        ...familyPeople,
         ...(data.relatedSpouses || []),
         ...(data.submitters || []),
         ...(data.sources || [])
