@@ -151,7 +151,7 @@
     "Print this person's descendant report or save it as PDF": "Print this person's descendant report or save it as PDF",
     "Preparing descendant report…": "Preparing descendant report…",
     "No configured Family records connect this person to known descendants.": "No configured Family records connect this person to known descendants.",
-    "This book brings together the proband’s direct ancestors and direct descendants.": "This book brings together the proband’s direct ancestors and direct descendants."
+    "This book brings together their direct ancestors and descendants.": "This book brings together their direct ancestors and descendants."
   },
   "dictionaryLabels": {
     "name": "Full name",
