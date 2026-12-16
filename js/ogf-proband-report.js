@@ -1,0 +1,200 @@
+(() => {
+  "use strict";
+  const app = window.OGFApp;
+  const button = document.getElementById("export-proband-report-pdf-action");
+  const t = value => window.OGF_I18N?.translate?.(value) || value;
+  const plainId = value => String(value ?? "").trim().replace(/^@|@$/g, "");
+  const personAnchor = value => "person-" + encodeURIComponent(plainId(value));
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[character]);
+  if (!app || !button) return;
+
+  async function embedImages(dataSets) {
+    const allRecords = [];
+    for (const data of dataSets) {
+      const familyConfig = data.meta?.tree?.family || {};
+      const familyFields = [
+        ...(Array.isArray(familyConfig.partners) ? familyConfig.partners : []),
+        ...(Array.isArray(familyConfig.children) ? familyConfig.children : [])
+      ];
+      const familyPeople = (data.families || []).flatMap(family =>
+        familyFields.flatMap(field => {
+          const value = family.map?.[field];
+          const refs = value === undefined ? [] : [...String(Array.isArray(value) ? value.join(" ") : value).matchAll(/@([^@\s]+)@/g)].map(m => m[1]);
+          return refs.map(id => data.byId.get(id)).filter(Boolean);
+        }));
+      allRecords.push(...[...(data.byId?.values?.() || [])].filter(doc =>
+        doc?.type === (data.meta?.tree?.individual_type || "Individual")));
+      allRecords.push(...data.generations.flatMap(g => g.people.map(p => p.doc)), ...data.families,
+        ...familyPeople, ...(data.relatedSpouses || []), ...(data.submitters || []), ...(data.sources || []));
+    }
+    const unique = [...new Map(allRecords.filter(Boolean).map(doc => [plainId(doc.id), doc])).values()];
+    const imageSources = new Map();
+    await Promise.all(unique.map(async doc => {
+      let url = null;
+      try { url = app.getImageUrl?.(doc) || null; } catch (_) {}
+      if (!url) return;
+      try {
+        let blob = await app.getCachedImageBlob?.(url);
+        if (!blob?.size || !blob.type?.startsWith("image/")) {
+          const displayUrl = app.getImageDisplayUrl?.(url) || url;
+          for (const candidate of [...new Set([url, displayUrl].filter(Boolean))]) {
+            try {
+              const response = await fetch(candidate, candidate.startsWith("blob:") ? undefined : { credentials:"same-origin" });
+              if (response.ok) {
+                const candidateBlob = await response.blob();
+                if (candidateBlob.size && candidateBlob.type?.startsWith("image/")) { blob = candidateBlob; break; }
+              }
+            } catch (_) {}
+          }
+        }
+        if (!blob?.size) return;
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        const mime = blob.type?.startsWith("image/") ? blob.type
+          : bytes[0]===255 && bytes[1]===216 ? "image/jpeg"
+          : bytes[0]===137 && bytes[1]===80 && bytes[2]===78 && bytes[3]===71 ? "image/png"
+          : bytes[0]===71 && bytes[1]===73 && bytes[2]===70 ? "image/gif"
+          : bytes[0]===82 && bytes[1]===73 && bytes[2]===70 && bytes[3]===70 ? "image/webp" : "";
+        if (!mime) return;
+        let binary = "";
+        for (let offset=0; offset<bytes.length; offset+=0x8000) binary += String.fromCharCode(...bytes.subarray(offset,offset+0x8000));
+        imageSources.set(plainId(doc.id), "data:"+mime+";base64,"+btoa(binary));
+      } catch (error) { console.debug("Could not embed combined report image:", error); }
+    }));
+    for (const data of dataSets) data.imageSources = imageSources;
+  }
+
+  function buildCombinedHtml(proband, ancestry, descendants) {
+    const parser = new DOMParser();
+    const a = parser.parseFromString(window.OGFAncestryReport.buildReportHtml(proband, ancestry), "text/html");
+    const d = parser.parseFromString(window.OGFDescendantsReport.buildReportHtml(proband, descendants), "text/html");
+    const main = a.querySelector("main");
+    const descMain = d.querySelector("main");
+    if (!main || !descMain) throw new Error("Could not compose the combined family report.");
+
+    const title = app.getRecordTitle?.(proband) || proband.map?.name || proband.id;
+    const probandId = plainId(proband.id);
+    const cardSelector = ".record-card";
+    const probandCard = main.querySelector("#" + CSS.escape(personAnchor(probandId))) ||
+      descMain.querySelector("#" + CSS.escape(personAnchor(probandId)));
+    if (!probandCard) throw new Error("The proband card is missing from the generated reports.");
+
+    const probandSection = a.createElement("section");
+    probandSection.className = "combined-proband";
+    const probandHeading = a.createElement("h2");
+    probandHeading.textContent = t("Proband");
+    probandSection.append(probandHeading, probandCard.cloneNode(true));
+
+    function collectBranch(doc, excludeId) {
+      const wrapper = a.createElement("section");
+      wrapper.className = "combined-branch";
+      const sections = [...doc.querySelectorAll(".generation")];
+      for (const source of sections) {
+        const clone = source.cloneNode(true);
+        clone.querySelectorAll(cardSelector).forEach(card => {
+          if (card.id === personAnchor(excludeId)) card.remove();
+        });
+        if (clone.querySelector(cardSelector)) wrapper.append(clone);
+      }
+      return wrapper;
+    }
+    const ancestorBranch = collectBranch(main, probandId);
+    const descendantBranch = collectBranch(descMain, probandId);
+    const countCards = section => section.querySelectorAll(cardSelector).length;
+    const branches = [
+      { key:"Ancestors", node:ancestorBranch, count:countCards(ancestorBranch) },
+      { key:"Descendants", node:descendantBranch, count:countCards(descendantBranch) }
+    ].sort((x,y) => x.count-y.count || (x.key==="Ancestors" ? -1 : 1));
+
+    const toc = a.createElement("section");
+    toc.className = "report-toc combined-toc";
+    const tocTitle = a.createElement("h2"); tocTitle.textContent = t("Contents"); toc.append(tocTitle);
+    const tocList = a.createElement("ol");
+    const tocItems = [{label:t("Proband"), id:personAnchor(probandId)}, ...branches.map((b,i)=>({label:t(b.key),id:"combined-branch-"+i}))];
+    tocItems.forEach(item => {
+      const li=a.createElement("li"), link=a.createElement("a");
+      link.href="#"+item.id; link.textContent=item.label; li.append(link); tocList.append(li);
+    });
+    toc.append(tocList);
+
+    branches.forEach((branch,index) => {
+      branch.node.id = "combined-branch-"+index;
+      const heading = a.createElement("h2");
+      heading.textContent = t(branch.key);
+      branch.node.prepend(heading);
+    });
+
+    const relationship = main.querySelector(".relationships");
+    const descRelationship = descMain.querySelector(".relationships");
+    const mergedRelationships = relationship || a.createElement("section");
+    if (!relationship) { mergedRelationships.className="relationships"; mergedRelationships.innerHTML="<h2>"+escapeHtml(t("Relationships — original Family records"))+"</h2>"; }
+    const seenCards = new Set([...mergedRelationships.querySelectorAll(cardSelector)].map(card=>card.id));
+    if (descRelationship) {
+      descRelationship.querySelectorAll(cardSelector).forEach(card => {
+        if (card.id && !seenCards.has(card.id)) {
+          const pair = a.createElement("div"); pair.className="record-pair"; pair.append(card.cloneNode(true)); mergedRelationships.append(pair);
+          seenCards.add(card.id);
+        }
+      });
+    }
+    const auxiliary = a.createElement("div");
+    auxiliary.className="combined-auxiliary";
+    for (const selector of [".related-spouses",".related-submitters",".related-sources"]) {
+      for (const source of [main,descMain]) {
+        const section=source.querySelector(selector);
+        if (!section) continue;
+        let target=auxiliary.querySelector(selector);
+        if (!target) { target=a.createElement("section"); target.className=selector.slice(1); const h=section.querySelector("h2"); if(h) target.append(h.cloneNode(true)); auxiliary.append(target); }
+        section.querySelectorAll(cardSelector).forEach(card => {
+          if (card.id && !seenCards.has(card.id)) {
+            const pair=a.createElement("div"); pair.className="record-pair"; pair.append(card.cloneNode(true)); target.append(pair); seenCards.add(card.id);
+          }
+        });
+      }
+    }
+
+    const intro=main.querySelector(".report-intro");
+    const header=main.querySelector(".report-header");
+    const footer=main.querySelector("footer");
+    main.replaceChildren();
+    if (intro) main.append(intro);
+    main.append(toc);
+    if (header) main.append(header);
+    main.append(probandSection);
+    branches.forEach(branch=>main.append(branch.node));
+    if (mergedRelationships.querySelector(cardSelector)) main.append(mergedRelationships);
+    if (auxiliary.childElementCount) main.append(auxiliary);
+    if (footer) main.append(footer);
+    const heading= a.querySelector("title");
+    if (heading) heading.textContent=t("Family report")+" — "+title;
+    a.documentElement.lang=window.OGF_I18N?.language || ancestry.meta?.language || "en";
+    return "<!doctype html>\n"+a.documentElement.outerHTML;
+  }
+
+  function updateAvailability() {
+    const selected=(app.getDocs?.()||[]).find(doc=>plainId(doc.id)===plainId(app.getSelectedId?.()));
+    const individualType=app.getMeta?.()?.tree?.individual_type||"Individual";
+    button.disabled=!selected||selected.type!==individualType;
+  }
+  button.addEventListener("click",()=>{
+    const selected=(app.getDocs?.()||[]).find(doc=>plainId(doc.id)===plainId(app.getSelectedId?.()));
+    const individualType=app.getMeta?.()?.tree?.individual_type||"Individual";
+    if(!selected||selected.type!==individualType) return;
+    const popup=window.open("","_blank");
+    if(!popup){window.alert(t("Please allow pop-ups to open the family report."));return;}
+    popup.document.write("<!doctype html><title>"+escapeHtml(t("Preparing family report…"))+"</title><p>"+escapeHtml(t("Preparing family report…"))+"</p>");
+    const ancestry=window.OGFAncestryReport.buildAncestry(selected);
+    const descendants=window.OGFDescendantsReport.buildDescendants(selected);
+    (async()=>{
+      await embedImages([ancestry,descendants]);
+      if(popup.closed)return;
+      const html=buildCombinedHtml(selected,ancestry,descendants);
+      const url=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
+      popup.location.replace(url); popup.focus();
+    })().catch(error=>{console.error(error);if(!popup.closed)popup.document.body.textContent=error.message;});
+  });
+  document.getElementById("export-menu-btn")?.addEventListener("click",updateAvailability);
+  window.addEventListener("ogf:data-updated",updateAvailability);
+  updateAvailability();
+})();
