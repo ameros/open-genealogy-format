@@ -64,6 +64,24 @@ function attachBrowserDiagnostics(targetPage) {
   });
 }
 
+async function assertNoLocalExternalLinks(reportPage, label) {
+  const invalid = await reportPage.locator("a[href]").evaluateAll(anchors => anchors
+    .map(anchor => ({ href: anchor.href, text: (anchor.innerText || anchor.getAttribute("aria-label") || "").trim() }))
+    .filter(link => {
+      let url;
+      try { url = new URL(link.href, document.baseURI); } catch (_) { return true; }
+      if (!["http:", "https:"].includes(url.protocol)) return true;
+      const host = url.hostname.toLowerCase().replace(/\\.$/, "");
+      if (host === "localhost" || /\\.(localhost|local|internal|test|invalid)$/.test(host)) return true;
+      if (/^(127\\.|10\\.|192\\.168\\.|169\\.254\\.)/.test(host) ||
+          /^172\\.(1[6-9]|2[0-9]|3[01])\\./.test(host) || host === "0.0.0.0" || host === "::1") return true;
+      if (url.searchParams.has("_ijt") || url.searchParams.has("_ij_reload") ||
+          url.search.toLowerCase().includes("reload_on_save")) return true;
+      return false;
+    }));
+  assert.deepEqual(invalid, [], label + " contains local, IDE, or non-web external links.");
+}
+
 async function assertLocalAnchorsResolve(reportPage, label) {
   const broken = await reportPage.locator('a[href^="#"]').evaluateAll(anchors => anchors
     .map(anchor => ({ href: anchor.getAttribute("href"), text: (anchor.innerText || anchor.getAttribute("aria-label") || "").trim() }))
@@ -331,6 +349,7 @@ async function run() {
     "Diagram person nodes should link to their corresponding Individual cards.");
   assert.equal(await reportPage.locator(".family-diagram canvas").count(), 0, "Family diagrams should use lightweight inline SVG, not canvas.");
   await assertLocalAnchorsResolve(reportPage, "Ancestry report");
+  await assertNoLocalExternalLinks(reportPage, "Ancestry report");
   const pdfPath = path.join(ROOT, "test-results", "ancestry-report-jfk.pdf");
   fs.mkdirSync(path.dirname(pdfPath), { recursive: true });
   await reportPage.pdf({ path: pdfPath, format: "A4", landscape: true, printBackground: true });
@@ -386,6 +405,7 @@ async function run() {
   assert.equal(await descendantsPage.locator(".family-diagram canvas").count(), 0,
     "Descendant family diagrams should use inline SVG, not canvas.");
   await assertLocalAnchorsResolve(descendantsPage, "Descendants report");
+  await assertNoLocalExternalLinks(descendantsPage, "Descendants report");
   const descendantsPdfPath = path.join(ROOT, "test-results", "descendants-report-jfk.pdf");
   await descendantsPage.pdf({ path: descendantsPdfPath, format: "A4", landscape: true, printBackground: true });
   const descendantsPdfBytes = fs.readFileSync(descendantsPdfPath);
