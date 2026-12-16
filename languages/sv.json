@@ -56,7 +56,7 @@
     "Close": "Stäng",
     "Cancel": "Avbryt",
     "Save": "Spara",
-        "Focus network": "Centrera nätverket",
+    "Focus network": "Centrera nätverket",
     "Open source network": "Öppna källnätverk",
     "Open family tree / source network": "Öppna släktträd / källnätverk",
     "Close source network": "Stäng källnätverk",
@@ -70,7 +70,6 @@
     "Records: {records} · Source references: {references}. Select a node to re-centre; scroll or pinch to zoom.": "Poster: {records} · Källreferenser: {references}. Välj en nod för att centrera om; rulla eller nyp för att zooma.",
     "Interactive source reference network": "Interaktivt nätverk för källreferenser",
     "Source network context and controls": "Källnätverkets sammanhang och kontroller",
-
     "Incoming references": "Inkommande referenser",
     "No matching records": "Inga matchande poster",
     "Your genealogy starts here. Add your first person or family, or explore sample data to see how Open Genealogy Format works.": "Din släktforskning börjar här. Lägg till en person eller familj, eller utforska exempeldata för att lära dig OGF.",
@@ -188,7 +187,9 @@
     "Select an Individual record to create a descendant report": "Välj en Individual-post för att skapa en ättlingrapport",
     "Print this person's descendant report or save it as PDF": "Skriv ut den här personens ättlingrapport eller spara den som PDF",
     "Preparing descendant report…": "Förbereder ättlingrapport…",
-    "No configured Family records connect this person to known descendants.": "Inga konfigurerade Family-poster kopplar denna person till kända ättlingar."
+    "No configured Family records connect this person to known descendants.": "Inga konfigurerade Family-poster kopplar denna person till kända ättlingar.",
+    "is the person through whose eyes we begin to look at the family's history": "Det är med den här personen vi börjar utforska familjens historia",
+    "Contents": "Innehåll"
   },
   "dictionaryLabels": {
     "name": "Fullständigt namn",

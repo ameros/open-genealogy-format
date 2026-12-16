@@ -56,7 +56,7 @@
     "Close": "Luk",
     "Cancel": "Annuller",
     "Save": "Gem",
-        "Focus network": "Centrer netværket",
+    "Focus network": "Centrer netværket",
     "Open source network": "Åbn kildenetværk",
     "Open family tree / source network": "Åbn stamtræ / kildenetværk",
     "Close source network": "Luk kildenetværk",
@@ -70,7 +70,6 @@
     "Records: {records} · Source references: {references}. Select a node to re-centre; scroll or pinch to zoom.": "Poster: {records} · Kildehenvisninger: {references}. Vælg en knude for at centrere igen; rul eller knib for at zoome.",
     "Interactive source reference network": "Interaktivt netværk af kildehenvisninger",
     "Source network context and controls": "Kildenetværkets kontekst og betjening",
-
     "Incoming references": "Indgående referencer",
     "No matching records": "Ingen matchende poster",
     "Your genealogy starts here. Add your first person or family, or explore sample data to see how Open Genealogy Format works.": "Din slægtsforskning begynder her. Tilføj en person eller familie, eller udforsk eksempeldata for at lære OGF at kende.",
@@ -188,7 +187,9 @@
     "Select an Individual record to create a descendant report": "Vælg en Individual-post for at oprette en efterkommerrapport",
     "Print this person's descendant report or save it as PDF": "Udskriv denne persons efterkommerrapport, eller gem den som PDF",
     "Preparing descendant report…": "Forbereder efterkommerrapport…",
-    "No configured Family records connect this person to known descendants.": "Ingen konfigurerede Family-poster forbinder denne person med kendte efterkommere."
+    "No configured Family records connect this person to known descendants.": "Ingen konfigurerede Family-poster forbinder denne person med kendte efterkommere.",
+    "is the person through whose eyes we begin to look at the family's history": "Med denne person begynder vi at gå på opdagelse i familiens historie",
+    "Contents": "Indhold"
   },
   "dictionaryLabels": {
     "name": "Fulde navn",

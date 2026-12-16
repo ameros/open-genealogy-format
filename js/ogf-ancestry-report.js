@@ -382,6 +382,19 @@
     html, body { margin: 0; padding: 0; color: var(--journal-text); background: #fff; font: 300 10pt/1.45 var(--font-body, "Poppins", "Outfit", system-ui, sans-serif); }
     main { width: 100%; }
     .person-gender { display: inline-block; margin-left: 1.5mm; font-size: .9em; font-weight: 500; vertical-align: baseline; }\n    .report-header { padding: 0 0 6mm; border-bottom: 1px solid var(--journal-outline); margin-bottom: 6mm; }
+    .report-intro { min-height: 170mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; break-after: page; page-break-after: always; }
+    .report-intro .intro-label { margin: 0 0 4mm; color: var(--action); font-size: 13pt; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+    .report-intro h1 { margin: 0; color: var(--journal-text); font-size: 30pt; font-weight: 500; }
+    .report-intro .intro-description { max-width: 150mm; margin: 7mm 0 0; color: var(--journal-muted); font-size: 13pt; line-height: 1.6; }
+    .report-toc { break-after: page; page-break-after: always; }
+    .toc-generations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7mm 8mm; align-items: start; }
+    .toc-generation { min-width: 0; break-inside: avoid; page-break-inside: avoid; }
+    .toc-generation h3 { margin: 0 0 2mm; color: var(--accent); font-size: 10pt; }
+    .toc-generation ol { margin: 0; padding-left: 5mm; }
+    .toc-generation li { margin: 0 0 1.2mm; break-inside: avoid; }
+    .toc-generation a, .project-link { color: var(--action); text-decoration: none; }
+    .toc-generation a { text-decoration: underline; text-underline-offset: 1px; }
+    .project-link { color: var(--action) !important; }
     .eyebrow { margin: 0 0 1.5mm; color: var(--action); text-transform: uppercase; letter-spacing: .12em; font-size: 7pt; font-weight: 600; }
     h1 { margin: 0; color: var(--journal-text); font-size: 21pt; font-weight: 500; }
     .report-header > p:not(.eyebrow) { margin: 1mm 0 0; font-size: 11pt; }
@@ -440,6 +453,16 @@
       ...(data.sources || []).map(doc => plainId(doc.id))
     ]);
     const generationNames = ["Proband and siblings", "Parents", "Grandparents"];
+    const tocMarkup = '<section class="report-toc"><h2>' + escapeHtml(t("Contents")) + '</h2><div class="toc-generations">' +
+      data.generations.map(generation => {
+        const headingKey = generationNames[generation.index] || "Direct ancestors";
+        return '<section class="toc-generation"><h3>' + escapeHtml(t("Generation")) + ' ' + (generation.index + 1) +
+          ' — ' + escapeHtml(t(headingKey)) + '</h3><ol>' +
+          generation.people.map(person => '<li><a href="#' + escapeHtml(personAnchor(person.doc.id)) + '">' +
+            escapeHtml(displayTitle(person.doc)) + '</a></li>').join("") +
+          '</ol></section>';
+      }).join("") + '</div></section>';
+
     const generationPairs = [];
     for (const generation of data.generations) {
       const headingKey = generationNames[generation.index] || "Direct ancestors";
@@ -508,7 +531,10 @@
       '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">' +
       "<title>" + escapeHtml(t("Ancestry report")) + " — " + escapeHtml(title) + "</title><style>" + themeCss + printStyles + "</style></head>" +
       '<body data-report-ready="false"><main>' +
-      '<header class="report-header"><p class="eyebrow"><a href="https://ameros.github.io/open-genealogy-format/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Open Genealogy Format</a></p><h1>' + escapeHtml(t("Ancestry report")) + '</h1><p>' +
+      '<section class="report-intro"><p class="intro-label">' + escapeHtml(t("Proband")) + '</p><h1>' + escapeHtml(title) +
+      '</h1><p class="intro-description">' + escapeHtml(t("is the person through whose eyes we begin to look at the family's history")) + '</p></section>' +
+      tocMarkup +
+      '<header class="report-header"><p class="eyebrow"><a href="https://ameros.github.io/open-genealogy-format/" target="_blank" rel="noopener" class="project-link" style="text-decoration:none">Open Genealogy Format</a></p><h1>' + escapeHtml(t("Ancestry report")) + '</h1><p>' +
       escapeHtml(title) + '</p><p class="report-note">' + escapeHtml(t("Generations included")) + ": " + data.generations.length +
       ((data.siblingCounts?.total || 0) > 0 ? " · " + escapeHtml(t("Siblings shown: {shown} of {total}")
         .replace("{shown}", data.siblingCounts.shown).replace("{total}", data.siblingCounts.total)) : "") + "</p></header>" +
@@ -516,7 +542,7 @@
       '<section class="relationships"><h2>' + escapeHtml(t("Relationships — original Family records")) + '</h2>' +
       '<p class="section-intro">' + escapeHtml(t("The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.")) + '</p>' +
       relationshipsMarkup + "</section>" + submitterMarkup + sourceMarkup +
-      '<footer><a href="https://ameros.github.io/open-genealogy-format/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">' + escapeHtml(t("Generated from the current OGF project")) + "</a></footer></main><script>" +
+      '<footer><a href="https://ameros.github.io/open-genealogy-format/" target="_blank" rel="noopener" class="project-link" style="text-decoration:none">' + escapeHtml(t("Generated from the current OGF project")) + "</a></footer></main><script>" +
       'const images = [...document.images];' +
       'for (const image of images) image.addEventListener("error", () => {' +
       'const fallback = image.dataset.fallbackSrc;' +

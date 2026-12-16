@@ -56,7 +56,7 @@
     "Close": "Schließen",
     "Cancel": "Abbrechen",
     "Save": "Speichern",
-        "Focus network": "Netzwerk zentrieren",
+    "Focus network": "Netzwerk zentrieren",
     "Open source network": "Quellennetzwerk öffnen",
     "Open family tree / source network": "Stammbaum / Quellennetzwerk öffnen",
     "Close source network": "Quellennetzwerk schließen",
@@ -70,7 +70,6 @@
     "Records: {records} · Source references: {references}. Select a node to re-centre; scroll or pinch to zoom.": "Datensätze: {records} · Quellenverweise: {references}. Wählen Sie einen Knoten zum Zentrieren; scrollen oder ziehen Sie zum Zoomen.",
     "Interactive source reference network": "Interaktives Netzwerk der Quellenverweise",
     "Source network context and controls": "Kontext und Steuerelemente des Quellennetzwerks",
-
     "Incoming references": "Eingehende Verweise",
     "No matching records": "Keine passenden Datensätze",
     "Your genealogy starts here. Add your first person or family, or explore sample data to see how Open Genealogy Format works.": "Ihre Genealogie beginnt hier. Fügen Sie eine Person oder Familie hinzu oder erkunden Sie Beispieldaten, um OGF kennenzulernen.",
@@ -188,7 +187,9 @@
     "Select an Individual record to create a descendant report": "Wählen Sie einen Individual-Datensatz für einen Nachkommenbericht aus",
     "Print this person's descendant report or save it as PDF": "Nachkommenbericht dieser Person drucken oder als PDF speichern",
     "Preparing descendant report…": "Nachkommenbericht wird vorbereitet…",
-    "No configured Family records connect this person to known descendants.": "Keine konfigurierten Family-Datensätze verbinden diese Person mit bekannten Nachkommen."
+    "No configured Family records connect this person to known descendants.": "Keine konfigurierten Family-Datensätze verbinden diese Person mit bekannten Nachkommen.",
+    "is the person through whose eyes we begin to look at the family's history": "Mit dieser Person beginnt unsere Entdeckungsreise durch die Familiengeschichte",
+    "Contents": "Inhalt"
   },
   "dictionaryLabels": {
     "name": "Vollständiger Name",
