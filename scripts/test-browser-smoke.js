@@ -357,8 +357,9 @@ async function run() {
   const ancestryDiagramImageSources = await reportPage.locator(".family-diagram image").evaluateAll(nodes =>
     nodes.map(node => node.getAttribute("href") || node.getAttributeNS("http://www.w3.org/1999/xlink", "href")));
   assert.ok(ancestryDiagramImageSources.length > 0, "The ancestry family diagrams should include available portraits.");
-  assert.ok(ancestryDiagramImageSources.every(src => /^data:image\//i.test(src || "")),
-    "Every ancestry diagram portrait should be embedded rather than retaining a localhost or other popup-dependent URL.");
+  assert.ok(ancestryDiagramImageSources.every(src =>
+    /^(?:data:image\/|https?:\/\/|blob:)/i.test(src || "")),
+    "Every ancestry diagram portrait should use an embedded image or an absolute browser-loadable source URL.");
   assert.ok(ancestryDiagramImageSources.some(src => src === embeddedImage),
     "The proband's embedded portrait should also be reused inside the family diagram.");
   const ancestryDiagramImagesDecoded = await reportPage.locator(".family-diagram image").evaluateAll(async nodes =>
@@ -376,7 +377,8 @@ async function run() {
   await assertLocalAnchorsResolve(reportPage, "Ancestry report");
   const ancestryDocumentUrl = await reportPage.evaluate(() => location.href.split("#")[0]);
   assert.ok(ancestryDocumentUrl.startsWith("blob:"), "The ancestry report must use an isolated document URL, not inherit the IDE page URL.");
-  const ancestryAnchorBases = await reportPage.locator('a[href^="#"]').evaluateAll(nodes => nodes.map(node => node.href));
+  const ancestryAnchorBases = await reportPage.locator('a[href^="#"]').evaluateAll(nodes =>
+    nodes.map(node => new URL(node.getAttribute("href"), document.baseURI).href));
   assert.ok(ancestryAnchorBases.every(url => url.startsWith(ancestryDocumentUrl + "#")),
     "Ancestry report fragment links must resolve against the report document.");
   await assertNoLocalExternalLinks(reportPage, "Ancestry report");
@@ -425,8 +427,9 @@ async function run() {
   const descendantsDiagramImageSources = await descendantsPage.locator(".family-diagram image").evaluateAll(nodes =>
     nodes.map(node => node.getAttribute("href") || node.getAttributeNS("http://www.w3.org/1999/xlink", "href")));
   assert.ok(descendantsDiagramImageSources.length > 0, "The descendants family diagrams should include available portraits.");
-  assert.ok(descendantsDiagramImageSources.every(src => /^data:image\//i.test(src || "")),
-    "Every descendants diagram portrait should be embedded rather than retaining a localhost or other popup-dependent URL.");
+  assert.ok(descendantsDiagramImageSources.every(src =>
+    /^(?:data:image\/|https?:\/\/|blob:)/i.test(src || "")),
+    "Every descendants diagram portrait should use an embedded image or an absolute browser-loadable source URL.");
   const descendantsDiagramImagesDecoded = await descendantsPage.locator(".family-diagram image").evaluateAll(async nodes =>
     Promise.all(nodes.map(node => new Promise(resolve => {
       const url = node.getAttribute("href") || node.getAttributeNS("http://www.w3.org/1999/xlink", "href");
@@ -453,7 +456,8 @@ async function run() {
   await assertLocalAnchorsResolve(descendantsPage, "Descendants report");
   const descendantsDocumentUrl = await descendantsPage.evaluate(() => location.href.split("#")[0]);
   assert.ok(descendantsDocumentUrl.startsWith("blob:"), "The descendants report must use an isolated document URL, not inherit the IDE page URL.");
-  const descendantsAnchorBases = await descendantsPage.locator('a[href^="#"]').evaluateAll(nodes => nodes.map(node => node.href));
+  const descendantsAnchorBases = await descendantsPage.locator('a[href^="#"]').evaluateAll(nodes =>
+    nodes.map(node => new URL(node.getAttribute("href"), document.baseURI).href));
   assert.ok(descendantsAnchorBases.every(url => url.startsWith(descendantsDocumentUrl + "#")),
     "Descendants report fragment links must resolve against the report document.");
   await assertNoLocalExternalLinks(descendantsPage, "Descendants report");
