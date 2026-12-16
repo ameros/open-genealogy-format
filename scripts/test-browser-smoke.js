@@ -495,6 +495,13 @@ async function run() {
     "The smaller family branch must precede the larger branch.");
   assert.ok(await combinedPage.locator(".combined-branch .generation").count() > 0,
     "The combined report must retain generation-by-generation sections.");
+  const combinedGenerationStarts = await combinedPage.locator(".combined-branch .generation").evaluateAll(nodes =>
+    nodes.map(generation => {
+      const start = generation.querySelector(".generation-start");
+      return Boolean(start && start.querySelector("h2") && start.querySelector(".record-card"));
+    }));
+  assert.ok(combinedGenerationStarts.length > 0 && combinedGenerationStarts.every(Boolean),
+    "Every combined-book generation heading must stay with its first remaining person card.");
   assert.ok(await combinedPage.locator(".combined-toc a").count() === 3,
     "The combined report contents should link to the proband and both family branches.");
   await assertLocalAnchorsResolve(combinedPage, "Combined proband report");
