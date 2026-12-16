@@ -91,7 +91,22 @@
         }
       }
     }
-    const reportIds = new Set([...descendantIds, ...relatedSpouseIds]);
+    // The Family record in which the proband appears as a child is included
+    // below. Include the proband's parent Individuals as related records too,
+    // otherwise their diagram nodes would link to anchors absent from the PDF.
+    const relatedParentIds = new Set();
+    const probandId = plainId(proband.id);
+    for (const family of families) {
+      if (family.children.includes(probandId)) {
+        relationshipIds.add(family.id);
+        for (const partnerId of family.partners) {
+          if (!descendantIds.has(partnerId) && byId.get(partnerId)?.type === individualType) {
+            relatedParentIds.add(partnerId);
+          }
+        }
+      }
+    }
+    const reportIds = new Set([...descendantIds, ...relatedSpouseIds, ...relatedParentIds]);
     for (const family of families) {
       if (family.partners.some(id => reportIds.has(id)) || family.children.some(id => reportIds.has(id))) relationshipIds.add(family.id);
     }
@@ -107,7 +122,7 @@
         if (references && !references.some(item => plainId(item.id) === plainId(doc.id))) references.push(doc);
       }
     }
-    return { generations, families: reportFamilies, directLineIds: descendantIds, relatedSpouses: [...relatedSpouseIds].map(id => byId.get(id)), submitters, sources, sourceReferences, dictionary, meta, byId, familyLinksByPerson };
+    return { generations, families: reportFamilies, directLineIds: descendantIds, relatedSpouses: [...relatedSpouseIds].map(id => byId.get(id)), relatedParents: [...relatedParentIds].map(id => byId.get(id)), submitters, sources, sourceReferences, dictionary, meta, byId, familyLinksByPerson };
   }
   function fieldLabel(key, dictionary, parentPath = "") {
     const info = parentPath
@@ -625,6 +640,17 @@
           pair.map(person => recordMarkup(person, [t("Spouse")], data)).join("") + '</div>'
         ).join("") + '</section>'
       : "";
+    const parentPairs = [];
+    for (let index = 0; index < (data.relatedParents || []).length; index += 2) {
+      parentPairs.push(data.relatedParents.slice(index, index + 2));
+    }
+    const parentMarkup = parentPairs.length
+      ? '<section class="related-parents"><h2>' + escapeHtml(t("Parents")) + '</h2>' +
+        parentPairs.map((pair, index) =>
+          '<div class="record-pair' + (index === parentPairs.length - 1 ? ' last-pair' : '') + '">' +
+          pair.map(person => recordMarkup(person, [t("Parent")], data)).join("") + '</div>'
+        ).join("") + '</section>'
+      : "";
     const submitterMarkup = (data.submitters || []).length
       ? '<section class="related-submitters"><h2>' + escapeHtml(t("Submitters")) + '</h2>' +
         (data.submitters || []).map((doc, index) =>
@@ -659,7 +685,7 @@
       escapeHtml(title) + '</p><p class="report-note">' + escapeHtml(t("Generations included")) + ": " + data.generations.length +
       ((data.siblingCounts?.total || 0) > 0 ? " · " + escapeHtml(t("Siblings shown: {shown} of {total}")
         .replace("{shown}", data.siblingCounts.shown).replace("{total}", data.siblingCounts.total)) : "") + "</p></header>" +
-      generationMarkup + spouseMarkup +
+      generationMarkup + spouseMarkup + parentMarkup +
       '<section class="relationships"><h2>' + escapeHtml(t("Relationships — original Family records")) + '</h2>' +
       '<p class="section-intro">' + escapeHtml(t("The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.")) + '</p>' +
       relationshipsMarkup + "</section>" + submitterMarkup + sourceMarkup +
