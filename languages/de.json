@@ -162,6 +162,8 @@
     "Sibling of proband": "Geschwister des Probanden",
     "Parent": "Elternteil",
     "Ancestor": "Vorfahr",
+    "Family": "Familie",
+    "Family relationship diagram": "Familiendiagramm",
     "Family relationship record": "Familiendatensatz",
     "No configured Family records connect this person to known ancestors.": "Keine konfigurierten Family-Datensätze verbinden diese Person mit bekannten Vorfahren.",
     "The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.": "Die folgenden Datensätze werden so angezeigt, wie sie in den OGF-Daten gespeichert sind. Verweise behalten ihre ursprünglichen Kennungen; aufgelöste Namen dienen nur der besseren Lesbarkeit.",
