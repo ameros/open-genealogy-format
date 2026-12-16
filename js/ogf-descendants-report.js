@@ -315,7 +315,17 @@
       ? childY + Math.max(1, rows) * personHeight + Math.max(0, rows - 1) * 34 + 14
       : familyY + familyRadius + 18;
     const esc = escapeHtml;
-    const imageHref = person => data.imageSources?.get(plainId(person.id)) || "";
+    const imageHref = person => {
+      const embedded = data.imageSources?.get(plainId(person.id));
+      if (embedded) return embedded;
+      // Match OGF Tree's print export: retain the original image URL when
+      // CORS prevents embedding it. Browsers can display cross-origin SVG
+      // images without exposing their bytes to JavaScript.
+      try {
+        const original = app.getImageUrl?.(person);
+        return original ? new URL(original, document.baseURI).href : "";
+      } catch (_) { return ""; }
+    };
     const genderClass = person => {
       try { return app.getGenderClass?.(person) || "unknown"; }
       catch (_) { return "unknown"; }
@@ -368,7 +378,7 @@
       const nodeContent = '<rect class="ogf-tree-person-shape" x="' + x + '" y="' + y + '" width="' + personWidth +
         '" height="' + personHeight + '" rx="8"/>' +
         (image ? '<image href="' + esc(image) + '" xlink:href="' + esc(image) +
-          '" x="' + (x + 9) + '" y="' + (y + 8) +
+          '" referrerpolicy="no-referrer" x="' + (x + 9) + '" y="' + (y + 8) +
           '" width="38" height="50" preserveAspectRatio="xMidYMid slice"/>' : "") +
         text + dates;
       const nodeClass = 'family-diagram-person ogf-gender-' + esc(gender);
