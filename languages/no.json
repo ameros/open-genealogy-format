@@ -150,6 +150,8 @@
     "Metadata keys are fixed; edit the value, not the key.": "Metadatanøkler er faste; rediger verdien, ikke nøkkelen.",
     "Fixed metadata key": "Fast metadatanøkkel",
     "metadata_key": "metadata_nøkkel",
+    "This book shows all of their direct ancestors": "Denne boken viser alle personens direkte forfedre.",
+    "This book shows all of their direct descendants": "Denne boken viser alle personens direkte etterkommere.",
     "Ancestry report": "Anesrapport",
     "Starting person": "Startperson",
     "generations": "generasjoner",
