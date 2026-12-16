@@ -660,7 +660,7 @@
       '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
       '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">' +
-      "<title>" + escapeHtml(t("Descendant report")) + " — " + escapeHtml(title) + "</title><style>" + themeCss + printStyles + "</style></head>" +
+      "<title>" + escapeHtml(t("Descendant book")) + " — " + escapeHtml(title) + "</title><style>" + themeCss + printStyles + "</style></head>" +
       '<body data-report-ready="false"><main>' +
       '<section class="report-intro"><p class="intro-label">' + escapeHtml(t("Proband")) + '</p><h1>' + escapeHtml(title) +
       '</h1><p class="intro-description">' + escapeHtml(t("is the person through whose eyes we begin to look at the family's history")) + '</p><p class="intro-description">' + escapeHtml(t("This book shows all of their direct descendants")) + '</p></section>' +
@@ -703,8 +703,8 @@
     const individualType = (app.getMeta?.()?.tree || {}).individual_type || "Individual";
     button.disabled = !selected || selected.type !== individualType;
     button.title = button.disabled
-      ? t("Select an Individual record to create a descendant report")
-      : t("Print this person's descendant report or save it as PDF");
+      ? t("Select an Individual record to create a descendant book")
+      : t("Print this person's descendant book or save it as PDF");
   }
   button.addEventListener("click", () => {
     const selected = (app.getDocs?.() || []).find(doc => plainId(doc.id) === plainId(app.getSelectedId?.()));
@@ -712,13 +712,13 @@
     if (!selected || selected.type !== individualType) return;
     const popup = window.open("", "_blank");
     if (!popup) {
-      window.alert(t("Please allow pop-ups to open the descendant report."));
+      window.alert(t("Please allow pop-ups to open the descendant book."));
       return;
     }
     const data = buildDescendants(selected);
     popup.document.open();
-    popup.document.write('<!doctype html><html><head><title>' + escapeHtml(t("Descendant report")) +
-      '</title></head><body style="font:14px sans-serif;padding:24px">' + escapeHtml(t("Preparing descendant report…")) + '</body></html>');
+    popup.document.write('<!doctype html><html><head><title>' + escapeHtml(t("Descendant book")) +
+      '</title></head><body style="font:14px sans-serif;padding:24px">' + escapeHtml(t("Preparing descendant book…")) + '</body></html>');
     popup.document.close();
     (async () => {
       const familyConfig = app.getMeta?.()?.tree?.family || {};
