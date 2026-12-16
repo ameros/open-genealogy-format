@@ -188,7 +188,8 @@
     "Print this person's descendant report or save it as PDF": "Imprimer le rapport de descendance de cette personne ou l’enregistrer en PDF",
     "Preparing descendant report…": "Préparation du rapport de descendance…",
     "No configured Family records connect this person to known descendants.": "Aucun enregistrement Family configuré ne relie cette personne à des descendants connus.",
-    "is the person through whose eyes we begin to look at the family's history": "est la personne à travers les yeux de laquelle nous commençons à découvrir l'histoire de la famille"
+    "is the person through whose eyes we begin to look at the family's history": "est la personne à travers les yeux de laquelle nous commençons à découvrir l'histoire de la famille",
+    "Contents": "Sommaire"
   },
   "dictionaryLabels": {
     "name": "Nom complet",
