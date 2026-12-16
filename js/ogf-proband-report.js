@@ -66,6 +66,26 @@
   }
 
   function buildCombinedHtml(proband, ancestry, descendants) {
+    const ids = data => new Set([
+      ...data.generations.flatMap(g => g.people.map(person => plainId(person.doc.id))),
+      ...(data.relatedSpouses || []).map(person => plainId(person.id))
+    ]);
+    const ancestorPeople = ids(ancestry), descendantPeople = ids(descendants);
+    ancestry.additionalReportPersonIds = [...descendantPeople];
+    descendants.additionalReportPersonIds = [...ancestorPeople];
+    const ancestorFamilies = new Set((ancestry.families || []).map(doc => plainId(doc.id)));
+    const descendantFamilies = new Set((descendants.families || []).map(doc => plainId(doc.id)));
+    ancestry.additionalFamilyIds = [...descendantFamilies];
+    descendants.additionalFamilyIds = [...ancestorFamilies];
+    const sharedRecordIds = new Set([
+      ...ancestorPeople, ...descendantPeople, ...ancestorFamilies, ...descendantFamilies,
+      ...(ancestry.submitters || []).map(doc => plainId(doc.id)),
+      ...(ancestry.sources || []).map(doc => plainId(doc.id)),
+      ...(descendants.submitters || []).map(doc => plainId(doc.id)),
+      ...(descendants.sources || []).map(doc => plainId(doc.id))
+    ]);
+    ancestry.additionalReportRecordIds = [...sharedRecordIds];
+    descendants.additionalReportRecordIds = [...sharedRecordIds];
     const parser = new DOMParser();
     const a = parser.parseFromString(window.OGFAncestryReport.buildReportHtml(proband, ancestry), "text/html");
     const d = parser.parseFromString(window.OGFDescendantsReport.buildReportHtml(proband, descendants), "text/html");
