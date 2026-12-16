@@ -114,7 +114,8 @@
       for (const source of sections) {
         const clone = source.cloneNode(true);
         clone.querySelectorAll(cardSelector).forEach(card => {
-          if (card.id === personAnchor(excludeId)) card.remove();
+          const anchor = card.querySelector("#" + CSS.escape(personAnchor(excludeId)));
+          if (anchor) card.remove();
         });
         if (clone.querySelector(cardSelector)) wrapper.append(clone);
       }
@@ -177,7 +178,7 @@
 
     const intro=main.querySelector(".report-intro");
     const introDescriptions=intro?.querySelectorAll(".intro-description");
-    if (introDescriptions?.length) introDescriptions[introDescriptions.length - 1].textContent=t("This report brings together the proband’s direct ancestors and direct descendants.");
+    if (introDescriptions?.length) introDescriptions[introDescriptions.length - 1].textContent=t("This book brings together the proband’s direct ancestors and direct descendants.");
     const header=main.querySelector(".report-header");
     const reportNote=header?.querySelector(".report-note");
     if (reportNote) reportNote.textContent=t("Ancestor generations")+": "+ancestry.generations.length+" · "+t("Descendant generations")+": "+descendants.generations.length;
@@ -192,7 +193,7 @@
     if (auxiliary.childElementCount) main.append(auxiliary);
     if (footer) main.append(footer);
     const heading= a.querySelector("title");
-    if (heading) heading.textContent=t("Family report")+" — "+title;
+    if (heading) heading.textContent=t("Family book")+" — "+title;
     a.documentElement.lang=window.OGF_I18N?.language || ancestry.meta?.language || "en";
     return "<!doctype html>\n"+a.documentElement.outerHTML;
   }
@@ -207,8 +208,8 @@
     const individualType=app.getMeta?.()?.tree?.individual_type||"Individual";
     if(!selected||selected.type!==individualType) return;
     const popup=window.open("","_blank");
-    if(!popup){window.alert(t("Please allow pop-ups to open the family report."));return;}
-    popup.document.write("<!doctype html><title>"+escapeHtml(t("Preparing family report…"))+"</title><p>"+escapeHtml(t("Preparing family report…"))+"</p>");
+    if(!popup){window.alert(t("Please allow pop-ups to open the family book."));return;}
+    popup.document.write("<!doctype html><title>"+escapeHtml(t("Preparing family book…"))+"</title><p>"+escapeHtml(t("Preparing family report…"))+"</p>");
     const ancestry=window.OGFAncestryReport.buildAncestry(selected);
     const descendants=window.OGFDescendantsReport.buildDescendants(selected);
     (async()=>{
