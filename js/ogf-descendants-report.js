@@ -476,7 +476,7 @@
     const isIndividualRecord = doc.type === (data.meta?.tree?.individual_type || "Individual");
     const cardId = isIndividualRecord ? "" : ' id="' + escapeHtml(anchor) + '"';
     const headingId = isIndividualRecord ? ' id="' + escapeHtml(anchor) + '"' : "";
-    return '<article class="record-card"' + cardId + '><div class="record-layout">' + imageMarkup(doc, data.meta, data.imageSources) +
+    return '<article class="record-card">' + cardId + '><div class="record-layout">' + imageMarkup(doc, data.meta, data.imageSources) +
       '<div class="record-content"><header><h3' + headingId + '>' + escapeHtml(displayTitle(doc)) +
       (personGenderSymbol(doc, data.meta) ? ' <span class="person-gender" aria-label="' +
         (personGenderSymbol(doc, data.meta) === "♂" ? "Male" : "Female") + '">' +
