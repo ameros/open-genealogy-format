@@ -509,6 +509,10 @@ async function run() {
     }));
   assert.ok(combinedBranchStarts.length === 2 && combinedBranchStarts.every(Boolean),
     "Every combined-book branch heading must stay with the first generation heading and person card.");
+  const printBreakRules = await combinedPage.locator("style").evaluateAll(nodes =>
+    nodes.map(node => node.textContent).join("\\n"));
+  assert.doesNotMatch(printBreakRules, /break-after:\\s*page;\\s*page-break-after:\\s*always/,
+    "Family book cards must not force a new page after every record pair.");
   assert.ok(await combinedPage.locator(".combined-toc a").count() === 3,
     "The combined report contents should link to the proband and both family branches.");
   await assertLocalAnchorsResolve(combinedPage, "Combined proband report");
