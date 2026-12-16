@@ -544,7 +544,7 @@ async function run() {
     /^(?:Generation|Pokolenie) 1$/, "The opening proband card must use only the concise generation-one heading.");
   const combinedProbandAnchor = await combinedPage.locator(".combined-proband #person-I1604").getAttribute("id");
   assert.ok(combinedProbandAnchor, "The dedicated proband card must retain its person anchor.");
-  assert.equal(await combinedPage.locator("main h3#" + CSS.escape(combinedProbandAnchor)).count(), 1,
+  assert.equal(await combinedPage.locator("main h3#" + combinedProbandAnchor).count(), 1,
     "The proband must not be repeated in either family branch.");
   assert.equal(await combinedPage.locator(".combined-branch").count(), 2,
     "The combined report must contain both direct-ancestor and direct-descendant branches.");
