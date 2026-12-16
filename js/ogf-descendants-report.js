@@ -511,6 +511,7 @@
     h2 { margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 1px solid var(--journal-outline); color: var(--action); font-size: 12.5pt; font-weight: 500; break-after: avoid; page-break-after: avoid; }
     h3 { margin: 0; color: var(--accent); font-size: 11.5pt; font-weight: 600; }
     .generation { margin: 0; }
+    .generation-start { break-inside: avoid; page-break-inside: avoid; }
     /* Let a pair flow across pages when its combined cards do not fit; each card remains indivisible. */
     .record-pair { break-inside: auto; page-break-inside: auto; break-after: page; page-break-after: always; }
     .record-pair.last-pair { break-after: auto; page-break-after: auto; }
@@ -608,9 +609,10 @@
     }
     const generationMarkup = generationPairs.map((pair, index) =>
       '<div class="record-pair' + (index === generationPairs.length - 1 ? ' last-pair' : '') + '">' +
-      '<section class="generation"><h2>' + escapeHtml(t("Generation")) + ' ' + pair.number +
+      '<section class="generation"><div class="generation-start"><h2>' + escapeHtml(t("Generation")) + ' ' + pair.number +
       " — " + escapeHtml(pair.heading) + "</h2>" +
-      pair.people.map(person => recordMarkup(person.doc, person.roles, data)).join("") +
+      recordMarkup(pair.people[0].doc, pair.people[0].roles, data) + "</div>" +
+      pair.people.slice(1).map(person => recordMarkup(person.doc, person.roles, data)).join("") +
       "</section></div>"
     ).join("");
     const familyPairs = [];
