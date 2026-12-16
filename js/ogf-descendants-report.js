@@ -354,7 +354,7 @@
       else if (gender === "female") lines[0] = "♀ " + lines[0];
       const lineHeight = 13;
       const firstY = y + (personHeight - (lines.length - 1) * lineHeight) / 2 + 3.5;
-      const text = '<text class="ogf-tree-person-name" x="' + textX + '" y="' + firstY +
+      const text = '<text class="ogf-tree-person-name' + (image ? ' has-image' : '') + '" x="' + textX + '" y="' + firstY +
         '" text-anchor="' + textAnchor + '">' + lines.map((line, index) =>
           '<tspan x="' + textX + '" dy="' + (index ? lineHeight : 0) + '">' + esc(line) + '</tspan>'
         ).join("") + '</text>';
@@ -493,7 +493,7 @@
     .family-diagram-person.ogf-gender-male rect { stroke: var(--treeMaleOutline, #75b99a); stroke-width: 2.8; }
     .family-diagram-person.ogf-gender-female rect { stroke: var(--treeFemaleOutline, #d98ca4); stroke-width: 2.8; }
     .family-diagram-person.ogf-gender-unknown rect { stroke: var(--treeNeutralOutline, #aab0b5); stroke-width: 2.8; }
-    .family-diagram .ogf-tree-person-name { fill: #111; font: 10.5px "Poppins", "Outfit", system-ui, sans-serif; font-weight: 400; }
+    .family-diagram .ogf-tree-person-name { fill: #111; font: 10.5px "Poppins", "Outfit", system-ui, sans-serif; font-weight: 400; text-anchor: middle; }\n    .family-diagram .ogf-tree-person-name.has-image { text-anchor: start; }
     .family-diagram .ogf-tree-family-marker { fill: var(--treeFamilyOutline, #d9b84b); stroke: var(--treeFamilyOutline, #d9b84b); stroke-width: 1; }
     .family-diagram-person:hover rect { stroke-width: 4; }
 
