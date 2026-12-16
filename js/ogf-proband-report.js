@@ -96,8 +96,9 @@
     const title = app.getRecordTitle?.(proband) || proband.map?.name || proband.id;
     const probandId = plainId(proband.id);
     const cardSelector = ".record-card";
-    const probandSelector = ".record-card#" + CSS.escape(personAnchor(probandId));
-    const probandCard = main.querySelector(probandSelector) || descMain.querySelector(probandSelector);
+    const probandSelector = "#" + CSS.escape(personAnchor(probandId));
+    const probandAnchor = main.querySelector(probandSelector) || descMain.querySelector(probandSelector);
+    const probandCard = probandAnchor?.closest(".record-card") || null;
     if (!probandCard) throw new Error("The proband card is missing from the generated reports.");
 
     const probandSection = a.createElement("section");
