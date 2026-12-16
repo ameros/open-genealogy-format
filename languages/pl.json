@@ -231,7 +231,9 @@
     "Please allow pop-ups to open the descendant book.": "Zezwól na wyskakujące okienka, aby otworzyć księgę potomków.",
     "Preparing descendant book…": "Przygotowywanie księgi potomków…",
     "Please allow pop-ups to open the family book.": "Zezwól na wyskakujące okienka, aby otworzyć księgę rodzinną.",
-    "Preparing family book…": "Przygotowywanie księgi rodzinnej…"
+    "Preparing family book…": "Przygotowywanie księgi rodzinnej…",
+    "Ancestor generations": "Pokolenia przodków",
+    "Descendant generations": "Pokolenia potomków"
   },
   "dictionaryLabels": {
     "name": "Imię i nazwisko",
