@@ -77,6 +77,11 @@ async function assertNoLocalExternalLinks(reportPage, label) {
           /^172\\.(1[6-9]|2[0-9]|3[01])\\./.test(host) || host === "0.0.0.0" || host === "::1") return true;
       if (url.searchParams.has("_ijt") || url.searchParams.has("_ij_reload") ||
           url.search.toLowerCase().includes("reload_on_save")) return true;
+      const isOgfViewerDeepLink = host === "ameros.github.io" &&
+        url.pathname.startsWith("/open-genealogy-format/") &&
+        (url.pathname.replace(/\\/$/, "").endsWith("/index.html") ||
+          url.search.length > 0 || url.hash.length > 0);
+      if (isOgfViewerDeepLink) return true;
       return false;
     }));
   assert.deepEqual(invalid, [], label + " contains local, IDE, or non-web external links.");
