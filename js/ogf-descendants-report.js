@@ -476,12 +476,12 @@
     const isIndividualRecord = doc.type === (data.meta?.tree?.individual_type || "Individual");
     const cardId = isIndividualRecord ? "" : ' id="' + escapeHtml(anchor) + '"';
     const headingId = isIndividualRecord ? ' id="' + escapeHtml(anchor) + '"' : "";
-    return '<article class="record-card"' + cardId + '>' + imageMarkup(doc, data.meta, data.imageSources) +
+    return '<article class="record-card"' + cardId + '><div class="record-layout">' + imageMarkup(doc, data.meta, data.imageSources) +
       '<div class="record-content"><header><h3' + headingId + '>' + escapeHtml(displayTitle(doc)) +
       (personGenderSymbol(doc, data.meta) ? ' <span class="person-gender" aria-label="' +
         (personGenderSymbol(doc, data.meta) === "♂" ? "Male" : "Female") + '">' +
         personGenderSymbol(doc, data.meta) + '</span>' : "") +
-      '</h3>' + roleLine + navigation + sourceNavigation + '</header>' + familyDiagram + '<dl class="record-fields">' + rows + "</dl></div></article>";
+      '</h3>' + roleLine + navigation + sourceNavigation + '</header>' + familyDiagram + '<dl class="record-fields">' + rows + "</dl></div></div></article>";
   }
 
   const printStyles = `
@@ -509,7 +509,7 @@
     .report-header > p:not(.eyebrow) { margin: 1mm 0 0; font-size: 11pt; }
     .report-note { color: var(--journal-muted); font-size: 7.5pt !important; }
     h2 { margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 1px solid var(--journal-outline); color: var(--action); font-size: 12.5pt; font-weight: 500; break-after: avoid; page-break-after: avoid; }
-    .record-card > .generation-heading { display: table-caption; caption-side: top; margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 1px solid var(--journal-outline); color: var(--action); font-size: 12.5pt; font-weight: 500; text-align: left; break-after: avoid; page-break-after: avoid; }
+    .record-card > .generation-heading { display: block; width: 100%; margin: 0 0 3mm; padding: 0 0 1.5mm; border-bottom: 1px solid var(--journal-outline); color: var(--action); font-size: 12.5pt; font-weight: 500; text-align: left; break-after: avoid; page-break-after: avoid; }
     h3 { margin: 0; color: var(--accent); font-size: 11.5pt; font-weight: 600; }
     .generation { margin: 0; }
     .generation-start { display: block; break-inside: avoid; page-break-inside: avoid; }
@@ -519,7 +519,8 @@
     h1, h2 { break-after: avoid-page !important; page-break-after: avoid !important; }
     .generation-start > h2 { break-after: avoid-page !important; page-break-after: avoid !important; }
     .generation-start > .record-card { break-before: avoid-page !important; page-break-before: avoid !important; }
-    .record-card { display: table; width: 100%; table-layout: fixed; margin: 0 0 5mm; padding: 3.5mm; color: var(--journal-text); background: var(--journal-surface); border: 1px solid var(--journal-outline); border-radius: 2mm; break-inside: avoid; page-break-inside: avoid; }
+    .record-card { display: block; width: 100%; margin: 0 0 5mm; padding: 3.5mm; color: var(--journal-text); background: var(--journal-surface); border: 1px solid var(--journal-outline); border-radius: 2mm; break-inside: avoid; page-break-inside: avoid; }
+    .record-layout { display: table; width: 100%; table-layout: fixed; }
     .record-image { display: table-cell; width: 28%; max-width: 28%; min-height: 72mm; margin: 0; padding-right: 6mm; vertical-align: top; }
     .record-image-placeholder { min-height: 72mm; }
     .record-image-empty { visibility: hidden; }
