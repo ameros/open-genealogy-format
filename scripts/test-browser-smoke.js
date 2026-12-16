@@ -491,6 +491,8 @@ async function run() {
     "The proband must appear exactly once in the dedicated opening section.");
   assert.equal(await combinedPage.locator(".combined-proband > h2").count(), 0,
     "The combined book must not repeat a standalone Proband heading above generation 1.");
+  assert.equal(await combinedPage.locator(".combined-proband .generation-heading").first().textContent(),
+    "Generation 1", "The opening proband card must use only the concise generation-one heading.");
   const combinedProbandAnchor = await combinedPage.locator(".combined-proband .record-card h3[id^='person-']").getAttribute("id");
   assert.ok(combinedProbandAnchor, "The dedicated proband card must retain its person anchor.");
   assert.equal(await combinedPage.locator("main h3#" + CSS.escape(combinedProbandAnchor)).count(), 1,
