@@ -690,7 +690,7 @@
       return value ? token + ":" + value : "";
     }).filter(Boolean).join(";") + "}";
     return '<!doctype html><html lang="' + escapeHtml(window.OGF_I18N?.language || data.meta.language || "en") + '">' +
-      '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="about:blank">' +
       '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
       '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">' +
       "<title>" + escapeHtml(t("Ancestry report")) + " — " + escapeHtml(title) + "</title><style>" + themeCss + printStyles + "</style></head>" +
@@ -761,7 +761,12 @@
       ];
       const familyPeople = (data.families || []).flatMap(family =>
         fieldReferences(family, familyPersonFields).map(id => data.byId.get(id)).filter(Boolean));
+      const individualType = app.getMeta?.()?.tree?.individual_type || "Individual";
+      // Diagram nodes may reference Individuals outside the report card list.
+      // Embed portraits for every known Individual to avoid missing SVG images.
+      const diagramPeople = [...(data.byId?.values?.() || [])].filter(doc => doc?.type === individualType);
       const records = [
+        ...diagramPeople,
         ...data.generations.flatMap(generation => generation.people.map(person => person.doc)),
         ...data.families,
         ...familyPeople,
