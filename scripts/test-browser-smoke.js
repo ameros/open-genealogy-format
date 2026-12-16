@@ -502,6 +502,13 @@ async function run() {
     }));
   assert.ok(combinedGenerationStarts.length > 0 && combinedGenerationStarts.every(Boolean),
     "Every combined-book generation heading must stay with its first remaining person card.");
+  const combinedBranchStarts = await combinedPage.locator(".combined-branch").evaluateAll(nodes =>
+    nodes.map(branch => {
+      const start = branch.querySelector(".branch-start");
+      return Boolean(start && start.querySelector("h2") && start.querySelector(".generation-start .record-card"));
+    }));
+  assert.ok(combinedBranchStarts.length === 2 && combinedBranchStarts.every(Boolean),
+    "Every combined-book branch heading must stay with the first generation heading and person card.");
   assert.ok(await combinedPage.locator(".combined-toc a").count() === 3,
     "The combined report contents should link to the proband and both family branches.");
   await assertLocalAnchorsResolve(combinedPage, "Combined proband report");
