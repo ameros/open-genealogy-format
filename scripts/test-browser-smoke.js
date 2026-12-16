@@ -340,6 +340,8 @@ async function run() {
     "avoid", "A record card should not split across printed pages when it can be kept whole.");
   assert.equal(await reportPage.locator(".record-pair").first().evaluate(el => getComputedStyle(el).breakInside),
     "auto", "A pair must be allowed to flow when its combined cards do not fit, rather than leaving a large blank area.");
+  assert.equal(await reportPage.locator(".generation-start").first().evaluate(el => getComputedStyle(el).display),
+    "inline-block", "A generation heading and its first card must form an atomic block in print pagination.");
   assert.ok((await reportPage.locator("body").evaluate(el => getComputedStyle(el).fontFamily)).includes("Poppins"),
     "The report should inherit OGF typography.");
   assert.match(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).backgroundColor),
