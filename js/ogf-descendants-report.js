@@ -61,7 +61,7 @@
     const relationshipIds = new Set();
     let currentIds = [plainId(proband.id)];
     let generationIndex = 0;
-    while (currentIds.length && generationIndex < 20) {
+    while (currentIds.length) {
       const people = [];
       const nextIds = new Set();
       for (const id of currentIds) {
