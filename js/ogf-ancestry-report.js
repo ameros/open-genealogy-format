@@ -513,7 +513,12 @@
         "</div>"
       : "";
     const anchor = recordAnchor(doc);
-    return '<a class="pdf-record-anchor" name="' + escapeHtml(anchor) + '" aria-hidden="true"></a><article class="record-card" id="' + escapeHtml(anchor) + '">' + imageMarkup(doc, data.meta, data.imageSources) +
+    const isIndividualRecord = doc.type === (data.meta?.tree?.individual_type || "Individual");
+    const recordTarget = isIndividualRecord
+      ? '<a class="pdf-record-anchor" id="' + escapeHtml(anchor) + '" name="' + escapeHtml(anchor) + '" aria-hidden="true"></a>'
+      : '<a class="pdf-record-anchor" name="' + escapeHtml(anchor) + '" aria-hidden="true"></a>';
+    const cardId = isIndividualRecord ? "" : ' id="' + escapeHtml(anchor) + '"';
+    return recordTarget + '<article class="record-card"' + cardId + '>' + imageMarkup(doc, data.meta, data.imageSources) +
       '<div class="record-content"><header><h3>' + escapeHtml(displayTitle(doc)) +
       (personGenderSymbol(doc, data.meta) ? ' <span class="person-gender" aria-label="' +
         (personGenderSymbol(doc, data.meta) === "♂" ? "Male" : "Female") + '">' +
