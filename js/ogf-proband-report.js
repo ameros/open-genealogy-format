@@ -160,8 +160,9 @@
       heading.textContent = t(branch.key);
       const firstGeneration = branch.node.querySelector(".generation");
       const firstGenerationStart = firstGeneration?.querySelector(".generation-start");
-      if (firstGenerationStart) {
-        firstGenerationStart.prepend(heading);
+      const generationHeading = firstGenerationStart?.querySelector("h2");
+      if (generationHeading) {
+        generationHeading.textContent = heading.textContent + " — " + generationHeading.textContent;
       } else {
         branch.node.prepend(heading);
       }
