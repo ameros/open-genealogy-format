@@ -413,6 +413,15 @@
       ...(data.sources || []).map(doc => plainId(doc.id))
     ]);
     const generationNames = ["Proband", "Children", "Grandchildren", "Great-grandchildren"];
+    const tocMarkup = '<section class="report-toc"><h2>' + escapeHtml(t("Contents")) + '</h2><div class="toc-generations">' +
+      data.generations.map(generation => {
+        const headingKey = generationNames[generation.index] || "Descendants";
+        return '<section class="toc-generation"><h3>' + escapeHtml(t("Generation")) + ' ' + (generation.index + 1) +
+          ' — ' + escapeHtml(t(headingKey)) + '</h3><ol>' +
+          generation.people.map(person => '<li><a href="#' + escapeHtml(personAnchor(person.doc.id)) + '">' +
+            escapeHtml(displayTitle(person.doc)) + '</a></li>').join("") +
+          '</ol></section>';
+      }).join("") + '</div></section>';
     const generationPairs = [];
     for (const generation of data.generations) {
       const headingKey = generationNames[generation.index] || "Descendants";
@@ -481,6 +490,9 @@
       '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">' +
       "<title>" + escapeHtml(t("Descendant report")) + " — " + escapeHtml(title) + "</title><style>" + themeCss + printStyles + "</style></head>" +
       '<body data-report-ready="false"><main>' +
+      '<section class="report-intro"><p class="intro-label">' + escapeHtml(t("Proband")) + '</p><h1>' + escapeHtml(title) +
+      '</h1><p class="intro-description">' + escapeHtml(t("is the person through whose eyes we begin to look at the family's history")) + '</p></section>' +
+      tocMarkup +
       '<header class="report-header"><p class="eyebrow"><a href="https://ameros.github.io/open-genealogy-format/" target="_blank" rel="noopener" class="project-link" style="text-decoration:none">Open Genealogy Format</a></p><h1>' + escapeHtml(t("Descendant report")) + '</h1><p>' +
       escapeHtml(title) + '</p><p class="report-note">' + escapeHtml(t("Generations included")) + ": " + data.generations.length +
       ((data.siblingCounts?.total || 0) > 0 ? " · " + escapeHtml(t("Siblings shown: {shown} of {total}")
