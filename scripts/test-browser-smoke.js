@@ -359,7 +359,7 @@ async function run() {
   const ancestryDiagramImageSources = await reportPage.locator(".family-diagram image").evaluateAll(nodes =>
     nodes.map(node => node.getAttribute("href") || node.getAttributeNS("http://www.w3.org/1999/xlink", "href")));
   assert.ok(ancestryDiagramImageSources.length > 0, "The ancestry family diagrams should include available portraits.");
-  assert.ok(ancestryDiagramImageSources.every(src => /^data:image\\//i.test(src || "")),
+  assert.ok(ancestryDiagramImageSources.every(src => /^data:image\//i.test(src || "")),
     "Every ancestry diagram portrait should be embedded rather than retaining a localhost or other popup-dependent URL.");
   assert.ok(ancestryDiagramImageSources.some(src => src === embeddedImage),
     "The proband's embedded portrait should also be reused inside the family diagram.");
@@ -411,7 +411,7 @@ async function run() {
   const descendantsDiagramImageSources = await descendantsPage.locator(".family-diagram image").evaluateAll(nodes =>
     nodes.map(node => node.getAttribute("href") || node.getAttributeNS("http://www.w3.org/1999/xlink", "href")));
   assert.ok(descendantsDiagramImageSources.length > 0, "The descendants family diagrams should include available portraits.");
-  assert.ok(descendantsDiagramImageSources.every(src => /^data:image\\//i.test(src || "")),
+  assert.ok(descendantsDiagramImageSources.every(src => /^data:image\//i.test(src || "")),
     "Every descendants diagram portrait should be embedded rather than retaining a localhost or other popup-dependent URL.");
   assert.equal(await descendantsPage.locator(".related-parents").count(), 0,
     "The proband's parents must not be added as Individual records to a descendants report.");
