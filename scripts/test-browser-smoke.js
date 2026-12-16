@@ -250,7 +250,7 @@ async function run() {
     return syntheticId;
   });
   await page.locator("#export-menu-btn").click();
-  assert.match(await page.locator("#export-ancestry-pdf-action").innerText(), /Raport przodków PDF/);
+  assert.match(await page.locator("#export-ancestry-pdf-action").innerText(), /Księga przodków PDF/);
   const reportPopupPromise = page.waitForEvent("popup");
   await page.locator("#export-ancestry-pdf-action").click();
   const reportPage = await reportPopupPromise;
@@ -340,6 +340,47 @@ async function run() {
     "avoid", "A record card should not split across printed pages when it can be kept whole.");
   assert.equal(await reportPage.locator(".record-pair").first().evaluate(el => getComputedStyle(el).breakInside),
     "auto", "A pair must be allowed to flow when its combined cards do not fit, rather than leaving a large blank area.");
+  assert.equal(await reportPage.locator(".record-card > .generation-heading").first().evaluate(el => getComputedStyle(el).display),
+    "block", "A generation heading must occupy a full-width first row above the portrait and details columns.");
+  assert.equal(await reportPage.locator(".record-layout").first().evaluate(el => getComputedStyle(el).display),
+    "table", "The portrait and details must remain side-by-side in a separate row below the heading.");
+  const disclosureMarkers = await reportPage.locator(".record-card summary").evaluateAll(nodes =>
+    nodes.map(node => ({
+      marker: getComputedStyle(node, "::marker").content,
+      webkitMarker: getComputedStyle(node, "::-webkit-details-marker").display
+    })));
+  assert.ok(disclosureMarkers.every(item => item.marker === "none" || item.marker === '""') &&
+    disclosureMarkers.every(item => item.webkitMarker === "none"),
+    "Native disclosure chevrons must not appear inside PDF record cards.");
+  const markerDiagnostics = await reportPage.locator("body").evaluate(body => {
+    const disclosures = [...body.querySelectorAll("details, summary")].map(node => ({
+      tag: node.tagName, className: node.className, parent: node.parentElement?.outerHTML.slice(0, 700)
+    }));
+    const pseudoMarkers = [...body.querySelectorAll("*")].flatMap(node => ["::before", "::after", "::marker", "::-webkit-details-marker"]
+      .map(pseudo => ({ node, pseudo, content: getComputedStyle(node, pseudo).content, display: getComputedStyle(node, pseudo).display }))
+      .filter(item => item.content && item.content !== "none" && item.content !== "normal"));
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    const textMarkers = [];
+    while (walker.nextNode()) {
+      const value = walker.currentNode.nodeValue.trim();
+      if (/^>+$/.test(value)) textMarkers.push({ value, parent: walker.currentNode.parentElement?.outerHTML.slice(0, 700) });
+    }
+    return {
+      disclosures,
+      pseudoMarkers: pseudoMarkers.map(item => ({
+        tag: item.node.tagName, className: item.node.className, pseudo: item.pseudo,
+        content: item.content, display: item.display, html: item.node.outerHTML.slice(0, 500)
+      })),
+      textMarkers
+    };
+  });
+  console.log("PDF marker diagnostic: " + JSON.stringify(markerDiagnostics));
+  assert.equal(markerDiagnostics.textMarkers.length, 0,
+    "The ancestry report must not contain standalone greater-than text nodes.");
+  assert.equal(await reportPage.locator(".record-card > .generation-heading").first().evaluate(el => el.nextElementSibling?.classList.contains("record-layout")),
+    true, "The full-width heading must be immediately followed by the two-column record layout.");
+  assert.equal(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).display),
+    "block", "A record card should keep the full-width generation heading above its separate two-column layout.");
   assert.ok((await reportPage.locator("body").evaluate(el => getComputedStyle(el).fontFamily)).includes("Poppins"),
     "The report should inherit OGF typography.");
   assert.match(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).backgroundColor),
@@ -395,7 +436,7 @@ async function run() {
   const exportMenu = page.locator("#export-menu");
   if (!(await exportMenu.isVisible())) await page.locator("#export-menu-btn").click();
   const descendantsAction = page.locator("#export-descendants-pdf-action");
-  assert.match(await descendantsAction.innerText(), /Descendants report PDF|Raport potomków PDF/);
+  assert.match(await descendantsAction.innerText(), /Descendants book PDF|Księga potomków PDF/);
   const descendantsState = await page.evaluate(() => ({
     selectedId: window.OGFApp?.getSelectedId?.(),
     selectedType: window.OGFApp?.getDocs?.().find(doc => doc.id === window.OGFApp?.getSelectedId?.())?.type,
@@ -414,6 +455,17 @@ async function run() {
     document.documentElement.dataset.printRequested === "true"
   , { timeout: 15000 });
   const descendantsText = await descendantsPage.locator("body").innerText();
+  const descendantTextMarkers = await descendantsPage.locator("body").evaluate(body => {
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    const markers = [];
+    while (walker.nextNode()) {
+      const value = walker.currentNode.nodeValue.trim();
+      if (/^>+$/.test(value)) markers.push({ value, parent: walker.currentNode.parentElement?.outerHTML.slice(0, 700) });
+    }
+    return markers;
+  });
+  assert.equal(descendantTextMarkers.length, 0,
+    "The descendants report must not contain standalone greater-than text nodes.");
   assert.match(descendantsText, /Ta książka przedstawia wszystkich bezpośrednich potomków tej osoby/);
   assert.match(descendantsText, /Children|Child|Grandchildren|Grandchild|Dzieci|Wnuki/,
     "The descendant report should include the proband's next generation when known.");
@@ -467,10 +519,79 @@ async function run() {
   assert.equal(descendantsPdfBytes.subarray(0, 4).toString(), "%PDF", "Chromium should generate a valid descendants PDF.");
   assert.ok(descendantsPdfBytes.length > 10000, "The descendants report PDF should contain rendered pages.");
   await descendantsPage.close();
+  // The combined report starts with one proband card, then orders the two
+  // direct-line branches from smaller to larger without dropping generations.
+  const combinedAction = page.locator("#export-proband-report-pdf-action");
+  assert.ok(await combinedAction.count() === 1, "The complete family report export should be available.");
+  assert.equal(await combinedAction.isDisabled(), false, "The complete family report should be enabled for an Individual.");
+  const combinedPopupPromise = page.waitForEvent("popup");
+  await combinedAction.click();
+  const combinedPage = await combinedPopupPromise;
+  await combinedPage.waitForFunction(() =>
+    document.body.dataset.reportReady === "true" &&
+    document.documentElement.dataset.printRequested === "true"
+  , { timeout: 20000 });
+  const combinedText = await combinedPage.locator("body").innerText();
+  assert.match(combinedText, /John F\. Kennedy/);
+  assert.ok(await combinedPage.locator(".combined-proband .record-card").count() > 1,
+    "The opening generation must include the proband and the proband's siblings.");
+  assert.ok((await combinedPage.locator(".combined-proband .record-roles").allInnerTexts())
+    .some(role => /Sibling of proband|Rodzeństwo probanda/.test(role)),
+    "The proband's siblings must remain in the opening generation of the combined family book.");
+  assert.equal(await combinedPage.locator(".combined-proband > h2").count(), 0,
+    "The combined book must not repeat a standalone Proband heading above generation 1.");
+  assert.match((await combinedPage.locator(".combined-proband .generation-heading").first().textContent()).trim(),
+    /^(?:Generation|Pokolenie) 1$/, "The opening proband card must use only the concise generation-one heading.");
+  const combinedProbandAnchor = await combinedPage.locator(".combined-proband #person-I1604").getAttribute("id");
+  assert.ok(combinedProbandAnchor, "The dedicated proband card must retain its person anchor.");
+  assert.equal(await combinedPage.locator("main h3#" + combinedProbandAnchor).count(), 1,
+    "The proband must not be repeated in either family branch.");
+  assert.equal(await combinedPage.locator(".combined-branch").count(), 2,
+    "The combined report must contain both direct-ancestor and direct-descendant branches.");
+  const combinedBranchCounts = await combinedPage.locator(".combined-branch").evaluateAll(nodes =>
+    nodes.map(node => node.querySelectorAll(".record-card").length));
+  assert.ok(combinedBranchCounts[0] <= combinedBranchCounts[1],
+    "The smaller family branch must precede the larger branch.");
+  assert.ok(await combinedPage.locator(".combined-branch .generation").count() > 0,
+    "The combined report must retain generation-by-generation sections.");
+  const combinedGenerationStarts = await combinedPage.locator(".combined-branch .generation").evaluateAll(nodes =>
+    nodes.map(generation => Boolean(generation.querySelector(".record-card > .generation-heading"))));
+  assert.ok(combinedGenerationStarts.length > 0 && combinedGenerationStarts.every(Boolean),
+    "Every combined-book generation heading must stay with its first remaining person card.");
+  const combinedBranchStarts = await combinedPage.locator(".combined-branch").evaluateAll(nodes => {
+    const heading = nodes[0]?.querySelector(".record-card > .generation-heading");
+    const secondHeading = nodes[1]?.querySelector(".record-card > .generation-heading");
+    return [heading, secondHeading].map(item => Boolean(item &&
+      /Ancestors|Descendants|Przodkowie|Potomkowie/.test(item.textContent)));
+  });
+  assert.ok(combinedBranchStarts.length === 2 && combinedBranchStarts.every(Boolean),
+    "Every combined-book branch heading must stay with the first generation heading and person card.");
+  const branchHeadingsOutsideCards = await combinedPage.locator(".combined-branch > h2").count();
+  assert.equal(branchHeadingsOutsideCards, 0,
+    "Combined-book branch headings must never be rendered as standalone headings outside a person card.");
+  const branchHeadingCards = await combinedPage.locator(".combined-branch .record-card > .generation-heading").evaluateAll(nodes =>
+    nodes.filter(node => /Ancestors|Descendants|Przodkowie|Potomkowie/.test(node.textContent)).length);
+  assert.equal(branchHeadingCards, 2,
+    "Both ancestor and descendant branch headings must be inside their first person card.");
+  const printBreakRules = await combinedPage.locator("style").evaluateAll(nodes =>
+    nodes.map(node => node.textContent).join("\\n"));
+  assert.doesNotMatch(printBreakRules, /break-after:\\s*page;\\s*page-break-after:\\s*always/,
+    "Family book cards must not force a new page after every record pair.");
+  assert.ok(await combinedPage.locator(".combined-toc a").count() === 3,
+    "The combined report contents should link to the proband and both family branches.");
+  await assertLocalAnchorsResolve(combinedPage, "Combined proband report");
+  await assertNoLocalExternalLinks(combinedPage, "Combined proband report");
+  const combinedPdfPath = path.join(ROOT, "test-results", "proband-family-report-jfk.pdf");
+  await combinedPage.pdf({ path: combinedPdfPath, format: "A4", landscape: true, printBackground: true });
+  const combinedPdfBytes = fs.readFileSync(combinedPdfPath);
+  assert.equal(combinedPdfBytes.subarray(0, 4).toString(), "%PDF", "Chromium should generate a valid combined family PDF.");
+  assert.ok(combinedPdfBytes.length > 10000, "The combined family report PDF should contain rendered pages.");
+  await combinedPage.close();
+
 
   const pdfLinkCheck = spawnSync(process.env.PYTHON || "python3", [
     path.join(ROOT, "scripts", "test-pdf-links.py"),
-    path.join(ROOT, "test-results", "ancestry-report-jfk.pdf"), descendantsPdfPath
+    path.join(ROOT, "test-results", "ancestry-report-jfk.pdf"), descendantsPdfPath, combinedPdfPath
   ], { cwd: ROOT, encoding: "utf8" });
   assert.equal(pdfLinkCheck.status, 0,
     "Generated PDF link validation should pass.\n" + (pdfLinkCheck.stdout || "") + (pdfLinkCheck.stderr || ""));

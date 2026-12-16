@@ -1,3 +1,9 @@
+## [1.15.0] - Unreleased
+
+### Added
+- Added a combined proband family PDF book, bringing the selected person, direct ancestors and direct descendants together in one export.
+- Added browser regression coverage for the combined book, including generation sections, navigation, valid links and PDF generation.
+
 ## [1.14.0] - Unreleased
 
 ### Added

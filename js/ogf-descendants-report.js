@@ -61,7 +61,7 @@
     const relationshipIds = new Set();
     let currentIds = [plainId(proband.id)];
     let generationIndex = 0;
-    while (currentIds.length && generationIndex < 20) {
+    while (currentIds.length) {
       const people = [];
       const nextIds = new Set();
       for (const id of currentIds) {
@@ -405,7 +405,7 @@
       const cx = x + personWidth / 2;
       childPaths += '<path d="M ' + center + ' ' + (familyY + familyRadius) + ' C ' +
         center + ' ' + (familyY + 28) + ', ' + cx + ' ' + (y - 28) + ', ' + cx + ' ' + y + '"/>';
-      childNodes += personNode(person, x, y, data.directLineIds?.has(plainId(person.id)) === true);
+      childNodes += personNode(person, x, y, data.reportPersonIds?.has(plainId(person.id)) === true);
     });
     const partnerPaths = partnerNodes.map(item =>
       '<path d="M ' + item.cx + ' ' + item.cy + ' C ' + item.cx + ' ' +
@@ -476,12 +476,12 @@
     const isIndividualRecord = doc.type === (data.meta?.tree?.individual_type || "Individual");
     const cardId = isIndividualRecord ? "" : ' id="' + escapeHtml(anchor) + '"';
     const headingId = isIndividualRecord ? ' id="' + escapeHtml(anchor) + '"' : "";
-    return '<article class="record-card"' + cardId + '>' + imageMarkup(doc, data.meta, data.imageSources) +
+    return '<article class="record-card"' + cardId + '><div class="record-layout">' + imageMarkup(doc, data.meta, data.imageSources) +
       '<div class="record-content"><header><h3' + headingId + '>' + escapeHtml(displayTitle(doc)) +
       (personGenderSymbol(doc, data.meta) ? ' <span class="person-gender" aria-label="' +
         (personGenderSymbol(doc, data.meta) === "♂" ? "Male" : "Female") + '">' +
         personGenderSymbol(doc, data.meta) + '</span>' : "") +
-      '</h3>' + roleLine + navigation + sourceNavigation + '</header>' + familyDiagram + '<dl class="record-fields">' + rows + "</dl></div></article>";
+      '</h3>' + roleLine + navigation + sourceNavigation + '</header>' + familyDiagram + '<dl class="record-fields">' + rows + "</dl></div></div></article>";
   }
 
   const printStyles = `
@@ -509,18 +509,29 @@
     .report-header > p:not(.eyebrow) { margin: 1mm 0 0; font-size: 11pt; }
     .report-note { color: var(--journal-muted); font-size: 7.5pt !important; }
     h2 { margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 1px solid var(--journal-outline); color: var(--action); font-size: 12.5pt; font-weight: 500; break-after: avoid; page-break-after: avoid; }
+    .record-card > .generation-heading { display: block; width: 100%; margin: 0 0 3mm; padding: 0 0 1.5mm; border-bottom: 1px solid var(--journal-outline); color: var(--action); font-size: 12.5pt; font-weight: 500; text-align: left; break-after: avoid; page-break-after: avoid; }
     h3 { margin: 0; color: var(--accent); font-size: 11.5pt; font-weight: 600; }
     .generation { margin: 0; }
+    .generation-start { display: block; break-inside: avoid; page-break-inside: avoid; }
     /* Let a pair flow across pages when its combined cards do not fit; each card remains indivisible. */
-    .record-pair { break-inside: auto; page-break-inside: auto; break-after: page; page-break-after: always; }
+    .record-pair { break-inside: auto; page-break-inside: auto; break-after: auto; page-break-after: auto; }
     .record-pair.last-pair { break-after: auto; page-break-after: auto; }
-    .record-card { display: flex; align-items: flex-start; gap: 6mm; margin: 0 0 5mm; padding: 3.5mm; color: var(--journal-text); background: var(--journal-surface); border: 1px solid var(--journal-outline); border-radius: 2mm; break-inside: avoid; page-break-inside: avoid; }
-    .record-image { flex: 0 0 28%; width: 28%; max-width: 28%; min-height: 72mm; margin: 0; }
+    h1, h2 { break-after: avoid-page !important; page-break-after: avoid !important; }
+    .generation-start > h2 { break-after: avoid-page !important; page-break-after: avoid !important; }
+    .generation-start > .record-card { break-before: avoid-page !important; page-break-before: avoid !important; }
+    /* Reports are standalone documents: suppress native disclosure markers that can leak into cards. */
+    summary { display: block; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::marker { content: ""; }
+    details > summary { list-style: none; }
+    .record-card { display: block; width: 100%; margin: 0 0 5mm; padding: 3.5mm; color: var(--journal-text); background: var(--journal-surface); border: 1px solid var(--journal-outline); border-radius: 2mm; break-inside: avoid; page-break-inside: avoid; }
+    .record-layout { display: table; width: 100%; table-layout: fixed; }
+    .record-image { display: table-cell; width: 28%; max-width: 28%; min-height: 72mm; margin: 0; padding-right: 6mm; vertical-align: top; }
     .record-image-placeholder { min-height: 72mm; }
     .record-image-empty { visibility: hidden; }
     .record-image img { display: block; width: 100%; max-height: 72mm; object-fit: contain; object-position: top left; }
     .image-caption { margin: 1.5mm 0 0; color: var(--journal-muted); font-size: 7pt; text-align: center; }
-    .record-content { flex: 1 1 0; min-width: 0; }
+    .record-content { display: table-cell; width: 72%; min-width: 0; vertical-align: top; }
     .record-content header { display: block; margin: 0 0 1.5mm; padding: 0; border: 0; background: transparent; box-shadow: none; }
     .record-roles { margin: 1mm 0 0; color: var(--action); font-size: 8pt; }
     .family-diagram { width: 100%; max-width: 160mm; margin: 3mm 0 2mm; break-inside: avoid; page-break-inside: avoid; }
@@ -572,13 +583,15 @@
 
   function buildReportHtml(proband, data) {
     data.reportPersonIds = new Set([
+      ...(data.additionalReportPersonIds || []),
       ...data.generations.flatMap(generation => generation.people.map(person => plainId(person.doc.id))),
       ...(data.relatedSpouses || []).map(person => plainId(person.id))
     ]);
-    data.familyIds = new Set((data.families || []).map(family => plainId(family.id)));
+    data.familyIds = new Set([...(data.families || []).map(family => plainId(family.id)), ...(data.additionalFamilyIds || [])]);
     data.reportRecordIds = new Set([
       ...data.reportPersonIds,
       ...data.familyIds,
+      ...(data.additionalReportRecordIds || []),
       ...(data.submitters || []).map(doc => plainId(doc.id)),
       ...(data.sources || []).map(doc => plainId(doc.id))
     ]);
@@ -606,9 +619,13 @@
     }
     const generationMarkup = generationPairs.map((pair, index) =>
       '<div class="record-pair' + (index === generationPairs.length - 1 ? ' last-pair' : '') + '">' +
-      '<section class="generation"><h2>' + escapeHtml(t("Generation")) + ' ' + pair.number +
-      " — " + escapeHtml(pair.heading) + "</h2>" +
-      pair.people.map(person => recordMarkup(person.doc, person.roles, data)).join("") +
+      '<section class="generation">' +
+      recordMarkup(pair.people[0].doc, pair.people[0].roles, data).replace(
+        '<article class="record-card">',
+        '<article class="record-card"><h2 class="generation-heading">' + escapeHtml(t("Generation")) + ' ' + pair.number +
+        " — " + escapeHtml(pair.heading) + "</h2>"
+      ) +
+      pair.people.slice(1).map(person => recordMarkup(person.doc, person.roles, data)).join("") +
       "</section></div>"
     ).join("");
     const familyPairs = [];
@@ -658,7 +675,7 @@
       '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
       '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">' +
-      "<title>" + escapeHtml(t("Descendant report")) + " — " + escapeHtml(title) + "</title><style>" + themeCss + printStyles + "</style></head>" +
+      "<title>" + escapeHtml(t("Descendant book")) + " — " + escapeHtml(title) + "</title><style>" + themeCss + printStyles + "</style></head>" +
       '<body data-report-ready="false"><main>' +
       '<section class="report-intro"><p class="intro-label">' + escapeHtml(t("Proband")) + '</p><h1>' + escapeHtml(title) +
       '</h1><p class="intro-description">' + escapeHtml(t("is the person through whose eyes we begin to look at the family's history")) + '</p><p class="intro-description">' + escapeHtml(t("This book shows all of their direct descendants")) + '</p></section>' +
@@ -701,8 +718,8 @@
     const individualType = (app.getMeta?.()?.tree || {}).individual_type || "Individual";
     button.disabled = !selected || selected.type !== individualType;
     button.title = button.disabled
-      ? t("Select an Individual record to create a descendant report")
-      : t("Print this person's descendant report or save it as PDF");
+      ? t("Select an Individual record to create a descendant book")
+      : t("Print this person's descendant book or save it as PDF");
   }
   button.addEventListener("click", () => {
     const selected = (app.getDocs?.() || []).find(doc => plainId(doc.id) === plainId(app.getSelectedId?.()));
@@ -710,13 +727,13 @@
     if (!selected || selected.type !== individualType) return;
     const popup = window.open("", "_blank");
     if (!popup) {
-      window.alert(t("Please allow pop-ups to open the descendant report."));
+      window.alert(t("Please allow pop-ups to open the descendant book."));
       return;
     }
     const data = buildDescendants(selected);
     popup.document.open();
-    popup.document.write('<!doctype html><html><head><title>' + escapeHtml(t("Descendant report")) +
-      '</title></head><body style="font:14px sans-serif;padding:24px">' + escapeHtml(t("Preparing descendant report…")) + '</body></html>');
+    popup.document.write('<!doctype html><html><head><title>' + escapeHtml(t("Descendant book")) +
+      '</title></head><body style="font:14px sans-serif;padding:24px">' + escapeHtml(t("Preparing descendant book…")) + '</body></html>');
     popup.document.close();
     (async () => {
       const familyConfig = app.getMeta?.()?.tree?.family || {};
@@ -790,4 +807,5 @@
   document.getElementById("export-menu-btn")?.addEventListener("click", updateAvailability);
   window.addEventListener("ogf:data-updated", updateAvailability);
   updateAvailability();
+  window.OGFDescendantsReport = { buildDescendants, buildReportHtml, plainId, configuredFields, fieldReferences };
 })();
