@@ -371,7 +371,7 @@
       const image = imageHref(person);
       const anchor = personAnchor(person.id);
       const title = Array.from(String(displayTitle(person) ?? ""));
-      const label = title.length > 23 ? title.slice(0, 22).join("") + "…" : title.join("");
+      const label = title.length > 18 ? title.slice(0, 17).join("") + "…" : title.join("");
       const textX = image ? x + 58 : x + personWidth / 2;
       const textAnchor = image ? "start" : "middle";
       return '<a class="family-diagram-person ogf-gender-' + esc(gender) + '" href="#' + esc(anchor) + '">' +
@@ -394,7 +394,7 @@
     const familyLeft = center - familySize / 2;
     const familyTitle = String(displayTitle(doc) || t("Family"));
     const familyLabel = Array.from(familyTitle);
-    const familyText = familyLabel.length > 19 ? familyLabel.slice(0, 18).join("") + "…" : familyLabel.join("");
+    const familyText = familyLabel.length > 16 ? familyLabel.slice(0, 15).join("") + "…" : familyLabel.join("");
     const familyNode = '<a class="family-diagram-family" href="#' + esc(familyAnchor(doc.id)) + '">' +
       '<circle class="ogf-tree-family-shape" cx="' + center + '" cy="' + familyY + '" r="' + familySize / 2 + '"/>' +
       '<text class="ogf-tree-family-name" x="' + center + '" y="' + (familyY + 4) + '">' + esc(familyText) + '</text></a>';
@@ -512,7 +512,7 @@
     .record-content { flex: 1 1 0; min-width: 0; }
     .record-content header { display: block; margin: 0 0 1.5mm; padding: 0; border: 0; background: transparent; box-shadow: none; }
     .record-roles { margin: 1mm 0 0; color: var(--action); font-size: 8pt; }
-    .family-diagram { width: 100%; max-width: 105mm; margin: 3mm 0 2mm; break-inside: avoid; page-break-inside: avoid; }
+    .family-diagram { width: 100%; max-width: 160mm; margin: 3mm 0 2mm; break-inside: avoid; page-break-inside: avoid; }
     .family-diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
     .family-diagram-lines path { fill: none; stroke: var(--auraOutline); stroke-width: 2; stroke-linecap: round; }
     .family-diagram-person, .family-diagram-family { text-decoration: none; }
