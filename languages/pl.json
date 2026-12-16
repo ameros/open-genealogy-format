@@ -171,6 +171,8 @@
     "Invalid choices for": "Nieprawidłowe warianty dla",
     "Use code=label pairs separated by |.": "Użyj par kod=etykieta oddzielonych znakiem |.",
     "Duplicate or invalid choice code for": "Powtórzony lub nieprawidłowy kod wariantu dla",
+    "This book shows all of their direct ancestors": "Ta książka przedstawia wszystkich bezpośrednich przodków tej osoby.",
+    "This book shows all of their direct descendants": "Ta książka przedstawia wszystkich bezpośrednich potomków tej osoby.",
     "Ancestry report": "Raport przodków",
     "Starting person": "Osoba wyjściowa",
     "generations": "pokolenia",
