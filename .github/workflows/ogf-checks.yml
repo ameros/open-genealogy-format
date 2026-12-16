@@ -45,6 +45,7 @@ jobs:
           path: |
             test-results/ancestry-report-jfk.pdf
             test-results/descendants-report-jfk.pdf
+            test-results/proband-family-report-jfk.pdf
           if-no-files-found: ignore
           retention-days: 7
 
