@@ -85,6 +85,9 @@
     const relatedSpouseIds = new Set();
     for (const id of descendantIds) {
       for (const family of familiesByPartner.get(id) || []) {
+        // A Family belongs to this report because a person on the direct
+        // descendant line is one of its partners. Do not expand through a
+        // related spouse's other marriages: those are outside this lineage.
         relationshipIds.add(family.id);
         for (const partnerId of family.partners) {
           if (!descendantIds.has(partnerId) && byId.get(partnerId)?.type === individualType) relatedSpouseIds.add(partnerId);
@@ -92,11 +95,6 @@
       }
     }
     const reportIds = new Set([...descendantIds, ...relatedSpouseIds]);
-    for (const family of families) {
-      // Descendants reports include families formed by the proband or one of
-      // their descendants, not the family in which the proband was a child.
-      if (family.partners.some(id => reportIds.has(id))) relationshipIds.add(family.id);
-    }
     const reportPeople = [...reportIds].map(id => byId.get(id)).filter(Boolean);
     const reportFamilies = families.filter(family => relationshipIds.has(family.id)).map(family => family.doc);
     const linkedRecordIds = [...new Set([...reportPeople, ...reportFamilies].flatMap(doc => referenceIds(doc.map || {})))];
