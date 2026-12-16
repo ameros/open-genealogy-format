@@ -483,6 +483,10 @@ async function run() {
   assert.match(combinedText, /John F\. Kennedy/);
   assert.equal(await combinedPage.locator(".combined-proband .record-card").count(), 1,
     "The proband must appear exactly once in the dedicated opening section.");
+  const combinedProbandAnchor = await combinedPage.locator(".combined-proband .record-card h3[id^='person-']").getAttribute("id");
+  assert.ok(combinedProbandAnchor, "The dedicated proband card must retain its person anchor.");
+  assert.equal(await combinedPage.locator("main h3#" + CSS.escape(combinedProbandAnchor)).count(), 1,
+    "The proband must not be repeated in either family branch.");
   assert.equal(await combinedPage.locator(".combined-branch").count(), 2,
     "The combined report must contain both direct-ancestor and direct-descendant branches.");
   const combinedBranchCounts = await combinedPage.locator(".combined-branch").evaluateAll(nodes =>
