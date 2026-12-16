@@ -406,13 +406,21 @@
     ).join("");
     const familyMarker = '<circle class="ogf-tree-family-marker" cx="' + center +
       '" cy="' + familyY + '" r="' + familyRadius + '"/>';
+    // Use the same metadata-driven Family title as OGF Tree (for example,
+    // {$wife.name} & {$husband.name}); do not reconstruct partner names here.
+    const familyTitleLines = wrapLabel(displayTitle(doc), 28, 2);
+    const familyTitle = '<text class="ogf-tree-family-name" x="' + (center + 16) +
+      '" y="' + (familyY + 4) + '" text-anchor="start">' +
+      familyTitleLines.map((line, index) =>
+        '<tspan x="' + (center + 16) + '" dy="' + (index ? 12 : 0) + '">' + esc(line) + '</tspan>'
+      ).join("") + '</text>';
 
     return '<div class="family-diagram" role="group" aria-label="' + esc(t("Family relationship diagram")) +
       '"><svg viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' +
       esc(t("Family relationship diagram")) + '">' +
       '<g class="family-diagram-lines">' + partnerPaths + childPaths + '</g>' +
       partnerNodes.map(item => personNode(item.person, item.x, top)).join("") +
-      familyMarker + childNodes + '</svg></div>';
+      familyMarker + familyTitle + childNodes + '</svg></div>';
   }  function recordMarkup(doc, roles, data) {
     let hasImage = false;
     try { hasImage = Boolean(app.getImageUrl?.(doc)); } catch (_) {}
@@ -515,6 +523,7 @@
     .family-diagram-person.ogf-gender-unknown rect { stroke: var(--treeNeutralOutline, #aab0b5); stroke-width: 2.8; }
     .family-diagram .ogf-tree-person-name { fill: #111; font: 10.5px "Poppins", "Outfit", system-ui, sans-serif; font-weight: 400; text-anchor: middle; }\n    .family-diagram .ogf-tree-person-name.has-image { text-anchor: start; }
     .family-diagram .ogf-tree-person-dates { fill: var(--journal-muted); font: 8px "Poppins", "Outfit", system-ui, sans-serif; }
+    .family-diagram .ogf-tree-family-name { fill: var(--journal-muted); font: 9px "Poppins", "Outfit", system-ui, sans-serif; }
     .family-diagram .ogf-tree-person-dates.has-image { text-anchor: start; }
     .family-diagram a.family-diagram-person { cursor: pointer; }
     .family-diagram a.family-diagram-person .ogf-tree-person-name { text-decoration: underline; text-decoration-color: var(--action); text-decoration-style: dotted; text-underline-offset: 2px; }
