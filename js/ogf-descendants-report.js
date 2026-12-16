@@ -493,10 +493,9 @@
     .family-diagram-person.ogf-gender-male rect { stroke: var(--treeMaleOutline, #75b99a); stroke-width: 2.8; }
     .family-diagram-person.ogf-gender-female rect { stroke: var(--treeFemaleOutline, #d98ca4); stroke-width: 2.8; }
     .family-diagram-person.ogf-gender-unknown rect { stroke: var(--treeNeutralOutline, #aab0b5); stroke-width: 2.8; }
-    .family-diagram-family circle { fill: var(--treeNodeFace, #fff); stroke: var(--treeFamilyOutline, #d9b84b); stroke-width: 3; }
-    .family-diagram .ogf-tree-person-name, .family-diagram .ogf-tree-family-name { fill: #111; font: 12px "Poppins", "Outfit", system-ui, sans-serif; font-weight: 400; }
-    .family-diagram .ogf-tree-family-name { font-size: 11px; text-anchor: middle; }
-    .family-diagram-person:hover rect, .family-diagram-family:hover circle { stroke-width: 4; }
+    .family-diagram .ogf-tree-person-name { fill: #111; font: 10.5px "Poppins", "Outfit", system-ui, sans-serif; font-weight: 400; }
+    .family-diagram .ogf-tree-family-marker { fill: var(--treeFamilyOutline, #d9b84b); stroke: var(--treeFamilyOutline, #d9b84b); stroke-width: 1; }
+    .family-diagram-person:hover rect { stroke-width: 4; }
 
     .person-navigation { display: flex; flex-wrap: wrap; gap: 1.5mm 2mm; margin-top: 1.2mm; color: var(--journal-muted); font-size: 8pt; }
     .person-navigation a, .reference-link { color: var(--action); text-decoration: underline; text-underline-offset: 1px; }
