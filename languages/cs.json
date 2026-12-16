@@ -150,6 +150,8 @@
     "Metadata keys are fixed; edit the value, not the key.": "Klíče metadat jsou pevně dané; upravujte hodnotu, nikoli klíč.",
     "Fixed metadata key": "Pevný klíč metadat",
     "metadata_key": "klic_metadat",
+    "This book shows all of their direct ancestors": "Tato kniha představuje všechny přímé předky této osoby.",
+    "This book shows all of their direct descendants": "Tato kniha představuje všechny přímé potomky této osoby.",
     "Ancestry report": "Přehled předků",
     "Starting person": "Výchozí osoba",
     "generations": "generace",
