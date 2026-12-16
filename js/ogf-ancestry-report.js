@@ -476,6 +476,15 @@
       ? '<p class="record-roles">' + roles.map(escapeHtml).join(" · ") + "</p>" : "";
     const isFamily = doc.type === ((data.meta.tree || {}).family_type || "Family");
     const familyDiagram = isFamily ? familyDiagramMarkup(doc, data) : "";
+    const links = !isFamily && data.familyLinksByPerson?.get(plainId(doc.id));
+    const navigation = links ? [
+      ["Parents", links.parents], ["Spouses", links.spouses]
+    ].map(([label, familyIds]) => {
+      const targets = [...familyIds].filter(id => data.familyIds.has(id));
+      return targets.length ? '<div class="person-navigation"><span>' + escapeHtml(t(label)) + ":</span> " +
+        targets.map(id => '<a class="person-navigation-link" href="#' + escapeHtml(familyAnchor(id)) + '">' +
+          escapeHtml(displayTitle(data.byId.get(id))) + "</a>").join(" · ") + "</div>" : "";
+    }).join("") : "";
     const sourceBacklinks = doc.type === "Source"
       ? (data.sourceReferences?.get(plainId(doc.id)) || [])
       : [];
@@ -491,7 +500,7 @@
       (personGenderSymbol(doc, data.meta) ? ' <span class="person-gender" aria-label="' +
         (personGenderSymbol(doc, data.meta) === "♂" ? "Male" : "Female") + '">' +
         personGenderSymbol(doc, data.meta) + '</span>' : "") +
-      '</h3>' + roleLine + sourceNavigation + '</header>' + familyDiagram + '<dl class="record-fields">' + rows + "</dl></div></article>";
+      '</h3>' + roleLine + navigation + sourceNavigation + '</header>' + familyDiagram + '<dl class="record-fields">' + rows + "</dl></div></article>";
   }
 
   const printStyles = `
