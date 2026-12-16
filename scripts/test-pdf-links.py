@@ -71,7 +71,14 @@ def validate_pdf(path: Path) -> tuple[int, int]:
 
     internal = 0
     external = 0
-    named = reader.named_destinations
+    # Chromium writes named destinations with a leading slash (for example,
+    # /person-I1604), while link annotations may expose the same name without
+    # it. Normalize both sides before resolving instead of treating valid PDF
+    # destinations as missing.
+    named = {
+        str(name).lstrip("/"): target
+        for name, target in reader.named_destinations.items()
+    }
 
     for page_number, page in enumerate(reader.pages, start=1):
         for annotation_ref in page.get("/Annots", []):
