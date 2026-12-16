@@ -282,7 +282,7 @@ async function run() {
   assert.ok(await familyDiagrams.count() > 0, "Family record cards with linked partners or children should render compact relationship diagrams.");
   assert.equal(await reportPage.locator(".family-diagram").count(), await reportPage.locator(".relationships .record-card").count(),
     "Each included Family record should have one compact relationship diagram when its relationships resolve.");
-  assert.ok(await reportPage.locator(".family-diagram a.family-diagram-person[href^="#person-"]").count() > 0,
+  assert.ok(await reportPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').count() > 0,
     "Diagram person nodes should link to their corresponding Individual cards.");
   assert.equal(await reportPage.locator(".family-diagram canvas").count(), 0, "Family diagrams should use lightweight inline SVG, not canvas.");
   const pdfPath = path.join(ROOT, "test-results", "ancestry-report-jfk.pdf");
