@@ -322,6 +322,37 @@ async function run() {
     "The selected record should remain an Individual after the ancestry report is closed.");
   assert.equal(descendantsState.disabled, false,
     "The separate descendants report action should remain enabled for the selected Individual.");
+  // Add a synthetic second marriage for a person included only as the
+  // proband's spouse. It must not pull that spouse's separate family into
+  // the descendants report.
+  const spouseOnlyFamilyId = await page.evaluate(() => {
+    const app = window.OGFApp;
+    const docs = app.getDocs();
+    const meta = app.getMeta() || {};
+    const familyConfig = meta.tree?.family || {};
+    const partnerFields = Array.isArray(familyConfig.partners) ? familyConfig.partners : [];
+    const familyType = meta.tree?.family_type || "Family";
+    const probandId = String(app.getSelectedId() || "").replace(/^@|@$/g, "");
+    const refs = value => {
+      if (Array.isArray(value)) return value.flatMap(refs);
+      if (value && typeof value === "object") return Object.values(value).flatMap(refs);
+      return [...String(value ?? "").matchAll(/@([^@\\s]+)@/g)].map(match => match[1]);
+    };
+    const spouseId = docs.filter(doc => doc.type === familyType)
+      .find(doc => refs(partnerFields.flatMap(key => doc.map?.[key] ?? [])).includes(probandId));
+    const spouse = spouseId && refs(partnerFields.flatMap(key => spouseId.map?.[key] ?? []))
+      .find(id => id !== probandId);
+    if (!spouse || !partnerFields.length) throw new Error("Could not build the spouse-only marriage regression fixture.");
+    const syntheticId = "F_TEST_SPOUSE_ONLY_MARRIAGE";
+    const syntheticFamily = {
+      id: "@" + syntheticId + "@",
+      type: familyType,
+      map: { [partnerFields[0]]: "@" + spouse + "@", regression_fixture: true }
+    };
+    window.__ogfOriginalGetDocs = app.getDocs;
+    app.getDocs = () => [...docs, syntheticFamily];
+    return syntheticId;
+  });
   const descendantsPopupPromise = page.waitForEvent("popup");
   await descendantsAction.click();
   const descendantsPage = await descendantsPopupPromise;
@@ -342,6 +373,8 @@ async function run() {
     "Descendant diagram person nodes should link to their corresponding Individual cards.");
   assert.equal(await descendantsPage.locator(".related-parents").count(), 0,
     "The proband's parents must not be added as Individual records to a descendants report.");
+  assert.equal(await descendantsPage.locator("#family-" + spouseOnlyFamilyId).count(), 0,
+    "A spouse's separate marriage must not be included when that spouse is only related through the proband's lineage.");
   const diagramPersonLinks = await descendantsPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').evaluateAll(nodes =>
     nodes.map(node => node.getAttribute("href")));
   for (const href of diagramPersonLinks) {
