@@ -250,7 +250,7 @@ async function run() {
     return syntheticId;
   });
   await page.locator("#export-menu-btn").click();
-  assert.match(await page.locator("#export-ancestry-pdf-action").innerText(), /Raport przodków PDF/);
+  assert.match(await page.locator("#export-ancestry-pdf-action").innerText(), /Księga przodków PDF/);
   const reportPopupPromise = page.waitForEvent("popup");
   await page.locator("#export-ancestry-pdf-action").click();
   const reportPage = await reportPopupPromise;
