@@ -162,6 +162,8 @@
     "Sibling of proband": "Broer of zus van de proband",
     "Parent": "Ouder",
     "Ancestor": "Voorouder",
+    "Family": "Familie",
+    "Family relationship diagram": "Diagram van familierelaties",
     "Family relationship record": "Familierelatierecord",
     "No configured Family records connect this person to known ancestors.": "Er zijn geen geconfigureerde Family-records die deze persoon verbinden met bekende voorouders.",
     "The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.": "De onderstaande records worden weergegeven zoals ze in de OGF-gegevens zijn opgeslagen. Verwijzingen behouden hun oorspronkelijke identificatie; opgeloste namen zijn alleen toegevoegd voor de leesbaarheid.",
