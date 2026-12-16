@@ -414,7 +414,9 @@
         : "";
       const nodeContent = '<rect class="ogf-tree-person-shape" x="' + x + '" y="' + y + '" width="' + personWidth +
         '" height="' + personHeight + '" rx="8"/>' +
-        (image ? '<image href="' + esc(image) + '" x="' + (x + 9) + '" y="' + (y + 8) +
+        (image ? '<image href="' + esc(image) + '" xlink:href="' + esc(image) +
+          '" data-ogf-original-src="' + esc(app.getImageUrl?.(person) || image) +
+          '" x="' + (x + 9) + '" y="' + (y + 8) +
           '" width="38" height="50" preserveAspectRatio="xMidYMid slice"/>' : "") +
         text + dates;
       const nodeClass = 'family-diagram-person ogf-gender-' + esc(gender);
