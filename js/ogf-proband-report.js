@@ -103,18 +103,24 @@
 
     const probandSection = a.createElement("section");
     probandSection.className = "combined-proband";
-    const openingProbandCard = probandCard.cloneNode(true);
-    const openingGenerationHeading = openingProbandCard.querySelector(".generation-heading");
+    const probandGeneration = probandCard.closest(".generation");
+    if (!probandGeneration) throw new Error("The proband generation is missing from the generated ancestry report.");
+    const openingGeneration = probandGeneration.cloneNode(true);
+    const openingProbandCard = [...openingGeneration.querySelectorAll(cardSelector)].find(card =>
+      card.querySelector("#" + CSS.escape(personAnchor(probandId)))
+    );
+    const openingGenerationHeading = openingProbandCard?.querySelector(".generation-heading");
     if (openingGenerationHeading) {
       openingGenerationHeading.textContent = t("Generation") + " 1";
     }
-    probandSection.append(openingProbandCard);
+    probandSection.append(openingGeneration);
 
-    function collectBranch(doc, excludeId) {
+    function collectBranch(doc, excludeId, skipGenerationContainingExcluded = false) {
       const wrapper = a.createElement("section");
       wrapper.className = "combined-branch";
       const sections = [...doc.querySelectorAll(".generation")];
       for (const source of sections) {
+        if (skipGenerationContainingExcluded && source.querySelector("#" + CSS.escape(personAnchor(excludeId)))) continue;
         const clone = source.cloneNode(true);
         clone.querySelectorAll(cardSelector).forEach(card => {
           const anchor = card.querySelector("#" + CSS.escape(personAnchor(excludeId)));
@@ -138,7 +144,10 @@
       }
       return wrapper;
     }
-    const ancestorBranch = collectBranch(main, probandId);
+    // Generation 1 is the proband together with their siblings. Keep that
+    // complete generation in the opening section; only later generations
+    // belong to the direct-ancestor branch.
+    const ancestorBranch = collectBranch(main, probandId, true);
     const descendantBranch = collectBranch(descMain, probandId);
     const countCards = section => section.querySelectorAll(cardSelector).length;
     const branches = [
