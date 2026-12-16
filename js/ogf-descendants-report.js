@@ -107,7 +107,7 @@
         if (references && !references.some(item => plainId(item.id) === plainId(doc.id))) references.push(doc);
       }
     }
-    return { generations, families: reportFamilies, relatedSpouses: [...relatedSpouseIds].map(id => byId.get(id)), submitters, sources, sourceReferences, dictionary, meta, byId, familyLinksByPerson };
+    return { generations, families: reportFamilies, directLineIds: descendantIds, relatedSpouses: [...relatedSpouseIds].map(id => byId.get(id)), submitters, sources, sourceReferences, dictionary, meta, byId, familyLinksByPerson };
   }
   function fieldLabel(key, dictionary, parentPath = "") {
     const info = parentPath
@@ -342,7 +342,7 @@
       }
       return limited.length ? limited : [""];
     };
-    const personNode = (person, x, y) => {
+    const personNode = (person, x, y, clickable = true) => {
       const gender = genderClass(person);
       const image = imageHref(person);
       const anchor = personAnchor(person.id);
@@ -370,12 +370,15 @@
         ? '<text class="ogf-tree-person-dates' + (image ? ' has-image' : '') + '" x="' + textX +
           '" y="' + (y + 68) + '" text-anchor="' + textAnchor + '">' + esc(dateParts.join("   ")) + '</text>'
         : "";
-      return '<a class="family-diagram-person ogf-gender-' + esc(gender) + '" href="#' + esc(anchor) + '">' +
-        '<rect class="ogf-tree-person-shape" x="' + x + '" y="' + y + '" width="' + personWidth +
+      const nodeContent = '<rect class="ogf-tree-person-shape" x="' + x + '" y="' + y + '" width="' + personWidth +
         '" height="' + personHeight + '" rx="8"/>' +
         (image ? '<image href="' + esc(image) + '" x="' + (x + 9) + '" y="' + (y + 8) +
           '" width="38" height="50" preserveAspectRatio="xMidYMid slice"/>' : "") +
-        text + dates + '</a>';
+        text + dates;
+      const nodeClass = 'family-diagram-person ogf-gender-' + esc(gender);
+      return clickable
+        ? '<a class="' + nodeClass + '" href="#' + esc(anchor) + '">' + nodeContent + '</a>'
+        : '<g class="' + nodeClass + ' family-diagram-person-static">' + nodeContent + '</g>';
     };
 
     const partnerGap = personWidth + gap;
@@ -395,7 +398,7 @@
       const cx = x + personWidth / 2;
       childPaths += '<path d="M ' + center + ' ' + (familyY + familyRadius) + ' C ' +
         center + ' ' + (familyY + 28) + ', ' + cx + ' ' + (y - 28) + ', ' + cx + ' ' + y + '"/>';
-      childNodes += personNode(person, x, y);
+      childNodes += personNode(person, x, y, data.directLineIds?.has(plainId(person.id)) === true);
     });
     const partnerPaths = partnerNodes.map(item =>
       '<path d="M ' + item.cx + ' ' + item.cy + ' C ' + item.cx + ' ' +
