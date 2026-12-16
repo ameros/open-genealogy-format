@@ -511,7 +511,7 @@
     h2 { margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 1px solid var(--journal-outline); color: var(--action); font-size: 12.5pt; font-weight: 500; break-after: avoid; page-break-after: avoid; }
     h3 { margin: 0; color: var(--accent); font-size: 11.5pt; font-weight: 600; }
     .generation { margin: 0; }
-    .generation-start { display: flow-root; break-inside: avoid !important; page-break-inside: avoid !important; }
+    .generation-start { display: inline-block; width: 100%; vertical-align: top; break-inside: avoid !important; page-break-inside: avoid !important; }
     /* Let a pair flow across pages when its combined cards do not fit; each card remains indivisible. */
     .record-pair { break-inside: auto; page-break-inside: auto; break-after: auto; page-break-after: auto; }
     .record-pair.last-pair { break-after: auto; page-break-after: auto; }
