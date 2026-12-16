@@ -158,7 +158,16 @@
       branch.node.id = "combined-branch-"+index;
       const heading = a.createElement("h2");
       heading.textContent = t(branch.key);
-      branch.node.prepend(heading);
+      const firstGeneration = branch.node.querySelector(".generation");
+      const firstGenerationStart = firstGeneration?.querySelector(".generation-start");
+      if (firstGenerationStart) {
+        const branchStart = a.createElement("div");
+        branchStart.className = "branch-start";
+        branchStart.append(heading, firstGenerationStart);
+        branch.node.prepend(branchStart);
+      } else {
+        branch.node.prepend(heading);
+      }
     });
 
     const relationship = main.querySelector(".relationships");
