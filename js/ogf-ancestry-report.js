@@ -556,6 +556,7 @@
     h3 { margin: 0; color: var(--accent); font-size: 11.5pt; font-weight: 600; }
     .generation { margin: 0; }
     .generation-start { break-inside: avoid; page-break-inside: avoid; }
+    .branch-start { break-inside: avoid; page-break-inside: avoid; }
     /* Let a pair flow across pages when its combined cards do not fit; each card remains indivisible. */
     .record-pair { break-inside: auto; page-break-inside: auto; break-after: page; page-break-after: always; }
     .record-pair.last-pair { break-after: auto; page-break-after: auto; }
