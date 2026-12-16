@@ -162,6 +162,8 @@
     "Sibling of proband": "Syskon till probanden",
     "Parent": "Förälder",
     "Ancestor": "Anfader",
+    "Family": "Familj",
+    "Family relationship diagram": "Diagram över familjerelationer",
     "Family relationship record": "Familjerelationspost",
     "No configured Family records connect this person to known ancestors.": "Inga konfigurerade Family-poster kopplar personen till kända anor.",
     "The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.": "Posterna nedan visas så som de är lagrade i OGF-data. Referenserna behåller sina ursprungliga identifierare; upplösta namn har lagts till enbart för läsbarhet.",
