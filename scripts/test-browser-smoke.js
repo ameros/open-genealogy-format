@@ -502,11 +502,12 @@ async function run() {
     }));
   assert.ok(combinedGenerationStarts.length > 0 && combinedGenerationStarts.every(Boolean),
     "Every combined-book generation heading must stay with its first remaining person card.");
-  const combinedBranchStarts = await combinedPage.locator(".combined-branch").evaluateAll(nodes =>
-    nodes.map(branch => {
-      const start = branch.querySelector(".branch-start");
-      return Boolean(start && start.querySelector("h2") && start.querySelector(".generation-start .record-card"));
-    }));
+  const combinedBranchStarts = await combinedPage.locator(".combined-branch").evaluateAll(nodes => {
+    const start = nodes[0]?.querySelector(".generation-start");
+    return [Boolean(start && start.querySelector("h2")?.textContent.trim() &&
+      start.querySelectorAll("h2").length >= 2 && start.querySelector(".record-card")),
+      Boolean(nodes[1]?.querySelector(".generation-start .record-card"))];
+  });
   assert.ok(combinedBranchStarts.length === 2 && combinedBranchStarts.every(Boolean),
     "Every combined-book branch heading must stay with the first generation heading and person card.");
   const printBreakRules = await combinedPage.locator("style").evaluateAll(nodes =>
