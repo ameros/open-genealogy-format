@@ -48,6 +48,21 @@ def validate_external_uri(uri: str, pdf_name: str, page_number: int) -> None:
             f"{pdf_name}: IDE/live-reload URL found in PDF on page {page_number}: {uri!r}"
         )
 
+    # The deployed OGF Viewer is an application origin, not a valid destination
+    # for report-internal person/family links. The project homepage remains valid.
+    is_ogf_viewer = (
+        host == "ameros.github.io" and
+        parsed.path.startswith("/open-genealogy-format/") and
+        (
+            parsed.path.rstrip("/").endswith("/index.html") or
+            bool(parsed.query) or bool(parsed.fragment)
+        )
+    )
+    if is_ogf_viewer:
+        raise AssertionError(
+            f"{pdf_name}: OGF Viewer deep link found in PDF on page {page_number}: {uri!r}"
+        )
+
 
 def validate_pdf(path: Path) -> tuple[int, int]:
     reader = PdfReader(str(path), strict=False)
