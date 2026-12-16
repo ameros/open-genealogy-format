@@ -357,12 +357,6 @@
       ? childY + Math.max(1, rows) * personHeight + Math.max(0, rows - 1) * 34 + 14
       : familyY + familyRadius + 18;
     const esc = escapeHtml;
-    const imageHref = person => {
-      try {
-        const url = app.getImageUrl?.(person);
-        return url ? new URL(app.getImageDisplayUrl?.(url) || url, document.baseURI).href : "";
-      } catch (_) { return ""; }
-    };
     const genderClass = person => {
       try { return app.getGenderClass?.(person) || "unknown"; }
       catch (_) { return "unknown"; }
