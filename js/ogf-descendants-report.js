@@ -509,6 +509,7 @@
     .report-header > p:not(.eyebrow) { margin: 1mm 0 0; font-size: 11pt; }
     .report-note { color: var(--journal-muted); font-size: 7.5pt !important; }
     h2 { margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 1px solid var(--journal-outline); color: var(--action); font-size: 12.5pt; font-weight: 500; break-after: avoid; page-break-after: avoid; }
+    .record-card > .generation-heading { display: table-caption; caption-side: top; margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 1px solid var(--journal-outline); color: var(--action); font-size: 12.5pt; font-weight: 500; }
     h3 { margin: 0; color: var(--accent); font-size: 11.5pt; font-weight: 600; }
     .generation { margin: 0; }
     .generation-start { display: block; break-inside: avoid; page-break-inside: avoid; }
@@ -612,9 +613,12 @@
     }
     const generationMarkup = generationPairs.map((pair, index) =>
       '<div class="record-pair' + (index === generationPairs.length - 1 ? ' last-pair' : '') + '">' +
-      '<section class="generation"><div class="generation-start"><h2>' + escapeHtml(t("Generation")) + ' ' + pair.number +
-      " — " + escapeHtml(pair.heading) + "</h2>" +
-      recordMarkup(pair.people[0].doc, pair.people[0].roles, data) + "</div>" +
+      '<section class="generation">' +
+      recordMarkup(pair.people[0].doc, pair.people[0].roles, data).replace(
+        '<article class="record-card"',
+        '<article class="record-card"><h2 class="generation-heading">' + escapeHtml(t("Generation")) + ' ' + pair.number +
+        " — " + escapeHtml(pair.heading) + "</h2>"
+      ) +
       pair.people.slice(1).map(person => recordMarkup(person.doc, person.roles, data)).join("") +
       "</section></div>"
     ).join("");
