@@ -118,7 +118,7 @@
       .filter(family => family.partners.includes(probandId))
       .flatMap(family => family.partners)
       .filter(id => id !== probandId && byId.get(id)?.type === individualType && !seenPeople.has(id)))];
-    // Ancestry reports include each direct-line person's family of origin,
+    // Ancestry books include each direct-line person's family of origin,
     // plus the proband's own unions. A spouse's other marriages are outside
     // the direct-ancestry context and must not expand the report.
     for (const family of families) {
@@ -705,7 +705,7 @@
       '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
       '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">' +
-      "<title>" + escapeHtml(t("Ancestry report")) + " — " + escapeHtml(title) + "</title><style>" + themeCss + printStyles + "</style></head>" +
+      "<title>" + escapeHtml(t("Ancestry book")) + " — " + escapeHtml(title) + "</title><style>" + themeCss + printStyles + "</style></head>" +
       '<body data-report-ready="false"><main>' +
       '<section class="report-intro"><p class="intro-label">' + escapeHtml(t("Proband")) + '</p><h1>' + escapeHtml(title) +
       '</h1><p class="intro-description">' + escapeHtml(t("is the person through whose eyes we begin to look at the family's history")) + '</p><p class="intro-description">' + escapeHtml(t("This book shows all of their direct ancestors")) + '</p></section>' +
@@ -748,8 +748,8 @@
     const individualType = (app.getMeta?.()?.tree || {}).individual_type || "Individual";
     button.disabled = !selected || selected.type !== individualType;
     button.title = button.disabled
-      ? t("Select an Individual record to create an ancestry report")
-      : t("Print this person's ancestry report or save it as PDF");
+      ? t("Select an Individual record to create an ancestry book")
+      : t("Print this person's ancestry book or save it as PDF");
   }
   button.addEventListener("click", () => {
     const selected = (app.getDocs?.() || []).find(doc => plainId(doc.id) === plainId(app.getSelectedId?.()));
@@ -757,13 +757,13 @@
     if (!selected || selected.type !== individualType) return;
     const popup = window.open("", "_blank");
     if (!popup) {
-      window.alert(t("Please allow pop-ups to open the ancestry report."));
+      window.alert(t("Please allow pop-ups to open the ancestry book."));
       return;
     }
     const data = buildAncestry(selected);
     popup.document.open();
-    popup.document.write('<!doctype html><html><head><title>' + escapeHtml(t("Ancestry report")) +
-      '</title></head><body style="font:14px sans-serif;padding:24px">' + escapeHtml(t("Preparing ancestry report…")) + '</body></html>');
+    popup.document.write('<!doctype html><html><head><title>' + escapeHtml(t("Ancestry book")) +
+      '</title></head><body style="font:14px sans-serif;padding:24px">' + escapeHtml(t("Preparing ancestry book…")) + '</body></html>');
     popup.document.close();
     (async () => {
       const familyConfig = app.getMeta?.()?.tree?.family || {};
