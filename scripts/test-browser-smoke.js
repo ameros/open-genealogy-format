@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const net = require("node:net");
 const path = require("node:path");
-const { spawn } = require("node:child_process");
+const { spawn, spawnSync } = require("node:child_process");
 const { chromium } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -62,6 +62,45 @@ function attachBrowserDiagnostics(targetPage) {
       failures.push("Request failed: " + request.url() + " (" + errorText + ")");
     }
   });
+}
+
+async function assertNoLocalExternalLinks(reportPage, label) {
+  const invalid = await reportPage.locator("a[href]").evaluateAll(anchors => anchors
+    .map(anchor => ({ href: anchor.getAttribute("href") || "", text: (anchor.innerText || anchor.getAttribute("aria-label") || "").trim() }))
+    .filter(link => {
+      // Fragment links are intentional report-internal navigation. The
+      // anchor.href DOM property expands them against the localhost test
+      // server, which would incorrectly classify them as external URLs.
+      if (link.href.startsWith("#")) return false;
+      let url;
+      try { url = new URL(link.href, document.baseURI); } catch (_) { return true; }
+      if (!["http:", "https:"].includes(url.protocol)) return true;
+      const host = url.hostname.toLowerCase().replace(/\.$/, "");
+      if (host === "localhost" || /\.(localhost|local|internal|test|invalid)$/.test(host)) return true;
+      if (/^(127\.|10\.|192\.168\.|169\.254\.)/.test(host) ||
+          /^172\.(1[6-9]|2[0-9]|3[01])\./.test(host) || host === "0.0.0.0" || host === "::1") return true;
+      if (url.searchParams.has("_ijt") || url.searchParams.has("_ij_reload") ||
+          url.search.toLowerCase().includes("reload_on_save")) return true;
+      const isOgfViewerDeepLink = host === "ameros.github.io" &&
+        url.pathname.startsWith("/open-genealogy-format/") &&
+        (url.pathname.replace(/\/$/, "").endsWith("/index.html") ||
+          url.search.length > 0 || url.hash.length > 0);
+      if (isOgfViewerDeepLink) return true;
+      return false;
+    }));
+  assert.deepEqual(invalid, [], label + " contains local, IDE, or non-web external links.");
+}
+
+async function assertLocalAnchorsResolve(reportPage, label) {
+  const broken = await reportPage.locator('a[href^="#"]').evaluateAll(anchors => anchors
+    .map(anchor => ({ href: anchor.getAttribute("href"), text: (anchor.innerText || anchor.getAttribute("aria-label") || "").trim() }))
+    .filter(link => {
+      if (!link.href || link.href === "#") return true;
+      let id;
+      try { id = decodeURIComponent(link.href.slice(1)); } catch (_) { return true; }
+      return !document.getElementById(id);
+    }));
+  assert.deepEqual(broken, [], label + " contains local links whose target record or section does not exist.");
 }
 
 async function run() {
@@ -179,6 +218,37 @@ async function run() {
         ? localObjectUrl
         : window.__ogfReportTestOriginalGetImageUrl(doc);
   });
+  // Add a synthetic second marriage for a person included only as the
+  // proband's spouse. It must not pull that spouse's separate family into
+  // either report.
+  const spouseOnlyFamilyId = await page.evaluate(() => {
+    const app = window.OGFApp;
+    const docs = app.getDocs();
+    const meta = app.getMeta() || {};
+    const familyConfig = meta.tree?.family || {};
+    const partnerFields = Array.isArray(familyConfig.partners) ? familyConfig.partners : [];
+    const familyType = meta.tree?.family_type || "Family";
+    const probandId = String(app.getSelectedId() || "").replace(/^@|@$/g, "");
+    const refs = value => {
+      if (Array.isArray(value)) return value.flatMap(refs);
+      if (value && typeof value === "object") return Object.values(value).flatMap(refs);
+      return [...String(value ?? "").matchAll(/@([^@\\s]+)@/g)].map(match => match[1]);
+    };
+    const spouseId = docs.filter(doc => doc.type === familyType)
+      .find(doc => refs(partnerFields.flatMap(key => doc.map?.[key] ?? [])).includes(probandId));
+    const spouse = spouseId && refs(partnerFields.flatMap(key => spouseId.map?.[key] ?? []))
+      .find(id => id !== probandId);
+    if (!spouse || !partnerFields.length) throw new Error("Could not build the spouse-only marriage regression fixture.");
+    const syntheticId = "F_TEST_SPOUSE_ONLY_MARRIAGE";
+    const syntheticFamily = {
+      id: "@" + syntheticId + "@",
+      type: familyType,
+      map: { [partnerFields[0]]: "@" + spouse + "@", regression_fixture: true }
+    };
+    window.__ogfOriginalGetDocs = app.getDocs;
+    app.getDocs = () => [...docs, syntheticFamily];
+    return syntheticId;
+  });
   await page.locator("#export-menu-btn").click();
   assert.match(await page.locator("#export-ancestry-pdf-action").innerText(), /Raport przodków PDF/);
   const reportPopupPromise = page.waitForEvent("popup");
@@ -189,7 +259,7 @@ async function run() {
     document.documentElement.dataset.printRequested === "true"
   , { timeout: 15000 });
   const reportText = await reportPage.locator("body").innerText();
-  assert.match(reportText, /Raport przodków/);
+  assert.match(reportText, /Ta książka przedstawia wszystkich bezpośrednich przodków tej osoby/);
   assert.match(reportText, /John F\. Kennedy/);
   assert.match(reportText, /John F\. Kennedy\s+♂/,
     "The configured male gender should appear as a symbol beside the person’s name.");
@@ -242,8 +312,6 @@ async function run() {
   await firstPersonLink.click();
   assert.equal(await reportPage.evaluate(() => location.hash), targetHash,
     "Relationship links should navigate to the corresponding Family card.");
-  assert.ok(await reportPage.locator(".relationships .record-card[id^='family-']").count() > 0,
-    "The relationships section should expose Family cards as navigation destinations.");
   assert.ok(await reportPage.locator(".related-spouses .record-card").count() > 0,
     "The proband's spouse should be included as a related person so the spouse link has a destination.");
   assert.match(reportText, /Małżonkowie/);
@@ -278,7 +346,42 @@ async function run() {
     /rgb\(245, 248, 250\)/, "Record cards should use the cool Journal surface instead of the pink Viewer backdrop.");
   assert.match(reportText, /Relacje — oryginalne rekordy Family/);
   assert.ok(!reportText.includes("@F800@"), "Family record identifiers should not be printed.");
-  assert.equal(await reportPage.locator("svg, canvas").count(), 0, "The ancestry report must not render diagrams.");
+  assert.equal(await reportPage.locator("#family-" + spouseOnlyFamilyId).count(), 0,
+    "A spouse's separate marriage must not be included in an ancestry report when that spouse is only related through the proband.");
+  const familyDiagrams = reportPage.locator(".family-diagram svg");
+  assert.ok(await familyDiagrams.count() > 0, "Family record cards with linked partners or children should render compact relationship diagrams.");
+  assert.equal(await reportPage.locator(".family-diagram").count(), await reportPage.locator(".relationships .record-card").count(),
+    "Each included Family record should have one compact relationship diagram when its relationships resolve.");
+  assert.ok(await reportPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').count() > 0,
+    "Diagram person nodes should link to their corresponding Individual cards.");
+  const ancestryDiagramImageSources = await reportPage.locator(".family-diagram image").evaluateAll(nodes =>
+    nodes.map(node => node.getAttribute("href") || node.getAttributeNS("http://www.w3.org/1999/xlink", "href")));
+  assert.ok(ancestryDiagramImageSources.length > 0, "The ancestry family diagrams should include available portraits.");
+  assert.ok(ancestryDiagramImageSources.every(src =>
+    /^(?:data:image\/|https?:\/\/|blob:)/i.test(src || "")),
+    "Every ancestry diagram portrait should use an embedded image or an absolute browser-loadable source URL.");
+  assert.ok(ancestryDiagramImageSources.some(src => src === embeddedImage),
+    "The proband's embedded portrait should also be reused inside the family diagram.");
+  const ancestryDiagramImagesDecoded = await reportPage.locator(".family-diagram image").evaluateAll(async nodes =>
+    Promise.all(nodes.map(node => new Promise(resolve => {
+      const url = node.getAttribute("href") || node.getAttributeNS("http://www.w3.org/1999/xlink", "href");
+      const probe = new Image();
+      probe.onload = () => resolve(probe.naturalWidth > 0 && probe.naturalHeight > 0);
+      probe.onerror = () => resolve(false);
+      probe.src = url || "";
+      if (probe.complete) resolve(probe.naturalWidth > 0 && probe.naturalHeight > 0);
+    }))));
+  assert.ok(ancestryDiagramImagesDecoded.every(Boolean),
+    "Every embedded ancestry diagram portrait should decode as an image.");
+  assert.equal(await reportPage.locator(".family-diagram canvas").count(), 0, "Family diagrams should use lightweight inline SVG, not canvas.");
+  await assertLocalAnchorsResolve(reportPage, "Ancestry report");
+  const ancestryDocumentUrl = await reportPage.evaluate(() => location.href.split("#")[0]);
+  assert.ok(ancestryDocumentUrl.startsWith("blob:"), "The ancestry report must use an isolated document URL, not inherit the IDE page URL.");
+  const ancestryAnchorBases = await reportPage.locator('a[href^="#"]').evaluateAll(nodes =>
+    nodes.map(node => new URL(node.getAttribute("href"), document.baseURI).href));
+  assert.ok(ancestryAnchorBases.every(url => url.startsWith(ancestryDocumentUrl + "#")),
+    "Ancestry report fragment links must resolve against the report document.");
+  await assertNoLocalExternalLinks(reportPage, "Ancestry report");
   const pdfPath = path.join(ROOT, "test-results", "ancestry-report-jfk.pdf");
   fs.mkdirSync(path.dirname(pdfPath), { recursive: true });
   await reportPage.pdf({ path: pdfPath, format: "A4", landscape: true, printBackground: true });
@@ -311,14 +414,66 @@ async function run() {
     document.documentElement.dataset.printRequested === "true"
   , { timeout: 15000 });
   const descendantsText = await descendantsPage.locator("body").innerText();
-  assert.match(descendantsText, /Descendant report|Raport potomków/);
+  assert.match(descendantsText, /Ta książka przedstawia wszystkich bezpośrednich potomków tej osoby/);
   assert.match(descendantsText, /Children|Child|Grandchildren|Grandchild|Dzieci|Wnuki/,
     "The descendant report should include the proband's next generation when known.");
   assert.ok(await descendantsPage.locator(".relationships .record-card").count() > 0,
     "The descendant report should include the original Family relationship records.");
-  assert.equal(await descendantsPage.locator("svg, canvas").count(), 0,
-    "The descendant report must not render diagrams.");
+  const descendantDiagrams = descendantsPage.locator(".family-diagram svg");
+  assert.ok(await descendantDiagrams.count() > 0,
+    "Descendant Family records should render compact relationship diagrams.");
+  assert.ok(await descendantsPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').count() > 0,
+    "Descendant diagram person nodes should link to their corresponding Individual cards.");
+  const descendantsDiagramImageSources = await descendantsPage.locator(".family-diagram image").evaluateAll(nodes =>
+    nodes.map(node => node.getAttribute("href") || node.getAttributeNS("http://www.w3.org/1999/xlink", "href")));
+  assert.ok(descendantsDiagramImageSources.length > 0, "The descendants family diagrams should include available portraits.");
+  assert.ok(descendantsDiagramImageSources.every(src =>
+    /^(?:data:image\/|https?:\/\/|blob:)/i.test(src || "")),
+    "Every descendants diagram portrait should use an embedded image or an absolute browser-loadable source URL.");
+  const descendantsDiagramImagesDecoded = await descendantsPage.locator(".family-diagram image").evaluateAll(async nodes =>
+    Promise.all(nodes.map(node => new Promise(resolve => {
+      const url = node.getAttribute("href") || node.getAttributeNS("http://www.w3.org/1999/xlink", "href");
+      const probe = new Image();
+      probe.onload = () => resolve(probe.naturalWidth > 0 && probe.naturalHeight > 0);
+      probe.onerror = () => resolve(false);
+      probe.src = url || "";
+      if (probe.complete) resolve(probe.naturalWidth > 0 && probe.naturalHeight > 0);
+    }))));
+  assert.ok(descendantsDiagramImagesDecoded.every(Boolean),
+    "Every embedded descendants diagram portrait should decode as an image.");
+  assert.equal(await descendantsPage.locator(".related-parents").count(), 0,
+    "The proband's parents must not be added as Individual records to a descendants report.");
+  assert.equal(await descendantsPage.locator("#family-" + spouseOnlyFamilyId).count(), 0,
+    "A spouse's separate marriage must not be included when that spouse is only related through the proband's lineage.");
+  const diagramPersonLinks = await descendantsPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').evaluateAll(nodes =>
+    nodes.map(node => node.getAttribute("href")));
+  for (const href of diagramPersonLinks) {
+    assert.equal(await descendantsPage.locator(href).count(), 1,
+      "Every clickable Individual node in a descendants Family diagram must resolve to exactly one report card: " + href);
+  }
+  assert.equal(await descendantsPage.locator(".family-diagram canvas").count(), 0,
+    "Descendant family diagrams should use inline SVG, not canvas.");
+  await assertLocalAnchorsResolve(descendantsPage, "Descendants report");
+  const descendantsDocumentUrl = await descendantsPage.evaluate(() => location.href.split("#")[0]);
+  assert.ok(descendantsDocumentUrl.startsWith("blob:"), "The descendants report must use an isolated document URL, not inherit the IDE page URL.");
+  const descendantsAnchorBases = await descendantsPage.locator('a[href^="#"]').evaluateAll(nodes =>
+    nodes.map(node => new URL(node.getAttribute("href"), document.baseURI).href));
+  assert.ok(descendantsAnchorBases.every(url => url.startsWith(descendantsDocumentUrl + "#")),
+    "Descendants report fragment links must resolve against the report document.");
+  await assertNoLocalExternalLinks(descendantsPage, "Descendants report");
+  const descendantsPdfPath = path.join(ROOT, "test-results", "descendants-report-jfk.pdf");
+  await descendantsPage.pdf({ path: descendantsPdfPath, format: "A4", landscape: true, printBackground: true });
+  const descendantsPdfBytes = fs.readFileSync(descendantsPdfPath);
+  assert.equal(descendantsPdfBytes.subarray(0, 4).toString(), "%PDF", "Chromium should generate a valid descendants PDF.");
+  assert.ok(descendantsPdfBytes.length > 10000, "The descendants report PDF should contain rendered pages.");
   await descendantsPage.close();
+
+  const pdfLinkCheck = spawnSync(process.env.PYTHON || "python3", [
+    path.join(ROOT, "scripts", "test-pdf-links.py"),
+    path.join(ROOT, "test-results", "ancestry-report-jfk.pdf"), descendantsPdfPath
+  ], { cwd: ROOT, encoding: "utf8" });
+  assert.equal(pdfLinkCheck.status, 0,
+    "Generated PDF link validation should pass.\n" + (pdfLinkCheck.stdout || "") + (pdfLinkCheck.stderr || ""));
 
   await page.evaluate(() => {
     if (window.__ogfReportTestOriginalGetImageUrl) {

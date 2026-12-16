@@ -74,6 +74,7 @@
     const generations = [];
     const relationshipIds = new Set();
     const seenPeople = new Set();
+    const directLineIds = new Set();
     let currentAncestors = [plainId(proband.id)];
     let generationIndex = 0;
     while (currentAncestors.length && generationIndex < 20) {
@@ -87,6 +88,7 @@
       for (const ancestorId of currentAncestors) {
         const ancestor = byId.get(ancestorId);
         if (!ancestor) continue;
+        directLineIds.add(ancestorId);
         addRole(ancestorId, t(generationIndex === 0 ? "Proband" : generationIndex === 1 ? "Parent" : "Ancestor"));
         for (const family of familiesByChild.get(ancestorId) || []) {
           relationshipIds.add(family.id);
@@ -116,9 +118,12 @@
       .filter(family => family.partners.includes(probandId))
       .flatMap(family => family.partners)
       .filter(id => id !== probandId && byId.get(id)?.type === individualType && !seenPeople.has(id)))];
-    const reportIds = new Set([...seenPeople, ...relatedSpouseIds]);
+    // Ancestry reports include each direct-line person's family of origin,
+    // plus the proband's own unions. A spouse's other marriages are outside
+    // the direct-ancestry context and must not expand the report.
     for (const family of families) {
-      if (family.partners.some(id => reportIds.has(id)) || family.children.some(id => reportIds.has(id))) {
+      if (family.children.some(id => directLineIds.has(id)) ||
+          family.partners.includes(probandId)) {
         relationshipIds.add(family.id);
       }
     }
@@ -145,7 +150,7 @@
       submitters,
       sources,
       sourceReferences,
-      dictionary, meta, byId, familyLinksByPerson
+      dictionary, meta, byId, familyLinksByPerson, directLineIds
     };
   }
 
@@ -328,12 +333,156 @@
     return [...new Set([marker, genderField].filter(Boolean).map(path => path.split(".")[0]))];
   }
 
-  function recordMarkup(doc, roles, data) {
+
+  function familyDiagramMarkup(doc, data) {
+    const familyConfig = data.meta?.tree?.family || {};
+    const partnerFields = configuredFields(familyConfig.partners);
+    const childFields = configuredFields(familyConfig.children);
+    const individualType = data.meta?.tree?.individual_type || "Individual";
+    const partners = fieldReferences(doc, partnerFields)
+      .map(id => data.byId.get(id)).filter(person => person?.type === individualType);
+    const children = fieldReferences(doc, childFields)
+      .map(id => data.byId.get(id)).filter(person => person?.type === individualType);
+    if (!partners.length && !children.length) return "";
+
+    // Individual nodes retain the OGF Tree appearance. The Family itself is
+    // already the report card heading, so represent it only by a small marker.
+    const personWidth = 172, personHeight = 82, familyRadius = 7;
+    const columns = Math.min(3, Math.max(1, children.length));
+    const gap = 22, side = 18, top = 14;
+    const width = Math.max(460, side * 2 + Math.max(partners.length, columns) * personWidth +
+      (Math.max(partners.length, columns) - 1) * gap);
+    const center = width / 2;
+    const familyY = top + personHeight + 54;
+    const childY = familyY + 48;
+    const rows = Math.ceil(children.length / 3);
+    const height = children.length
+      ? childY + Math.max(1, rows) * personHeight + Math.max(0, rows - 1) * 34 + 14
+      : familyY + familyRadius + 18;
+    const esc = escapeHtml;
+    const imageHref = person => {
+      const embedded = data.imageSources?.get(plainId(person.id));
+      if (embedded) return embedded;
+      // Match OGF Tree's print export: retain the original image URL when
+      // CORS prevents embedding it. Browsers can display cross-origin SVG
+      // images without exposing their bytes to JavaScript.
+      try {
+        const original = app.getImageUrl?.(person);
+        return original ? new URL(original, document.baseURI).href : "";
+      } catch (_) { return ""; }
+    };
+    const genderClass = person => {
+      try { return app.getGenderClass?.(person) || "unknown"; }
+      catch (_) { return "unknown"; }
+    };
+    const wrapLabel = (value, maxChars, maxLines) => {
+      const words = String(value ?? "").trim().split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = "";
+      words.forEach(word => {
+        if (!line) line = word;
+        else if ((line + " " + word).length <= maxChars) line += " " + word;
+        else { lines.push(line); line = word; }
+      });
+      if (line) lines.push(line);
+      const limited = lines.slice(0, maxLines);
+      if (lines.length > maxLines) {
+        const last = Array.from(limited[maxLines - 1]);
+        limited[maxLines - 1] = (last.length >= maxChars ? last.slice(0, maxChars - 1) : last).join("") + "…";
+      }
+      return limited.length ? limited : [""];
+    };
+    const personNode = (person, x, y, clickable = true) => {
+      const gender = genderClass(person);
+      const image = imageHref(person);
+      const anchor = personAnchor(person.id);
+      const textX = image ? x + 57 : x + personWidth / 2;
+      const textAnchor = image ? "start" : "middle";
+      const availableChars = image ? 15 : 27;
+      const lines = wrapLabel(displayTitle(person), availableChars, 2);
+      if (gender === "male") lines[0] = "♂ " + lines[0];
+      else if (gender === "female") lines[0] = "♀ " + lines[0];
+      const lineHeight = 13;
+      const firstY = y + 25 - (lines.length - 1) * lineHeight / 2;
+      const text = '<text class="ogf-tree-person-name' + (image ? ' has-image' : '') + '" x="' + textX + '" y="' + firstY +
+        '" text-anchor="' + textAnchor + '">' + lines.map((line, index) =>
+          '<tspan x="' + textX + '" dy="' + (index ? lineHeight : 0) + '">' + esc(line) + '</tspan>'
+        ).join("") + '</text>';
+      const individual = data.meta?.tree?.individual || {};
+      const readPath = path => String(path || "").split(".").filter(Boolean).reduce((value, key) =>
+        value && typeof value === "object" ? value[key] : undefined, person.map || {});
+      const birthDate = readPath(individual.birth?.date);
+      const deathDate = readPath(individual.death?.date);
+      const dateParts = [];
+      if (birthDate !== undefined && birthDate !== null && String(birthDate).trim()) dateParts.push("* " + String(birthDate).trim());
+      if (deathDate !== undefined && deathDate !== null && String(deathDate).trim()) dateParts.push("× " + String(deathDate).trim());
+      const dates = dateParts.length
+        ? '<text class="ogf-tree-person-dates' + (image ? ' has-image' : '') + '" x="' + textX +
+          '" y="' + (y + 68) + '" text-anchor="' + textAnchor + '">' + esc(dateParts.join("   ")) + '</text>'
+        : "";
+      const nodeContent = '<rect class="ogf-tree-person-shape" x="' + x + '" y="' + y + '" width="' + personWidth +
+        '" height="' + personHeight + '" rx="8"/>' +
+        (image ? '<image href="' + esc(image) + '" xlink:href="' + esc(image) +
+          '" referrerpolicy="no-referrer" x="' + (x + 9) + '" y="' + (y + 8) +
+          '" width="38" height="50" preserveAspectRatio="xMidYMid slice"/>' : "") +
+        text + dates;
+      const nodeClass = 'family-diagram-person ogf-gender-' + esc(gender);
+      return clickable
+        ? '<a class="' + nodeClass + '" href="#' + esc(anchor) + '">' + nodeContent + '</a>'
+        : '<g class="' + nodeClass + ' family-diagram-person-static">' + nodeContent + '</g>';
+    };
+
+    const partnerGap = personWidth + gap;
+    const partnerStart = center - ((partners.length * personWidth + Math.max(0, partners.length - 1) * gap) / 2);
+    const partnerNodes = partners.map((person, index) => {
+      const x = partnerStart + index * partnerGap;
+      return { person, x, cx: x + personWidth / 2, cy: top + personHeight };
+    });
+
+    let childNodes = "", childPaths = "";
+    children.forEach((person, index) => {
+      const row = Math.floor(index / 3), col = index % 3;
+      const rowCount = Math.min(3, children.length - row * 3);
+      const rowWidth = rowCount * personWidth + (rowCount - 1) * gap;
+      const x = (width - rowWidth) / 2 + col * (personWidth + gap);
+      const y = childY + row * (personHeight + 34);
+      const cx = x + personWidth / 2;
+      childPaths += '<path d="M ' + center + ' ' + (familyY + familyRadius) + ' C ' +
+        center + ' ' + (familyY + 28) + ', ' + cx + ' ' + (y - 28) + ', ' + cx + ' ' + y + '"/>';
+      childNodes += personNode(person, x, y, data.directLineIds?.has(plainId(person.id)) === true);
+    });
+    const partnerPaths = partnerNodes.map(item =>
+      '<path d="M ' + item.cx + ' ' + item.cy + ' C ' + item.cx + ' ' +
+      (item.cy + 28) + ', ' + center + ' ' + (familyY - 28) + ', ' + center + ' ' + (familyY - familyRadius) + '"/>'
+    ).join("");
+    const familyMarker = '<circle class="ogf-tree-family-marker" cx="' + center +
+      '" cy="' + familyY + '" r="' + familyRadius + '"/>';
+    // Use the same metadata-driven Family title as OGF Tree (for example,
+    // {$wife.name} & {$husband.name}); do not reconstruct partner names here.
+    const familyTitleLines = wrapLabel(displayTitle(doc), 28, 2);
+    const familyTitle = '<text class="ogf-tree-family-name" x="' + (center + 16) +
+      '" y="' + (familyY + 4) + '" text-anchor="start">' +
+      familyTitleLines.map((line, index) =>
+        '<tspan x="' + (center + 16) + '" dy="' + (index ? 12 : 0) + '">' + esc(line) + '</tspan>'
+      ).join("") + '</text>';
+
+    return '<div class="family-diagram" role="group" aria-label="' + esc(t("Family relationship diagram")) +
+      '"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' +
+      esc(t("Family relationship diagram")) + '">' +
+      '<g class="family-diagram-lines">' + partnerPaths + childPaths + '</g>' +
+      partnerNodes.map(item => personNode(item.person, item.x, top)).join("") +
+      familyMarker + familyTitle + childNodes + '</svg></div>';
+  }  function recordMarkup(doc, roles, data) {
     let hasImage = false;
     try { hasImage = Boolean(app.getImageUrl?.(doc)); } catch (_) {}
     const isIndividual = doc.type === ((data.meta.tree || {}).individual_type || "Individual");
+    const familyConfig = data.meta?.tree?.family || {};
+    const familyRelationshipFields = doc.type === ((data.meta.tree || {}).family_type || "Family")
+      ? [...configuredFields(familyConfig.partners), ...configuredFields(familyConfig.children)]
+      : [];
     const excludedKeys = [
       ...(isIndividual ? configuredExcludedFields(data.meta) : []),
+      ...familyRelationshipFields,
       ...(hasImage ? [...configuredImageFieldKeys(data.meta), ...(data.meta.image_caption ? [data.meta.image_caption] : [])] : [])
     ];
     const mapLinks = coordinateMapLinks(doc);
@@ -348,6 +497,7 @@
     const roleLine = roles?.length
       ? '<p class="record-roles">' + roles.map(escapeHtml).join(" · ") + "</p>" : "";
     const isFamily = doc.type === ((data.meta.tree || {}).family_type || "Family");
+    const familyDiagram = isFamily ? familyDiagramMarkup(doc, data) : "";
     const links = !isFamily && data.familyLinksByPerson?.get(plainId(doc.id));
     const navigation = links ? [
       ["Parents", links.parents], ["Spouses", links.spouses]
@@ -367,12 +517,15 @@
         "</div>"
       : "";
     const anchor = recordAnchor(doc);
-    return '<article class="record-card" id="' + escapeHtml(anchor) + '">' + imageMarkup(doc, data.meta, data.imageSources) +
-      '<div class="record-content"><header><h3>' + escapeHtml(displayTitle(doc)) +
+    const isIndividualRecord = doc.type === (data.meta?.tree?.individual_type || "Individual");
+    const cardId = isIndividualRecord ? "" : ' id="' + escapeHtml(anchor) + '"';
+    const headingId = isIndividualRecord ? ' id="' + escapeHtml(anchor) + '"' : "";
+    return '<article class="record-card"' + cardId + '>' + imageMarkup(doc, data.meta, data.imageSources) +
+      '<div class="record-content"><header><h3' + headingId + '>' + escapeHtml(displayTitle(doc)) +
       (personGenderSymbol(doc, data.meta) ? ' <span class="person-gender" aria-label="' +
         (personGenderSymbol(doc, data.meta) === "♂" ? "Male" : "Female") + '">' +
         personGenderSymbol(doc, data.meta) + '</span>' : "") +
-      '</h3>' + roleLine + navigation + sourceNavigation + '</header><dl class="record-fields">' + rows + "</dl></div></article>";
+      '</h3>' + roleLine + navigation + sourceNavigation + '</header>' + familyDiagram + '<dl class="record-fields">' + rows + "</dl></div></article>";
   }
 
   const printStyles = `
@@ -410,10 +563,31 @@
     .record-image-placeholder { min-height: 72mm; }
     .record-image-empty { visibility: hidden; }
     .record-image img { display: block; width: 100%; max-height: 72mm; object-fit: contain; object-position: top left; }
-    .image-caption { margin: 1.5mm 0 0; color: var(--journal-muted); font-size: 7pt; }
+    .image-caption { margin: 1.5mm 0 0; color: var(--journal-muted); font-size: 7pt; text-align: center; }
     .record-content { flex: 1 1 0; min-width: 0; }
     .record-content header { display: block; margin: 0 0 1.5mm; padding: 0; border: 0; background: transparent; box-shadow: none; }
     .record-roles { margin: 1mm 0 0; color: var(--action); font-size: 8pt; }
+    .family-diagram { width: 100%; max-width: 160mm; margin: 3mm 0 2mm; break-inside: avoid; page-break-inside: avoid; }
+    .family-diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .family-diagram-lines path { fill: none; stroke: var(--auraOutline); stroke-width: 2; stroke-linecap: round; }
+    .family-diagram-person, .family-diagram-family { text-decoration: none; }
+    .family-diagram-person rect { fill: var(--treeNodeFace, #fff); stroke: var(--treeNeutralOutline, #aab0b5); stroke-width: 2.2; }
+    .family-diagram-person.ogf-gender-male rect { stroke: var(--treeMaleOutline, #75b99a); stroke-width: 2.8; }
+    .family-diagram-person.ogf-gender-female rect { stroke: var(--treeFemaleOutline, #d98ca4); stroke-width: 2.8; }
+    .family-diagram-person.ogf-gender-unknown rect { stroke: var(--treeNeutralOutline, #aab0b5); stroke-width: 2.8; }
+    .family-diagram .ogf-tree-person-name { fill: #111; font: 10.5px "Poppins", "Outfit", system-ui, sans-serif; font-weight: 400; text-anchor: middle; }\n    .family-diagram .ogf-tree-person-name.has-image { text-anchor: start; }
+    .family-diagram .ogf-tree-person-dates { fill: var(--journal-muted); font: 8px "Poppins", "Outfit", system-ui, sans-serif; }
+    .family-diagram .ogf-tree-family-name { fill: var(--journal-muted); font: 9px "Poppins", "Outfit", system-ui, sans-serif; }
+    .family-diagram .ogf-tree-person-dates.has-image { text-anchor: start; }
+    .family-diagram a.family-diagram-person { cursor: pointer; }
+    .family-diagram a.family-diagram-person .ogf-tree-person-name { text-decoration: underline; text-decoration-color: var(--action); text-decoration-style: dotted; text-underline-offset: 2px; }
+    .family-diagram a.family-diagram-person:hover .ogf-tree-person-name,
+    .family-diagram a.family-diagram-person:focus .ogf-tree-person-name { text-decoration-color: currentColor; }
+    .family-diagram a.family-diagram-person:focus { outline: none; }
+    .family-diagram a.family-diagram-person:focus rect { stroke-width: 4; }
+    .family-diagram .ogf-tree-family-marker { fill: var(--treeFamilyOutline, #d9b84b); stroke: var(--treeFamilyOutline, #d9b84b); stroke-width: 1; }
+    .family-diagram-person:hover rect { stroke-width: 4; }
+
     .person-navigation { display: flex; flex-wrap: wrap; gap: 1.5mm 2mm; margin-top: 1.2mm; color: var(--journal-muted); font-size: 8pt; }
     .person-navigation a, .reference-link { color: var(--action); text-decoration: underline; text-underline-offset: 1px; }
     .person-navigation a, .source-navigation a { font-weight: 500; }
@@ -532,9 +706,9 @@
       "<title>" + escapeHtml(t("Ancestry report")) + " — " + escapeHtml(title) + "</title><style>" + themeCss + printStyles + "</style></head>" +
       '<body data-report-ready="false"><main>' +
       '<section class="report-intro"><p class="intro-label">' + escapeHtml(t("Proband")) + '</p><h1>' + escapeHtml(title) +
-      '</h1><p class="intro-description">' + escapeHtml(t("is the person through whose eyes we begin to look at the family's history")) + '</p></section>' +
+      '</h1><p class="intro-description">' + escapeHtml(t("is the person through whose eyes we begin to look at the family's history")) + '</p><p class="intro-description">' + escapeHtml(t("This book shows all of their direct ancestors")) + '</p></section>' +
       tocMarkup +
-      '<header class="report-header"><p class="eyebrow"><a href="https://ameros.github.io/open-genealogy-format/" target="_blank" rel="noopener" class="project-link" style="text-decoration:none">Open Genealogy Format</a></p><h1>' + escapeHtml(t("Ancestry report")) + '</h1><p>' +
+      '<header class="report-header"><p class="eyebrow"><a href="https://ameros.github.io/open-genealogy-format/" target="_blank" rel="noopener" class="project-link" style="text-decoration:none">Open Genealogy Format</a></p><p>' +
       escapeHtml(title) + '</p><p class="report-note">' + escapeHtml(t("Generations included")) + ": " + data.generations.length +
       ((data.siblingCounts?.total || 0) > 0 ? " · " + escapeHtml(t("Siblings shown: {shown} of {total}")
         .replace("{shown}", data.siblingCounts.shown).replace("{total}", data.siblingCounts.total)) : "") + "</p></header>" +
@@ -549,12 +723,20 @@
       'if (fallback && !image.dataset.fallbackTried) { image.dataset.fallbackTried = "true"; image.src = fallback; }' +
       '}, { once: true });' +
       'window.addEventListener("load", async () => {' +
-      'await Promise.race([Promise.all(images.map(image => new Promise(resolve => {' +
-      'if (image.complete && image.naturalWidth > 0) return resolve();' +
+      'const imageTimeout = new Promise(resolve => setTimeout(resolve, 15000));' +
+      'const htmlImagesReady = Promise.all(images.map(image => new Promise(resolve => {' +
+      'if (image.complete) return resolve();' +
       'image.addEventListener("load", resolve, { once: true }); image.addEventListener("error", resolve, { once: true });' +
-      '}))), new Promise(resolve => setTimeout(resolve, 10000))]);' +
+      '})));' +
+      'const svgImageUrls = [...document.querySelectorAll("svg image")].map(image => image.getAttribute("href") || image.getAttributeNS("http://www.w3.org/1999/xlink", "href")).filter(Boolean);' +
+      'const svgImagesReady = Promise.all(svgImageUrls.map(url => new Promise(resolve => {' +
+      'const probe = new Image(); probe.onload = resolve; probe.onerror = resolve; probe.src = url;' +
+      'if (probe.complete) resolve();' +
+      '})));' +
+      'await Promise.race([Promise.all([htmlImagesReady, svgImagesReady]), imageTimeout]);' +
       'await Promise.all(images.map(image => image.decode ? image.decode().catch(() => {}) : Promise.resolve()));' +
       'try { await document.fonts.ready; } catch (_) {}' +
+      'document.body.dataset.reportImageCount = String(images.length + svgImageUrls.length);' +
       'document.body.dataset.reportReady = "true"; setTimeout(() => window.print(), 250);' +
       '});</script></body></html>';
   }
@@ -582,9 +764,22 @@
       '</title></head><body style="font:14px sans-serif;padding:24px">' + escapeHtml(t("Preparing ancestry report…")) + '</body></html>');
     popup.document.close();
     (async () => {
+      const familyConfig = app.getMeta?.()?.tree?.family || {};
+      const familyPersonFields = [
+        ...configuredFields(familyConfig.partners),
+        ...configuredFields(familyConfig.children)
+      ];
+      const familyPeople = (data.families || []).flatMap(family =>
+        fieldReferences(family, familyPersonFields).map(id => data.byId.get(id)).filter(Boolean));
+      const individualType = app.getMeta?.()?.tree?.individual_type || "Individual";
+      // Diagram nodes may reference Individuals outside the report card list.
+      // Embed portraits for every known Individual to avoid missing SVG images.
+      const diagramPeople = [...(data.byId?.values?.() || [])].filter(doc => doc?.type === individualType);
       const records = [
+        ...diagramPeople,
         ...data.generations.flatMap(generation => generation.people.map(person => person.doc)),
         ...data.families,
+        ...familyPeople,
         ...(data.relatedSpouses || []),
         ...(data.submitters || []),
         ...(data.sources || [])
@@ -597,31 +792,43 @@
         if (!url) return;
         try {
           let blob = await app.getCachedImageBlob?.(url);
-          if (!blob) {
+          if (!blob?.size || !blob.type?.startsWith("image/")) {
             const displayUrl = app.getImageDisplayUrl?.(url) || url;
-            let response;
-            try { response = await fetch(displayUrl, { credentials: "same-origin" }); } catch (_) {}
-            if ((!response || !response.ok) && displayUrl !== url) {
-              try { response = await fetch(url); } catch (_) {}
+            const candidates = [...new Set([url, displayUrl].filter(Boolean))];
+            for (const candidate of candidates) {
+              try {
+                const response = await fetch(candidate, candidate.startsWith("blob:")
+                  ? undefined : { credentials: "same-origin" });
+                if (!response.ok) continue;
+                const candidateBlob = await response.blob();
+                if (candidateBlob.size && candidateBlob.type?.startsWith("image/")) {
+                  blob = candidateBlob;
+                  break;
+                }
+              } catch (_) {}
             }
-            if (!response?.ok) return;
-            blob = await response.blob();
           }
-          if (!blob?.type?.startsWith("image/")) return;
+          if (!blob?.size) return;
           const bytes = new Uint8Array(await blob.arrayBuffer());
+          const mime = blob.type?.startsWith("image/") ? blob.type
+            : bytes[0] === 0xff && bytes[1] === 0xd8 ? "image/jpeg"
+            : bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 ? "image/png"
+            : bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46 ? "image/gif"
+            : bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 ? "image/webp" : "";
+          if (!mime) return;
           let binary = "";
           for (let offset = 0; offset < bytes.length; offset += 0x8000) {
             binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
           }
-          data.imageSources.set(plainId(doc.id), 'data:' + blob.type + ';base64,' + btoa(binary));
+          data.imageSources.set(plainId(doc.id), "data:" + mime + ";base64," + btoa(binary));
         } catch (error) {
-          console.debug("Could not embed ancestry report image:", error);
+          console.debug("Could not embed report image:", error);
         }
       }));
       if (popup.closed) return;
-      popup.document.open();
-      popup.document.write(buildReportHtml(selected, data));
-      popup.document.close();
+      const reportBlob = new Blob([buildReportHtml(selected, data)], { type: "text/html;charset=utf-8" });
+      const reportUrl = URL.createObjectURL(reportBlob);
+      popup.location.replace(reportUrl);
       popup.focus();
     })();
   });

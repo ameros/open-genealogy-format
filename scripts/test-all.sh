@@ -12,6 +12,8 @@ else
   PYTHON_BIN=python3
 fi
 
+export PYTHON="$PYTHON_BIN"
+
 if ! "$PYTHON_BIN" -c 'import yaml' >/dev/null 2>&1; then
   echo "OGF fixture tests need PyYAML." >&2
   echo "Create and activate the project environment, then install:" >&2
