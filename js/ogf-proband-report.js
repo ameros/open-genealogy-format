@@ -103,7 +103,12 @@
 
     const probandSection = a.createElement("section");
     probandSection.className = "combined-proband";
-    probandSection.append(probandCard.cloneNode(true));
+    const openingProbandCard = probandCard.cloneNode(true);
+    const openingGenerationHeading = openingProbandCard.querySelector(".generation-heading");
+    if (openingGenerationHeading) {
+      openingGenerationHeading.textContent = t("Generation") + " 1";
+    }
+    probandSection.append(openingProbandCard);
 
     function collectBranch(doc, excludeId) {
       const wrapper = a.createElement("section");
