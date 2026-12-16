@@ -667,7 +667,7 @@
       '<div class="record-pair' + (index === generationPairs.length - 1 ? ' last-pair' : '') + '">' +
       '<section class="generation">' +
       recordMarkup(pair.people[0].doc, pair.people[0].roles, data).replace(
-        '<article class="record-card"',
+        '<article class="record-card">',
         '<article class="record-card"><h2 class="generation-heading">' + escapeHtml(t("Generation")) + ' ' + pair.number +
         " — " + escapeHtml(pair.heading) + "</h2>"
       ) +
