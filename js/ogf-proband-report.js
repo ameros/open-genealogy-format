@@ -228,6 +228,25 @@
     if (mergedRelationships.querySelector(cardSelector)) main.append(mergedRelationships);
     if (auxiliary.childElementCount) main.append(auxiliary);
     if (footer) main.append(footer);
+
+    // The ancestry and descendants documents are generated independently, so
+    // their diagrams may contain links to people included in the other book
+    // but not actually rendered in this combined document. Keep those SVG
+    // nodes visible, but make them static unless their anchor exists here.
+    main.querySelectorAll('svg a[href^="#"]').forEach(link => {
+      let targetId = "";
+      try { targetId = decodeURIComponent(link.getAttribute("href").slice(1)); } catch (_) {}
+      if (targetId && a.getElementById(targetId)) return;
+      const node = a.createElementNS("http://www.w3.org/2000/svg", "g");
+      for (const attribute of [...link.attributes]) {
+        if (attribute.name !== "href" && attribute.name !== "xlink:href") {
+          node.setAttribute(attribute.name, attribute.value);
+        }
+      }
+      while (link.firstChild) node.append(link.firstChild);
+      link.replaceWith(node);
+    });
+
     const heading= a.querySelector("title");
     if (heading) heading.textContent=t("Family book")+" — "+title;
     a.documentElement.lang=window.OGF_I18N?.language || ancestry.meta?.language || "en";
