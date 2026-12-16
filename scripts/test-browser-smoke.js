@@ -201,7 +201,7 @@ async function run() {
     document.documentElement.dataset.printRequested === "true"
   , { timeout: 15000 });
   const reportText = await reportPage.locator("body").innerText();
-  assert.match(reportText, /Raport przodków/);
+  assert.match(reportText, /Ta książka przedstawia wszystkich bezpośrednich przodków tej osoby/);
   assert.match(reportText, /John F\. Kennedy/);
   assert.match(reportText, /John F\. Kennedy\s+♂/,
     "The configured male gender should appear as a symbol beside the person’s name.");
@@ -330,7 +330,7 @@ async function run() {
     document.documentElement.dataset.printRequested === "true"
   , { timeout: 15000 });
   const descendantsText = await descendantsPage.locator("body").innerText();
-  assert.match(descendantsText, /Descendant report|Raport potomków/);
+  assert.match(descendantsText, /Ta książka przedstawia wszystkich bezpośrednich potomków tej osoby/);
   assert.match(descendantsText, /Children|Child|Grandchildren|Grandchild|Dzieci|Wnuki/,
     "The descendant report should include the proband's next generation when known.");
   assert.ok(await descendantsPage.locator(".relationships .record-card").count() > 0,
