@@ -375,6 +375,19 @@ async function run() {
     };
   });
   console.log("PDF marker diagnostic: " + JSON.stringify(markerDiagnostics));
+  assert.equal(markerDiagnostics.textMarkers.length, 0,
+    "The ancestry report must not contain standalone greater-than text nodes.");
+  const descendantTextMarkers = await descendantsPage.locator("body").evaluate(body => {
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    const markers = [];
+    while (walker.nextNode()) {
+      const value = walker.currentNode.nodeValue.trim();
+      if (/^>+$/.test(value)) markers.push({ value, parent: walker.currentNode.parentElement?.outerHTML.slice(0, 700) });
+    }
+    return markers;
+  });
+  assert.equal(descendantTextMarkers.length, 0,
+    "The descendants report must not contain standalone greater-than text nodes.");
   assert.equal(await reportPage.locator(".record-card > .generation-heading").first().evaluate(el => el.nextElementSibling?.classList.contains("record-layout")),
     true, "The full-width heading must be immediately followed by the two-column record layout.");
   assert.equal(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).display),
@@ -525,7 +538,7 @@ async function run() {
   assert.equal(await combinedPage.locator(".combined-proband > h2").count(), 0,
     "The combined book must not repeat a standalone Proband heading above generation 1.");
   assert.equal(await combinedPage.locator(".combined-proband .generation-heading").first().textContent(),
-    "Generation 1", "The opening proband card must use only the concise generation-one heading.");
+    /^(?:Generation|Pokolenie) 1$/, "The opening proband card must use only the concise generation-one heading.");
   const combinedProbandAnchor = await combinedPage.locator(".combined-proband .record-card h3[id^='person-']").getAttribute("id");
   assert.ok(combinedProbandAnchor, "The dedicated proband card must retain its person anchor.");
   assert.equal(await combinedPage.locator("main h3#" + CSS.escape(combinedProbandAnchor)).count(), 1,
