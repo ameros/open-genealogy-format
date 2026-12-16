@@ -11,7 +11,7 @@ encoding: UTF-8
 
 # Default fields used to identify records in the viewer.
 individual_display_field: name
-family_display_field: "{$wife.name} & {$husband.name}"
+family_display_field: "{$wife.name} & {$husb.name}"
 
 # Maps stored sex values to labels and identifies values used for presentation and tree rendering.
 gender:
