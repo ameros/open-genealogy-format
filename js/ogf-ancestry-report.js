@@ -366,7 +366,7 @@
       catch (_) { return "unknown"; }
     };
     const wrapLabel = (value, maxChars, maxLines) => {
-      const words = String(value ?? "").trim().split(/\\s+/).filter(Boolean);
+      const words = String(value ?? "").trim().split(/\s+/).filter(Boolean);
       const lines = [];
       let line = "";
       words.forEach(word => {
