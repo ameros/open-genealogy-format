@@ -160,13 +160,17 @@
     branches.forEach((branch,index) => {
       branch.node.id = "combined-branch-"+index;
       const heading = a.createElement("h2");
+      heading.className = "generation-heading branch-heading";
       heading.textContent = t(branch.key);
-      const firstGeneration = branch.node.querySelector(".generation");
-      const generationHeading = firstGeneration?.querySelector(".generation-heading");
-      if (generationHeading) {
-        generationHeading.textContent = heading.textContent + " — " + generationHeading.textContent;
-      } else {
-        branch.node.prepend(heading);
+      const firstCard = branch.node.querySelector(".record-card");
+      if (firstCard) {
+        const generationHeading = firstCard.querySelector(".generation-heading");
+        if (generationHeading) {
+          generationHeading.textContent = heading.textContent + " — " + generationHeading.textContent;
+        } else {
+          const layout = firstCard.querySelector(".record-layout");
+          firstCard.insertBefore(heading, layout || firstCard.firstChild);
+        }
       }
     });
 
