@@ -519,6 +519,13 @@ async function run() {
   });
   assert.ok(combinedBranchStarts.length === 2 && combinedBranchStarts.every(Boolean),
     "Every combined-book branch heading must stay with the first generation heading and person card.");
+  const branchHeadingsOutsideCards = await combinedPage.locator(".combined-branch > h2").count();
+  assert.equal(branchHeadingsOutsideCards, 0,
+    "Combined-book branch headings must never be rendered as standalone headings outside a person card.");
+  const branchHeadingCards = await combinedPage.locator(".combined-branch .record-card > .generation-heading").evaluateAll(nodes =>
+    nodes.filter(node => /Ancestors|Descendants|Przodkowie|Potomkowie/.test(node.textContent)).length);
+  assert.equal(branchHeadingCards, 2,
+    "Both ancestor and descendant branch headings must be inside their first person card.");
   const printBreakRules = await combinedPage.locator("style").evaluateAll(nodes =>
     nodes.map(node => node.textContent).join("\\n"));
   assert.doesNotMatch(printBreakRules, /break-after:\\s*page;\\s*page-break-after:\\s*always/,
