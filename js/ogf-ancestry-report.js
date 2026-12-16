@@ -545,7 +545,7 @@
     .family-diagram .ogf-tree-person-dates { fill: var(--journal-muted); font: 8px "Poppins", "Outfit", system-ui, sans-serif; }
     .family-diagram .ogf-tree-person-dates.has-image { text-anchor: start; }
     .family-diagram a.family-diagram-person { cursor: pointer; }
-    .family-diagram a.family-diagram-person .ogf-tree-person-name { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 2px; }
+    .family-diagram a.family-diagram-person .ogf-tree-person-name { text-decoration: underline; text-decoration-color: var(--action); text-decoration-style: dotted; text-underline-offset: 2px; }
     .family-diagram a.family-diagram-person:hover .ogf-tree-person-name,
     .family-diagram a.family-diagram-person:focus .ogf-tree-person-name { text-decoration-color: currentColor; }
     .family-diagram a.family-diagram-person:focus { outline: none; }
