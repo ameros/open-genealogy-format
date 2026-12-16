@@ -340,8 +340,8 @@ async function run() {
     "avoid", "A record card should not split across printed pages when it can be kept whole.");
   assert.equal(await reportPage.locator(".record-pair").first().evaluate(el => getComputedStyle(el).breakInside),
     "auto", "A pair must be allowed to flow when its combined cards do not fit, rather than leaving a large blank area.");
-  assert.equal(await reportPage.locator(".record-card > .generation-heading").first().evaluate(el => getComputedStyle(el).display),
-    "table-caption", "A generation heading must be part of the first person card, not a separately paginated block.");
+  assert.equal(await reportPage.locator(".record-content > .generation-heading").first().evaluate(el => getComputedStyle(el).display),
+    "block", "A generation heading must be inside the first person's content cell, not a separately paginated table caption.");
   assert.equal(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).display),
     "table", "A record card should use a single table row so its portrait and details are not fragmented across pages.");
   assert.ok((await reportPage.locator("body").evaluate(el => getComputedStyle(el).fontFamily)).includes("Poppins"),
