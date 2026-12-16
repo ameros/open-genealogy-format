@@ -533,8 +533,11 @@ async function run() {
   , { timeout: 20000 });
   const combinedText = await combinedPage.locator("body").innerText();
   assert.match(combinedText, /John F\. Kennedy/);
-  assert.equal(await combinedPage.locator(".combined-proband .record-card").count(), 1,
-    "The proband must appear exactly once in the dedicated opening section.");
+  assert.ok(await combinedPage.locator(".combined-proband .record-card").count() > 1,
+    "The opening generation must include the proband and the proband's siblings.");
+  assert.ok((await combinedPage.locator(".combined-proband .record-roles").allInnerTexts())
+    .some(role => /Sibling of proband|Rodzeństwo probanda/.test(role)),
+    "The proband's siblings must remain in the opening generation of the combined family book.");
   assert.equal(await combinedPage.locator(".combined-proband > h2").count(), 0,
     "The combined book must not repeat a standalone Proband heading above generation 1.");
   assert.equal(await combinedPage.locator(".combined-proband .generation-heading").first().textContent(),
