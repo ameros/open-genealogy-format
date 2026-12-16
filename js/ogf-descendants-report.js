@@ -288,6 +288,82 @@
     return [...new Set([marker, genderField].filter(Boolean).map(path => path.split(".")[0]))];
   }
 
+
+  function familyDiagramMarkup(doc, data) {
+    const familyConfig = data.meta?.tree?.family || {};
+    const partnerFields = configuredFields(familyConfig.partners);
+    const childFields = configuredFields(familyConfig.children);
+    const individualType = data.meta?.tree?.individual_type || "Individual";
+    const partners = fieldReferences(doc, partnerFields)
+      .map(id => data.byId.get(id)).filter(person => person?.type === individualType);
+    const children = fieldReferences(doc, childFields)
+      .map(id => data.byId.get(id)).filter(person => person?.type === individualType);
+    if (!partners.length && !children.length) return "";
+
+    const width = 420;
+    const columns = 3;
+    const nodeWidth = 116;
+    const nodeHeight = 34;
+    const childRows = Math.ceil(children.length / columns);
+    const height = children.length ? 166 + childRows * 48 : 128;
+    const nodeX = column => 8 + column * 144;
+    const shorten = value => {
+      const chars = Array.from(String(value ?? ""));
+      return chars.length > 22 ? chars.slice(0, 21).join("") + "…" : chars.join("");
+    };
+    const node = (person, x, y) => {
+      const anchor = personAnchor(person.id);
+      return '<a href="#' + escapeHtml(anchor) + '" class="family-diagram-person">' +
+        '<rect x="' + x + '" y="' + y + '" width="' + nodeWidth + '" height="' + nodeHeight + '" rx="5"/>' +
+        '<text x="' + (x + nodeWidth / 2) + '" y="' + (y + 21) + '">' +
+        escapeHtml(shorten(displayTitle(person))) + '</text></a>';
+    };
+
+    const partnerCenters = partners.map((person, index) => {
+      const count = partners.length;
+      const center = count === 1 ? width / 2
+        : 58 + index * (width - 116) / (count - 1);
+      return { person, x: center - nodeWidth / 2, center };
+    });
+    const partnerMarkup = partnerCenters.map(item => node(item.person, item.x, 8)).join("");
+    const partnerLines = partnerCenters.map(item =>
+      '<path d="M ' + item.center + ' 42 V 60"/>'
+    ).join("");
+    const familyCenter = width / 2;
+    const familyNodeX = familyCenter - nodeWidth / 2;
+    const familyNode = '<g class="family-diagram-family"><rect x="' + familyNodeX +
+      '" y="86" width="' + nodeWidth + '" height="' + nodeHeight +
+      '" rx="5"/><text x="' + familyCenter + '" y="107">' +
+      escapeHtml(shorten(t("Family"))) + '</text></g>';
+
+    let childMarkup = "";
+    let childLines = "";
+    for (let row = 0; row < childRows; row++) {
+      const rowChildren = children.slice(row * columns, (row + 1) * columns);
+      const rowY = 166 + row * 48;
+      const branchY = rowY - 12;
+      const centers = rowChildren.map((person, index) => {
+        const x = nodeX(index);
+        return { person, x, center: x + nodeWidth / 2 };
+      });
+      const first = centers[0]?.center;
+      const last = centers[centers.length - 1]?.center;
+      childLines += '<path d="M ' + familyCenter + ' 120 V ' + branchY +
+        (first !== undefined && last !== undefined ? ' M ' + first + ' ' + branchY + ' H ' + last : '') +
+        centers.map(item => ' M ' + item.center + ' ' + branchY + ' V ' + rowY).join("") + '"/>';
+      childMarkup += centers.map(item => node(item.person, item.x, rowY)).join("");
+    }
+
+    return '<div class="family-diagram" role="group" aria-label="' +
+      escapeHtml(t("Family relationship diagram")) + '"><svg viewBox="0 0 ' + width + ' ' + height +
+      '" role="img" aria-label="' + escapeHtml(t("Family relationship diagram")) + '">' +
+      '<g class="family-diagram-lines">' + partnerLines +
+      (partnerCenters.length ? '<path d="M ' + Math.min(...partnerCenters.map(item => item.center)) +
+        ' 60 H ' + Math.max(...partnerCenters.map(item => item.center)) +
+        ' M ' + familyCenter + ' 60 V 86"/>' : "") + childLines + '</g>' +
+      partnerMarkup + familyNode + childMarkup + '</svg></div>';
+  }
+
   function recordMarkup(doc, roles, data) {
     let hasImage = false;
     try { hasImage = Boolean(app.getImageUrl?.(doc)); } catch (_) {}
@@ -308,6 +384,7 @@
     const roleLine = roles?.length
       ? '<p class="record-roles">' + roles.map(escapeHtml).join(" · ") + "</p>" : "";
     const isFamily = doc.type === ((data.meta.tree || {}).family_type || "Family");
+    const familyDiagram = isFamily ? familyDiagramMarkup(doc, data) : "";
     const links = !isFamily && data.familyLinksByPerson?.get(plainId(doc.id));
     const navigation = links ? [
       ["Parents", links.parents], ["Spouses", links.spouses]
@@ -332,7 +409,7 @@
       (personGenderSymbol(doc, data.meta) ? ' <span class="person-gender" aria-label="' +
         (personGenderSymbol(doc, data.meta) === "♂" ? "Male" : "Female") + '">' +
         personGenderSymbol(doc, data.meta) + '</span>' : "") +
-      '</h3>' + roleLine + navigation + sourceNavigation + '</header><dl class="record-fields">' + rows + "</dl></div></article>";
+      '</h3>' + roleLine + navigation + sourceNavigation + '</header>' + familyDiagram + '<dl class="record-fields">' + rows + "</dl></div></article>";
   }
 
   const printStyles = `
@@ -374,6 +451,15 @@
     .record-content { flex: 1 1 0; min-width: 0; }
     .record-content header { display: block; margin: 0 0 1.5mm; padding: 0; border: 0; background: transparent; box-shadow: none; }
     .record-roles { margin: 1mm 0 0; color: var(--action); font-size: 8pt; }
+    .family-diagram { width: 100%; max-width: 105mm; margin: 3mm 0 2mm; break-inside: avoid; page-break-inside: avoid; }
+    .family-diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .family-diagram-lines path { fill: none; stroke: var(--journal-muted); stroke-width: 1.4; }
+    .family-diagram-person rect, .family-diagram-family rect { fill: #fff; stroke: var(--journal-outline); stroke-width: 1.2; }
+    .family-diagram-family rect { fill: var(--journal-surface); stroke: var(--action); }
+    .family-diagram-person text, .family-diagram-family text { fill: var(--journal-text); font: 9px var(--font-body, system-ui, sans-serif); text-anchor: middle; }
+    .family-diagram-person { text-decoration: none; }
+    .family-diagram-person:hover rect { stroke: var(--action); }
+
     .person-navigation { display: flex; flex-wrap: wrap; gap: 1.5mm 2mm; margin-top: 1.2mm; color: var(--journal-muted); font-size: 8pt; }
     .person-navigation a, .reference-link { color: var(--action); text-decoration: underline; text-underline-offset: 1px; }
     .person-navigation a, .source-navigation a { font-weight: 500; }
