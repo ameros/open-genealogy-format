@@ -352,10 +352,33 @@ async function run() {
   assert.ok(disclosureMarkers.every(item => item.marker === "none" || item.marker === '""') &&
     disclosureMarkers.every(item => item.webkitMarker === "none"),
     "Native disclosure chevrons must not appear inside PDF record cards.");
+  const markerDiagnostics = await reportPage.locator("body").evaluate(body => {
+    const disclosures = [...body.querySelectorAll("details, summary")].map(node => ({
+      tag: node.tagName, className: node.className, parent: node.parentElement?.outerHTML.slice(0, 700)
+    }));
+    const pseudoMarkers = [...body.querySelectorAll("*")].flatMap(node => ["::before", "::after", "::marker", "::-webkit-details-marker"]
+      .map(pseudo => ({ node, pseudo, content: getComputedStyle(node, pseudo).content, display: getComputedStyle(node, pseudo).display }))
+      .filter(item => item.content && item.content !== "none" && item.content !== "normal"));
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    const textMarkers = [];
+    while (walker.nextNode()) {
+      const value = walker.currentNode.nodeValue.trim();
+      if (/^>+$/.test(value)) textMarkers.push({ value, parent: walker.currentNode.parentElement?.outerHTML.slice(0, 700) });
+    }
+    return {
+      disclosures,
+      pseudoMarkers: pseudoMarkers.map(item => ({
+        tag: item.node.tagName, className: item.node.className, pseudo: item.pseudo,
+        content: item.content, display: item.display, html: item.node.outerHTML.slice(0, 500)
+      })),
+      textMarkers
+    };
+  });
+  console.log("PDF marker diagnostic: " + JSON.stringify(markerDiagnostics));
   assert.equal(await reportPage.locator(".record-card > .generation-heading").first().evaluate(el => el.nextElementSibling?.classList.contains("record-layout")),
     true, "The full-width heading must be immediately followed by the two-column record layout.");
   assert.equal(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).display),
-    "table", "A record card should use a single table row so its portrait and details are not fragmented across pages.");
+    "block", "A record card should keep the full-width generation heading above its separate two-column layout."
   assert.ok((await reportPage.locator("body").evaluate(el => getComputedStyle(el).fontFamily)).includes("Poppins"),
     "The report should inherit OGF typography.");
   assert.match(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).backgroundColor),
