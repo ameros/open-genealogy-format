@@ -560,7 +560,9 @@
     /* Let a pair flow across pages when its combined cards do not fit; each card remains indivisible. */
     .record-pair { break-inside: auto; page-break-inside: auto; break-after: auto; page-break-after: auto; }
     .record-pair.last-pair { break-after: auto; page-break-after: auto; }
-    h1, h2 { break-after: avoid; page-break-after: avoid; }
+    h1, h2 { break-after: avoid-page !important; page-break-after: avoid !important; }
+    .generation-start > h2 { break-after: avoid-page !important; page-break-after: avoid !important; }
+    .generation-start > .record-card { break-before: avoid-page !important; page-break-before: avoid !important; }
     .record-card { display: table; width: 100%; table-layout: fixed; margin: 0 0 5mm; padding: 3.5mm; color: var(--journal-text); background: var(--journal-surface); border: 1px solid var(--journal-outline); border-radius: 2mm; break-inside: avoid; page-break-inside: avoid; }
     .record-image { display: table-cell; width: 28%; max-width: 28%; min-height: 72mm; margin: 0; padding-right: 6mm; vertical-align: top; }
     .record-image-placeholder { min-height: 72mm; }
