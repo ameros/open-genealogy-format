@@ -191,6 +191,37 @@ async function run() {
         ? localObjectUrl
         : window.__ogfReportTestOriginalGetImageUrl(doc);
   });
+  // Add a synthetic second marriage for a person included only as the
+  // proband's spouse. It must not pull that spouse's separate family into
+  // either report.
+  const spouseOnlyFamilyId = await page.evaluate(() => {
+    const app = window.OGFApp;
+    const docs = app.getDocs();
+    const meta = app.getMeta() || {};
+    const familyConfig = meta.tree?.family || {};
+    const partnerFields = Array.isArray(familyConfig.partners) ? familyConfig.partners : [];
+    const familyType = meta.tree?.family_type || "Family";
+    const probandId = String(app.getSelectedId() || "").replace(/^@|@$/g, "");
+    const refs = value => {
+      if (Array.isArray(value)) return value.flatMap(refs);
+      if (value && typeof value === "object") return Object.values(value).flatMap(refs);
+      return [...String(value ?? "").matchAll(/@([^@\\s]+)@/g)].map(match => match[1]);
+    };
+    const spouseId = docs.filter(doc => doc.type === familyType)
+      .find(doc => refs(partnerFields.flatMap(key => doc.map?.[key] ?? [])).includes(probandId));
+    const spouse = spouseId && refs(partnerFields.flatMap(key => spouseId.map?.[key] ?? []))
+      .find(id => id !== probandId);
+    if (!spouse || !partnerFields.length) throw new Error("Could not build the spouse-only marriage regression fixture.");
+    const syntheticId = "F_TEST_SPOUSE_ONLY_MARRIAGE";
+    const syntheticFamily = {
+      id: "@" + syntheticId + "@",
+      type: familyType,
+      map: { [partnerFields[0]]: "@" + spouse + "@", regression_fixture: true }
+    };
+    window.__ogfOriginalGetDocs = app.getDocs;
+    app.getDocs = () => [...docs, syntheticFamily];
+    return syntheticId;
+  });
   await page.locator("#export-menu-btn").click();
   assert.match(await page.locator("#export-ancestry-pdf-action").innerText(), /Raport przodków PDF/);
   const reportPopupPromise = page.waitForEvent("popup");
@@ -290,6 +321,8 @@ async function run() {
     /rgb\(245, 248, 250\)/, "Record cards should use the cool Journal surface instead of the pink Viewer backdrop.");
   assert.match(reportText, /Relacje — oryginalne rekordy Family/);
   assert.ok(!reportText.includes("@F800@"), "Family record identifiers should not be printed.");
+  assert.equal(await reportPage.locator("#family-" + spouseOnlyFamilyId).count(), 0,
+    "A spouse's separate marriage must not be included in an ancestry report when that spouse is only related through the proband.");
   const familyDiagrams = reportPage.locator(".family-diagram svg");
   assert.ok(await familyDiagrams.count() > 0, "Family record cards with linked partners or children should render compact relationship diagrams.");
   assert.equal(await reportPage.locator(".family-diagram").count(), await reportPage.locator(".relationships .record-card").count(),
@@ -322,37 +355,6 @@ async function run() {
     "The selected record should remain an Individual after the ancestry report is closed.");
   assert.equal(descendantsState.disabled, false,
     "The separate descendants report action should remain enabled for the selected Individual.");
-  // Add a synthetic second marriage for a person included only as the
-  // proband's spouse. It must not pull that spouse's separate family into
-  // the descendants report.
-  const spouseOnlyFamilyId = await page.evaluate(() => {
-    const app = window.OGFApp;
-    const docs = app.getDocs();
-    const meta = app.getMeta() || {};
-    const familyConfig = meta.tree?.family || {};
-    const partnerFields = Array.isArray(familyConfig.partners) ? familyConfig.partners : [];
-    const familyType = meta.tree?.family_type || "Family";
-    const probandId = String(app.getSelectedId() || "").replace(/^@|@$/g, "");
-    const refs = value => {
-      if (Array.isArray(value)) return value.flatMap(refs);
-      if (value && typeof value === "object") return Object.values(value).flatMap(refs);
-      return [...String(value ?? "").matchAll(/@([^@\\s]+)@/g)].map(match => match[1]);
-    };
-    const spouseId = docs.filter(doc => doc.type === familyType)
-      .find(doc => refs(partnerFields.flatMap(key => doc.map?.[key] ?? [])).includes(probandId));
-    const spouse = spouseId && refs(partnerFields.flatMap(key => spouseId.map?.[key] ?? []))
-      .find(id => id !== probandId);
-    if (!spouse || !partnerFields.length) throw new Error("Could not build the spouse-only marriage regression fixture.");
-    const syntheticId = "F_TEST_SPOUSE_ONLY_MARRIAGE";
-    const syntheticFamily = {
-      id: "@" + syntheticId + "@",
-      type: familyType,
-      map: { [partnerFields[0]]: "@" + spouse + "@", regression_fixture: true }
-    };
-    window.__ogfOriginalGetDocs = app.getDocs;
-    app.getDocs = () => [...docs, syntheticFamily];
-    return syntheticId;
-  });
   const descendantsPopupPromise = page.waitForEvent("popup");
   await descendantsAction.click();
   const descendantsPage = await descendantsPopupPromise;
