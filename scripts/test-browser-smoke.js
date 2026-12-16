@@ -542,7 +542,7 @@ async function run() {
     "The combined book must not repeat a standalone Proband heading above generation 1.");
   assert.match((await combinedPage.locator(".combined-proband .generation-heading").first().textContent()).trim(),
     /^(?:Generation|Pokolenie) 1$/, "The opening proband card must use only the concise generation-one heading.");
-  const combinedProbandAnchor = await combinedPage.locator(".combined-proband .record-card h3[id^='person-']").getAttribute("id");
+  const combinedProbandAnchor = await combinedPage.locator(".combined-proband #person-I1604").getAttribute("id");
   assert.ok(combinedProbandAnchor, "The dedicated proband card must retain its person anchor.");
   assert.equal(await combinedPage.locator("main h3#" + CSS.escape(combinedProbandAnchor)).count(), 1,
     "The proband must not be repeated in either family branch.");
