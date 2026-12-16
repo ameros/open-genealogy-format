@@ -378,7 +378,7 @@ async function run() {
   assert.equal(await reportPage.locator(".record-card > .generation-heading").first().evaluate(el => el.nextElementSibling?.classList.contains("record-layout")),
     true, "The full-width heading must be immediately followed by the two-column record layout.");
   assert.equal(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).display),
-    "block", "A record card should keep the full-width generation heading above its separate two-column layout."
+    "block", "A record card should keep the full-width generation heading above its separate two-column layout.");
   assert.ok((await reportPage.locator("body").evaluate(el => getComputedStyle(el).fontFamily)).includes("Poppins"),
     "The report should inherit OGF typography.");
   assert.match(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).backgroundColor),
