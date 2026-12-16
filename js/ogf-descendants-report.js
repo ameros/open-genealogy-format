@@ -93,7 +93,9 @@
     }
     const reportIds = new Set([...descendantIds, ...relatedSpouseIds]);
     for (const family of families) {
-      if (family.partners.some(id => reportIds.has(id)) || family.children.some(id => reportIds.has(id))) relationshipIds.add(family.id);
+      // Descendants reports include families formed by the proband or one of
+      // their descendants, not the family in which the proband was a child.
+      if (family.partners.some(id => reportIds.has(id))) relationshipIds.add(family.id);
     }
     const reportPeople = [...reportIds].map(id => byId.get(id)).filter(Boolean);
     const reportFamilies = families.filter(family => relationshipIds.has(family.id)).map(family => family.doc);
