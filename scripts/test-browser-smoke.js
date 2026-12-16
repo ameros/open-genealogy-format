@@ -340,12 +340,8 @@ async function run() {
     "avoid", "A record card should not split across printed pages when it can be kept whole.");
   assert.equal(await reportPage.locator(".record-pair").first().evaluate(el => getComputedStyle(el).breakInside),
     "auto", "A pair must be allowed to flow when its combined cards do not fit, rather than leaving a large blank area.");
-  assert.equal(await reportPage.locator(".generation-start").first().evaluate(el => getComputedStyle(el).display),
-    "block", "A generation heading and its first card must remain in a normal block formatting context.");
-  assert.equal(await reportPage.locator(".generation-start > h2").first().evaluate(el => getComputedStyle(el).breakAfter),
-    "avoid-page", "A generation heading must avoid a page break immediately after it.");
-  assert.equal(await reportPage.locator(".generation-start > .record-card").first().evaluate(el => getComputedStyle(el).breakBefore),
-    "avoid-page", "The first record card must avoid a page break immediately before it.");
+  assert.equal(await reportPage.locator(".record-card > .generation-heading").first().evaluate(el => getComputedStyle(el).display),
+    "table-caption", "A generation heading must be part of the first person card, not a separately paginated block.");
   assert.equal(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).display),
     "table", "A record card should use a single table row so its portrait and details are not fragmented across pages.");
   assert.ok((await reportPage.locator("body").evaluate(el => getComputedStyle(el).fontFamily)).includes("Poppins"),
@@ -504,18 +500,15 @@ async function run() {
   assert.ok(await combinedPage.locator(".combined-branch .generation").count() > 0,
     "The combined report must retain generation-by-generation sections.");
   const combinedGenerationStarts = await combinedPage.locator(".combined-branch .generation").evaluateAll(nodes =>
-    nodes.map(generation => {
-      const start = generation.querySelector(".generation-start");
-      return Boolean(start && start.querySelector("h2") && start.querySelector(".record-card"));
-    }));
+    nodes.map(generation => Boolean(generation.querySelector(".record-card > .generation-heading"))));
   assert.ok(combinedGenerationStarts.length > 0 && combinedGenerationStarts.every(Boolean),
     "Every combined-book generation heading must stay with its first remaining person card.");
-  const combinedBranchStarts = await combinedPage.locator(".combined-branch").evaluateAll(nodes =>
-    nodes.map(branch => {
-      const start = branch.querySelector(".generation-start");
-      return Boolean(start && start.querySelectorAll("h2").length === 1 &&
-        /Ancestors|Descendants|Przodkowie|Potomkowie/.test(start.querySelector("h2")?.textContent || "") && start.querySelector(".record-card"));
-    }));
+  const combinedBranchStarts = await combinedPage.locator(".combined-branch").evaluateAll(nodes => {
+    const heading = nodes[0]?.querySelector(".record-card > .generation-heading");
+    const secondHeading = nodes[1]?.querySelector(".record-card > .generation-heading");
+    return [heading, secondHeading].map(item => Boolean(item &&
+      /Ancestors|Descendants|Przodkowie|Potomkowie/.test(item.textContent)));
+  });
   assert.ok(combinedBranchStarts.length === 2 && combinedBranchStarts.every(Boolean),
     "Every combined-book branch heading must stay with the first generation heading and person card.");
   const printBreakRules = await combinedPage.locator("style").evaluateAll(nodes =>
