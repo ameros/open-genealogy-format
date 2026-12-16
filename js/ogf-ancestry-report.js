@@ -388,8 +388,8 @@
       });
       const first = centers[0]?.center;
       const last = centers[centers.length - 1]?.center;
-      childLines += '<path d="M ' + familyCenter + ' 120 V ' + branchY +
-        (first !== undefined && last !== undefined ? ' M ' + first + ' ' + branchY + ' H ' + last : '') +
+      childLines += '<path d="M ' + familyNodeX + ' 102 H 4 V ' + branchY +
+        (first !== undefined && last !== undefined ? ' H ' + last : '') +
         centers.map(item => ' M ' + item.center + ' ' + branchY + ' V ' + rowY).join("") + '"/>';
       childMarkup += centers.map(item => node(item.person, item.x, rowY)).join("");
     }
