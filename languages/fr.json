@@ -150,6 +150,8 @@
     "Metadata keys are fixed; edit the value, not the key.": "Les clés de métadonnées sont fixes ; modifiez la valeur, pas la clé.",
     "Fixed metadata key": "Clé de métadonnées fixe",
     "metadata_key": "clé_métadonnées",
+    "This book shows all of their direct ancestors": "Cet ouvrage présente tous ses ancêtres directs.",
+    "This book shows all of their direct descendants": "Cet ouvrage présente tous ses descendants directs.",
     "Ancestry report": "Rapport d’ascendance",
     "Starting person": "Personne de départ",
     "generations": "générations",
