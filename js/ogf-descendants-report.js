@@ -344,11 +344,13 @@
     };
     const personNode = (person, x, y, clickable = true) => {
       const gender = genderClass(person);
-      const image = imageHref(person);
+      // Family-diagram person nodes intentionally omit portraits; use the full
+      // node width for centered names and life dates.
+      const image = "";
       const anchor = personAnchor(person.id);
-      const textX = image ? x + 57 : x + personWidth / 2;
-      const textAnchor = image ? "start" : "middle";
-      const availableChars = image ? 15 : 23;
+      const textX = x + personWidth / 2;
+      const textAnchor = "middle";
+      const availableChars = 27;
       const lines = wrapLabel(displayTitle(person), availableChars, 2);
       if (gender === "male") lines[0] = "♂ " + lines[0];
       else if (gender === "female") lines[0] = "♀ " + lines[0];
@@ -509,7 +511,7 @@
     .record-image-placeholder { min-height: 72mm; }
     .record-image-empty { visibility: hidden; }
     .record-image img { display: block; width: 100%; max-height: 72mm; object-fit: contain; object-position: top left; }
-    .image-caption { margin: 1.5mm 0 0; color: var(--journal-muted); font-size: 7pt; }
+    .image-caption { margin: 1.5mm 0 0; color: var(--journal-muted); font-size: 7pt; text-align: center; }
     .record-content { flex: 1 1 0; min-width: 0; }
     .record-content header { display: block; margin: 0 0 1.5mm; padding: 0; border: 0; background: transparent; box-shadow: none; }
     .record-roles { margin: 1mm 0 0; color: var(--action); font-size: 8pt; }
