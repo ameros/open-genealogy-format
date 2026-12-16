@@ -103,9 +103,7 @@
 
     const probandSection = a.createElement("section");
     probandSection.className = "combined-proband";
-    const probandHeading = a.createElement("h2");
-    probandHeading.textContent = t("Proband");
-    probandSection.append(probandHeading, probandCard.cloneNode(true));
+    probandSection.append(probandCard.cloneNode(true));
 
     function collectBranch(doc, excludeId) {
       const wrapper = a.createElement("section");
