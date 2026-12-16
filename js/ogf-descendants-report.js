@@ -405,7 +405,7 @@
       const cx = x + personWidth / 2;
       childPaths += '<path d="M ' + center + ' ' + (familyY + familyRadius) + ' C ' +
         center + ' ' + (familyY + 28) + ', ' + cx + ' ' + (y - 28) + ', ' + cx + ' ' + y + '"/>';
-      childNodes += personNode(person, x, y, data.directLineIds?.has(plainId(person.id)) === true);
+      childNodes += personNode(person, x, y, data.reportPersonIds?.has(plainId(person.id)) === true);
     });
     const partnerPaths = partnerNodes.map(item =>
       '<path d="M ' + item.cx + ' ' + item.cy + ' C ' + item.cx + ' ' +
