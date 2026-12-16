@@ -41,8 +41,10 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: jfk-ancestry-report-pdf
-          path: test-results/ancestry-report-jfk.pdf
+          name: jfk-report-pdfs
+          path: |
+            test-results/ancestry-report-jfk.pdf
+            test-results/descendants-report-jfk.pdf
           if-no-files-found: error
           retention-days: 7
 
