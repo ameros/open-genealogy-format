@@ -737,25 +737,37 @@
         if (!url) return;
         try {
           let blob = await app.getCachedImageBlob?.(url);
-          if (!blob) {
+          if (!blob?.size || !blob.type?.startsWith("image/")) {
             const displayUrl = app.getImageDisplayUrl?.(url) || url;
-            let response;
-            try { response = await fetch(displayUrl, { credentials: "same-origin" }); } catch (_) {}
-            if ((!response || !response.ok) && displayUrl !== url) {
-              try { response = await fetch(url); } catch (_) {}
+            const candidates = [...new Set([url, displayUrl].filter(Boolean))];
+            for (const candidate of candidates) {
+              try {
+                const response = await fetch(candidate, candidate.startsWith("blob:")
+                  ? undefined : { credentials: "same-origin" });
+                if (!response.ok) continue;
+                const candidateBlob = await response.blob();
+                if (candidateBlob.size && candidateBlob.type?.startsWith("image/")) {
+                  blob = candidateBlob;
+                  break;
+                }
+              } catch (_) {}
             }
-            if (!response?.ok) return;
-            blob = await response.blob();
           }
-          if (!blob?.type?.startsWith("image/")) return;
+          if (!blob?.size) return;
           const bytes = new Uint8Array(await blob.arrayBuffer());
+          const mime = blob.type?.startsWith("image/") ? blob.type
+            : bytes[0] === 0xff && bytes[1] === 0xd8 ? "image/jpeg"
+            : bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 ? "image/png"
+            : bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46 ? "image/gif"
+            : bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 ? "image/webp" : "";
+          if (!mime) return;
           let binary = "";
           for (let offset = 0; offset < bytes.length; offset += 0x8000) {
             binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
           }
-          data.imageSources.set(plainId(doc.id), 'data:' + blob.type + ';base64,' + btoa(binary));
+          data.imageSources.set(plainId(doc.id), "data:" + mime + ";base64," + btoa(binary));
         } catch (error) {
-          console.debug("Could not embed ancestry report image:", error);
+          console.debug("Could not embed report image:", error);
         }
       }));
       if (popup.closed) return;
