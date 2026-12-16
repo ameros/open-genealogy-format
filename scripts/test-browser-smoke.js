@@ -344,6 +344,14 @@ async function run() {
     "block", "A generation heading must occupy a full-width first row above the portrait and details columns.");
   assert.equal(await reportPage.locator(".record-layout").first().evaluate(el => getComputedStyle(el).display),
     "table", "The portrait and details must remain side-by-side in a separate row below the heading.");
+  const disclosureMarkers = await reportPage.locator(".record-card summary").evaluateAll(nodes =>
+    nodes.map(node => ({
+      marker: getComputedStyle(node, "::marker").content,
+      webkitMarker: getComputedStyle(node, "::-webkit-details-marker").display
+    })));
+  assert.ok(disclosureMarkers.every(item => item.marker === "none" || item.marker === '""') &&
+    disclosureMarkers.every(item => item.webkitMarker === "none"),
+    "Native disclosure chevrons must not appear inside PDF record cards.");
   assert.equal(await reportPage.locator(".record-card > .generation-heading").first().evaluate(el => el.nextElementSibling?.classList.contains("record-layout")),
     true, "The full-width heading must be immediately followed by the two-column record layout.");
   assert.equal(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).display),
