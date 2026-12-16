@@ -66,8 +66,12 @@ function attachBrowserDiagnostics(targetPage) {
 
 async function assertNoLocalExternalLinks(reportPage, label) {
   const invalid = await reportPage.locator("a[href]").evaluateAll(anchors => anchors
-    .map(anchor => ({ href: anchor.href, text: (anchor.innerText || anchor.getAttribute("aria-label") || "").trim() }))
+    .map(anchor => ({ href: anchor.getAttribute("href") || "", text: (anchor.innerText || anchor.getAttribute("aria-label") || "").trim() }))
     .filter(link => {
+      // Fragment links are intentional report-internal navigation. The
+      // anchor.href DOM property expands them against the localhost test
+      // server, which would incorrectly classify them as external URLs.
+      if (link.href.startsWith("#")) return false;
       let url;
       try { url = new URL(link.href, document.baseURI); } catch (_) { return true; }
       if (!["http:", "https:"].includes(url.protocol)) return true;
