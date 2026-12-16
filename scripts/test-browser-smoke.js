@@ -480,7 +480,7 @@ async function run() {
     document.documentElement.dataset.printRequested === "true"
   , { timeout: 20000 });
   const combinedText = await combinedPage.locator("body").innerText();
-  assert.match(combinedText, /John F\\. Kennedy/);
+  assert.match(combinedText, /John F\. Kennedy/);
   assert.equal(await combinedPage.locator(".combined-proband .record-card").count(), 1,
     "The proband must appear exactly once in the dedicated opening section.");
   assert.equal(await combinedPage.locator(".combined-branch").count(), 2,
