@@ -467,10 +467,45 @@ async function run() {
   assert.equal(descendantsPdfBytes.subarray(0, 4).toString(), "%PDF", "Chromium should generate a valid descendants PDF.");
   assert.ok(descendantsPdfBytes.length > 10000, "The descendants report PDF should contain rendered pages.");
   await descendantsPage.close();
+  // The combined report starts with one proband card, then orders the two
+  // direct-line branches from smaller to larger without dropping generations.
+  const combinedAction = page.locator("#export-proband-report-pdf-action");
+  assert.ok(await combinedAction.count() === 1, "The complete family report export should be available.");
+  assert.equal(await combinedAction.isDisabled(), false, "The complete family report should be enabled for an Individual.");
+  const combinedPopupPromise = page.waitForEvent("popup");
+  await combinedAction.click();
+  const combinedPage = await combinedPopupPromise;
+  await combinedPage.waitForFunction(() =>
+    document.body.dataset.reportReady === "true" &&
+    document.documentElement.dataset.printRequested === "true"
+  , { timeout: 20000 });
+  const combinedText = await combinedPage.locator("body").innerText();
+  assert.match(combinedText, /John F\\. Kennedy/);
+  assert.equal(await combinedPage.locator(".combined-proband .record-card").count(), 1,
+    "The proband must appear exactly once in the dedicated opening section.");
+  assert.equal(await combinedPage.locator(".combined-branch").count(), 2,
+    "The combined report must contain both direct-ancestor and direct-descendant branches.");
+  const combinedBranchCounts = await combinedPage.locator(".combined-branch").evaluateAll(nodes =>
+    nodes.map(node => node.querySelectorAll(".record-card").length));
+  assert.ok(combinedBranchCounts[0] <= combinedBranchCounts[1],
+    "The smaller family branch must precede the larger branch.");
+  assert.ok(await combinedPage.locator(".combined-branch .generation").count() > 0,
+    "The combined report must retain generation-by-generation sections.");
+  assert.ok(await combinedPage.locator(".combined-toc a").count() === 3,
+    "The combined report contents should link to the proband and both family branches.");
+  await assertLocalAnchorsResolve(combinedPage, "Combined proband report");
+  await assertNoLocalExternalLinks(combinedPage, "Combined proband report");
+  const combinedPdfPath = path.join(ROOT, "test-results", "proband-family-report-jfk.pdf");
+  await combinedPage.pdf({ path: combinedPdfPath, format: "A4", landscape: true, printBackground: true });
+  const combinedPdfBytes = fs.readFileSync(combinedPdfPath);
+  assert.equal(combinedPdfBytes.subarray(0, 4).toString(), "%PDF", "Chromium should generate a valid combined family PDF.");
+  assert.ok(combinedPdfBytes.length > 10000, "The combined family report PDF should contain rendered pages.");
+  await combinedPage.close();
+
 
   const pdfLinkCheck = spawnSync(process.env.PYTHON || "python3", [
     path.join(ROOT, "scripts", "test-pdf-links.py"),
-    path.join(ROOT, "test-results", "ancestry-report-jfk.pdf"), descendantsPdfPath
+    path.join(ROOT, "test-results", "ancestry-report-jfk.pdf"), descendantsPdfPath, combinedPdfPath
   ], { cwd: ROOT, encoding: "utf8" });
   assert.equal(pdfLinkCheck.status, 0,
     "Generated PDF link validation should pass.\n" + (pdfLinkCheck.stdout || "") + (pdfLinkCheck.stderr || ""));
