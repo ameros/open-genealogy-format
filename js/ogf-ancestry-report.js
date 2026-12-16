@@ -427,7 +427,7 @@
           '" width="38" height="50" preserveAspectRatio="xMidYMid slice"/>' : "") +
         text + dates;
       const nodeClass = 'family-diagram-person ogf-gender-' + esc(gender);
-      return clickable
+      return clickable && data.reportPersonIds?.has(plainId(person.id)) === true
         ? '<a class="' + nodeClass + '" href="#' + esc(anchor) + '">' + nodeContent + '</a>'
         : '<g class="' + nodeClass + ' family-diagram-person-static">' + nodeContent + '</g>';
     };
@@ -449,7 +449,7 @@
       const cx = x + personWidth / 2;
       childPaths += '<path d="M ' + center + ' ' + (familyY + familyRadius) + ' C ' +
         center + ' ' + (familyY + 28) + ', ' + cx + ' ' + (y - 28) + ', ' + cx + ' ' + y + '"/>';
-      childNodes += personNode(person, x, y, data.directLineIds?.has(plainId(person.id)) === true);
+      childNodes += personNode(person, x, y, data.reportPersonIds?.has(plainId(person.id)) === true);
     });
     const partnerPaths = partnerNodes.map(item =>
       '<path d="M ' + item.cx + ' ' + item.cy + ' C ' + item.cx + ' ' +
