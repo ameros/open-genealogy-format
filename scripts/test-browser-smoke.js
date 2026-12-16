@@ -278,7 +278,13 @@ async function run() {
     /rgb\(245, 248, 250\)/, "Record cards should use the cool Journal surface instead of the pink Viewer backdrop.");
   assert.match(reportText, /Relacje — oryginalne rekordy Family/);
   assert.ok(!reportText.includes("@F800@"), "Family record identifiers should not be printed.");
-  assert.equal(await reportPage.locator("svg, canvas").count(), 0, "The ancestry report must not render diagrams.");
+  const familyDiagrams = reportPage.locator(".family-diagram svg");
+  assert.ok(await familyDiagrams.count() > 0, "Family record cards with linked partners or children should render compact relationship diagrams.");
+  assert.equal(await reportPage.locator(".family-diagram").count(), await reportPage.locator(".relationships .record-card").count(),
+    "Each included Family record should have one compact relationship diagram when its relationships resolve.");
+  assert.ok(await reportPage.locator(".family-diagram a.family-diagram-person[href^="#person-"]").count() > 0,
+    "Diagram person nodes should link to their corresponding Individual cards.");
+  assert.equal(await reportPage.locator(".family-diagram canvas").count(), 0, "Family diagrams should use lightweight inline SVG, not canvas.");
   const pdfPath = path.join(ROOT, "test-results", "ancestry-report-jfk.pdf");
   fs.mkdirSync(path.dirname(pdfPath), { recursive: true });
   await reportPage.pdf({ path: pdfPath, format: "A4", landscape: true, printBackground: true });
