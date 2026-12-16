@@ -117,6 +117,20 @@
           const anchor = card.querySelector("#" + CSS.escape(personAnchor(excludeId)));
           if (anchor) card.remove();
         });
+        const start = clone.querySelector(".generation-start");
+        if (start && !start.querySelector(cardSelector)) {
+          const nextCard = clone.querySelector(cardSelector);
+          const heading = start.querySelector("h2");
+          if (nextCard && heading) {
+            const replacementStart = a.createElement("div");
+            replacementStart.className = "generation-start";
+            replacementStart.append(heading);
+            nextCard.before(replacementStart);
+            replacementStart.append(nextCard);
+          } else if (!nextCard) {
+            start.remove();
+          }
+        }
         if (clone.querySelector(cardSelector)) wrapper.append(clone);
       }
       return wrapper;
