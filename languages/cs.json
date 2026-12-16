@@ -56,7 +56,7 @@
     "Close": "Zavřít",
     "Cancel": "Zrušit",
     "Save": "Uložit",
-        "Focus network": "Vycentrovat síť",
+    "Focus network": "Vycentrovat síť",
     "Open source network": "Otevřít síť pramenů",
     "Open family tree / source network": "Otevřít rodokmen / síť pramenů",
     "Close source network": "Zavřít síť pramenů",
@@ -70,7 +70,6 @@
     "Records: {records} · Source references: {references}. Select a node to re-centre; scroll or pinch to zoom.": "Záznamy: {records} · Odkazy na prameny: {references}. Výběrem uzlu síť znovu vycentrujete; posouváním nebo sevřením prstů přiblížíte.",
     "Interactive source reference network": "Interaktivní síť odkazů na prameny",
     "Source network context and controls": "Kontext a ovládací prvky sítě pramenů",
-
     "Incoming references": "Příchozí odkazy",
     "No matching records": "Žádné odpovídající záznamy",
     "Your genealogy starts here. Add your first person or family, or explore sample data to see how Open Genealogy Format works.": "Vaše genealogie začíná zde. Přidejte první osobu nebo rodinu, případně prozkoumejte ukázková data a seznamte se s OGF.",
@@ -188,7 +187,8 @@
     "Select an Individual record to create a descendant report": "Vyberte záznam Individual pro vytvoření zprávy o potomcích",
     "Print this person's descendant report or save it as PDF": "Vytiskněte zprávu o potomcích této osoby nebo ji uložte jako PDF",
     "Preparing descendant report…": "Připravuje se zpráva o potomcích…",
-    "No configured Family records connect this person to known descendants.": "Žádné nakonfigurované záznamy Family nespojují tuto osobu se známými potomky."
+    "No configured Family records connect this person to known descendants.": "Žádné nakonfigurované záznamy Family nespojují tuto osobu se známými potomky.",
+    "is the person through whose eyes we begin to look at the family's history": "je osobou, jejímiž očima začínáme poznávat historii rodiny"
   },
   "dictionaryLabels": {
     "name": "Celé jméno",
