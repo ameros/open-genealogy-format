@@ -514,7 +514,7 @@ async function run() {
     nodes.map(branch => {
       const start = branch.querySelector(".generation-start");
       return Boolean(start && start.querySelectorAll("h2").length === 1 &&
-        /Ancestors|Descendants/.test(start.querySelector("h2")?.textContent || "") && start.querySelector(".record-card"));
+        /Ancestors|Descendants|Przodkowie|Potomkowie/.test(start.querySelector("h2")?.textContent || "") && start.querySelector(".record-card"));
     }));
   assert.ok(combinedBranchStarts.length === 2 && combinedBranchStarts.every(Boolean),
     "Every combined-book branch heading must stay with the first generation heading and person card.");
