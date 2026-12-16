@@ -507,7 +507,8 @@
     /* Let a pair flow across pages when its combined cards do not fit; each card remains indivisible. */
     .record-pair { break-inside: auto; page-break-inside: auto; break-after: page; page-break-after: always; }
     .record-pair.last-pair { break-after: auto; page-break-after: auto; }
-    .pdf-record-anchor { display: block; height: 0; break-after: avoid; page-break-after: avoid; }\n    .record-card { display: flex; align-items: flex-start; gap: 6mm; margin: 0 0 5mm; padding: 3.5mm; color: var(--journal-text); background: var(--journal-surface); border: 1px solid var(--journal-outline); border-radius: 2mm; break-inside: avoid; page-break-inside: avoid; }
+    .pdf-record-anchor { display: block; height: 0; break-after: avoid; page-break-after: avoid; }
+    .record-card { display: flex; align-items: flex-start; gap: 6mm; margin: 0 0 5mm; padding: 3.5mm; color: var(--journal-text); background: var(--journal-surface); border: 1px solid var(--journal-outline); border-radius: 2mm; break-inside: avoid; page-break-inside: avoid; }
     .record-image { flex: 0 0 28%; width: 28%; max-width: 28%; min-height: 72mm; margin: 0; }
     .record-image-placeholder { min-height: 72mm; }
     .record-image-empty { visibility: hidden; }
