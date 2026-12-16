@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const net = require("node:net");
 const path = require("node:path");
-const { spawn } = require("node:child_process");
+const { spawn, spawnSync } = require("node:child_process");
 const { chromium } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -322,9 +322,26 @@ async function run() {
     "The descendant report should include the proband's next generation when known.");
   assert.ok(await descendantsPage.locator(".relationships .record-card").count() > 0,
     "The descendant report should include the original Family relationship records.");
-  assert.equal(await descendantsPage.locator("svg, canvas").count(), 0,
-    "The descendant report must not render diagrams.");
+  const descendantDiagrams = descendantsPage.locator(".family-diagram svg");
+  assert.ok(await descendantDiagrams.count() > 0,
+    "Descendant Family records should render compact relationship diagrams.");
+  assert.ok(await descendantsPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').count() > 0,
+    "Descendant diagram person nodes should link to their corresponding Individual cards.");
+  assert.equal(await descendantsPage.locator(".family-diagram canvas").count(), 0,
+    "Descendant family diagrams should use inline SVG, not canvas.");
+  const descendantsPdfPath = path.join(ROOT, "test-results", "descendants-report-jfk.pdf");
+  await descendantsPage.pdf({ path: descendantsPdfPath, format: "A4", landscape: true, printBackground: true });
+  const descendantsPdfBytes = fs.readFileSync(descendantsPdfPath);
+  assert.equal(descendantsPdfBytes.subarray(0, 4).toString(), "%PDF", "Chromium should generate a valid descendants PDF.");
+  assert.ok(descendantsPdfBytes.length > 10000, "The descendants report PDF should contain rendered pages.");
   await descendantsPage.close();
+
+  const pdfLinkCheck = spawnSync(process.env.PYTHON || "python3", [
+    path.join(ROOT, "scripts", "test-pdf-links.py"),
+    path.join(ROOT, "test-results", "ancestry-report-jfk.pdf"), descendantsPdfPath
+  ], { cwd: ROOT, encoding: "utf8" });
+  assert.equal(pdfLinkCheck.status, 0,
+    "Generated PDF link validation should pass.\n" + (pdfLinkCheck.stdout || "") + (pdfLinkCheck.stderr || ""));
 
   await page.evaluate(() => {
     if (window.__ogfReportTestOriginalGetImageUrl) {
