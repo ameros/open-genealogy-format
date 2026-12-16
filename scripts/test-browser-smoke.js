@@ -363,6 +363,17 @@ async function run() {
     "Every ancestry diagram portrait should be embedded rather than retaining a localhost or other popup-dependent URL.");
   assert.ok(ancestryDiagramImageSources.some(src => src === embeddedImage),
     "The proband's embedded portrait should also be reused inside the family diagram.");
+  const ancestryDiagramImagesDecoded = await reportPage.locator(".family-diagram image").evaluateAll(async nodes =>
+    Promise.all(nodes.map(node => new Promise(resolve => {
+      const url = node.getAttribute("href") || node.getAttributeNS("http://www.w3.org/1999/xlink", "href");
+      const probe = new Image();
+      probe.onload = () => resolve(probe.naturalWidth > 0 && probe.naturalHeight > 0);
+      probe.onerror = () => resolve(false);
+      probe.src = url || "";
+      if (probe.complete) resolve(probe.naturalWidth > 0 && probe.naturalHeight > 0);
+    }))));
+  assert.ok(ancestryDiagramImagesDecoded.every(Boolean),
+    "Every embedded ancestry diagram portrait should decode as an image.");
   assert.equal(await reportPage.locator(".family-diagram canvas").count(), 0, "Family diagrams should use lightweight inline SVG, not canvas.");
   await assertLocalAnchorsResolve(reportPage, "Ancestry report");
   await assertNoLocalExternalLinks(reportPage, "Ancestry report");
@@ -413,6 +424,17 @@ async function run() {
   assert.ok(descendantsDiagramImageSources.length > 0, "The descendants family diagrams should include available portraits.");
   assert.ok(descendantsDiagramImageSources.every(src => /^data:image\//i.test(src || "")),
     "Every descendants diagram portrait should be embedded rather than retaining a localhost or other popup-dependent URL.");
+  const descendantsDiagramImagesDecoded = await descendantsPage.locator(".family-diagram image").evaluateAll(async nodes =>
+    Promise.all(nodes.map(node => new Promise(resolve => {
+      const url = node.getAttribute("href") || node.getAttributeNS("http://www.w3.org/1999/xlink", "href");
+      const probe = new Image();
+      probe.onload = () => resolve(probe.naturalWidth > 0 && probe.naturalHeight > 0);
+      probe.onerror = () => resolve(false);
+      probe.src = url || "";
+      if (probe.complete) resolve(probe.naturalWidth > 0 && probe.naturalHeight > 0);
+    }))));
+  assert.ok(descendantsDiagramImagesDecoded.every(Boolean),
+    "Every embedded descendants diagram portrait should decode as an image.");
   assert.equal(await descendantsPage.locator(".related-parents").count(), 0,
     "The proband's parents must not be added as Individual records to a descendants report.");
   assert.equal(await descendantsPage.locator("#family-" + spouseOnlyFamilyId).count(), 0,
