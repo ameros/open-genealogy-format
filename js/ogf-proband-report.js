@@ -175,7 +175,11 @@
     }
 
     const intro=main.querySelector(".report-intro");
+    const introDescriptions=intro?.querySelectorAll(".intro-description");
+    if (introDescriptions?.length) introDescriptions[introDescriptions.length - 1].textContent=t("This report brings together the proband’s direct ancestors and direct descendants.");
     const header=main.querySelector(".report-header");
+    const reportNote=header?.querySelector(".report-note");
+    if (reportNote) reportNote.textContent=t("Ancestor generations")+": "+ancestry.generations.length+" · "+t("Descendant generations")+": "+descendants.generations.length;
     const footer=main.querySelector("footer");
     main.replaceChildren();
     if (intro) main.append(intro);
