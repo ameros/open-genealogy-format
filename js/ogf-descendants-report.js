@@ -302,7 +302,7 @@
 
     // Individual nodes retain the OGF Tree appearance. The Family itself is
     // already the report card heading, so represent it only by a small marker.
-    const personWidth = 172, personHeight = 66, familyRadius = 7;
+    const personWidth = 172, personHeight = 82, familyRadius = 7;
     const columns = Math.min(3, Math.max(1, children.length));
     const gap = 22, side = 18, top = 14;
     const width = Math.max(460, side * 2 + Math.max(partners.length, columns) * personWidth +
@@ -349,21 +349,33 @@
       const textX = image ? x + 57 : x + personWidth / 2;
       const textAnchor = image ? "start" : "middle";
       const availableChars = image ? 15 : 23;
-      const lines = wrapLabel(displayTitle(person), availableChars, 3);
+      const lines = wrapLabel(displayTitle(person), availableChars, 2);
       if (gender === "male") lines[0] = "♂ " + lines[0];
       else if (gender === "female") lines[0] = "♀ " + lines[0];
       const lineHeight = 13;
-      const firstY = y + (personHeight - (lines.length - 1) * lineHeight) / 2 + 3.5;
+      const firstY = y + 25 - (lines.length - 1) * lineHeight / 2;
       const text = '<text class="ogf-tree-person-name' + (image ? ' has-image' : '') + '" x="' + textX + '" y="' + firstY +
         '" text-anchor="' + textAnchor + '">' + lines.map((line, index) =>
           '<tspan x="' + textX + '" dy="' + (index ? lineHeight : 0) + '">' + esc(line) + '</tspan>'
         ).join("") + '</text>';
+      const individual = data.meta?.tree?.individual || {};
+      const readPath = path => String(path || "").split(".").filter(Boolean).reduce((value, key) =>
+        value && typeof value === "object" ? value[key] : undefined, person.map || {});
+      const birthDate = readPath(individual.birth?.date);
+      const deathDate = readPath(individual.death?.date);
+      const dateParts = [];
+      if (birthDate !== undefined && birthDate !== null && String(birthDate).trim()) dateParts.push("✶ " + String(birthDate).trim());
+      if (deathDate !== undefined && deathDate !== null && String(deathDate).trim()) dateParts.push("✝ " + String(deathDate).trim());
+      const dates = dateParts.length
+        ? '<text class="ogf-tree-person-dates' + (image ? ' has-image' : '') + '" x="' + textX +
+          '" y="' + (y + 68) + '" text-anchor="' + textAnchor + '">' + esc(dateParts.join("   ")) + '</text>'
+        : "";
       return '<a class="family-diagram-person ogf-gender-' + esc(gender) + '" href="#' + esc(anchor) + '">' +
         '<rect class="ogf-tree-person-shape" x="' + x + '" y="' + y + '" width="' + personWidth +
         '" height="' + personHeight + '" rx="8"/>' +
         (image ? '<image href="' + esc(image) + '" x="' + (x + 9) + '" y="' + (y + 8) +
           '" width="38" height="50" preserveAspectRatio="xMidYMid slice"/>' : "") +
-        text + '</a>';
+        text + dates + '</a>';
     };
 
     const partnerGap = personWidth + gap;
@@ -402,8 +414,13 @@
     let hasImage = false;
     try { hasImage = Boolean(app.getImageUrl?.(doc)); } catch (_) {}
     const isIndividual = doc.type === ((data.meta.tree || {}).individual_type || "Individual");
+    const familyConfig = data.meta?.tree?.family || {};
+    const familyRelationshipFields = doc.type === ((data.meta.tree || {}).family_type || "Family")
+      ? [...configuredFields(familyConfig.partners), ...configuredFields(familyConfig.children)]
+      : [];
     const excludedKeys = [
       ...(isIndividual ? configuredExcludedFields(data.meta) : []),
+      ...familyRelationshipFields,
       ...(hasImage ? [...configuredImageFieldKeys(data.meta), ...(data.meta.image_caption ? [data.meta.image_caption] : [])] : [])
     ];
     const mapLinks = coordinateMapLinks(doc);
@@ -419,15 +436,6 @@
       ? '<p class="record-roles">' + roles.map(escapeHtml).join(" · ") + "</p>" : "";
     const isFamily = doc.type === ((data.meta.tree || {}).family_type || "Family");
     const familyDiagram = isFamily ? familyDiagramMarkup(doc, data) : "";
-    const links = !isFamily && data.familyLinksByPerson?.get(plainId(doc.id));
-    const navigation = links ? [
-      ["Parents", links.parents], ["Spouses", links.spouses]
-    ].map(([label, familyIds]) => {
-      const targets = [...familyIds].filter(id => data.familyIds.has(id));
-      return targets.length ? '<div class="person-navigation"><span>' + escapeHtml(t(label)) + ":</span> " +
-        targets.map(id => '<a class="person-navigation-link" href="#' + escapeHtml(familyAnchor(id)) + '">' +
-          escapeHtml(displayTitle(data.byId.get(id))) + "</a>").join(" · ") + "</div>" : "";
-    }).join("") : "";
     const sourceBacklinks = doc.type === "Source"
       ? (data.sourceReferences?.get(plainId(doc.id)) || [])
       : [];
@@ -443,7 +451,7 @@
       (personGenderSymbol(doc, data.meta) ? ' <span class="person-gender" aria-label="' +
         (personGenderSymbol(doc, data.meta) === "♂" ? "Male" : "Female") + '">' +
         personGenderSymbol(doc, data.meta) + '</span>' : "") +
-      '</h3>' + roleLine + navigation + sourceNavigation + '</header>' + familyDiagram + '<dl class="record-fields">' + rows + "</dl></div></article>";
+      '</h3>' + roleLine + sourceNavigation + '</header>' + familyDiagram + '<dl class="record-fields">' + rows + "</dl></div></article>";
   }
 
   const printStyles = `
@@ -494,6 +502,14 @@
     .family-diagram-person.ogf-gender-female rect { stroke: var(--treeFemaleOutline, #d98ca4); stroke-width: 2.8; }
     .family-diagram-person.ogf-gender-unknown rect { stroke: var(--treeNeutralOutline, #aab0b5); stroke-width: 2.8; }
     .family-diagram .ogf-tree-person-name { fill: #111; font: 10.5px "Poppins", "Outfit", system-ui, sans-serif; font-weight: 400; text-anchor: middle; }\n    .family-diagram .ogf-tree-person-name.has-image { text-anchor: start; }
+    .family-diagram .ogf-tree-person-dates { fill: var(--journal-muted); font: 8px "Poppins", "Outfit", system-ui, sans-serif; }
+    .family-diagram .ogf-tree-person-dates.has-image { text-anchor: start; }
+    .family-diagram a.family-diagram-person { cursor: pointer; }
+    .family-diagram a.family-diagram-person .ogf-tree-person-name { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 2px; }
+    .family-diagram a.family-diagram-person:hover .ogf-tree-person-name,
+    .family-diagram a.family-diagram-person:focus .ogf-tree-person-name { text-decoration-color: currentColor; }
+    .family-diagram a.family-diagram-person:focus { outline: none; }
+    .family-diagram a.family-diagram-person:focus rect { stroke-width: 4; }
     .family-diagram .ogf-tree-family-marker { fill: var(--treeFamilyOutline, #d9b84b); stroke: var(--treeFamilyOutline, #d9b84b); stroke-width: 1; }
     .family-diagram-person:hover rect { stroke-width: 4; }
 
