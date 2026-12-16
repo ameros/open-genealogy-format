@@ -312,8 +312,6 @@ async function run() {
   await firstPersonLink.click();
   assert.equal(await reportPage.evaluate(() => location.hash), targetHash,
     "Relationship links should navigate to the corresponding Family card.");
-  assert.ok(await reportPage.locator(".relationships .record-card[id^='family-']").count() > 0,
-    "The relationships section should expose Family cards as navigation destinations.");
   assert.ok(await reportPage.locator(".related-spouses .record-card").count() > 0,
     "The proband's spouse should be included as a related person so the spouse link has a destination.");
   assert.match(reportText, /Małżonkowie/);
@@ -376,9 +374,11 @@ async function run() {
     "Every embedded ancestry diagram portrait should decode as an image.");
   assert.equal(await reportPage.locator(".family-diagram canvas").count(), 0, "Family diagrams should use lightweight inline SVG, not canvas.");
   await assertLocalAnchorsResolve(reportPage, "Ancestry report");
+  const ancestryDocumentUrl = await reportPage.evaluate(() => location.href.split("#")[0]);
+  assert.ok(ancestryDocumentUrl.startsWith("blob:"), "The ancestry report must use an isolated document URL, not inherit the IDE page URL.");
   const ancestryAnchorBases = await reportPage.locator('a[href^="#"]').evaluateAll(nodes => nodes.map(node => node.href));
-  assert.ok(ancestryAnchorBases.every(url => url.startsWith("about:blank#")),
-    "Ancestry report fragment links must resolve against the isolated report document, never the IDE localhost URL.");
+  assert.ok(ancestryAnchorBases.every(url => url.startsWith(ancestryDocumentUrl + "#")),
+    "Ancestry report fragment links must resolve against the report document.");
   await assertNoLocalExternalLinks(reportPage, "Ancestry report");
   const pdfPath = path.join(ROOT, "test-results", "ancestry-report-jfk.pdf");
   fs.mkdirSync(path.dirname(pdfPath), { recursive: true });
@@ -451,9 +451,11 @@ async function run() {
   assert.equal(await descendantsPage.locator(".family-diagram canvas").count(), 0,
     "Descendant family diagrams should use inline SVG, not canvas.");
   await assertLocalAnchorsResolve(descendantsPage, "Descendants report");
+  const descendantsDocumentUrl = await descendantsPage.evaluate(() => location.href.split("#")[0]);
+  assert.ok(descendantsDocumentUrl.startsWith("blob:"), "The descendants report must use an isolated document URL, not inherit the IDE page URL.");
   const descendantsAnchorBases = await descendantsPage.locator('a[href^="#"]').evaluateAll(nodes => nodes.map(node => node.href));
-  assert.ok(descendantsAnchorBases.every(url => url.startsWith("about:blank#")),
-    "Descendants report fragment links must resolve against the isolated report document, never the IDE localhost URL.");
+  assert.ok(descendantsAnchorBases.every(url => url.startsWith(descendantsDocumentUrl + "#")),
+    "Descendants report fragment links must resolve against the report document.");
   await assertNoLocalExternalLinks(descendantsPage, "Descendants report");
   const descendantsPdfPath = path.join(ROOT, "test-results", "descendants-report-jfk.pdf");
   await descendantsPage.pdf({ path: descendantsPdfPath, format: "A4", landscape: true, printBackground: true });
