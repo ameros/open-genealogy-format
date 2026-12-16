@@ -696,9 +696,9 @@
       "<title>" + escapeHtml(t("Ancestry report")) + " — " + escapeHtml(title) + "</title><style>" + themeCss + printStyles + "</style></head>" +
       '<body data-report-ready="false"><main>' +
       '<section class="report-intro"><p class="intro-label">' + escapeHtml(t("Proband")) + '</p><h1>' + escapeHtml(title) +
-      '</h1><p class="intro-description">' + escapeHtml(t("is the person through whose eyes we begin to look at the family's history")) + '</p></section>' +
+      '</h1><p class="intro-description">' + escapeHtml(t("is the person through whose eyes we begin to look at the family's history")) + '</p><p class="intro-description">' + escapeHtml(t("This book shows all of their direct ancestors")) + '</p></section>' +
       tocMarkup +
-      '<header class="report-header"><p class="eyebrow"><a href="https://ameros.github.io/open-genealogy-format/" target="_blank" rel="noopener" class="project-link" style="text-decoration:none">Open Genealogy Format</a></p><h1>' + escapeHtml(t("Ancestry report")) + '</h1><p>' +
+      '<header class="report-header"><p class="eyebrow"><a href="https://ameros.github.io/open-genealogy-format/" target="_blank" rel="noopener" class="project-link" style="text-decoration:none">Open Genealogy Format</a></p><p>' +
       escapeHtml(title) + '</p><p class="report-note">' + escapeHtml(t("Generations included")) + ": " + data.generations.length +
       ((data.siblingCounts?.total || 0) > 0 ? " · " + escapeHtml(t("Siblings shown: {shown} of {total}")
         .replace("{shown}", data.siblingCounts.shown).replace("{total}", data.siblingCounts.total)) : "") + "</p></header>" +
