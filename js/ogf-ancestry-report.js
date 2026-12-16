@@ -470,7 +470,7 @@
       '"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' +
       esc(t("Family relationship diagram")) + '">' +
       '<g class="family-diagram-lines">' + partnerPaths + childPaths + '</g>' +
-      partnerNodes.map(item => personNode(item.person, item.x, top)).join("") +
+      partnerNodes.map(item => personNode(item.person, item.x, top, data.reportPersonIds?.has(plainId(item.person.id)) === true)).join("") +
       familyMarker + familyTitle + childNodes + '</svg></div>';
   }  function recordMarkup(doc, roles, data) {
     let hasImage = false;
