@@ -516,13 +516,13 @@
     .record-pair { break-inside: auto; page-break-inside: auto; break-after: auto; page-break-after: auto; }
     .record-pair.last-pair { break-after: auto; page-break-after: auto; }
     h1, h2 { break-after: avoid; page-break-after: avoid; }
-    .record-card { display: flex; align-items: flex-start; gap: 6mm; margin: 0 0 5mm; padding: 3.5mm; color: var(--journal-text); background: var(--journal-surface); border: 1px solid var(--journal-outline); border-radius: 2mm; break-inside: avoid; page-break-inside: avoid; }
-    .record-image { flex: 0 0 28%; width: 28%; max-width: 28%; min-height: 72mm; margin: 0; }
+    .record-card { display: table; width: 100%; table-layout: fixed; margin: 0 0 5mm; padding: 3.5mm; color: var(--journal-text); background: var(--journal-surface); border: 1px solid var(--journal-outline); border-radius: 2mm; break-inside: avoid; page-break-inside: avoid; }
+    .record-image { display: table-cell; width: 28%; max-width: 28%; min-height: 72mm; margin: 0; padding-right: 6mm; vertical-align: top; }
     .record-image-placeholder { min-height: 72mm; }
     .record-image-empty { visibility: hidden; }
     .record-image img { display: block; width: 100%; max-height: 72mm; object-fit: contain; object-position: top left; }
     .image-caption { margin: 1.5mm 0 0; color: var(--journal-muted); font-size: 7pt; text-align: center; }
-    .record-content { flex: 1 1 0; min-width: 0; }
+    .record-content { display: table-cell; width: 72%; min-width: 0; vertical-align: top; }
     .record-content header { display: block; margin: 0 0 1.5mm; padding: 0; border: 0; background: transparent; box-shadow: none; }
     .record-roles { margin: 1mm 0 0; color: var(--action); font-size: 8pt; }
     .family-diagram { width: 100%; max-width: 160mm; margin: 3mm 0 2mm; break-inside: avoid; page-break-inside: avoid; }
