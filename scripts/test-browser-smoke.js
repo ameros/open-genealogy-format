@@ -342,6 +342,10 @@ async function run() {
     "auto", "A pair must be allowed to flow when its combined cards do not fit, rather than leaving a large blank area.");
   assert.equal(await reportPage.locator(".generation-start").first().evaluate(el => getComputedStyle(el).display),
     "block", "A generation heading and its first card must remain in a normal block formatting context.");
+  assert.equal(await reportPage.locator(".generation-start > h2").first().evaluate(el => getComputedStyle(el).breakAfter),
+    "avoid-page", "A generation heading must avoid a page break immediately after it.");
+  assert.equal(await reportPage.locator(".generation-start > .record-card").first().evaluate(el => getComputedStyle(el).breakBefore),
+    "avoid-page", "The first record card must avoid a page break immediately before it.");
   assert.equal(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).display),
     "table", "A record card should use a single table row so its portrait and details are not fragmented across pages.");
   assert.ok((await reportPage.locator("body").evaluate(el => getComputedStyle(el).fontFamily)).includes("Poppins"),
