@@ -357,6 +357,12 @@
       ? childY + Math.max(1, rows) * personHeight + Math.max(0, rows - 1) * 34 + 14
       : familyY + familyRadius + 18;
     const esc = escapeHtml;
+    const imageHref = person => {
+      try {
+        const url = app.getImageUrl?.(person);
+        return url ? new URL(app.getImageDisplayUrl?.(url) || url, document.baseURI).href : "";
+      } catch (_) { return ""; }
+    };
     const genderClass = person => {
       try { return app.getGenderClass?.(person) || "unknown"; }
       catch (_) { return "unknown"; }
@@ -380,13 +386,11 @@
     };
     const personNode = (person, x, y, clickable = true) => {
       const gender = genderClass(person);
-      // Family-diagram person nodes intentionally omit portraits; use the full
-      // node width for centered names and life dates.
-      const image = "";
+      const image = imageHref(person);
       const anchor = personAnchor(person.id);
-      const textX = x + personWidth / 2;
-      const textAnchor = "middle";
-      const availableChars = 27;
+      const textX = image ? x + 57 : x + personWidth / 2;
+      const textAnchor = image ? "start" : "middle";
+      const availableChars = image ? 15 : 27;
       const lines = wrapLabel(displayTitle(person), availableChars, 2);
       if (gender === "male") lines[0] = "♂ " + lines[0];
       else if (gender === "female") lines[0] = "♀ " + lines[0];
