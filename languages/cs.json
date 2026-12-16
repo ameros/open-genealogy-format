@@ -162,6 +162,8 @@
     "Sibling of proband": "Sourozenec probanda",
     "Parent": "Rodič",
     "Ancestor": "Předek",
+    "Family": "Rodina",
+    "Family relationship diagram": "Schéma rodinných vztahů",
     "Family relationship record": "Záznam rodinného vztahu",
     "No configured Family records connect this person to known ancestors.": "Žádné nakonfigurované záznamy Family nespojují tuto osobu se známými předky.",
     "The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.": "Níže uvedené záznamy jsou zobrazeny tak, jak jsou uloženy v datech OGF. Odkazy zachovávají původní identifikátory; rozpoznaná jména jsou doplněna pouze pro lepší čitelnost.",
