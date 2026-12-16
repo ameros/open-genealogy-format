@@ -161,10 +161,7 @@
       const firstGeneration = branch.node.querySelector(".generation");
       const firstGenerationStart = firstGeneration?.querySelector(".generation-start");
       if (firstGenerationStart) {
-        const branchStart = a.createElement("div");
-        branchStart.className = "branch-start";
-        branchStart.append(heading, firstGenerationStart);
-        branch.node.prepend(branchStart);
+        firstGenerationStart.prepend(heading);
       } else {
         branch.node.prepend(heading);
       }
