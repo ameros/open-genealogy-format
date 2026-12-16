@@ -364,8 +364,8 @@
       const birthDate = readPath(individual.birth?.date);
       const deathDate = readPath(individual.death?.date);
       const dateParts = [];
-      if (birthDate !== undefined && birthDate !== null && String(birthDate).trim()) dateParts.push("✶ " + String(birthDate).trim());
-      if (deathDate !== undefined && deathDate !== null && String(deathDate).trim()) dateParts.push("✝ " + String(deathDate).trim());
+      if (birthDate !== undefined && birthDate !== null && String(birthDate).trim()) dateParts.push("* " + String(birthDate).trim());
+      if (deathDate !== undefined && deathDate !== null && String(deathDate).trim()) dateParts.push("× " + String(deathDate).trim());
       const dates = dateParts.length
         ? '<text class="ogf-tree-person-dates' + (image ? ' has-image' : '') + '" x="' + textX +
           '" y="' + (y + 68) + '" text-anchor="' + textAnchor + '">' + esc(dateParts.join("   ")) + '</text>'
