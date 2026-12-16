@@ -519,6 +519,11 @@
     h1, h2 { break-after: avoid-page !important; page-break-after: avoid !important; }
     .generation-start > h2 { break-after: avoid-page !important; page-break-after: avoid !important; }
     .generation-start > .record-card { break-before: avoid-page !important; page-break-before: avoid !important; }
+    /* Reports are standalone documents: suppress native disclosure markers that can leak into cards. */
+    summary { display: block; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::marker { content: ""; }
+    details > summary { list-style: none; }
     .record-card { display: block; width: 100%; margin: 0 0 5mm; padding: 3.5mm; color: var(--journal-text); background: var(--journal-surface); border: 1px solid var(--journal-outline); border-radius: 2mm; break-inside: avoid; page-break-inside: avoid; }
     .record-layout { display: table; width: 100%; table-layout: fixed; }
     .record-image { display: table-cell; width: 28%; max-width: 28%; min-height: 72mm; margin: 0; padding-right: 6mm; vertical-align: top; }
