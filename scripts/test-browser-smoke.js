@@ -64,6 +64,18 @@ function attachBrowserDiagnostics(targetPage) {
   });
 }
 
+async function assertLocalAnchorsResolve(reportPage, label) {
+  const broken = await reportPage.locator('a[href^="#"]').evaluateAll(anchors => anchors
+    .map(anchor => ({ href: anchor.getAttribute("href"), text: (anchor.innerText || anchor.getAttribute("aria-label") || "").trim() }))
+    .filter(link => {
+      if (!link.href || link.href === "#") return true;
+      let id;
+      try { id = decodeURIComponent(link.href.slice(1)); } catch (_) { return true; }
+      return !document.getElementById(id);
+    }));
+  assert.deepEqual(broken, [], label + " contains local links whose target record or section does not exist.");
+}
+
 async function run() {
   const port = await reservePort();
   const baseUrl = `${BASE_URL}:${port}`;
@@ -285,6 +297,7 @@ async function run() {
   assert.ok(await reportPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').count() > 0,
     "Diagram person nodes should link to their corresponding Individual cards.");
   assert.equal(await reportPage.locator(".family-diagram canvas").count(), 0, "Family diagrams should use lightweight inline SVG, not canvas.");
+  await assertLocalAnchorsResolve(reportPage, "Ancestry report");
   const pdfPath = path.join(ROOT, "test-results", "ancestry-report-jfk.pdf");
   fs.mkdirSync(path.dirname(pdfPath), { recursive: true });
   await reportPage.pdf({ path: pdfPath, format: "A4", landscape: true, printBackground: true });
@@ -329,6 +342,7 @@ async function run() {
     "Descendant diagram person nodes should link to their corresponding Individual cards.");
   assert.equal(await descendantsPage.locator(".family-diagram canvas").count(), 0,
     "Descendant family diagrams should use inline SVG, not canvas.");
+  await assertLocalAnchorsResolve(descendantsPage, "Descendants report");
   const descendantsPdfPath = path.join(ROOT, "test-results", "descendants-report-jfk.pdf");
   await descendantsPage.pdf({ path: descendantsPdfPath, format: "A4", landscape: true, printBackground: true });
   const descendantsPdfBytes = fs.readFileSync(descendantsPdfPath);
