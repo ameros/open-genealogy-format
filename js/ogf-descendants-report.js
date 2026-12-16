@@ -300,21 +300,20 @@
       .map(id => data.byId.get(id)).filter(person => person?.type === individualType);
     if (!partners.length && !children.length) return "";
 
-    // Match the OGF Tree's node language: wide portrait-friendly Individual
-    // rectangles, a circular Family node, gender/family outline colours,
-    // and smooth relationship curves. This is a static, compact SVG for print.
-    const personWidth = 172, personHeight = 66, familySize = 112;
+    // Individual nodes retain the OGF Tree appearance. The Family itself is
+    // already the report card heading, so represent it only by a small marker.
+    const personWidth = 172, personHeight = 66, familyRadius = 7;
     const columns = Math.min(3, Math.max(1, children.length));
     const gap = 22, side = 18, top = 14;
     const width = Math.max(460, side * 2 + Math.max(partners.length, columns) * personWidth +
       (Math.max(partners.length, columns) - 1) * gap);
     const center = width / 2;
     const familyY = top + personHeight + 54;
-    const childY = familyY + familySize / 2 + 54;
+    const childY = familyY + 48;
     const rows = Math.ceil(children.length / 3);
     const height = children.length
       ? childY + Math.max(1, rows) * personHeight + Math.max(0, rows - 1) * 34 + 14
-      : familyY + familySize / 2 + 18;
+      : familyY + familyRadius + 18;
     const esc = escapeHtml;
     const imageHref = person => {
       try {
@@ -326,22 +325,45 @@
       try { return app.getGenderClass?.(person) || "unknown"; }
       catch (_) { return "unknown"; }
     };
+    const wrapLabel = (value, maxChars, maxLines) => {
+      const words = String(value ?? "").trim().split(/\\s+/).filter(Boolean);
+      const lines = [];
+      let line = "";
+      words.forEach(word => {
+        if (!line) line = word;
+        else if ((line + " " + word).length <= maxChars) line += " " + word;
+        else { lines.push(line); line = word; }
+      });
+      if (line) lines.push(line);
+      const limited = lines.slice(0, maxLines);
+      if (lines.length > maxLines) {
+        const last = Array.from(limited[maxLines - 1]);
+        limited[maxLines - 1] = (last.length >= maxChars ? last.slice(0, maxChars - 1) : last).join("") + "…";
+      }
+      return limited.length ? limited : [""];
+    };
     const personNode = (person, x, y) => {
       const gender = genderClass(person);
       const image = imageHref(person);
       const anchor = personAnchor(person.id);
-      const title = Array.from(String(displayTitle(person) ?? ""));
-      const label = title.length > 18 ? title.slice(0, 17).join("") + "…" : title.join("");
-      const textX = image ? x + 58 : x + personWidth / 2;
+      const textX = image ? x + 57 : x + personWidth / 2;
       const textAnchor = image ? "start" : "middle";
+      const availableChars = image ? 15 : 23;
+      const lines = wrapLabel(displayTitle(person), availableChars, 3);
+      if (gender === "male") lines[0] = "♂ " + lines[0];
+      else if (gender === "female") lines[0] = "♀ " + lines[0];
+      const lineHeight = 13;
+      const firstY = y + (personHeight - (lines.length - 1) * lineHeight) / 2 + 3.5;
+      const text = '<text class="ogf-tree-person-name" x="' + textX + '" y="' + firstY +
+        '" text-anchor="' + textAnchor + '">' + lines.map((line, index) =>
+          '<tspan x="' + textX + '" dy="' + (index ? lineHeight : 0) + '">' + esc(line) + '</tspan>'
+        ).join("") + '</text>';
       return '<a class="family-diagram-person ogf-gender-' + esc(gender) + '" href="#' + esc(anchor) + '">' +
         '<rect class="ogf-tree-person-shape" x="' + x + '" y="' + y + '" width="' + personWidth +
         '" height="' + personHeight + '" rx="8"/>' +
         (image ? '<image href="' + esc(image) + '" x="' + (x + 9) + '" y="' + (y + 8) +
           '" width="38" height="50" preserveAspectRatio="xMidYMid slice"/>' : "") +
-        '<text class="ogf-tree-person-name" x="' + textX + '" y="' + (y + 35) +
-        '" text-anchor="' + textAnchor + '">' + (gender === "male" ? "♂ " : gender === "female" ? "♀ " : "") +
-        esc(label) + '</text></a>';
+        text + '</a>';
     };
 
     const partnerGap = personWidth + gap;
@@ -350,14 +372,6 @@
       const x = partnerStart + index * partnerGap;
       return { person, x, cx: x + personWidth / 2, cy: top + personHeight };
     });
-    const familyTop = familyY - familySize / 2;
-    const familyLeft = center - familySize / 2;
-    const familyTitle = String(displayTitle(doc) || t("Family"));
-    const familyLabel = Array.from(familyTitle);
-    const familyText = familyLabel.length > 16 ? familyLabel.slice(0, 15).join("") + "…" : familyLabel.join("");
-    const familyNode = '<a class="family-diagram-family" href="#' + esc(familyAnchor(doc.id)) + '">' +
-      '<circle class="ogf-tree-family-shape" cx="' + center + '" cy="' + familyY + '" r="' + familySize / 2 + '"/>' +
-      '<text class="ogf-tree-family-name" x="' + center + '" y="' + (familyY + 4) + '">' + esc(familyText) + '</text></a>';
 
     let childNodes = "", childPaths = "";
     children.forEach((person, index) => {
@@ -367,25 +381,24 @@
       const x = (width - rowWidth) / 2 + col * (personWidth + gap);
       const y = childY + row * (personHeight + 34);
       const cx = x + personWidth / 2;
-      const startY = familyY + familySize / 2;
-      const endY = y;
-      childPaths += '<path d="M ' + center + ' ' + startY + ' C ' + center + ' ' +
-        (startY + 30) + ', ' + cx + ' ' + (endY - 30) + ', ' + cx + ' ' + endY + '"/>';
+      childPaths += '<path d="M ' + center + ' ' + (familyY + familyRadius) + ' C ' +
+        center + ' ' + (familyY + 28) + ', ' + cx + ' ' + (y - 28) + ', ' + cx + ' ' + y + '"/>';
       childNodes += personNode(person, x, y);
     });
     const partnerPaths = partnerNodes.map(item =>
       '<path d="M ' + item.cx + ' ' + item.cy + ' C ' + item.cx + ' ' +
-      (item.cy + 28) + ', ' + center + ' ' + (familyTop - 28) + ', ' + center + ' ' + familyTop + '"/>'
+      (item.cy + 28) + ', ' + center + ' ' + (familyY - 28) + ', ' + center + ' ' + (familyY - familyRadius) + '"/>'
     ).join("");
+    const familyMarker = '<circle class="ogf-tree-family-marker" cx="' + center +
+      '" cy="' + familyY + '" r="' + familyRadius + '"/>';
 
     return '<div class="family-diagram" role="group" aria-label="' + esc(t("Family relationship diagram")) +
       '"><svg viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' +
       esc(t("Family relationship diagram")) + '">' +
       '<g class="family-diagram-lines">' + partnerPaths + childPaths + '</g>' +
       partnerNodes.map(item => personNode(item.person, item.x, top)).join("") +
-      familyNode + childNodes + '</svg></div>';
-  }
-  function recordMarkup(doc, roles, data) {
+      familyMarker + childNodes + '</svg></div>';
+  }  function recordMarkup(doc, roles, data) {
     let hasImage = false;
     try { hasImage = Boolean(app.getImageUrl?.(doc)); } catch (_) {}
     const isIndividual = doc.type === ((data.meta.tree || {}).individual_type || "Individual");
