@@ -377,17 +377,6 @@ async function run() {
   console.log("PDF marker diagnostic: " + JSON.stringify(markerDiagnostics));
   assert.equal(markerDiagnostics.textMarkers.length, 0,
     "The ancestry report must not contain standalone greater-than text nodes.");
-  const descendantTextMarkers = await descendantsPage.locator("body").evaluate(body => {
-    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
-    const markers = [];
-    while (walker.nextNode()) {
-      const value = walker.currentNode.nodeValue.trim();
-      if (/^>+$/.test(value)) markers.push({ value, parent: walker.currentNode.parentElement?.outerHTML.slice(0, 700) });
-    }
-    return markers;
-  });
-  assert.equal(descendantTextMarkers.length, 0,
-    "The descendants report must not contain standalone greater-than text nodes.");
   assert.equal(await reportPage.locator(".record-card > .generation-heading").first().evaluate(el => el.nextElementSibling?.classList.contains("record-layout")),
     true, "The full-width heading must be immediately followed by the two-column record layout.");
   assert.equal(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).display),
@@ -466,6 +455,17 @@ async function run() {
     document.documentElement.dataset.printRequested === "true"
   , { timeout: 15000 });
   const descendantsText = await descendantsPage.locator("body").innerText();
+  const descendantTextMarkers = await descendantsPage.locator("body").evaluate(body => {
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    const markers = [];
+    while (walker.nextNode()) {
+      const value = walker.currentNode.nodeValue.trim();
+      if (/^>+$/.test(value)) markers.push({ value, parent: walker.currentNode.parentElement?.outerHTML.slice(0, 700) });
+    }
+    return markers;
+  });
+  assert.equal(descendantTextMarkers.length, 0,
+    "The descendants report must not contain standalone greater-than text nodes.");
   assert.match(descendantsText, /Ta książka przedstawia wszystkich bezpośrednich potomków tej osoby/);
   assert.match(descendantsText, /Children|Child|Grandchildren|Grandchild|Dzieci|Wnuki/,
     "The descendant report should include the proband's next generation when known.");
