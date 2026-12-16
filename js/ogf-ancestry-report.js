@@ -616,13 +616,15 @@
 
   function buildReportHtml(proband, data) {
     data.reportPersonIds = new Set([
+      ...(data.additionalReportPersonIds || []),
       ...data.generations.flatMap(generation => generation.people.map(person => plainId(person.doc.id))),
       ...(data.relatedSpouses || []).map(person => plainId(person.id))
     ]);
-    data.familyIds = new Set((data.families || []).map(family => plainId(family.id)));
+    data.familyIds = new Set([...(data.families || []).map(family => plainId(family.id)), ...(data.additionalFamilyIds || [])]);
     data.reportRecordIds = new Set([
       ...data.reportPersonIds,
       ...data.familyIds,
+      ...(data.additionalReportRecordIds || []),
       ...(data.submitters || []).map(doc => plainId(doc.id)),
       ...(data.sources || []).map(doc => plainId(doc.id))
     ]);
