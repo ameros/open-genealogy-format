@@ -514,12 +514,10 @@
       : "";
     const anchor = recordAnchor(doc);
     const isIndividualRecord = doc.type === (data.meta?.tree?.individual_type || "Individual");
-    const recordTarget = isIndividualRecord
-      ? '<a class="pdf-record-anchor" id="' + escapeHtml(anchor) + '" name="' + escapeHtml(anchor) + '" aria-hidden="true"></a>'
-      : '<a class="pdf-record-anchor" name="' + escapeHtml(anchor) + '" aria-hidden="true"></a>';
     const cardId = isIndividualRecord ? "" : ' id="' + escapeHtml(anchor) + '"';
-    return recordTarget + '<article class="record-card"' + cardId + '>' + imageMarkup(doc, data.meta, data.imageSources) +
-      '<div class="record-content"><header><h3>' + escapeHtml(displayTitle(doc)) +
+    const headingId = isIndividualRecord ? ' id="' + escapeHtml(anchor) + '"' : "";
+    return '<article class="record-card"' + cardId + '>' + imageMarkup(doc, data.meta, data.imageSources) +
+      '<div class="record-content"><header><h3' + headingId + '>' + escapeHtml(displayTitle(doc)) +
       (personGenderSymbol(doc, data.meta) ? ' <span class="person-gender" aria-label="' +
         (personGenderSymbol(doc, data.meta) === "♂" ? "Male" : "Female") + '">' +
         personGenderSymbol(doc, data.meta) + '</span>' : "") +
@@ -556,7 +554,6 @@
     /* Let a pair flow across pages when its combined cards do not fit; each card remains indivisible. */
     .record-pair { break-inside: auto; page-break-inside: auto; break-after: page; page-break-after: always; }
     .record-pair.last-pair { break-after: auto; page-break-after: auto; }
-    .pdf-record-anchor { display: block; height: 0; break-after: avoid; page-break-after: avoid; }
     .record-card { display: flex; align-items: flex-start; gap: 6mm; margin: 0 0 5mm; padding: 3.5mm; color: var(--journal-text); background: var(--journal-surface); border: 1px solid var(--journal-outline); border-radius: 2mm; break-inside: avoid; page-break-inside: avoid; }
     .record-image { flex: 0 0 28%; width: 28%; max-width: 28%; min-height: 72mm; margin: 0; }
     .record-image-placeholder { min-height: 72mm; }
