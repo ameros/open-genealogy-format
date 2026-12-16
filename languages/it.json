@@ -162,6 +162,8 @@
     "Sibling of proband": "Fratello o sorella del proband",
     "Parent": "Genitore",
     "Ancestor": "Antenato",
+    "Family": "Famiglia",
+    "Family relationship diagram": "Schema delle relazioni familiari",
     "Family relationship record": "Record della relazione familiare",
     "No configured Family records connect this person to known ancestors.": "Nessun record Family configurato collega questa persona ad antenati conosciuti.",
     "The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.": "I record seguenti sono mostrati come memorizzati nei dati OGF. I riferimenti mantengono gli identificativi originali; i nomi risolti sono aggiunti solo per facilitarne la lettura.",
