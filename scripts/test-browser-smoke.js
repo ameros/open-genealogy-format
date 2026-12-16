@@ -340,6 +340,15 @@ async function run() {
     "Descendant Family records should render compact relationship diagrams.");
   assert.ok(await descendantsPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').count() > 0,
     "Descendant diagram person nodes should link to their corresponding Individual cards.");
+  const parentCards = descendantsPage.locator(".related-parents .record-card[id^='person-']");
+  assert.ok(await parentCards.count() > 0,
+    "The proband's parents shown in the parent Family diagram should have corresponding Individual cards in the report.");
+  const diagramPersonLinks = await descendantsPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').evaluateAll(nodes =>
+    nodes.map(node => node.getAttribute("href")));
+  for (const href of diagramPersonLinks) {
+    assert.equal(await descendantsPage.locator(href).count(), 1,
+      "Every clickable Individual node in a descendants Family diagram must resolve to exactly one report card: " + href);
+  }
   assert.equal(await descendantsPage.locator(".family-diagram canvas").count(), 0,
     "Descendant family diagrams should use inline SVG, not canvas.");
   await assertLocalAnchorsResolve(descendantsPage, "Descendants report");
