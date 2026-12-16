@@ -790,4 +790,5 @@
   document.getElementById("export-menu-btn")?.addEventListener("click", updateAvailability);
   window.addEventListener("ogf:data-updated", updateAvailability);
   updateAvailability();
+  window.OGFDescendantsReport = { buildDescendants, buildReportHtml, plainId, configuredFields, fieldReferences };
 })();
