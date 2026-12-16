@@ -56,7 +56,7 @@
     "Close": "Sluiten",
     "Cancel": "Annuleren",
     "Save": "Opslaan",
-        "Focus network": "Netwerk centreren",
+    "Focus network": "Netwerk centreren",
     "Open source network": "Bronnennetwerk openen",
     "Open family tree / source network": "Stamboom / bronnennetwerk openen",
     "Close source network": "Bronnennetwerk sluiten",
@@ -70,7 +70,6 @@
     "Records: {records} · Source references: {references}. Select a node to re-centre; scroll or pinch to zoom.": "Records: {records} · Bronverwijzingen: {references}. Selecteer een knooppunt om opnieuw te centreren; scroll of knijp om in te zoomen.",
     "Interactive source reference network": "Interactief netwerk van bronverwijzingen",
     "Source network context and controls": "Context en bediening van het bronnennetwerk",
-
     "Incoming references": "Inkomende verwijzingen",
     "No matching records": "Geen overeenkomende records",
     "Your genealogy starts here. Add your first person or family, or explore sample data to see how Open Genealogy Format works.": "Je genealogie begint hier. Voeg je eerste persoon of familie toe, of bekijk voorbeeldgegevens om OGF te leren kennen.",
@@ -188,7 +187,8 @@
     "Select an Individual record to create a descendant report": "Selecteer een Individual-record om een afstammelingenrapport te maken",
     "Print this person's descendant report or save it as PDF": "Druk het afstammelingenrapport van deze persoon af of sla het op als PDF",
     "Preparing descendant report…": "Afstammelingenrapport voorbereiden…",
-    "No configured Family records connect this person to known descendants.": "Er zijn geen geconfigureerde Family-records die deze persoon verbinden met bekende afstammelingen."
+    "No configured Family records connect this person to known descendants.": "Er zijn geen geconfigureerde Family-records die deze persoon verbinden met bekende afstammelingen.",
+    "is the person through whose eyes we begin to look at the family's history": "is de persoon door wiens ogen we de familiegeschiedenis beginnen te bekijken"
   },
   "dictionaryLabels": {
     "name": "Volledige naam",
