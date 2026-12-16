@@ -209,7 +209,7 @@
     if(!selected||selected.type!==individualType) return;
     const popup=window.open("","_blank");
     if(!popup){window.alert(t("Please allow pop-ups to open the family book."));return;}
-    popup.document.write("<!doctype html><title>"+escapeHtml(t("Preparing family book…"))+"</title><p>"+escapeHtml(t("Preparing family report…"))+"</p>");
+    popup.document.write("<!doctype html><title>"+escapeHtml(t("Preparing family book…"))+"</title><p>"+escapeHtml(t("Preparing family book…"))+"</p>");
     const ancestry=window.OGFAncestryReport.buildAncestry(selected);
     const descendants=window.OGFDescendantsReport.buildDescendants(selected);
     (async()=>{
