@@ -395,7 +395,7 @@ async function run() {
   const exportMenu = page.locator("#export-menu");
   if (!(await exportMenu.isVisible())) await page.locator("#export-menu-btn").click();
   const descendantsAction = page.locator("#export-descendants-pdf-action");
-  assert.match(await descendantsAction.innerText(), /Descendants report PDF|Raport potomków PDF/);
+  assert.match(await descendantsAction.innerText(), /Descendants book PDF|Księga potomków PDF/);
   const descendantsState = await page.evaluate(() => ({
     selectedId: window.OGFApp?.getSelectedId?.(),
     selectedType: window.OGFApp?.getDocs?.().find(doc => doc.id === window.OGFApp?.getSelectedId?.())?.type,
