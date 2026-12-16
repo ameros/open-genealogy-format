@@ -159,7 +159,7 @@
       const heading = a.createElement("h2");
       heading.textContent = t(branch.key);
       const firstGeneration = branch.node.querySelector(".generation");
-      const generationHeading = firstGeneration?.querySelector(".generation-start > h2, h2");
+      const generationHeading = firstGeneration?.querySelector(".generation-heading");
       if (generationHeading) {
         generationHeading.textContent = heading.textContent + " — " + generationHeading.textContent;
       } else {
