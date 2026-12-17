@@ -45,31 +45,77 @@ burial_place: "Begraafplaats — Plaats van de begrafenis"
 source_reference: "Bronverwijzing — Verwijzing naar een bronrecord"
 
 # Gedeelde media
-image_file: "Afbeeldingsbestand — Gedeeld mediaveld voor personen, families en bronnen"
-image_title: "Bijschrift — Bijschrift of naamsvermelding onder het portret"
+image_file:
+  label: "Afbeeldingsbestand — Gedeeld mediaveld voor personen, families en bronnen"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Bijschrift — Bijschrift of naamsvermelding onder het portret"
+  record_types:
+    - Individual
+    - Family
+    - Source
 
 # FAMILIE
 
 # Partners en kinderen
-husband: "Echtgenoot"
-wife: "Echtgenote"
-children: "Kinderen"
+husband:
+  label: "Echtgenoot"
+  record_types:
+    - Family
+wife:
+  label: "Echtgenote"
+  record_types:
+    - Family
+children:
+  label: "Kinderen"
+  record_types:
+    - Family
 # Huwelijk
-marriage_date: "Huwelijksdatum — Datum van de huwelijkgebeurtenis"
-marriage_place: "Huwelijksplaats — Plaats van de huwelijkgebeurtenis"
+marriage_date:
+  label: "Huwelijksdatum — Datum van de huwelijkgebeurtenis"
+  record_types:
+    - Family
+marriage_place:
+  label: "Huwelijksplaats — Plaats van de huwelijkgebeurtenis"
+  record_types:
+    - Family
 # Echtscheiding
-divorce: "Gescheiden — Vastgelegde echtscheiding"
-divorce_date: "Echtscheidingsdatum — Datum van de echtscheiding"
+divorce:
+  label: "Gescheiden — Vastgelegde echtscheiding"
+  record_types:
+    - Family
+divorce_date:
+  label: "Echtscheidingsdatum — Datum van de echtscheiding"
+  record_types:
+    - Family
 
 # BRONNEN
 
 # Bronnen
-source_title: "Brontitel — Titel van een bronrecord"
-source_text: "Brontekst — Getranscribeerde of bij een bron behorende tekst"
+source_title:
+  label: "Brontitel — Titel van een bronrecord"
+  record_types:
+    - Source
+source_text:
+  label: "Brontekst — Getranscribeerde of bij een bron behorende tekst"
+  record_types:
+    - Source
 
 # BEWAARPLAATSEN
-repository_name: "Archiefnaam — Naam van de instelling die een bron bewaart"
-repository_website: "Archiefwebsite — Website van het archief"
+repository_name:
+  label: "Archiefnaam — Naam van de instelling die een bron bewaart"
+  record_types:
+    - Repository
+repository_website:
+  label: "Archiefwebsite — Website van het archief"
+  record_types:
+    - Repository
 
 # INDIENER
-individual: "Gekoppelde persoon — Persoon die bij deze indiener hoort, indien van toepassing"
+individual:
+  label: "Gekoppelde persoon — Persoon die bij deze indiener hoort, indien van toepassing"
+  record_types:
+    - Submitter
