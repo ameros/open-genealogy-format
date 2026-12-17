@@ -645,6 +645,7 @@
           generationHeadingAdded = true;
         }
         const pairFamilies = familyList.filter(family =>
+          !renderedFamilyIds.has(plainId(family.id)) &&
           partnersForFamily(family).some(id => pairIds.has(id))
         );
         for (const family of pairFamilies) {
