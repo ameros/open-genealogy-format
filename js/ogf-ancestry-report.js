@@ -469,7 +469,8 @@
           '" width="38" height="50" preserveAspectRatio="xMidYMid slice"/>' : "") +
         text + dates;
       const nodeClass = 'family-diagram-person ogf-gender-' + esc(gender);
-      const personIdAttribute = ' data-person-id="' + esc(plainId(person.id)) + '"';
+      const personIdAttribute = ' data-person-id="' + esc(plainId(person.id)) +
+        '" data-birth-sort-key="' + birthDateSortKey(person, data.meta) + '"';
       return clickable && data.reportPersonIds?.has(plainId(person.id)) === true
         ? '<a class="' + nodeClass + '"' + personIdAttribute + ' href="#' + esc(anchor) + '">' + nodeContent + '</a>'
         : '<g class="' + nodeClass + ' family-diagram-person-static"' + personIdAttribute + '>' + nodeContent + '</g>';
