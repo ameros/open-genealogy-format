@@ -187,7 +187,12 @@
     const descRelationship = descMain.querySelector(".relationships");
     const mergedRelationships = relationship || a.createElement("section");
     if (!relationship) { mergedRelationships.className="relationships"; mergedRelationships.innerHTML="<h2>"+escapeHtml(t("Relationships — original Family records"))+"</h2>"; }
-    const seenCards = new Set([...mergedRelationships.querySelectorAll(cardSelector)].map(card=>card.id));
+    // Individual record cards carry their navigation anchor on the heading,
+    // not on the article element. Use that anchor as the identity when merging
+    // auxiliary sections so spouse cards are not mistaken for anonymous cards.
+    const recordCardKey = card => card.id || card.querySelector("h3[id]")?.id || "";
+    const seenCards = new Set([...mergedRelationships.querySelectorAll(cardSelector)]
+      .map(recordCardKey).filter(Boolean));
     if (descRelationship) {
       descRelationship.querySelectorAll(cardSelector).forEach(card => {
         if (card.id && !seenCards.has(card.id)) {
@@ -205,8 +210,9 @@
         let target=auxiliary.querySelector(selector);
         if (!target) { target=a.createElement("section"); target.className=selector.slice(1); const h=section.querySelector("h2"); if(h) target.append(h.cloneNode(true)); auxiliary.append(target); }
         section.querySelectorAll(cardSelector).forEach(card => {
-          if (card.id && !seenCards.has(card.id)) {
-            const pair=a.createElement("div"); pair.className="record-pair"; pair.append(card.cloneNode(true)); target.append(pair); seenCards.add(card.id);
+          const cardKey = recordCardKey(card);
+          if (cardKey && !seenCards.has(cardKey)) {
+            const pair=a.createElement("div"); pair.className="record-pair"; pair.append(card.cloneNode(true)); target.append(pair); seenCards.add(cardKey);
           }
         });
       }
