@@ -60,9 +60,9 @@
       year = Number(match[1]); month = Number(match[2]); day = Number(match[3]);
     } else if ((match = date.match(/^(\d{4,})-(\d{2})$/))) {
       year = Number(match[1]); month = Number(match[2]);
-    } else if ((match = date.match(/^(\d{1,2})\s+([A-Z]{3})\s+(\d{3,})$/))) {
+    } else if ((match = normalizedDate.match(/^(\d{1,2})\s+([A-Z]+)\s+(\d{3,})$/))) {
       day = Number(match[1]); month = months[match[2]] || 0; year = Number(match[3]);
-    } else if ((match = date.match(/^([A-Z]{3})\s+(\d{3,})$/))) {
+    } else if ((match = normalizedDate.match(/^([A-Z]+)\s+(\d{3,})$/))) {
       month = months[match[1]] || 0; year = Number(match[2]);
     } else if ((match = date.match(/^(\d{3,})$/))) {
       year = Number(match[1]);
