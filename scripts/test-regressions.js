@@ -30,7 +30,9 @@ assert.ok(/recordTypes,\s*values: valuesEntry/.test(viewerAppSourceForHelper), "
 assert.ok(viewerAppSourceForHelper.includes('class="dictionary-group-section"'), "Dictionary editor uses named group sections");
 assert.ok(viewerAppSourceForHelper.includes('class="field-drag-handle"'), "Dictionary fields can be dragged to reorder or move between groups");
 assert.ok(viewerAppSourceForHelper.includes('class="group-drag-handle"'), "Dictionary groups can be dragged to reorder");
-assert.ok(viewerAppSourceForHelper.includes('multiple size="3"'), "Record types are selected from a supported multi-select control");
+assert.ok(viewerAppSourceForHelper.includes('class="dict-types-field"'), "Record types are presented in a dedicated fieldset");
+assert.ok(viewerAppSourceForHelper.includes('class="dict-type-options"'), "Record types are selectable as readable checkbox chips");
+assert.ok(viewerAppSourceForHelper.includes('class="dictionary-row-fields"'), "Dictionary fields use a structured responsive card layout");
 assert.ok(viewerAppSourceForHelper.includes('raw.split(/\\s+[—–-]\\s+/)'), "Dictionary editor correctly splits labels and descriptions");
 assert.ok(viewerAppSourceForHelper.includes('class="dict-types"'), "Dictionary editor exposes record-type guidance");
 assert.ok(viewerAppSourceForHelper.includes('record_types: recordTypes.includes("all") ? "all" : recordTypes'), "Dictionary editor saves record-type guidance without flattening it into a label");
