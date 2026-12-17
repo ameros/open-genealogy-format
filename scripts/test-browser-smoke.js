@@ -156,6 +156,7 @@ async function run() {
   const addedRow = newSection.locator(".dictionary-row").last();
   await addedRow.locator(".dict-key").fill("browser_test_field");
   await addedRow.locator(".dict-label").fill("Browser test field");
+  await addedRow.locator('.dict-types-field input[value="Individual"]').uncheck();
   await addedRow.locator('.dict-types-field input[value="Family"]').check();
   assert.equal(await addedRow.locator(".dict-types-field input:checked").count(), 1,
     "The newly added field should retain its selected record type.");
