@@ -45,31 +45,77 @@ burial_place: "Begravelsessted — Sted knyttet til begravelsen"
 source_reference: "Kildereferanse — Referanse til en kildepost"
 
 # Delte medier
-image_file: "Bildefil — Delt mediefelt for personer, familier og kilder"
-image_title: "Bildetekst — Bildetekst eller kreditering under portrettet"
+image_file:
+  label: "Bildefil — Delt mediefelt for personer, familier og kilder"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Bildetekst — Bildetekst eller kreditering under portrettet"
+  record_types:
+    - Individual
+    - Family
+    - Source
 
 # FAMILIE
 
 # Partnere og barn
-husband: "Ektemann"
-wife: "Hustru"
-children: "Barn"
+husband:
+  label: "Ektemann"
+  record_types:
+    - Family
+wife:
+  label: "Hustru"
+  record_types:
+    - Family
+children:
+  label: "Barn"
+  record_types:
+    - Family
 # Ekteskap
-marriage_date: "Ekteskapsdato — Dato knyttet til ekteskapet"
-marriage_place: "Ekteskapssted — Sted knyttet til ekteskapet"
+marriage_date:
+  label: "Ekteskapsdato — Dato knyttet til ekteskapet"
+  record_types:
+    - Family
+marriage_place:
+  label: "Ekteskapssted — Sted knyttet til ekteskapet"
+  record_types:
+    - Family
 # Skilsmisse
-divorce: "Skilt — Registrert skilsmissehendelse"
-divorce_date: "Skilsmissedato — Dato knyttet til skilsmissen"
+divorce:
+  label: "Skilt — Registrert skilsmissehendelse"
+  record_types:
+    - Family
+divorce_date:
+  label: "Skilsmissedato — Dato knyttet til skilsmissen"
+  record_types:
+    - Family
 
 # KILDER
 
 # Kilder
-source_title: "Kildetittel — Tittel på en kildepost"
-source_text: "Kildetekst — Transkribert tekst eller tekst knyttet til en kilde"
+source_title:
+  label: "Kildetittel — Tittel på en kildepost"
+  record_types:
+    - Source
+source_text:
+  label: "Kildetekst — Transkribert tekst eller tekst knyttet til en kilde"
+  record_types:
+    - Source
 
 # ARKIVER
-repository_name: "Arkivnavn — Navn på institusjonen som oppbevarer en kilde"
-repository_website: "Arkivnettsted — Arkivets nettsted"
+repository_name:
+  label: "Arkivnavn — Navn på institusjonen som oppbevarer en kilde"
+  record_types:
+    - Repository
+repository_website:
+  label: "Arkivnettsted — Arkivets nettsted"
+  record_types:
+    - Repository
 
 # INNSENDER
-individual: "Tilknyttet person — Person knyttet til denne innsenderen, hvis aktuelt"
+individual:
+  label: "Tilknyttet person — Person knyttet til denne innsenderen, hvis aktuelt"
+  record_types:
+    - Submitter
