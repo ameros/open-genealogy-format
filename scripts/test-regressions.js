@@ -17,6 +17,7 @@ const isDictionaryFieldAvailableForRecordType = vm.runInNewContext(
 assert.equal(isDictionaryFieldAvailableForRecordType({}, "Individual"), true, "unmarked dictionary fields default to Individual");
 assert.equal(isDictionaryFieldAvailableForRecordType({}, "Family"), false, "unmarked fields are not offered for other built-in record types");
 assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["Family"] }, "Family"), true, "Family fields are offered for Family records");
+assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["Individual", "Submitter"] }, "Submitter"), true, "the shared name field is offered for Submitter records");
 assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["Family"] }, "Individual"), false, "Family-only fields are excluded from Individual choices");
 assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["Individual", "Family", "Source"] }, "Source"), true, "shared fields are offered to every declared type");
 assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["all"] }, "Repository"), true, "all-type fields are offered to every built-in type");
