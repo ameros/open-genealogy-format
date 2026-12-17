@@ -609,53 +609,62 @@
     const generationMarkup = data.generations.map((generation, index) => {
       const headingKey = generationNames[generation.index] || "Descendants";
       const heading = t(headingKey);
-      const personIds = new Set(generation.people.map(person => plainId(person.doc.id)));
       const familyConfig = data.meta?.tree?.family || {};
       const partnerFields = configuredFields(familyConfig.partners);
       const partnersForFamily = family => fieldReferences(family, partnerFields);
-      const contextualFamilies = (data.families || []).filter(family => {
-        const id = plainId(family.id);
-        if (renderedFamilyIds.has(id) || !partnersForFamily(family).some(partnerId => personIds.has(partnerId))) return false;
-        renderedFamilyIds.add(id);
-        return true;
-      });
-      const cards = [];
-      generation.people.forEach((person, personIndex) => {
+      const generationPeople = generation.people;
+      const generationIds = new Set(generationPeople.map(person => plainId(person.doc.id)));
+      const familyList = (data.families || []).filter(family => !renderedFamilyIds.has(plainId(family.id)));
+      const renderedCards = [];
+      const renderPerson = (person, headingHtml = "") => {
         let markup = recordMarkup(person.doc, person.roles, data);
-        if (personIndex === 0) {
-          markup = markup.replace(/(<article class="record-card"[^>]*>)/,
-            '$1<h2 class="generation-heading">' +
-            escapeHtml(t("Generation")) + ' ' + (generation.index + 1) + ' — ' + escapeHtml(heading) + '</h2>');
-        }
-        cards.push(markup);
-      });
+        if (headingHtml) markup = markup.replace(/(<article class="record-card"[^>]*>)/, '$1' + headingHtml);
+        return markup;
+      };
+      const renderFamily = (family, addHeading) => {
+        renderedFamilyIds.add(plainId(family.id));
+        const headingHtml = addHeading
+          ? '<h2 class="generation-heading">' + escapeHtml(t("Family relationships")) + '</h2>'
+          : "";
+        return renderPerson({ ...family, type: family.type }, [t("Family relationship record")], headingHtml);
+      };
+      let generationHeadingAdded = false;
       let spouseHeadingAdded = false;
       let familyHeadingAdded = false;
-      for (const family of contextualFamilies) {
-        for (const id of partnersForFamily(family)) {
-          if (personIds.has(id) || renderedSpouseIds.has(id)) continue;
-          const spouse = (data.relatedSpouses || []).find(person => plainId(person.id) === id);
-          if (!spouse) continue;
-          renderedSpouseIds.add(id);
-          let spouseMarkup = recordMarkup(spouse, [t("Spouse")], data);
-          if (!spouseHeadingAdded) {
-            spouseMarkup = spouseMarkup.replace(/(<article class="record-card"[^>]*>)/,
-              '$1<h2 class="generation-heading">' + escapeHtml(t("Spouses")) + '</h2>');
+      for (let personIndex = 0; personIndex < generationPeople.length; personIndex += 2) {
+        const pair = generationPeople.slice(personIndex, personIndex + 2);
+        const pairIds = new Set(pair.map(person => plainId(person.doc.id)));
+        for (const person of pair) {
+          const headingHtml = !generationHeadingAdded
+            ? '<h2 class="generation-heading">' + escapeHtml(t("Generation")) + ' ' +
+              (generation.index + 1) + ' — ' + escapeHtml(heading) + '</h2>'
+            : "";
+          renderedCards.push(renderPerson(person, headingHtml));
+          generationHeadingAdded = true;
+        }
+        const pairFamilies = familyList.filter(family =>
+          partnersForFamily(family).some(id => pairIds.has(id))
+        );
+        for (const family of pairFamilies) {
+          const partnerIds = partnersForFamily(family);
+          for (const id of partnerIds) {
+            if (pairIds.has(id) || renderedSpouseIds.has(id)) continue;
+            const spouse = (data.relatedSpouses || []).find(person => plainId(person.id) === id);
+            if (!spouse) continue;
+            renderedSpouseIds.add(id);
+            const spouseHeading = !spouseHeadingAdded
+              ? '<h2 class="generation-heading">' + escapeHtml(t("Spouses")) + '</h2>'
+              : "";
+            renderedCards.push(renderPerson(spouse, spouseHeading));
             spouseHeadingAdded = true;
           }
-          cards.push(spouseMarkup);
-        }
-        let familyMarkup = recordMarkup(family, [t("Family relationship record")], data);
-        if (!familyHeadingAdded) {
-          familyMarkup = familyMarkup.replace(/(<article class="record-card"[^>]*>)/,
-            '$1<h2 class="generation-heading">' + escapeHtml(t("Family relationships")) + '</h2>');
+          renderedCards.push(renderFamily(family, !familyHeadingAdded));
           familyHeadingAdded = true;
         }
-        cards.push(familyMarkup);
       }
       const pairs = [];
-      for (let cardIndex = 0; cardIndex < cards.length; cardIndex += 2) {
-        pairs.push(cards.slice(cardIndex, cardIndex + 2));
+      for (let cardIndex = 0; cardIndex < renderedCards.length; cardIndex += 2) {
+        pairs.push(renderedCards.slice(cardIndex, cardIndex + 2));
       }
       return '<section class="generation" data-generation="' + (generation.index + 1) + '">' +
         pairs.map((pair, pairIndex) =>
