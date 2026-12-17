@@ -446,14 +446,24 @@ async function run() {
   const ancestryDiagramPalette = await reportPage.locator(".family-diagram svg").first().evaluate(svg => {
     const styles = getComputedStyle(document.documentElement);
     const color = token => styles.getPropertyValue(token).trim();
+    const normalizeColor = value => {
+      const probe = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      const shape = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      shape.style.stroke = value;
+      probe.appendChild(shape);
+      document.body.appendChild(probe);
+      const normalized = getComputedStyle(shape).stroke;
+      probe.remove();
+      return normalized;
+    };
     const stroke = selector => {
       const node = svg.querySelector(selector);
       return node ? getComputedStyle(node).stroke : null;
     };
     return {
-      male: [color("--treeMaleOutline"), stroke(".ogf-gender-male rect")],
-      female: [color("--treeFemaleOutline"), stroke(".ogf-gender-female rect")],
-      family: [color("--treeFamilyOutline"), stroke(".ogf-tree-family-marker")]
+      male: [normalizeColor(color("--treeMaleOutline")), stroke(".ogf-gender-male rect")],
+      female: [normalizeColor(color("--treeFemaleOutline")), stroke(".ogf-gender-female rect")],
+      family: [normalizeColor(color("--treeFamilyOutline")), stroke(".ogf-tree-family-marker")]
     };
   });
   for (const [kind, [themeColor, diagramColor]] of Object.entries(ancestryDiagramPalette)) {
