@@ -189,7 +189,7 @@
     };
     const addTocColumn = (label, generations, section) => {
       const column = a.createElement("section");
-      column.className = "toc-generation";
+      column.className = "toc-column";
       const heading = a.createElement("h3");
       heading.textContent = label;
       column.append(heading);
