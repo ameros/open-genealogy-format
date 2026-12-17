@@ -7,7 +7,11 @@ id: "@dictionary@"
 type: Dictionary
 
 # Jména a identita
-name: "Celé jméno — Zaznamenané jméno"
+name:
+  label: "Celé jméno — Zaznamenané jméno"
+  record_types:
+    - Individual
+    - Submitter
 given_name: "Jméno — Křestní nebo osobní jména"
 surname: "Příjmení — Rodinné příjmení"
 nickname: "Přezdívka — Neformální nebo alternativní jméno"
