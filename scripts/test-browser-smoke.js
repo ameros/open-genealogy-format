@@ -638,7 +638,7 @@ async function run() {
   assert.ok(combinedTocPeople.every(id => combinedReportPeople.includes(id)),
     "Every person listed in the combined Contents must be a direct Individual card in the corresponding section.");
   for (const id of combinedTocPeople) {
-    assert.equal(await combinedPage.locator("#" + CSS.escape(id)).count(), 1,
+    assert.equal(await combinedPage.locator(`[id="${id}"]`).count(), 1,
       "Every person listed in the combined Contents must link to a unique Individual card.");
   }
   const combinedOpeningCards = combinedPage.locator(".combined-proband .generation .record-card");
