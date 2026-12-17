@@ -159,10 +159,39 @@
     toc.className = "report-toc combined-toc";
     const tocTitle = a.createElement("h2"); tocTitle.textContent = t("Contents"); toc.append(tocTitle);
     const tocList = a.createElement("ol");
-    const tocItems = [{label:t("Proband"), id:personAnchor(probandId)}, ...branches.map((b,i)=>({label:t(b.key),id:"combined-branch-"+i}))];
-    tocItems.forEach(item => {
-      const li=a.createElement("li"), link=a.createElement("a");
-      link.href="#"+item.id; link.textContent=item.label; li.append(link); tocList.append(li);
+    const appendPeople = (list, section) => {
+      const seen = new Set();
+      section.querySelectorAll('.record-card h3[id^="person-"]').forEach(personHeading => {
+        const id = personHeading.id;
+        if (!id || seen.has(id)) return;
+        seen.add(id);
+        const item = a.createElement("li");
+        const link = a.createElement("a");
+        link.href = "#" + id;
+        link.textContent = personHeading.textContent.trim();
+        item.append(link);
+        list.append(item);
+      });
+    };
+    const probandItem = a.createElement("li");
+    const probandLink = a.createElement("a");
+    probandLink.href = "#" + personAnchor(probandId);
+    probandLink.textContent = t("Proband");
+    probandItem.append(probandLink);
+    const probandPeople = a.createElement("ol");
+    appendPeople(probandPeople, probandSection);
+    probandItem.append(probandPeople);
+    tocList.append(probandItem);
+    branches.forEach((branch, index) => {
+      const item = a.createElement("li");
+      const link = a.createElement("a");
+      link.href = "#combined-branch-" + index;
+      link.textContent = t(branch.key);
+      item.append(link);
+      const people = a.createElement("ol");
+      appendPeople(people, branch.node);
+      item.append(people);
+      tocList.append(item);
     });
     toc.append(tocList);
 
