@@ -2748,7 +2748,13 @@ function createDictionaryGroup(groupId = 1) {
   const section = document.createElement("section");
   section.className = "dictionary-group-section";
   section.dataset.groupId = String(groupId);
-  section.innerHTML = '<div class="dictionary-group-header"><button type="button" class="dictionary-drag-handle group-drag-handle" draggable="true" title="Drag to reorder group" aria-label="Drag to reorder group"><span aria-hidden="true">⠿</span></button><span class="dictionary-group-hint">Drag to reorder this section; drag fields between sections</span><button type="button" class="icon-button dictionary-remove-group" title="Remove empty section" aria-label="Remove empty section"><i class="icon-trash-2" aria-hidden="true"></i></button></div><div class="dictionary-group-fields"></div>';
+  section.innerHTML = '<div class="dictionary-group-header"><button type="button" class="dictionary-drag-handle group-drag-handle" draggable="true" title="Drag to reorder section" aria-label="Drag to reorder section"><span aria-hidden="true">⠿</span></button><span class="dictionary-group-hint">Section</span><button type="button" class="secondary dictionary-add-field-to-group"><i class="icon-plus" aria-hidden="true"></i> Add field here</button><button type="button" class="icon-button dictionary-remove-group" title="Remove empty section" aria-label="Remove empty section"><i class="icon-trash-2" aria-hidden="true"></i></button></div><div class="dictionary-group-fields"></div>';
+  section.querySelector(".dictionary-add-field-to-group").addEventListener("click", () => {
+    const row = addDictionaryEditorRow("", "", "", "", ["Individual"], section);
+    installDictionaryFieldDropTargets();
+    row.querySelector(".dict-key").focus();
+    row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
   section.querySelector(".dictionary-remove-group").addEventListener("click", () => {
     if (section.querySelector(".dictionary-row")) { alert("Move or remove the fields in this group before removing it."); return; }
     section.remove();
@@ -2859,7 +2865,7 @@ document.getElementById("edit-dictionary-btn").addEventListener("click", openDic
 document.getElementById("close-dictionary-btn").addEventListener("click", () => dictionaryModal.classList.remove("open"));
 document.getElementById("cancel-dictionary-btn").addEventListener("click", () => dictionaryModal.classList.remove("open"));
 document.getElementById("add-dictionary-row-btn").addEventListener("click", () => {
-  const section = dictionaryRowsEl.querySelector(".dictionary-group-section:last-child") || createDictionaryGroup("General");
+  const section = dictionaryRowsEl.querySelector(".dictionary-group-section:last-child") || createDictionaryGroup();
   addDictionaryEditorRow("", "", "", "", ["Individual"], section);
 });
 document.getElementById("add-dictionary-group-btn").addEventListener("click", () => {
