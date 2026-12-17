@@ -1,3 +1,9 @@
+## [1.16.4] - Unreleased
+
+### Changed
+- Replaced extended ancestor and descendant relationship names in PDF generation headings with localized direct-ancestor and direct-descendant labels at each generation level. Generation numbers communicate distance, avoiding language-specific great-grandparent/great-grandchild constructions.
+- Added direct-descendant translations and removed obsolete extended-generation translation entries across all 11 supported Viewer languages.
+
 ## [1.16.3] - Unreleased
 
 ### Fixed
