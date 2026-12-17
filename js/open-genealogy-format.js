@@ -1097,20 +1097,14 @@ function rebuildFromEditor() {
           const companionBase = e.key.endsWith("_values") ? e.key.slice(0, -7) : "";
           // A *_values entry is metadata for its base field, not a field itself.
           if (companionBase && dictionaryEntries.has(companionBase)) continue;
-          const definition = e.value && typeof e.value === "object" && !Array.isArray(e.value) ? e.value : null;
-          const raw = String(definition ? (definition.label ?? "") : (e.value || ""));
-          const parts = raw.split(/\\s+[—–-]\\s+/);
-          const declaredTypes = definition?.record_types;
-          const recordTypes = declaredTypes === "all" ? ["all"] :
-            (Array.isArray(declaredTypes) ? declaredTypes.map(type => String(type).trim()).filter(Boolean) :
-              (typeof declaredTypes === "string" && declaredTypes.trim() ? [declaredTypes.trim()] : ["Individual"]));
+          const raw = String(e.value || "");
+          const parts = raw.split(/\s+[—–-]\s+/);
           const valuesEntry = dictionaryEntries.get(e.key + "_values");
           state.dict[e.key] = {
             label: parts.length > 1 ? parts[0].trim() : (raw || formatKeyLabel(e.key)),
             desc: parts.length > 1 ? parts.slice(1).join(" - ").trim() : "",
             group: e.group,
             order: Object.keys(state.dict).length,
-            recordTypes,
             values: valuesEntry ? parseDictionaryValues(valuesEntry.value) : null
           };
         }
@@ -1275,16 +1269,6 @@ function renderDirectory({ autoSelect = true } = {}) {
 // Resolve a record's structured root (for example `wydarzenia`) against
 // the dictionary's flattened child keys (for example `wydarzenia_typ`).
 // The earliest matching child determines the root's dictionary position.
-const BUILT_IN_RECORD_TYPES = new Set(["Individual", "Family", "Source", "Repository", "Submitter"]);
-
-function isDictionaryFieldAvailableForRecordType(info, recordType) {
-  // Type hints guide only the Add Field picker. Custom record types remain
-  // unrestricted, and existing record fields are never rejected.
-  if (!BUILT_IN_RECORD_TYPES.has(String(recordType || ""))) return true;
-  const types = Array.isArray(info?.recordTypes) ? info.recordTypes : ["Individual"];
-  return types.includes("all") || types.includes(String(recordType || ""));
-}
-
 function getDictionaryInfoForRecordKey(recordKey) {
   if (state.dict[recordKey]) return state.dict[recordKey];
   const prefix = `${recordKey}_`;
@@ -1847,9 +1831,7 @@ function renderEditorCard(container, doc) {
   const rowsEl = card.querySelector("#edit-rows");
   // Dotted dictionary paths describe nested children; they are labels and
   // descriptions for structured values, not standalone top-level card fields.
-  const dictionaryOptions = Object.keys(state.dict).filter(key =>
-    !key.includes(".") && isDictionaryFieldAvailableForRecordType(state.dict[key], doc.type)
-  ).sort((a, b) => {
+  const dictionaryOptions = Object.keys(state.dict).filter(key => !key.includes(".")).sort((a, b) => {
     const ga = Number(state.dict[a].group) || 0, gb = Number(state.dict[b].group) || 0;
     return ga - gb || (Number(state.dict[a].order) || 0) - (Number(state.dict[b].order) || 0);
   });
@@ -2744,7 +2726,7 @@ document.getElementById("apply-replacer-btn").addEventListener("click", () => {
 const dictionaryModal = document.getElementById("dictionary-modal");
 const dictionaryRowsEl = document.getElementById("dictionary-rows");
 
-function addDictionaryEditorRow(key = "", label = "", desc = "", group = 1, choices = "", groupLabel = "") {
+function addDictionaryEditorRow(key = "", label = "", desc = "", group = 1, choices = "", groupLabel = "", recordTypes = "") {
   const row = document.createElement("div");
   row.className = "dictionary-row";
   row.innerHTML = `
@@ -2752,6 +2734,7 @@ function addDictionaryEditorRow(key = "", label = "", desc = "", group = 1, choi
     <input class="dict-label" type="text" value="${escapeHtml(label)}" placeholder="Field label">
     <input class="dict-desc" type="text" value="${escapeHtml(desc)}" placeholder="Optional description">
     <input class="dict-choices" type="text" value="${escapeHtml(choices)}" placeholder="M=Male | F=Female" title="Optional code=label choices, separated by |">
+    <input class="dict-types" type="text" value="${escapeHtml(recordTypes)}" placeholder="Record types (blank = Individual)" title="Comma-separated record types; use all for every built-in type">
     <input class="dict-group" type="number" min="1" step="1" value="${Number(group) || 1}" title="Display group number">
     <input class="dict-group-label" type="text" value="${escapeHtml(groupLabel)}" placeholder="Group name" title="Card section heading">
     <div class="dict-order-controls">
@@ -2809,13 +2792,17 @@ function openDictionaryEditor() {
       if (entry.key === "id" || entry.key === "type" || /^__group_\d+$/.test(entry.key)) continue;
       const baseKey = entry.key.endsWith("_values") ? entry.key.slice(0, -7) : "";
       if (baseKey && entriesByKey.has(baseKey)) continue;
-      const raw = String(entry.value ?? "");
-      const parts = raw.split(/\s+[—-]\s+/);
+      const definition = entry.value && typeof entry.value === "object" && !Array.isArray(entry.value) ? entry.value : null;
+      const raw = String(definition ? (definition.label ?? "") : (entry.value ?? ""));
+      const parts = raw.split(/\\s+[—-]\\s+/);
+      const declaredTypes = definition?.record_types;
+      const recordTypes = Array.isArray(declaredTypes) ? declaredTypes.join(", ") :
+        (typeof declaredTypes === "string" ? declaredTypes : "");
       const choicesEntry = entriesByKey.get(entry.key + "_values");
       addDictionaryEditorRow(entry.key, parts.length > 1 ? parts[0].trim() : raw,
         parts.length > 1 ? parts.slice(1).join(" - ").trim() : "", entry.group,
         choicesEntry ? String(choicesEntry.value ?? "") : "",
-        groupLabels.get(Number(entry.group) || 1) || "");
+        groupLabels.get(Number(entry.group) || 1) || "", recordTypes);
     }
   }
   dictionaryModal.classList.add("open");
@@ -2840,6 +2827,7 @@ document.getElementById("save-dictionary-btn").addEventListener("click", () => {
     const label = row.querySelector(".dict-label").value.trim();
     const desc = row.querySelector(".dict-desc").value.trim();
     const choicesRaw = row.querySelector(".dict-choices").value.trim();
+    const recordTypesRaw = row.querySelector(".dict-types").value.trim();
     const group = Math.max(1, Number(row.querySelector(".dict-group").value) || 1);
     const groupLabel = row.querySelector(".dict-group-label").value.trim();
     if (groupLabel && !groupLabels.has(group)) groupLabels.set(group, groupLabel);
@@ -2853,7 +2841,19 @@ document.getElementById("save-dictionary-btn").addEventListener("click", () => {
       return;
     }
     keys.add(key);
-    entries.push({ key, value: label + (desc ? " — " + desc : ""), group });
+    const dictionaryLabel = label + (desc ? " — " + desc : "");
+    if (recordTypesRaw) {
+      const recordTypes = recordTypesRaw.split(",").map(type => type.trim()).filter(Boolean);
+      const allowedTypes = new Set(["Individual", "Family", "Source", "Repository", "Submitter", "all"]);
+      if (!recordTypes.length || recordTypes.some(type => !allowedTypes.has(type)) ||
+          (recordTypes.includes("all") && recordTypes.length > 1)) {
+        error = `Invalid record types for ${key}. Use Individual, Family, Source, Repository, Submitter, or all.`;
+        return;
+      }
+      entries.push({ key, value: { label: dictionaryLabel, record_types: recordTypes.includes("all") ? "all" : recordTypes }, group });
+    } else {
+      entries.push({ key, value: dictionaryLabel, group });
+    }
     if (choicesRaw) {
       const parsed = parseDictionaryValues(choicesRaw);
       const choiceParts = choicesRaw.split("|").map(part => part.trim()).filter(Boolean);
