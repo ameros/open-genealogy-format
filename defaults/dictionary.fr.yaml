@@ -45,31 +45,77 @@ burial_place: "Lieu d’inhumation — Lieu associé à l’inhumation"
 source_reference: "Référence de source — Référence vers une source"
 
 # Médias partagés
-image_file: "Fichier image — Champ média partagé pour les personnes, familles et sources"
-image_title: "Légende de l’image — Légende ou crédit sous le portrait"
+image_file:
+  label: "Fichier image — Champ média partagé pour les personnes, familles et sources"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Légende de l’image — Légende ou crédit sous le portrait"
+  record_types:
+    - Individual
+    - Family
+    - Source
 
 # FAMILLE
 
 # Partenaires et enfants
-husband: "Mari — Personne enregistrée comme mari"
-wife: "Épouse — Personne enregistrée comme épouse"
-children: "Enfants — Enfants de la famille"
+husband:
+  label: "Mari — Personne enregistrée comme mari"
+  record_types:
+    - Family
+wife:
+  label: "Épouse — Personne enregistrée comme épouse"
+  record_types:
+    - Family
+children:
+  label: "Enfants — Enfants de la famille"
+  record_types:
+    - Family
 # Mariage
-marriage_date: "Date de mariage — Date associée au mariage"
-marriage_place: "Lieu du mariage — Lieu associé au mariage"
+marriage_date:
+  label: "Date de mariage — Date associée au mariage"
+  record_types:
+    - Family
+marriage_place:
+  label: "Lieu du mariage — Lieu associé au mariage"
+  record_types:
+    - Family
 # Divorce
-divorce: "Divorcé — Événement de divorce enregistré"
-divorce_date: "Date de divorce — Date associée au divorce"
+divorce:
+  label: "Divorcé — Événement de divorce enregistré"
+  record_types:
+    - Family
+divorce_date:
+  label: "Date de divorce — Date associée au divorce"
+  record_types:
+    - Family
 
 # SOURCES
 
 # Sources
-source_title: "Titre de la source — Titre d’une source"
-source_text: "Texte de la source — Texte transcrit ou associé à une source"
+source_title:
+  label: "Titre de la source — Titre d’une source"
+  record_types:
+    - Source
+source_text:
+  label: "Texte de la source — Texte transcrit ou associé à une source"
+  record_types:
+    - Source
 
 # DÉPÔTS
-repository_name: "Nom du dépôt — Nom de l’institution conservant une source"
-repository_website: "Site du dépôt — Site web du dépôt"
+repository_name:
+  label: "Nom du dépôt — Nom de l’institution conservant une source"
+  record_types:
+    - Repository
+repository_website:
+  label: "Site du dépôt — Site web du dépôt"
+  record_types:
+    - Repository
 
 # DÉPOSANT
-individual: "Personne liée — Personne associée à ce déclarant, le cas échéant"
+individual:
+  label: "Personne liée — Personne associée à ce déclarant, le cas échéant"
+  record_types:
+    - Submitter
