@@ -177,12 +177,12 @@
     "Starting person": "Osoba wyjściowa",
     "generations": "pokolenia",
     "Generation": "Pokolenie",
-    "Proband and siblings": "Proband i rodzeństwo",
+    "Proband and siblings": "Probant i rodzeństwo",
     "Parents": "Rodzice",
     "Grandparents": "Dziadkowie",
     "Direct ancestors": "Bezpośredni przodkowie",
     "Proband": "Probant",
-    "Sibling of proband": "Rodzeństwo probanda",
+    "Sibling of proband": "Rodzeństwo probanta",
     "Parent": "Rodzic",
     "Ancestor": "Przodek",
     "Family": "Rodzina",
@@ -233,7 +233,8 @@
     "Please allow pop-ups to open the family book.": "Zezwól na wyskakujące okienka, aby otworzyć księgę rodzinną.",
     "Preparing family book…": "Przygotowywanie księgi rodzinnej…",
     "Ancestor generations": "Pokolenia przodków",
-    "Descendant generations": "Pokolenia potomków"
+    "Descendant generations": "Pokolenia potomków",
+    "Family relationships": "Relacje rodzinne"
   },
   "dictionaryLabels": {
     "name": "Imię i nazwisko",
