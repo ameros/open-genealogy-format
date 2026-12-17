@@ -355,24 +355,11 @@ async function run() {
   await firstPersonLink.click();
   assert.equal(await reportPage.evaluate(() => location.hash), targetHash,
     "Relationship links should navigate to the corresponding Family card.");
-  assert.ok(await reportPage.locator(".related-spouses .record-card").count() > 0,
-    "The proband's spouse should be included as a related person so the spouse link has a destination.");
+  assert.ok(await reportPage.locator(".generation-spouses .record-card").count() > 0,
+    "The proband's spouse should appear inside the proband's generation context.");
   assert.match(reportText, /Małżonkowie/);
-  const ancestrySectionOrder = await reportPage.locator("main").evaluate(main => {
-    const firstGeneration = main.querySelector(".generation");
-    const spouseSection = main.querySelector(".related-spouses");
-    const nextGeneration = [...main.querySelectorAll(".generation")].find(node => node !== firstGeneration);
-    return {
-      spouseAfterFirst: !!firstGeneration && !!spouseSection &&
-        Boolean(firstGeneration.compareDocumentPosition(spouseSection) & Node.DOCUMENT_POSITION_FOLLOWING),
-      spouseBeforeNext: !nextGeneration || Boolean(spouseSection.compareDocumentPosition(nextGeneration) & Node.DOCUMENT_POSITION_FOLLOWING),
-      spouseBreakBefore: spouseSection ? getComputedStyle(spouseSection).breakBefore : null
-    };
-  });
-  assert.ok(ancestrySectionOrder.spouseAfterFirst && ancestrySectionOrder.spouseBeforeNext,
-    "The ancestry report should place spouses immediately after the proband and siblings, before later generations.");
-  assert.equal(ancestrySectionOrder.spouseBreakBefore, "auto",
-    "The spouse section should continue after the opening generation instead of forcing a new page.");
+  assert.ok(await reportPage.locator(".generation-families .family-diagram").count() > 0,
+    "Family diagrams should appear beside the partner and spouse records in their generation context.");
   const sourceCard = reportPage.locator(".related-sources .record-card").filter({ hasText: "inaugural address" });
   assert.equal(await sourceCard.count(), 1,
     "Sources referenced by included Individual records should have their own cards in the report.");
@@ -449,8 +436,8 @@ async function run() {
     "A spouse's separate marriage must not be included in an ancestry report when that spouse is only related through the proband.");
   const familyDiagrams = reportPage.locator(".family-diagram svg");
   assert.ok(await familyDiagrams.count() > 0, "Family record cards with linked partners or children should render compact relationship diagrams.");
-  assert.equal(await reportPage.locator(".family-diagram").count(), await reportPage.locator(".relationships .record-card").count(),
-    "Each included Family record should have one compact relationship diagram when its relationships resolve.");
+  assert.equal(await reportPage.locator(".family-diagram").count(), await reportPage.locator(".generation-families .record-card").count(),
+    "Each included Family record should appear once beside its partner generation.");
   assert.ok(await reportPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').count() > 0,
     "Diagram person nodes should link to their corresponding Individual cards.");
   const ancestryDiagramPalette = await reportPage.locator(".family-diagram svg").first().evaluate(svg => {
@@ -545,8 +532,8 @@ async function run() {
   assert.match(descendantsText, /Ta książka przedstawia wszystkich bezpośrednich potomków tej osoby/);
   assert.match(descendantsText, /Children|Child|Grandchildren|Grandchild|Dzieci|Wnuki/,
     "The descendant report should include the proband's next generation when known.");
-  assert.ok(await descendantsPage.locator(".relationships .record-card").count() > 0,
-    "The descendant report should include the original Family relationship records.");
+  assert.ok(await descendantsPage.locator(".generation-families .record-card").count() > 0,
+    "The descendant report should place Family relationship records beside their partner generation.");
   const descendantDiagrams = descendantsPage.locator(".family-diagram svg");
   assert.ok(await descendantDiagrams.count() > 0,
     "Descendant Family records should render compact relationship diagrams.");
@@ -609,16 +596,7 @@ async function run() {
   , { timeout: 20000 });
   const combinedText = await combinedPage.locator("body").innerText();
   assert.match(combinedText, /John F\. Kennedy/);
-  const combinedOpeningOrder = await combinedPage.locator("main").evaluate(main => {
-    const children = [...main.children];
-    return {
-      proband: children.findIndex(node => node.classList.contains("combined-proband")),
-      spouses: children.findIndex(node => node.classList.contains("related-spouses"))
-    };
-  });
-  assert.equal(combinedOpeningOrder.spouses, combinedOpeningOrder.proband + 1,
-    "The complete family report should place spouses directly after the proband-and-siblings opening section.");
-  const combinedSpouseCards = combinedPage.locator(".related-spouses .record-card");
+  const combinedSpouseCards = combinedPage.locator(".combined-proband .generation-spouses .record-card");
   assert.ok(await combinedSpouseCards.count() > 0,
     "The complete family report must retain the proband's spouse Individual cards.");
   const combinedSpouseAnchors = await combinedSpouseCards.locator("h3[id]").evaluateAll(nodes =>
@@ -628,8 +606,8 @@ async function run() {
   for (const id of combinedSpouseAnchors) {
     assert.equal(await combinedPage.locator("#" + CSS.escape(id)).count(), 1,
       "Every spouse card must have a unique, resolvable Individual anchor.");
-    assert.ok(await combinedPage.locator('.family-diagram a[href="#' + id + '"]').count() > 0,
-      "Every included spouse must be clickable from the corresponding Family diagram.");
+    assert.ok(await combinedPage.locator('.combined-proband .generation-families .family-diagram a[href="#' + id + '"]').count() > 0,
+      "Every included spouse must be clickable from the Family diagram in the same generation context.");
   }
   assert.ok(await combinedPage.locator(".combined-proband .record-card").count() > 1,
     "The opening generation must include the proband and the proband's siblings.");
