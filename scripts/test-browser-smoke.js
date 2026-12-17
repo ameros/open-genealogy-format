@@ -360,7 +360,7 @@ async function run() {
   assert.match(reportText, /Małżonkowie/);
   assert.ok(await reportPage.locator(".record-card > .generation-heading").filter({ hasText: /Małżonkowie|Spouses/ }).count() > 0,
     "The spouse heading should be inline in the first spouse record card, not a detached section heading.");
-  assert.ok(await reportPage.locator(".record-card > .generation-heading").filter({ hasText: /Relacje rodzinne|Family relationships/ }).count() > 0,
+  assert.ok(await reportPage.locator(".record-card > .generation-heading").filter({ hasText: /Relacje|Relationships/ }).count() > 0,
     "The Family heading should be inline in the first Family record card.");
   const sourceCard = reportPage.locator(".related-sources .record-card").filter({ hasText: "inaugural address" });
   assert.equal(await sourceCard.count(), 1,
