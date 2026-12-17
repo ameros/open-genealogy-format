@@ -23,6 +23,9 @@ assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["Individual
 assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["all"] }, "Repository"), true, "all-type fields are offered to every built-in type");
 assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["Family"] }, "CustomRecord"), true, "custom record types remain unrestricted");
 assert.ok(viewerAppSourceForHelper.includes("definition?.record_types"), "dictionary object definitions expose optional record_types metadata");
+assert.ok(viewerAppSourceForHelper.includes('const raw = String(definition ? (definition.label ?? "") : (e.value ?? ""))'), "dictionary labels are read from structured definitions instead of stringifying objects");
+assert.ok(viewerAppSourceForHelper.includes('recordTypes,\\n            values:'), "parsed dictionary entries retain their record-type guidance");
+
 assert.ok(viewerAppSourceForHelper.includes('class="dict-types"'), "Dictionary editor exposes record-type guidance");
 assert.ok(viewerAppSourceForHelper.includes('record_types: recordTypes.includes("all") ? "all" : recordTypes'), "Dictionary editor saves record-type guidance without flattening it into a label");
 assert.ok(viewerAppSourceForHelper.includes('definition ? (definition.label ?? "")'), "Dictionary editor reads labels from structured dictionary definitions");
