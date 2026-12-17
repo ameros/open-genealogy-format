@@ -201,11 +201,11 @@
       ));
       tocColumns.append(column);
     };
-    const probandGeneration = ancestry.generations.find(generation => generation.index === 0);
-    addTocColumn(t("Proband"), probandGeneration ? [{
+    const tocProbandGeneration = ancestry.generations.find(generation => generation.index === 0);
+    addTocColumn(t("Proband"), tocProbandGeneration ? [{
       index: 0,
       label: "Proband and siblings",
-      people: probandGeneration.people.filter(person => plainId(person.doc.id) === probandId)
+      people: tocProbandGeneration.people.filter(person => plainId(person.doc.id) === probandId)
     }] : [], probandSection);
     const descendantGenerations = descendants.generations.filter(generation => generation.index > 0)
       .map(generation => ({...generation, label: ["Proband", "Children", "Grandchildren", "Great-grandchildren"][generation.index] || "Descendants"}));
