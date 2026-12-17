@@ -44,31 +44,77 @@ burial_place: "Place of burial — Place associated with the burial event"
 source_reference: "Source reference — Reference to a Source record"
 
 # Shared media
-image_file: "Image file — Shared image/media field used for Individual, Family and Source records"
-image_title: "Image caption — Caption or credit displayed beneath the configured record portrait"
+image_file:
+  label: "Image file — Shared image/media field used for Individual, Family and Source records"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Image caption — Caption or credit displayed beneath the configured record portrait"
+  record_types:
+    - Individual
+    - Family
+    - Source
 
 # FAMILY
 
 # Partners and children
-husband: "Husband"
-wife: "Wife"
-children: "Children"
+husband:
+  label: "Husband"
+  record_types:
+    - Family
+wife:
+  label: "Wife"
+  record_types:
+    - Family
+children:
+  label: "Children"
+  record_types:
+    - Family
 # Marriage
-marriage_date: "Date of marriage — Date associated with the marriage event"
-marriage_place: "Place of marriage — Place associated with the marriage event"
+marriage_date:
+  label: "Date of marriage — Date associated with the marriage event"
+  record_types:
+    - Family
+marriage_place:
+  label: "Place of marriage — Place associated with the marriage event"
+  record_types:
+    - Family
 # Divorce
-divorce: "Divorced — A divorce event recorded for the family"
-divorce_date: "Date of divorce — Date associated with the divorce event"
+divorce:
+  label: "Divorced — A divorce event recorded for the family"
+  record_types:
+    - Family
+divorce_date:
+  label: "Date of divorce — Date associated with the divorce event"
+  record_types:
+    - Family
 
 # SOURCES
 
 # Sources
-source_title: "Source title — Title of a source record"
-source_text: "Source text — Text transcribed or associated with a source"
+source_title:
+  label: "Source title — Title of a source record"
+  record_types:
+    - Source
+source_text:
+  label: "Source text — Text transcribed or associated with a source"
+  record_types:
+    - Source
 
 # REPOSITORIES
-repository_name: "Repository name — Name of the institution holding a source"
-repository_website: "Repository website — Website of the repository"
+repository_name:
+  label: "Repository name — Name of the institution holding a source"
+  record_types:
+    - Repository
+repository_website:
+  label: "Repository website — Website of the repository"
+  record_types:
+    - Repository
 
 # SUBMITTER
-individual: "Related Individual — Individual record associated with this submitter, when applicable"
+individual:
+  label: "Related Individual — Individual record associated with this submitter, when applicable"
+  record_types:
+    - Submitter
