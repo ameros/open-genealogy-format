@@ -650,6 +650,8 @@
           '</ol></section>';
       }).join("") + '</div></section>';
 
+    const renderedFamilyIds = new Set();
+    const renderedSpouseIds = new Set();
     const generationMarkup = data.generations.map((generation, index) => {
       const headingKey = generationNames[generation.index] || "Direct ancestors";
       const heading = t(headingKey);
@@ -657,9 +659,12 @@
       const familyConfig = data.meta?.tree?.family || {};
       const partnerFields = configuredFields(familyConfig.partners);
       const partnersForFamily = family => fieldReferences(family, partnerFields);
-      const contextualFamilies = (data.families || []).filter(family =>
-        partnersForFamily(family).some(id => personIds.has(id))
-      );
+      const contextualFamilies = (data.families || []).filter(family => {
+        const id = plainId(family.id);
+        if (renderedFamilyIds.has(id) || !partnersForFamily(family).some(partnerId => personIds.has(partnerId))) return false;
+        renderedFamilyIds.add(id);
+        return true;
+      });
       const cards = [];
       generation.people.forEach((person, personIndex) => {
         let markup = recordMarkup(person.doc, person.roles, data);
@@ -674,9 +679,10 @@
       let familyHeadingAdded = false;
       for (const family of contextualFamilies) {
         for (const id of partnersForFamily(family)) {
-          if (personIds.has(id)) continue;
+          if (personIds.has(id) || renderedSpouseIds.has(id)) continue;
           const spouse = (data.relatedSpouses || []).find(person => plainId(person.id) === id);
           if (!spouse) continue;
+          renderedSpouseIds.add(id);
           let spouseMarkup = recordMarkup(spouse, [t("Spouse")], data);
           if (!spouseHeadingAdded) {
             spouseMarkup = spouseMarkup.replace(/(<article class="record-card"[^>]*>)/,
