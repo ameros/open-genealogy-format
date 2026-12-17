@@ -653,7 +653,7 @@ async function run() {
   assert.ok(combinedSpouseAnchors.length > 0,
     "The opening Family diagram must retain clickable spouse nodes.");
   for (const id of combinedSpouseAnchors) {
-    assert.equal(await combinedPage.locator("#" + CSS.escape(id)).count(), 1,
+    assert.equal(await combinedPage.locator(`[id="${id}"]`).count(), 1,
       "Every clickable spouse node must have a unique, resolvable Individual card anchor.");
   }
   assert.ok(await combinedPage.locator(".combined-proband .record-card").count() > 1,
