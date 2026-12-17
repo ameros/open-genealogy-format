@@ -438,6 +438,24 @@ async function run() {
     "Each included Family record should have one compact relationship diagram when its relationships resolve.");
   assert.ok(await reportPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').count() > 0,
     "Diagram person nodes should link to their corresponding Individual cards.");
+  const ancestryDiagramPalette = await reportPage.locator(".family-diagram svg").first().evaluate(svg => {
+    const styles = getComputedStyle(document.documentElement);
+    const color = token => styles.getPropertyValue(token).trim();
+    const stroke = selector => {
+      const node = svg.querySelector(selector);
+      return node ? getComputedStyle(node).stroke : null;
+    };
+    return {
+      male: [color("--treeMaleOutline"), stroke(".ogf-gender-male rect")],
+      female: [color("--treeFemaleOutline"), stroke(".ogf-gender-female rect")],
+      family: [color("--treeFamilyOutline"), stroke(".ogf-tree-family-marker")]
+    };
+  });
+  for (const [kind, [themeColor, diagramColor]] of Object.entries(ancestryDiagramPalette)) {
+    assert.ok(themeColor, "The standalone PDF report must carry the selected tree palette token for " + kind + ".");
+    assert.equal(diagramColor, themeColor,
+      "The ancestry PDF " + kind + " diagram color must match the selected tree palette exactly.");
+  }
   const ancestryDiagramImageSources = await reportPage.locator(".family-diagram image").evaluateAll(nodes =>
     nodes.map(node => node.getAttribute("href") || node.getAttributeNS("http://www.w3.org/1999/xlink", "href")));
   assert.ok(ancestryDiagramImageSources.length > 0, "The ancestry family diagrams should include available portraits.");
