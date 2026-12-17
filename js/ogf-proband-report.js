@@ -178,7 +178,9 @@
         const item = a.createElement("li");
         const link = a.createElement("a");
         link.href = "#" + id;
-        link.textContent = displayTitle(person.doc);
+        const nameHeading = personHeading.cloneNode(true);
+        nameHeading.querySelectorAll(".person-gender").forEach(symbol => symbol.remove());
+        link.textContent = nameHeading.textContent.trim();
         item.append(link);
         people.append(item);
       });
