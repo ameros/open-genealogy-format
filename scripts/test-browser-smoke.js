@@ -548,7 +548,7 @@ async function run() {
     "The descendant report should include the proband's next generation when known.");
   assert.ok(await descendantsPage.locator(".generation .family-diagram").count() > 0,
     "The descendant report should interleave Family diagrams with the relevant generation's person cards.");
-  assert.ok(await descendantsPage.locator(".record-card > .generation-heading").filter({ hasText: /Relacje rodzinne|Family relationships/ }).count() > 0,
+  assert.ok(await descendantsPage.locator(".record-card > .generation-heading").filter({ hasText: /Relacje|Relationships/ }).count() > 0,
     "The descendant Family heading should be inline in its first Family record card.");
   const descendantDiagrams = descendantsPage.locator(".family-diagram svg");
   assert.ok(await descendantDiagrams.count() > 0,
