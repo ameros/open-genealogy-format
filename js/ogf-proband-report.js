@@ -160,9 +160,15 @@
     const tocTitle = a.createElement("h2"); tocTitle.textContent = t("Contents"); toc.append(tocTitle);
     const tocColumns = a.createElement("div");
     tocColumns.className = "toc-generations";
-    const appendPeople = (list, section, directPersonIds) => {
-      const headings = new Map([...section.querySelectorAll('.record-card h3[id^="person-"]')]
-        .map(personHeading => [personHeading.id, personHeading]));
+    const personHeadingMap = section => new Map([...section.querySelectorAll('.record-card h3[id^="person-"]')]
+      .map(personHeading => [personHeading.id, personHeading]));
+    const appendGeneration = (column, generationLabel, section, directPersonIds) => {
+      const headings = personHeadingMap(section);
+      const generationBlock = a.createElement("section");
+      generationBlock.className = "toc-generation";
+      const heading = a.createElement("h3");
+      heading.textContent = generationLabel;
+      const people = a.createElement("ol");
       const seen = new Set();
       directPersonIds.forEach(personId => {
         const id = personAnchor(personId);
@@ -174,28 +180,41 @@
         link.href = "#" + id;
         link.textContent = personHeading.textContent.trim();
         item.append(link);
-        list.append(item);
+        people.append(item);
       });
+      if (people.childElementCount) {
+        generationBlock.append(heading, people);
+        column.append(generationBlock);
+      }
     };
-    const addTocColumn = (label, section, directPersonIds) => {
+    const addTocColumn = (label, generations, section) => {
       const column = a.createElement("section");
       column.className = "toc-generation";
       const heading = a.createElement("h3");
       heading.textContent = label;
-      const people = a.createElement("ol");
-      appendPeople(people, section, directPersonIds);
-      column.append(heading, people);
+      column.append(heading);
+      generations.forEach(generation => appendGeneration(
+        column,
+        t("Generation") + " " + (generation.index + 1) + " — " + t(generation.label),
+        section,
+        generation.people.map(person => plainId(person.doc.id))
+      ));
       tocColumns.append(column);
     };
-    addTocColumn(t("Proband"), probandSection, [probandId]);
-    branches.forEach(branch => {
-      const directPeople = branch.key === "Ancestors"
-        ? ancestry.generations.filter(generation => generation.index > 0)
-          .flatMap(generation => generation.people.map(person => plainId(person.doc.id)))
-        : descendants.generations.filter(generation => generation.index > 0)
-          .flatMap(generation => generation.people.map(person => plainId(person.doc.id)));
-      addTocColumn(t(branch.key), branch.node, directPeople);
-    });
+    const probandGeneration = ancestry.generations.find(generation => generation.index === 0);
+    addTocColumn(t("Proband"), probandGeneration ? [{
+      index: 0,
+      label: "Proband and siblings",
+      people: probandGeneration.people.filter(person => plainId(person.doc.id) === probandId)
+    }] : [], probandSection);
+    const descendantGenerations = descendants.generations.filter(generation => generation.index > 0)
+      .map(generation => ({...generation, label: ["Proband", "Children", "Grandchildren", "Great-grandchildren"][generation.index] || "Descendants"}));
+    const ancestorGenerations = ancestry.generations.filter(generation => generation.index > 0)
+      .map(generation => ({...generation, label: ["Proband and siblings", "Parents", "Grandparents"][generation.index] || "Direct ancestors"}));
+    const descendantBranch = branches.find(branch => branch.key === "Descendants");
+    const ancestorBranch = branches.find(branch => branch.key === "Ancestors");
+    addTocColumn(t("Descendants"), descendantGenerations, descendantBranch?.node);
+    addTocColumn(t("Ancestors"), ancestorGenerations, ancestorBranch?.node);
     toc.append(tocColumns);
 
     branches.forEach((branch,index) => {
