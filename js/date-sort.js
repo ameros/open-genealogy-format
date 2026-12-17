@@ -24,7 +24,7 @@
   }
 
   function parseSingleDate(input) {
-    let value = String(input ?? "").trim().toUpperCase();
+    let value = String(input ?? "").trim().toUpperCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
     if (!value) return null;
     value = value.replace(/^@#D[A-Z]+@\s*/, "").replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
     value = value.replace(/^(?:ABT|ABOUT|CAL|EST|INT|CIRCA|CA\.?|APPROX\.?|~|\?)\s+/, "").trim();
