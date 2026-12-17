@@ -7,7 +7,11 @@ id: "@dictionary@"
 type: Dictionary
 
 # Nombres e identidad
-name: "Nombre completo — Nombre tal como está registrado"
+name:
+  label: "Nombre completo — Nombre tal como está registrado"
+  record_types:
+    - Individual
+    - Submitter
 given_name: "Nombre — Nombre(s) de pila"
 surname: "Apellido — Apellido familiar"
 nickname: "Apodo — Nombre informal o alternativo"
