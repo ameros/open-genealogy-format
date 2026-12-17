@@ -617,9 +617,8 @@
       const renderedCards = [];
       const renderPerson = (person, headingHtml = "") => {
         const doc = person.doc || person;
-        const roles = person.roles || (data.relatedSpouses || []).some(spouse => plainId(spouse.id) === plainId(doc.id))
-          ? (person.roles || [t("Spouse")])
-          : [];
+        const isRelatedSpouse = (data.relatedSpouses || []).some(spouse => plainId(spouse.id) === plainId(doc.id));
+        const roles = person.roles || (isRelatedSpouse ? [t("Spouse")] : []);
         let markup = recordMarkup(doc, roles, data);
         if (headingHtml) markup = markup.replace(/(<article class="record-card"[^>]*>)/, '$1' + headingHtml);
         return markup;
