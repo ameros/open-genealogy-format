@@ -659,11 +659,14 @@
       const partnerFields = configuredFields(familyConfig.partners);
       const partnersForFamily = family => fieldReferences(family, partnerFields);
       const generationPeople = generation.people;
-      const generationIds = new Set(generationPeople.map(person => plainId(person.doc.id)));
       const familyList = (data.families || []).filter(family => !renderedFamilyIds.has(plainId(family.id)));
       const renderedCards = [];
       const renderPerson = (person, headingHtml = "") => {
-        let markup = recordMarkup(person.doc, person.roles, data);
+        const doc = person.doc || person;
+        const roles = person.roles || (data.relatedSpouses || []).some(spouse => plainId(spouse.id) === plainId(doc.id))
+          ? (person.roles || [t("Spouse")])
+          : [];
+        let markup = recordMarkup(doc, roles, data);
         if (headingHtml) markup = markup.replace(/(<article class="record-card"[^>]*>)/, '$1' + headingHtml);
         return markup;
       };
