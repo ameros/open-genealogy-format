@@ -1269,6 +1269,16 @@ function renderDirectory({ autoSelect = true } = {}) {
 // Resolve a record's structured root (for example `wydarzenia`) against
 // the dictionary's flattened child keys (for example `wydarzenia_typ`).
 // The earliest matching child determines the root's dictionary position.
+const BUILT_IN_RECORD_TYPES = new Set(["Individual", "Family", "Source", "Repository", "Submitter"]);
+
+function isDictionaryFieldAvailableForRecordType(info, recordType) {
+  // Type hints guide only the Add Field picker. Custom record types remain
+  // unrestricted, and existing record fields are never rejected.
+  if (!BUILT_IN_RECORD_TYPES.has(String(recordType || ""))) return true;
+  const types = Array.isArray(info?.recordTypes) ? info.recordTypes : ["Individual"];
+  return types.includes("all") || types.includes(String(recordType || ""));
+}
+
 function getDictionaryInfoForRecordKey(recordKey) {
   if (state.dict[recordKey]) return state.dict[recordKey];
   const prefix = `${recordKey}_`;
@@ -1831,7 +1841,9 @@ function renderEditorCard(container, doc) {
   const rowsEl = card.querySelector("#edit-rows");
   // Dotted dictionary paths describe nested children; they are labels and
   // descriptions for structured values, not standalone top-level card fields.
-  const dictionaryOptions = Object.keys(state.dict).filter(key => !key.includes(".")).sort((a, b) => {
+  const dictionaryOptions = Object.keys(state.dict).filter(key =>
+    !key.includes(".") && isDictionaryFieldAvailableForRecordType(state.dict[key], doc.type)
+  ).sort((a, b) => {
     const ga = Number(state.dict[a].group) || 0, gb = Number(state.dict[b].group) || 0;
     return ga - gb || (Number(state.dict[a].order) || 0) - (Number(state.dict[b].order) || 0);
   });
