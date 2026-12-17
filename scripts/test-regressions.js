@@ -43,6 +43,33 @@ assert.ok(viewerAppSourceForHelper.includes('!key.includes(".") && isDictionaryF
 
 assert.ok(viewerAppSourceForHelper.includes("function parseYamlStream(text)"), "YAML stream parser is present");
 assert.ok(viewerAppSourceForHelper.includes("function serializeYamlStream(docs)"), "YAML stream serializer is present");
+const yamlParserStart = viewerAppSourceForHelper.indexOf("function parseInlineYamlValue(");
+const yamlParserEnd = viewerAppSourceForHelper.indexOf("\nfunction serializeYamlStream(", yamlParserStart);
+assert.ok(yamlParserStart >= 0 && yamlParserEnd > yamlParserStart, "YAML parser helpers are available for grouping regression tests");
+const yamlParser = vm.runInNewContext(
+  `${viewerAppSourceForHelper.slice(yamlParserStart, yamlParserEnd)}\n({ parseYamlStream })`,
+  { unquote: value => value.replace(/^["']|["']$/g, "") }
+);
+const groupedDictionary = yamlParser.parseYamlStream(`---
+id: "@dictionary@"
+type: Dictionary
+
+# Identity
+name:
+  label: "Full name"
+  record_types:
+    - Individual
+given_name: "Given name"
+
+# Birth
+birth_date: "Date of birth"
+birth_place: "Place of birth"
+`)[0];
+const groupByKey = Object.fromEntries(groupedDictionary.entries.map(entry => [entry.key, entry.group]));
+assert.equal(groupByKey.name, groupByKey.given_name, "fields within one blank-line section stay together after a nested value");
+assert.equal(groupByKey.birth_date, groupByKey.birth_place, "fields within the next blank-line section stay together");
+assert.notEqual(groupByKey.given_name, groupByKey.birth_date, "blank lines after nested YAML values start a new dictionary section");
+
 const captionHelperStart = viewerAppSourceForHelper.indexOf("function getConfiguredImageCaption(");
 assert.ok(captionHelperStart >= 0, "image-caption helper is part of the main viewer script");
 const captionHelperEnd = viewerAppSourceForHelper.indexOf("\n}\n", captionHelperStart);
