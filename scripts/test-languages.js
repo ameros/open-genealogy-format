@@ -19,7 +19,7 @@ for (const code of codes) {
   for (const key of ['Direct ancestors', 'Direct descendants']) {
     if (typeof data.translations[key] !== 'string' || !data.translations[key].trim()) throw new Error(`Missing generation-direction translation '${key}' in ${file}`);
   }
-  if (Object.keys(data.translations).some(key => /^\\d+(st|nd|rd|th)-great-grand(?:parents|children)$/.test(key) || key === 'Great-grandparents' || key === 'Great-grandchildren')) {
+  if (Object.keys(data.translations).some(key => /^\d+(st|nd|rd|th)-great-grand(?:parents|children)$/.test(key) || key === 'Great-grandparents' || key === 'Great-grandchildren')) {
     throw new Error(`Obsolete great-grand generation labels remain in ${file}`);
   }
   if (!data.dictionaryLabels || !data.dictionaryLabels.name || !data.dictionaryLabels.birth_date) throw new Error(`Missing localized dictionary labels in ${file}`);
