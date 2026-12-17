@@ -211,10 +211,8 @@
       .map(generation => ({...generation, label: ["Proband", "Children", "Grandchildren", "Great-grandchildren"][generation.index] || "Descendants"}));
     const ancestorGenerations = ancestry.generations.filter(generation => generation.index > 0)
       .map(generation => ({...generation, label: ["Proband and siblings", "Parents", "Grandparents"][generation.index] || "Direct ancestors"}));
-    const descendantBranch = branches.find(branch => branch.key === "Descendants");
-    const ancestorBranch = branches.find(branch => branch.key === "Ancestors");
-    addTocColumn(t("Descendants"), descendantGenerations, descendantBranch?.node);
-    addTocColumn(t("Ancestors"), ancestorGenerations, ancestorBranch?.node);
+    addTocColumn(t("Descendants"), descendantGenerations, descendantBranch);
+    addTocColumn(t("Ancestors"), ancestorGenerations, ancestorBranch);
     toc.append(tocColumns);
 
     branches.forEach((branch,index) => {
