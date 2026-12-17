@@ -50,6 +50,35 @@ affiliation_values: "A=Member | B=Associate | C=Honorary"
 
 The stored values stay short; the Viewer can display the labels after the equals signs. Use this only when a field has a known set of choices.
 
+## Suggest fields by record type
+
+The default dictionary can mark fields for the record types where they are most useful. Fields without a type declaration are treated as Individual fields in the built-in Viewer. Family, Source, Repository and Submitter fields can be marked explicitly; a field can also be shared by several types.
+
+For example:
+
+```yaml
+husband:
+  label: Husband
+  record_types:
+    - Family
+
+source_title:
+  label: Source title
+  record_types:
+    - Source
+
+image_file:
+  label: Image file
+  record_types:
+    - Individual
+    - Family
+    - Source
+```
+
+These declarations only filter the **Add Field** suggestions when editing a built-in record type. They do not validate records, prevent other fields from being stored, or restrict imported data. Custom record types remain unrestricted. The dictionary remains descriptive, and the record's actual fields are always preserved.
+
+The Viewer loads the matching default dictionary for the selected language when creating a new empty project. You can still add, rename or edit dictionary entries in any language.
+
 ## What the dictionary does
 
 The Viewer uses dictionary entries for labels, descriptions and the **Add Field** list. Add a custom field to the dictionary before adding it through that interface.
