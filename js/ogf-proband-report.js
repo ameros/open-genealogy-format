@@ -236,12 +236,25 @@
       .map(recordCardKey).filter(Boolean));
     if (descRelationship) {
       descRelationship.querySelectorAll(cardSelector).forEach(card => {
-        if (card.id && !seenCards.has(card.id)) {
+        const cardKey = recordCardKey(card);
+        if (cardKey && !seenCards.has(cardKey)) {
           const pair = a.createElement("div"); pair.className="record-pair"; pair.append(card.cloneNode(true)); mergedRelationships.append(pair);
-          seenCards.add(card.id);
+          seenCards.add(cardKey);
         }
       });
     }
+    // Merging independently generated reports can change which Family card
+    // becomes first. Keep the Family heading attached to that card.
+    const firstFamilyCard = mergedRelationships.querySelector(cardSelector);
+    if (firstFamilyCard && ![...firstFamilyCard.querySelectorAll(":scope > .generation-heading")]
+      .some(heading => heading.textContent.trim() === t("Family relationships"))) {
+      const familyHeading = a.createElement("h2");
+      familyHeading.className = "generation-heading";
+      familyHeading.textContent = t("Family relationships");
+      const layout = firstFamilyCard.querySelector(".record-layout");
+      firstFamilyCard.insertBefore(familyHeading, layout || firstFamilyCard.firstChild);
+    }
+
     const auxiliary = a.createElement("div");
     auxiliary.className="combined-auxiliary";
     for (const selector of [".related-spouses",".related-submitters",".related-sources"]) {
