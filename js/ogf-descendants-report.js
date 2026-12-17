@@ -572,7 +572,7 @@
     .empty-value { color: var(--journal-muted); }
     .reference-id { color: var(--action); font: 8.5pt ui-monospace, SFMono-Regular, Menlo, monospace; }
     .reference-name { color: var(--journal-muted); }
-    .related-spouses { break-before: page; page-break-before: always; }
+    .related-spouses { break-before: auto; page-break-before: auto; }
     .relationships, .related-submitters, .related-sources { break-before: page; page-break-before: always; }
     .map-link { margin-left: 2mm; font-size: 8pt; }
     .section-intro, .empty-state { color: var(--journal-muted); font-size: 8.5pt; }
@@ -684,7 +684,7 @@
       escapeHtml(title) + '</p><p class="report-note">' + escapeHtml(t("Generations included")) + ": " + data.generations.length +
       ((data.siblingCounts?.total || 0) > 0 ? " · " + escapeHtml(t("Siblings shown: {shown} of {total}")
         .replace("{shown}", data.siblingCounts.shown).replace("{total}", data.siblingCounts.total)) : "") + "</p></header>" +
-      generationMarkup + spouseMarkup +
+      generationMarkup.replace("</section></div>", "</section></div>" + spouseMarkup) +
       '<section class="relationships"><h2>' + escapeHtml(t("Relationships — original Family records")) + '</h2>' +
       '<p class="section-intro">' + escapeHtml(t("The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.")) + '</p>' +
       relationshipsMarkup + "</section>" + submitterMarkup + sourceMarkup +
