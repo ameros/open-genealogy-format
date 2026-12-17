@@ -142,6 +142,35 @@ async function run() {
   assert.ok(await card.locator('a[href*="google.com/maps"]').count() > 0,
     "The selected Individual card should expose its mapped burial place.");
   console.log("Browser smoke: Viewer sample loading, JFK deep link, local portrait and map link passed.");
+  
+  // Dictionary editor: exercise real user actions rather than checking HTML
+  // source fragments. A new field must belong to the section where it was added,
+  // and its record-type guidance must survive saving.
+  await page.evaluate(() => openDictionaryEditor());
+  const dictionaryModal = page.locator("#dictionary-modal");
+  await dictionaryModal.waitFor({ state: "visible" });
+  const initialSections = await dictionaryModal.locator(".dictionary-group-section").count();
+  await dictionaryModal.locator("#add-dictionary-group-btn").click();
+  const newSection = dictionaryModal.locator(".dictionary-group-section").nth(initialSections);
+  await newSection.locator(".dictionary-add-field-to-group").click();
+  const addedRow = newSection.locator(".dictionary-row").last();
+  await addedRow.locator(".dict-key").fill("browser_test_field");
+  await addedRow.locator(".dict-label").fill("Browser test field");
+  await addedRow.locator('.dict-types-field input[value="Family"]').check();
+  assert.equal(await addedRow.locator(".dict-types-field input:checked").count(), 1,
+    "The newly added field should retain its selected record type.");
+  await dictionaryModal.locator("#save-dictionary-btn").click();
+  const savedDictionaryField = await page.evaluate(() => {
+    const dictionary = state.docs.find(doc => doc.id === "@dictionary@" || doc.type === "Dictionary");
+    return dictionary?.entries.find(entry => entry.key === "browser_test_field") || null;
+  });
+  assert.ok(savedDictionaryField, "The new dictionary field should be saved.");
+  assert.equal(savedDictionaryField.group, initialSections + 1,
+    "A field added inside a new section must retain that section's group.");
+  assert.deepEqual(JSON.parse(JSON.stringify(savedDictionaryField.value.record_types)), ["Family"],
+    "The saved field must retain its selected record type.");
+  console.log("Browser smoke: Dictionary editor add-to-section and record-type persistence passed.");
+
 
   // Person Timeline: exercise the deep link through sample loading and verify
   // that the real SVG view is populated for the selected Individual.
