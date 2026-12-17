@@ -658,11 +658,11 @@
       for (let cardIndex = 0; cardIndex < cards.length; cardIndex += 2) {
         pairs.push(cards.slice(cardIndex, cardIndex + 2));
       }
-      return pairs.map((pair, pairIndex) =>
-        '<div class="record-pair' + (index === data.generations.length - 1 && pairIndex === pairs.length - 1 ? ' last-pair' : '') + '">' +
-        '<section class="generation" data-generation="' + (generation.index + 1) + '">' +
-        pair.join("") + '</section></div>'
-      ).join("");
+      return '<section class="generation" data-generation="' + (generation.index + 1) + '">' +
+        pairs.map((pair, pairIndex) =>
+          '<div class="record-pair' + (index === data.generations.length - 1 && pairIndex === pairs.length - 1 ? ' last-pair' : '') + '">' +
+          pair.join("") + '</div>'
+        ).join("") + '</section>';
     }).join("");
     const submitterMarkup = (data.submitters || []).length
       ? '<section class="related-submitters"><h2>' + escapeHtml(t("Submitters")) + '</h2>' +
