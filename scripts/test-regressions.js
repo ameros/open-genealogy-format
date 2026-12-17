@@ -9,10 +9,10 @@ const { explainDate } = require("../js/date-phrasing.js");
 const viewerAppPath = path.join(__dirname, "../js/open-genealogy-format.js");
 const viewerAppSourceForHelper = fs.readFileSync(viewerAppPath, "utf8");
 const typeFilterStart = viewerAppSourceForHelper.indexOf("const BUILT_IN_RECORD_TYPES = new Set(");
-const typeFilterEnd = viewerAppSourceForHelper.indexOf("\\n}", typeFilterStart);
+const typeFilterEnd = viewerAppSourceForHelper.indexOf("\n}", typeFilterStart);
 assert.ok(typeFilterStart >= 0 && typeFilterEnd > typeFilterStart, "dictionary record-type filter is present");
 const isDictionaryFieldAvailableForRecordType = vm.runInNewContext(
-  `${viewerAppSourceForHelper.slice(typeFilterStart, typeFilterEnd + 2)}\\nisDictionaryFieldAvailableForRecordType`
+  `${viewerAppSourceForHelper.slice(typeFilterStart, typeFilterEnd + 2)}\nisDictionaryFieldAvailableForRecordType`
 );
 assert.equal(isDictionaryFieldAvailableForRecordType({}, "Individual"), true, "unmarked dictionary fields default to Individual");
 assert.equal(isDictionaryFieldAvailableForRecordType({}, "Family"), false, "unmarked fields are not offered for other built-in record types");
