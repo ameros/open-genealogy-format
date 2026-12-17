@@ -45,31 +45,77 @@ burial_place: "Begravningsplats — Plats för begravningen"
 source_reference: "Källreferens — Referens till en källpost"
 
 # Delade medier
-image_file: "Bildfil — Delat mediafält för personer, familjer och källor"
-image_title: "Bildtext — Bildtext eller kreditering under porträttet"
+image_file:
+  label: "Bildfil — Delat mediafält för personer, familjer och källor"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Bildtext — Bildtext eller kreditering under porträttet"
+  record_types:
+    - Individual
+    - Family
+    - Source
 
 # FAMILJ
 
 # Partner och barn
-husband: "Make"
-wife: "Maka"
-children: "Barn"
+husband:
+  label: "Make"
+  record_types:
+    - Family
+wife:
+  label: "Maka"
+  record_types:
+    - Family
+children:
+  label: "Barn"
+  record_types:
+    - Family
 # Äktenskap
-marriage_date: "Vigsel datum — Datum för vigselhändelsen"
-marriage_place: "Vigselplats — Plats för vigselhändelsen"
+marriage_date:
+  label: "Vigsel datum — Datum för vigselhändelsen"
+  record_types:
+    - Family
+marriage_place:
+  label: "Vigselplats — Plats för vigselhändelsen"
+  record_types:
+    - Family
 # Skilsmässa
-divorce: "Skild — Registrerad skilsmässohändelse"
-divorce_date: "Skilsmässodatum — Datum för skilsmässan"
+divorce:
+  label: "Skild — Registrerad skilsmässohändelse"
+  record_types:
+    - Family
+divorce_date:
+  label: "Skilsmässodatum — Datum för skilsmässan"
+  record_types:
+    - Family
 
 # KÄLLOR
 
 # Källor
-source_title: "Källtitel — Titel på en källpost"
-source_text: "Källtext — Transkriberad eller tillhörande källtext"
+source_title:
+  label: "Källtitel — Titel på en källpost"
+  record_types:
+    - Source
+source_text:
+  label: "Källtext — Transkriberad eller tillhörande källtext"
+  record_types:
+    - Source
 
 # ARKIV
-repository_name: "Arkivnamn — Namn på institutionen som förvarar en källa"
-repository_website: "Arkivwebbplats — Arkivets webbplats"
+repository_name:
+  label: "Arkivnamn — Namn på institutionen som förvarar en källa"
+  record_types:
+    - Repository
+repository_website:
+  label: "Arkivwebbplats — Arkivets webbplats"
+  record_types:
+    - Repository
 
 # UPPGIFTSLÄMNARE
-individual: "Relaterad person — Person kopplad till denna uppgiftslämnare, om tillämpligt"
+individual:
+  label: "Relaterad person — Person kopplad till denna uppgiftslämnare, om tillämpligt"
+  record_types:
+    - Submitter
