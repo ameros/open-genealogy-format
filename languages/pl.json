@@ -186,8 +186,8 @@
     "Parent": "Rodzic",
     "Ancestor": "Przodek",
     "Family": "Rodzina",
-    "Family relationship diagram": "Diagram relacji rodzinnych",
-    "Family relationship record": "Rekord relacji rodzinnej",
+    "Family relationship diagram": "Diagram relacji",
+    "Family relationship record": "Rekord relacji",
     "No configured Family records connect this person to known ancestors.": "Brak skonfigurowanych rekordów Family łączących tę osobę ze znanymi przodkami.",
     "The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.": "Poniższe rekordy przedstawiono w postaci zapisanej w danych OGF. Odwołania zachowują oryginalne identyfikatory; rozpoznane nazwiska dodano wyłącznie dla czytelności.",
     "Generated from the current OGF project": "Wygenerowano z bieżącego projektu OGF",
@@ -234,7 +234,7 @@
     "Preparing family book…": "Przygotowywanie księgi rodzinnej…",
     "Ancestor generations": "Pokolenia przodków",
     "Descendant generations": "Pokolenia potomków",
-    "Family relationships": "Relacje rodzinne"
+    "Family relationships": "Relacje"
   },
   "dictionaryLabels": {
     "name": "Imię i nazwisko",
