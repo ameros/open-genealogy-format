@@ -46,31 +46,77 @@ burial_place: "Lugar de sepultura — Lugar asociado al entierro"
 source_reference: "Referencia de fuente — Referencia a un registro de fuente"
 
 # Multimedia compartido
-image_file: "Archivo de imagen — Campo multimedia compartido para personas, familias y fuentes"
-image_title: "Pie de imagen — Leyenda o crédito bajo el retrato"
+image_file:
+  label: "Archivo de imagen — Campo multimedia compartido para personas, familias y fuentes"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Pie de imagen — Leyenda o crédito bajo el retrato"
+  record_types:
+    - Individual
+    - Family
+    - Source
 
 # FAMILIA
 
 # Parejas e hijos
-husband: "Marido"
-wife: "Esposa"
-children: "Hijos"
+husband:
+  label: "Marido"
+  record_types:
+    - Family
+wife:
+  label: "Esposa"
+  record_types:
+    - Family
+children:
+  label: "Hijos"
+  record_types:
+    - Family
 # Matrimonio
-marriage_date: "Fecha de matrimonio — Fecha asociada al matrimonio"
-marriage_place: "Lugar de matrimonio — Lugar asociado al matrimonio"
+marriage_date:
+  label: "Fecha de matrimonio — Fecha asociada al matrimonio"
+  record_types:
+    - Family
+marriage_place:
+  label: "Lugar de matrimonio — Lugar asociado al matrimonio"
+  record_types:
+    - Family
 # Divorcio
-divorce: "Divorciado — Evento de divorcio registrado"
-divorce_date: "Fecha de divorcio — Fecha asociada al divorcio"
+divorce:
+  label: "Divorciado — Evento de divorcio registrado"
+  record_types:
+    - Family
+divorce_date:
+  label: "Fecha de divorcio — Fecha asociada al divorcio"
+  record_types:
+    - Family
 
 # FUENTES
 
 # Fuentes
-source_title: "Título de la fuente — Título de un registro de fuente"
-source_text: "Texto de la fuente — Texto transcrito o asociado a una fuente"
+source_title:
+  label: "Título de la fuente — Título de un registro de fuente"
+  record_types:
+    - Source
+source_text:
+  label: "Texto de la fuente — Texto transcrito o asociado a una fuente"
+  record_types:
+    - Source
 
 # REPOSITORIOS
-repository_name: "Nombre del archivo — Institución que conserva una fuente"
-repository_website: "Sitio web del archivo — Sitio web del repositorio"
+repository_name:
+  label: "Nombre del archivo — Institución que conserva una fuente"
+  record_types:
+    - Repository
+repository_website:
+  label: "Sitio web del archivo — Sitio web del repositorio"
+  record_types:
+    - Repository
 
 # REMITENTE
-individual: "Persona relacionada — Persona asociada a este remitente, si corresponde"
+individual:
+  label: "Persona relacionada — Persona asociada a este remitente, si corresponde"
+  record_types:
+    - Submitter
