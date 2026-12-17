@@ -26,6 +26,48 @@
   function configuredFields(value) {
     return Array.isArray(value) ? value.filter(item => typeof item === "string" && item.trim()) : [];
   }
+  function birthDateSortKey(person, meta) {
+    const path = meta?.tree?.individual?.birth?.date;
+    if (typeof path !== "string" || !path.trim()) return Number.POSITIVE_INFINITY;
+    const value = path.split(".").filter(Boolean).reduce((current, key) =>
+      current && typeof current === "object" ? current[key] : undefined, person.map || {});
+    const raw = Array.isArray(value) ? value.find(item => item !== null && item !== undefined && String(item).trim()) : value;
+    if (raw === null || raw === undefined || typeof raw === "object" || !String(raw).trim()) {
+      return Number.POSITIVE_INFINITY;
+    }
+    let date = String(raw).trim().toUpperCase()
+      .replace(/@#D[^@]*@/g, " ")
+      .replace(/\b(?:ABT|ABOUT|CAL|EST|BEF|BEFORE|AFT|AFTER|FROM|TO|BET|AND)\b/g, " ")
+      .replace(/[?~%]/g, " ")
+      .replace(/\s+/g, " ").trim();
+    const months = { JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6,
+      JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12 };
+    let year, month = 0, day = 0, match;
+    if ((match = date.match(/^(\d{4,})-(\d{2})-(\d{2})$/))) {
+      year = Number(match[1]); month = Number(match[2]); day = Number(match[3]);
+    } else if ((match = date.match(/^(\d{4,})-(\d{2})$/))) {
+      year = Number(match[1]); month = Number(match[2]);
+    } else if ((match = date.match(/^(\d{1,2})\s+([A-Z]{3})\s+(\d{3,})$/))) {
+      day = Number(match[1]); month = months[match[2]] || 0; year = Number(match[3]);
+    } else if ((match = date.match(/^([A-Z]{3})\s+(\d{3,})$/))) {
+      month = months[match[1]] || 0; year = Number(match[2]);
+    } else if ((match = date.match(/^(\d{3,})$/))) {
+      year = Number(match[1]);
+    } else {
+      return Number.POSITIVE_INFINITY;
+    }
+    if (!Number.isFinite(year) || year <= 0 || month < 0 || month > 12 || day < 0 || day > 31) {
+      return Number.POSITIVE_INFINITY;
+    }
+    return year * 10000 + month * 100 + day;
+  }
+
+  function sortChildrenByBirthDate(children, meta) {
+    return children.map((person, index) => ({ person, index, key: birthDateSortKey(person, meta) }))
+      .sort((a, b) => a.key - b.key || a.index - b.index)
+      .map(item => item.person);
+  }
+
 
   function buildAncestry(proband) {
     const docs = app.getDocs?.() || [];
@@ -341,8 +383,8 @@
     const individualType = data.meta?.tree?.individual_type || "Individual";
     const partners = fieldReferences(doc, partnerFields)
       .map(id => data.byId.get(id)).filter(person => person?.type === individualType);
-    const children = fieldReferences(doc, childFields)
-      .map(id => data.byId.get(id)).filter(person => person?.type === individualType);
+    const children = sortChildrenByBirthDate(fieldReferences(doc, childFields)
+      .map(id => data.byId.get(id)).filter(person => person?.type === individualType), data.meta);
     if (!partners.length && !children.length) return "";
 
     // Individual nodes retain the OGF Tree appearance. The Family itself is
@@ -427,9 +469,10 @@
           '" width="38" height="50" preserveAspectRatio="xMidYMid slice"/>' : "") +
         text + dates;
       const nodeClass = 'family-diagram-person ogf-gender-' + esc(gender);
+      const personIdAttribute = ' data-person-id="' + esc(plainId(person.id)) + '"';
       return clickable && data.reportPersonIds?.has(plainId(person.id)) === true
-        ? '<a class="' + nodeClass + '" href="#' + esc(anchor) + '">' + nodeContent + '</a>'
-        : '<g class="' + nodeClass + ' family-diagram-person-static">' + nodeContent + '</g>';
+        ? '<a class="' + nodeClass + '"' + personIdAttribute + ' href="#' + esc(anchor) + '">' + nodeContent + '</a>'
+        : '<g class="' + nodeClass + ' family-diagram-person-static"' + personIdAttribute + '>' + nodeContent + '</g>';
     };
 
     const partnerGap = personWidth + gap;
