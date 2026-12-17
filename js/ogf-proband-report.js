@@ -196,14 +196,13 @@
         people: probandTocGeneration.people.filter(person => plainId(person.doc.id) === probandId)
       }, "Proband and siblings", probandSection);
     }
-    const ordinal = value => value + (value % 100 >= 11 && value % 100 <= 13 ? "th" : ({1:"st",2:"nd",3:"rd"}[value % 10] || "th"));
-    const descendantNames = ["Proband", "Children", "Grandchildren", "Great-grandchildren"];
+    const descendantNames = ["Proband", "Direct descendants"];
     descendants.generations.filter(generation => generation.index > 0).forEach(generation =>
-      appendGeneration(generation, descendantNames[generation.index] || `${ordinal(generation.index - 2)}-great-grandchildren`, descendantBranch)
+      appendGeneration(generation, descendantNames[generation.index] || "Direct descendants", descendantBranch)
     );
-    const ancestorNames = ["Proband and siblings", "Parents", "Grandparents", "Great-grandparents"];
+    const ancestorNames = ["Proband and siblings", "Direct ancestors"];
     ancestry.generations.filter(generation => generation.index > 0).forEach(generation =>
-      appendGeneration(generation, ancestorNames[generation.index] || `${ordinal(generation.index - 2)}-great-grandparents`, ancestorBranch)
+      appendGeneration(generation, ancestorNames[generation.index] || "Direct ancestors", ancestorBranch)
     );
     toc.append(tocGenerations);
 
