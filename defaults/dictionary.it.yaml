@@ -45,31 +45,77 @@ burial_place: "Luogo di sepoltura — Luogo associato alla sepoltura"
 source_reference: "Riferimento fonte — Riferimento a una fonte"
 
 # Media condivisi
-image_file: "File immagine — Campo multimediale condiviso per persone, famiglie e fonti"
-image_title: "Didascalia immagine — Didascalia o credito sotto il ritratto"
+image_file:
+  label: "File immagine — Campo multimediale condiviso per persone, famiglie e fonti"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Didascalia immagine — Didascalia o credito sotto il ritratto"
+  record_types:
+    - Individual
+    - Family
+    - Source
 
 # FAMIGLIA
 
 # Partner e figli
-husband: "Marito"
-wife: "Moglie"
-children: "Figli"
+husband:
+  label: "Marito"
+  record_types:
+    - Family
+wife:
+  label: "Moglie"
+  record_types:
+    - Family
+children:
+  label: "Figli"
+  record_types:
+    - Family
 # Matrimonio
-marriage_date: "Data di matrimonio — Data associata al matrimonio"
-marriage_place: "Luogo di matrimonio — Luogo associato al matrimonio"
+marriage_date:
+  label: "Data di matrimonio — Data associata al matrimonio"
+  record_types:
+    - Family
+marriage_place:
+  label: "Luogo di matrimonio — Luogo associato al matrimonio"
+  record_types:
+    - Family
 # Divorzio
-divorce: "Divorziato — Evento di divorzio registrato"
-divorce_date: "Data di divorzio — Data associata al divorzio"
+divorce:
+  label: "Divorziato — Evento di divorzio registrato"
+  record_types:
+    - Family
+divorce_date:
+  label: "Data di divorzio — Data associata al divorzio"
+  record_types:
+    - Family
 
 # FONTI
 
 # Fonti
-source_title: "Titolo della fonte — Titolo di una fonte"
-source_text: "Testo della fonte — Testo trascritto o associato a una fonte"
+source_title:
+  label: "Titolo della fonte — Titolo di una fonte"
+  record_types:
+    - Source
+source_text:
+  label: "Testo della fonte — Testo trascritto o associato a una fonte"
+  record_types:
+    - Source
 
 # ARCHIVI
-repository_name: "Nome archivio — Nome dell’istituzione che conserva una fonte"
-repository_website: "Sito archivio — Sito web dell’archivio"
+repository_name:
+  label: "Nome archivio — Nome dell’istituzione che conserva una fonte"
+  record_types:
+    - Repository
+repository_website:
+  label: "Sito archivio — Sito web dell’archivio"
+  record_types:
+    - Repository
 
 # SEGNALANTE
-individual: "Individuo collegato — Persona associata a questo intestatario, se applicabile"
+individual:
+  label: "Individuo collegato — Persona associata a questo intestatario, se applicabile"
+  record_types:
+    - Submitter
