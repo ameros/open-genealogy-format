@@ -358,6 +358,21 @@ async function run() {
   assert.ok(await reportPage.locator(".related-spouses .record-card").count() > 0,
     "The proband's spouse should be included as a related person so the spouse link has a destination.");
   assert.match(reportText, /Małżonkowie/);
+  const ancestrySectionOrder = await reportPage.locator("main").evaluate(main => {
+    const firstGeneration = main.querySelector(".generation");
+    const spouseSection = main.querySelector(".related-spouses");
+    const nextGeneration = [...main.querySelectorAll(".generation")].find(node => node !== firstGeneration);
+    return {
+      spouseAfterFirst: !!firstGeneration && !!spouseSection &&
+        Boolean(firstGeneration.compareDocumentPosition(spouseSection) & Node.DOCUMENT_POSITION_FOLLOWING),
+      spouseBeforeNext: !nextGeneration || Boolean(spouseSection.compareDocumentPosition(nextGeneration) & Node.DOCUMENT_POSITION_FOLLOWING),
+      spouseBreakBefore: spouseSection ? getComputedStyle(spouseSection).breakBefore : null
+    };
+  });
+  assert.ok(ancestrySectionOrder.spouseAfterFirst && ancestrySectionOrder.spouseBeforeNext,
+    "The ancestry report should place spouses immediately after the proband and siblings, before later generations.");
+  assert.equal(ancestrySectionOrder.spouseBreakBefore, "auto",
+    "The spouse section should continue after the opening generation instead of forcing a new page.");
   const sourceCard = reportPage.locator(".related-sources .record-card").filter({ hasText: "inaugural address" });
   assert.equal(await sourceCard.count(), 1,
     "Sources referenced by included Individual records should have their own cards in the report.");
@@ -594,6 +609,15 @@ async function run() {
   , { timeout: 20000 });
   const combinedText = await combinedPage.locator("body").innerText();
   assert.match(combinedText, /John F\. Kennedy/);
+  const combinedOpeningOrder = await combinedPage.locator("main").evaluate(main => {
+    const children = [...main.children];
+    return {
+      proband: children.findIndex(node => node.classList.contains("combined-proband")),
+      spouses: children.findIndex(node => node.classList.contains("related-spouses"))
+    };
+  });
+  assert.equal(combinedOpeningOrder.spouses, combinedOpeningOrder.proband + 1,
+    "The complete family report should place spouses directly after the proband-and-siblings opening section.");
   const combinedSpouseCards = combinedPage.locator(".related-spouses .record-card");
   assert.ok(await combinedSpouseCards.count() > 0,
     "The complete family report must retain the proband's spouse Individual cards.");
