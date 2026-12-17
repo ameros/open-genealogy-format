@@ -1,3 +1,8 @@
+## [1.16.3] - Unreleased
+
+### Fixed
+- Fixed the complete family report merging of Individual spouse cards. Individual anchors are now used to identify and retain spouse records, keeping Family diagram links clickable and preventing an empty spouses section.
+
 ## [1.16.2] - Unreleased
 
 ### Added
