@@ -158,20 +158,20 @@
     const toc = a.createElement("section");
     toc.className = "report-toc combined-toc";
     const tocTitle = a.createElement("h2"); tocTitle.textContent = t("Contents"); toc.append(tocTitle);
-    const tocColumns = a.createElement("div");
-    tocColumns.className = "toc-generations";
+    const tocGenerations = a.createElement("div");
+    tocGenerations.className = "toc-generations";
     const personHeadingMap = section => new Map([...section.querySelectorAll('.record-card h3[id^="person-"]')]
       .map(personHeading => [personHeading.id, personHeading]));
-    const appendGeneration = (column, generationLabel, section, directPersonIds) => {
+    const appendGeneration = (generation, label, section) => {
       const headings = personHeadingMap(section);
       const generationBlock = a.createElement("section");
       generationBlock.className = "toc-generation";
       const heading = a.createElement("h3");
-      heading.textContent = generationLabel;
+      heading.textContent = t("Generation") + " " + (generation.index + 1) + " — " + t(label);
       const people = a.createElement("ol");
       const seen = new Set();
-      directPersonIds.forEach(personId => {
-        const id = personAnchor(personId);
+      generation.people.forEach(person => {
+        const id = personAnchor(person.doc.id);
         const personHeading = headings.get(id);
         if (!personHeading || seen.has(id)) return;
         seen.add(id);
@@ -184,36 +184,25 @@
       });
       if (people.childElementCount) {
         generationBlock.append(heading, people);
-        column.append(generationBlock);
+        tocGenerations.append(generationBlock);
       }
     };
-    const addTocColumn = (label, generations, section) => {
-      const column = a.createElement("section");
-      column.className = "toc-column";
-      const heading = a.createElement("h3");
-      heading.textContent = label;
-      column.append(heading);
-      generations.forEach(generation => appendGeneration(
-        column,
-        t("Generation") + " " + (generation.index + 1) + " — " + t(generation.label),
-        section,
-        generation.people.map(person => plainId(person.doc.id))
-      ));
-      tocColumns.append(column);
-    };
-    const tocProbandGeneration = ancestry.generations.find(generation => generation.index === 0);
-    addTocColumn(t("Proband"), tocProbandGeneration ? [{
-      index: 0,
-      label: "Proband and siblings",
-      people: tocProbandGeneration.people.filter(person => plainId(person.doc.id) === probandId)
-    }] : [], probandSection);
-    const descendantGenerations = descendants.generations.filter(generation => generation.index > 0)
-      .map(generation => ({...generation, label: ["Proband", "Children", "Grandchildren", "Great-grandchildren"][generation.index] || "Descendants"}));
-    const ancestorGenerations = ancestry.generations.filter(generation => generation.index > 0)
-      .map(generation => ({...generation, label: ["Proband and siblings", "Parents", "Grandparents"][generation.index] || "Direct ancestors"}));
-    addTocColumn(t("Descendants"), descendantGenerations, descendantBranch);
-    addTocColumn(t("Ancestors"), ancestorGenerations, ancestorBranch);
-    toc.append(tocColumns);
+    const probandTocGeneration = ancestry.generations.find(generation => generation.index === 0);
+    if (probandTocGeneration) {
+      appendGeneration({
+        ...probandTocGeneration,
+        people: probandTocGeneration.people.filter(person => plainId(person.doc.id) === probandId)
+      }, "Proband and siblings", probandSection);
+    }
+    const descendantNames = ["Proband", "Children", "Grandchildren", "Great-grandchildren"];
+    descendants.generations.filter(generation => generation.index > 0).forEach(generation =>
+      appendGeneration(generation, descendantNames[generation.index] || "Descendants", descendantBranch)
+    );
+    const ancestorNames = ["Proband and siblings", "Parents", "Grandparents"];
+    ancestry.generations.filter(generation => generation.index > 0).forEach(generation =>
+      appendGeneration(generation, ancestorNames[generation.index] || "Direct ancestors", ancestorBranch)
+    );
+    toc.append(tocGenerations);
 
     branches.forEach((branch,index) => {
       branch.node.id = "combined-branch-"+index;
