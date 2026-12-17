@@ -35,7 +35,7 @@
     if (raw === null || raw === undefined || typeof raw === "object" || !String(raw).trim()) {
       return Number.POSITIVE_INFINITY;
     }
-    const sortable = root.OGFDateSort?.toSortValue(raw);
+    const sortable = window.OGFDateSort?.toSortValue(raw);
     return Number.isFinite(sortable) ? sortable : Number.POSITIVE_INFINITY;
   }
 
