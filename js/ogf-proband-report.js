@@ -148,7 +148,7 @@
     // complete generation in the opening section; only later generations
     // belong to the direct-ancestor branch.
     const ancestorBranch = collectBranch(main, probandId, true);
-    const descendantBranch = collectBranch(descMain, probandId);
+    const descendantBranch = collectBranch(descMain, probandId, true);
     const countCards = section => section.querySelectorAll(cardSelector).length;
     const branches = [
       { key:"Ancestors", node:ancestorBranch, count:countCards(ancestorBranch) },
