@@ -149,6 +149,19 @@ async function run() {
   await page.evaluate(() => openDictionaryEditor());
   const dictionaryModal = page.locator("#dictionary-modal");
   await dictionaryModal.waitFor({ state: "visible" });
+  const editorStructure = await dictionaryModal.evaluate(modal => ({
+    fieldCards: modal.querySelectorAll(".dictionary-row-fields").length,
+    typeFieldsets: modal.querySelectorAll("fieldset.dict-types-field").length,
+    typeOptions: modal.querySelectorAll(".dict-type-options").length,
+    fieldHandles: [...modal.querySelectorAll(".field-drag-handle")].every(handle =>
+      handle.classList.contains("dictionary-drag-handle") && handle.draggable),
+    groupHandles: [...modal.querySelectorAll(".group-drag-handle")].every(handle =>
+      handle.classList.contains("dictionary-drag-handle") && handle.draggable)
+  }));
+  assert.ok(editorStructure.fieldCards > 0 && editorStructure.typeFieldsets > 0 && editorStructure.typeOptions > 0,
+    "Dictionary entries should render structured cards with record-type controls.");
+  assert.ok(editorStructure.fieldHandles && editorStructure.groupHandles,
+    "Field and section drag handles should be draggable controls.");
   const initialSections = await dictionaryModal.locator(".dictionary-group-section").count();
   await dictionaryModal.locator("#add-dictionary-group-btn").click();
   const newSection = dictionaryModal.locator(".dictionary-group-section").nth(initialSections);
