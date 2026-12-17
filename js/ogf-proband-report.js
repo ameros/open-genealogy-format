@@ -201,9 +201,9 @@
     descendants.generations.filter(generation => generation.index > 0).forEach(generation =>
       appendGeneration(generation, descendantNames[generation.index] || `${ordinal(generation.index - 2)}-great-grandchildren`, descendantBranch)
     );
-    const ancestorNames = ["Proband and siblings", "Parents", "Grandparents", "Great-grandparents"];
+    const ancestorNames = ["Proband and siblings", "Parents", "Grandparents"];
     ancestry.generations.filter(generation => generation.index > 0).forEach(generation =>
-      appendGeneration(generation, ancestorNames[generation.index] || `${ordinal(generation.index - 2)}-great-grandparents`, ancestorBranch)
+      appendGeneration(generation, ancestorNames[generation.index] || "", ancestorBranch)
     );
     toc.append(tocGenerations);
 
