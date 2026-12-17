@@ -78,7 +78,7 @@ main{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:18
 .dictionary-groups{display:flex;flex-direction:column;gap:14px}
 .dictionary-group-section{border:1px solid var(--auraOutline);border-radius:12px;padding:12px;background:var(--aura)}
 .dictionary-group-header{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--auraOutline);margin-bottom:10px}
-.dictionary-group-hint{color:var(--muted);font-size:10px}
+.dictionary-group-hint{color:var(--muted);font-size:10px;flex:1}.dictionary-add-field-to-group{white-space:nowrap;padding:7px 10px;font-size:11px;flex:0 0 auto}.dictionary-group-header .dictionary-remove-group{flex:0 0 30px}
 .dictionary-group-fields{display:flex;flex-direction:column;gap:9px;min-height:12px}
 .dictionary-row{display:flex!important;align-items:flex-start;gap:12px;padding:14px;border:1px solid var(--auraOutline);border-radius:10px;background:var(--auraVariant);width:100%;box-sizing:border-box}.dictionary-row>.field-drag-handle{flex:0 0 28px}.dictionary-row>.delete-entry-btn{flex:0 0 30px;margin-left:auto}.dictionary-row-fields{flex:1 1 0;width:100%;min-width:0;box-sizing:border-box}
 .dictionary-row-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;min-width:0}
