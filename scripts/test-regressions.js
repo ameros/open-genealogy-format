@@ -22,6 +22,11 @@ assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["Individual
 assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["all"] }, "Repository"), true, "all-type fields are offered to every built-in type");
 assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["Family"] }, "CustomRecord"), true, "custom record types remain unrestricted");
 assert.ok(viewerAppSourceForHelper.includes("definition?.record_types"), "dictionary object definitions expose optional record_types metadata");
+assert.ok(viewerAppSourceForHelper.includes('class="dict-types"'), "Dictionary editor exposes record-type guidance");
+assert.ok(viewerAppSourceForHelper.includes('record_types: recordTypes.includes("all") ? "all" : recordTypes'), "Dictionary editor saves record-type guidance without flattening it into a label");
+assert.ok(viewerAppSourceForHelper.includes('definition ? (definition.label ?? "")'), "Dictionary editor reads labels from structured dictionary definitions");
+assert.ok(viewerAppSourceForHelper.includes('!key.includes(".") && isDictionaryFieldAvailableForRecordType(state.dict[key], doc.type)'), "Add Field choices are filtered using the current record type");
+
 
 assert.ok(viewerAppSourceForHelper.includes("function parseYamlStream(text)"), "YAML stream parser is present");
 assert.ok(viewerAppSourceForHelper.includes("function serializeYamlStream(docs)"), "YAML stream serializer is present");
