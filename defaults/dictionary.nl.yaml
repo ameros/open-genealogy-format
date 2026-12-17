@@ -7,7 +7,11 @@ id: "@dictionary@"
 type: Dictionary
 
 # Namen en identiteit
-name: "Volledige naam — Naam zoals vastgelegd"
+name:
+  label: "Volledige naam — Naam zoals vastgelegd"
+  record_types:
+    - Individual
+    - Submitter
 given_name: "Voornaam — Voor- of persoonlijke naam"
 surname: "Achternaam — Familienaam"
 nickname: "Bijnaam — Informele of alternatieve naam"
