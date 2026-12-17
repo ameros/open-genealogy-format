@@ -387,20 +387,17 @@
 
 <!-- Dictionary Editor Modal -->
 <div class="modal-backdrop" id="dictionary-modal">
-  <div class="modal">
+  <div class="modal dictionary-modal">
     <div class="modal-header">
       <span>Edit Field Dictionary</span>
       <button id="close-dictionary-btn" class="icon-button" type="button" title="Close" aria-label="Close"><i class="icon-x" aria-hidden="true"></i></button>
     </div>
     <div class="modal-body">
-      <p style="font-size:13px; color:var(--muted)">
-        Define available fields here first. Use dotted keys such as <code>even.date</code> to label nested fields inside repeated structured values; these definitions do not become standalone record fields. Optional choices use code=label pairs separated by | (for example M=Male | F=Female). Record types filter only the Add Field suggestions; they do not restrict stored or imported data. Leave the field blank for Individual, or enter Family, Source, Repository, Submitter, or all.
-      </p>
-      <div class="dictionary-grid" style="font-weight:600; color:var(--muted); border-bottom:1px solid var(--auraOutline); padding-bottom:6px;">
-        <span>Key</span><span>Label</span><span>Description</span><span>Choices (code=label)</span><span>Record types</span><span>Group</span><span>Group name</span><span>Order</span><span></span>
+      <p class="modal-help">Organise fields into sections. Drag sections or fields to change their order; drop a field into another section to move it. Record types are advisory and only filter Add Field suggestions. Select one or more types, or choose All record types.</p>
+      <div id="dictionary-rows" class="dictionary-groups"></div>
+      <div class="dictionary-editor-actions">
+        <button id="add-dictionary-group-btn" type="button" class="secondary"><i class="icon-folder-plus" aria-hidden="true"></i> Add Section</button>
       </div>
-      <div id="dictionary-rows" style="display:flex; flex-direction:column; gap:8px;"></div>
-      <button id="add-dictionary-row-btn" type="button" class="secondary"><i class="icon-plus" aria-hidden="true"></i> Add Dictionary Entry</button>
     </div>
     <div class="modal-footer">
       <button id="cancel-dictionary-btn">Cancel</button>
@@ -408,7 +405,6 @@
     </div>
   </div>
 </div>
-
 
 <!-- Metadata Editor Modal -->
 <div class="modal-backdrop" id="metadata-modal">

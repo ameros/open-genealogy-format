@@ -27,7 +27,15 @@ assert.ok(viewerAppSourceForHelper.includes('const raw = String(definition ? (de
 assert.ok(viewerAppSourceForHelper.includes("raw.split(/\\s+[—–-]\\s+/)"), "dictionary labels and descriptions split on whitespace-surrounded dashes");
 assert.ok(/recordTypes,\s*values: valuesEntry/.test(viewerAppSourceForHelper), "parsed dictionary entries retain their record-type guidance");
 
-assert.ok(viewerAppSourceForHelper.includes('class="dict-types"'), "Dictionary editor exposes record-type guidance");
+assert.ok(viewerAppSourceForHelper.includes('section.className = "dictionary-group-section"'), "Dictionary editor uses named group sections");
+assert.ok(viewerAppSourceForHelper.includes('field-drag-handle" draggable="true"'), "Dictionary fields can be dragged to reorder or move between groups");
+assert.ok(viewerAppSourceForHelper.includes("dictionary-add-field-to-group"), "A field can be added directly to its chosen section");
+assert.ok(viewerAppSourceForHelper.includes("group-drag-handle"), "Dictionary groups can be dragged to reorder");
+assert.ok(viewerAppSourceForHelper.includes('class="dict-types-field"'), "Record types are presented in a dedicated fieldset");
+assert.ok(viewerAppSourceForHelper.includes('class="dict-type-options"'), "Record types are selectable as readable checkbox chips");
+assert.ok(viewerAppSourceForHelper.includes('class="dictionary-row-fields"'), "Dictionary fields use a structured responsive card layout");
+assert.ok(viewerAppSourceForHelper.includes('raw.split(/\\s+[—–-]\\s+/)'), "Dictionary editor correctly splits labels and descriptions");
+assert.ok(viewerAppSourceForHelper.includes('class="dict-types-field"'), "Dictionary editor exposes record-type guidance");
 assert.ok(viewerAppSourceForHelper.includes('record_types: recordTypes.includes("all") ? "all" : recordTypes'), "Dictionary editor saves record-type guidance without flattening it into a label");
 assert.ok(viewerAppSourceForHelper.includes('definition ? (definition.label ?? "")'), "Dictionary editor reads labels from structured dictionary definitions");
 assert.ok(viewerAppSourceForHelper.includes('!key.includes(".") && isDictionaryFieldAvailableForRecordType(state.dict[key], doc.type)'), "Add Field choices are filtered using the current record type");
@@ -35,6 +43,33 @@ assert.ok(viewerAppSourceForHelper.includes('!key.includes(".") && isDictionaryF
 
 assert.ok(viewerAppSourceForHelper.includes("function parseYamlStream(text)"), "YAML stream parser is present");
 assert.ok(viewerAppSourceForHelper.includes("function serializeYamlStream(docs)"), "YAML stream serializer is present");
+const yamlParserStart = viewerAppSourceForHelper.indexOf("function parseInlineYamlValue(");
+const yamlParserEnd = viewerAppSourceForHelper.indexOf("\nfunction serializeYamlStream(", yamlParserStart);
+assert.ok(yamlParserStart >= 0 && yamlParserEnd > yamlParserStart, "YAML parser helpers are available for grouping regression tests");
+const yamlParser = vm.runInNewContext(
+  `${viewerAppSourceForHelper.slice(yamlParserStart, yamlParserEnd)}\n({ parseYamlStream })`,
+  { unquote: value => value.replace(/^["']|["']$/g, "") }
+);
+const groupedDictionary = yamlParser.parseYamlStream(`---
+id: "@dictionary@"
+type: Dictionary
+
+# Identity
+name:
+  label: "Full name"
+  record_types:
+    - Individual
+given_name: "Given name"
+
+# Birth
+birth_date: "Date of birth"
+birth_place: "Place of birth"
+`)[0];
+const groupByKey = Object.fromEntries(groupedDictionary.entries.map(entry => [entry.key, entry.group]));
+assert.equal(groupByKey.name, groupByKey.given_name, "fields within one blank-line section stay together after a nested value");
+assert.equal(groupByKey.birth_date, groupByKey.birth_place, "fields within the next blank-line section stay together");
+assert.notEqual(groupByKey.given_name, groupByKey.birth_date, "blank lines after nested YAML values start a new dictionary section");
+
 const captionHelperStart = viewerAppSourceForHelper.indexOf("function getConfiguredImageCaption(");
 assert.ok(captionHelperStart >= 0, "image-caption helper is part of the main viewer script");
 const captionHelperEnd = viewerAppSourceForHelper.indexOf("\n}\n", captionHelperStart);

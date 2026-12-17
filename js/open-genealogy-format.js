@@ -739,7 +739,18 @@ function parseNestedYamlValue(lines, startIndex, parentIndent) {
       else if(raw){result[k]=parseInlineYamlValue(raw);i++;}
       else{const child=nextContent(i+1);if(child<lines.length&&(lines[child].match(/^\s*/)||[""])[0].length>indent){const[v,next]=parseBlock(child,(lines[child].match(/^\s*/)||[""])[0].length);result[k]=v;i=next;}else{result[k]={};i++;}}
     }return[result,i];
-  }return parseBlock(first,firstIndent);
+  }
+  const [value, next] = parseBlock(first, firstIndent);
+  // Let the top-level stream parser see blank lines after a nested value.
+  // Those blank lines delimit dictionary sections; consuming them here
+  // would collapse all following fields into the same group.
+  let boundary = next;
+  while (boundary > startIndex) {
+    const previous = lines[boundary - 1];
+    if (previous.trim() && !previous.trim().startsWith("#")) break;
+    boundary--;
+  }
+  return [value, boundary];
 }
 
 function appendYamlNestedValue(out,key,value,indent=0){
@@ -2744,58 +2755,86 @@ document.getElementById("apply-replacer-btn").addEventListener("click", () => {
 const dictionaryModal = document.getElementById("dictionary-modal");
 const dictionaryRowsEl = document.getElementById("dictionary-rows");
 
-function addDictionaryEditorRow(key = "", label = "", desc = "", group = 1, choices = "", groupLabel = "", recordTypes = "") {
+function createDictionaryGroup(groupId = 1) {
+  const section = document.createElement("section");
+  section.className = "dictionary-group-section";
+  section.dataset.groupId = String(groupId);
+  section.innerHTML = '<div class="dictionary-group-header"><button type="button" class="dictionary-drag-handle group-drag-handle" draggable="true" title="Drag to reorder section" aria-label="Drag to reorder section"><span aria-hidden="true">⠿</span></button><span class="dictionary-group-hint">Section</span><button type="button" class="secondary dictionary-add-field-to-group"><i class="icon-plus" aria-hidden="true"></i> Add field here</button><button type="button" class="icon-button dictionary-remove-group" title="Remove empty section" aria-label="Remove empty section"><i class="icon-trash-2" aria-hidden="true"></i></button></div><div class="dictionary-group-fields"></div>';
+  section.querySelector(".dictionary-add-field-to-group").addEventListener("click", () => {
+    const row = addDictionaryEditorRow("", "", "", "", ["Individual"], section);
+    installDictionaryFieldDropTargets();
+    row.querySelector(".dict-key").focus();
+    row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  section.querySelector(".dictionary-remove-group").addEventListener("click", () => {
+    if (section.querySelector(".dictionary-row")) { alert("Move or remove the fields in this group before removing it."); return; }
+    section.remove();
+  });
+  const handle = section.querySelector(".group-drag-handle");
+  handle.addEventListener("dragstart", event => {
+    section.classList.add("is-dragging");
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/dictionary-group", "1");
+  });
+  handle.addEventListener("dragend", () => section.classList.remove("is-dragging"));
+  section.addEventListener("dragover", event => {
+    if (!event.dataTransfer.types.includes("text/dictionary-group")) return;
+    event.preventDefault();
+    const dragging = dictionaryRowsEl.querySelector(".dictionary-group-section.is-dragging");
+    if (dragging && dragging !== section) {
+      const rect = section.getBoundingClientRect();
+      dictionaryRowsEl.insertBefore(dragging, event.clientY < rect.top + rect.height / 2 ? section : section.nextSibling);
+    }
+  });
+  dictionaryRowsEl.appendChild(section);
+  return section;
+}
+
+function addDictionaryEditorRow(key = "", label = "", desc = "", choices = "", recordTypes = ["Individual"], groupSection = null) {
+  const section = groupSection || dictionaryRowsEl.querySelector(".dictionary-group-section") || createDictionaryGroup();
   const row = document.createElement("div");
   row.className = "dictionary-row";
-  row.innerHTML = `
-    <input class="dict-key" type="text" value="${escapeHtml(key)}" placeholder="custom_field or event.date">
-    <input class="dict-label" type="text" value="${escapeHtml(label)}" placeholder="Field label">
-    <input class="dict-desc" type="text" value="${escapeHtml(desc)}" placeholder="Optional description">
-    <input class="dict-choices" type="text" value="${escapeHtml(choices)}" placeholder="M=Male | F=Female" title="Optional code=label choices, separated by |">
-    <input class="dict-types" type="text" value="${escapeHtml(recordTypes)}" placeholder="Record types (blank = Individual)" title="Comma-separated record types; use all for every built-in type">
-    <input class="dict-group" type="number" min="1" step="1" value="${Number(group) || 1}" title="Display group number">
-    <input class="dict-group-label" type="text" value="${escapeHtml(groupLabel)}" placeholder="Group name" title="Card section heading">
-    <div class="dict-order-controls">
-      <button type="button" class="icon-button dict-move-up" title="Move field up" aria-label="Move field up"><i class="icon-chevron-up" aria-hidden="true"></i></button>
-      <button type="button" class="icon-button dict-move-down" title="Move field down" aria-label="Move field down"><i class="icon-chevron-down" aria-hidden="true"></i></button>
-      <button type="button" class="icon-button dict-group-up" title="Move entire group up" aria-label="Move entire group up"><i class="icon-arrow-up" aria-hidden="true"></i></button>
-      <button type="button" class="icon-button dict-group-down" title="Move entire group down" aria-label="Move entire group down"><i class="icon-arrow-down" aria-hidden="true"></i></button>
-    </div>
-    <button type="button" class="icon-button delete-entry-btn" title="Remove dictionary entry" aria-label="Remove dictionary entry"><i class="icon-trash-2" aria-hidden="true"></i></button>
-  `;
+  const selectedTypes = Array.isArray(recordTypes) ? recordTypes : (recordTypes ? String(recordTypes).split(",").map(value => value.trim()) : ["Individual"]);
+  row.innerHTML = '<button type="button" class="dictionary-drag-handle field-drag-handle" draggable="true" title="Drag to reorder or move field" aria-label="Drag to reorder or move field"><span aria-hidden="true">⠿</span></button><div class="dictionary-row-fields"><label>Key<input class="dict-key" type="text" placeholder="custom_field or event.date"></label><label>Label<input class="dict-label" type="text" placeholder="Field label"></label><label class="dictionary-wide-field">Description<input class="dict-desc" type="text" placeholder="Optional description"></label><label>Choices (code=label)<input class="dict-choices" type="text" placeholder="M=Male | F=Female" title="Optional code=label choices, separated by |"></label><fieldset class="dict-types-field"><legend>Available for record types</legend><div class="dict-type-options"><label><input type="checkbox" value="Individual"> Individual</label><label><input type="checkbox" value="Family"> Family</label><label><input type="checkbox" value="Source"> Source</label><label><input type="checkbox" value="Repository"> Repository</label><label><input type="checkbox" value="Submitter"> Submitter</label><label class="dict-type-all"><input type="checkbox" value="all"> All types</label></div></fieldset></div><button type="button" class="icon-button delete-entry-btn" title="Remove dictionary entry" aria-label="Remove dictionary entry"><i class="icon-trash-2" aria-hidden="true"></i></button>';
+  row.querySelector(".dict-key").value = key;
+  row.querySelector(".dict-label").value = label;
+  row.querySelector(".dict-desc").value = desc;
+  row.querySelector(".dict-choices").value = choices;
+  const typeInputs = [...row.querySelectorAll(".dict-types-field input")];
+  typeInputs.forEach(input => { input.checked = selectedTypes.includes(input.value); });
+  typeInputs.forEach(input => input.addEventListener("change", () => {
+    const allInput = typeInputs.find(item => item.value === "all");
+    if (input.value === "all" && input.checked) typeInputs.forEach(item => { if (item !== allInput) item.checked = false; });
+    else if (input.checked && allInput) allInput.checked = false;
+  }));
   row.querySelector(".delete-entry-btn").addEventListener("click", () => row.remove());
-  row.querySelector(".dict-move-up").addEventListener("click", () => {
-    const previous = row.previousElementSibling;
-    if (previous) dictionaryRowsEl.insertBefore(row, previous);
+  const handle = row.querySelector(".field-drag-handle");
+  handle.addEventListener("dragstart", event => {
+    row.classList.add("is-dragging");
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/dictionary-field", "1");
   });
-  row.querySelector(".dict-move-down").addEventListener("click", () => {
-    const next = row.nextElementSibling;
-    if (next) dictionaryRowsEl.insertBefore(next, row);
-  });
-  function shiftDictionaryGroup(delta) {
-    const currentGroup = Math.max(1, Number(row.querySelector(".dict-group").value) || 1);
-    const targetGroup = Math.max(1, currentGroup + delta);
-    if (targetGroup === currentGroup) return;
-    const rows = [...dictionaryRowsEl.querySelectorAll(".dictionary-row")];
-    const currentLabel = rows.find(item => Number(item.querySelector(".dict-group").value) === currentGroup)
-      ?.querySelector(".dict-group-label")?.value || "";
-    const targetLabel = rows.find(item => Number(item.querySelector(".dict-group").value) === targetGroup)
-      ?.querySelector(".dict-group-label")?.value || "";
-    rows.forEach(item => {
-      const input = item.querySelector(".dict-group");
-      const value = Math.max(1, Number(input.value) || 1);
-      if (value === currentGroup) {
-        input.value = targetGroup;
-        item.querySelector(".dict-group-label").value = targetLabel;
-      } else if (value === targetGroup) {
-        input.value = currentGroup;
-        item.querySelector(".dict-group-label").value = currentLabel;
-      }
+  handle.addEventListener("dragend", () => row.classList.remove("is-dragging"));
+  section.querySelector(".dictionary-group-fields").appendChild(row);
+  return row;
+}
+
+function installDictionaryFieldDropTargets() {
+  dictionaryRowsEl.querySelectorAll(".dictionary-group-fields").forEach(container => {
+    if (container.dataset.dragReady) return;
+    container.dataset.dragReady = "true";
+    container.addEventListener("dragover", event => {
+      if (!event.dataTransfer.types.includes("text/dictionary-field")) return;
+      event.preventDefault();
+      const dragging = dictionaryRowsEl.querySelector(".dictionary-row.is-dragging");
+      if (!dragging) return;
+      const after = [...container.querySelectorAll(".dictionary-row:not(.is-dragging)")].find(item => {
+        const rect = item.getBoundingClientRect();
+        return event.clientY < rect.top + rect.height / 2;
+      });
+      container.insertBefore(dragging, after || null);
     });
-  }
-  row.querySelector(".dict-group-up").addEventListener("click", () => shiftDictionaryGroup(-1));
-  row.querySelector(".dict-group-down").addEventListener("click", () => shiftDictionaryGroup(1));
-  dictionaryRowsEl.appendChild(row);
+  });
 }
 
 function openDictionaryEditor() {
@@ -2803,108 +2842,78 @@ function openDictionaryEditor() {
   const dictionaryDoc = state.docs.find(d => d.id === "@dictionary@" || d.type === "Dictionary");
   if (dictionaryDoc) {
     const entriesByKey = new Map(dictionaryDoc.entries.map(entry => [entry.key, entry]));
-    const groupLabels = new Map(dictionaryDoc.entries
-      .filter(entry => /^__group_\d+$/.test(entry.key))
-      .map(entry => [Number(entry.key.slice(8)), String(entry.value ?? "")]));
-    for (const entry of dictionaryDoc.entries) {
-      if (entry.key === "id" || entry.key === "type" || /^__group_\d+$/.test(entry.key)) continue;
-      const baseKey = entry.key.endsWith("_values") ? entry.key.slice(0, -7) : "";
-      if (baseKey && entriesByKey.has(baseKey)) continue;
-      const definition = entry.value && typeof entry.value === "object" && !Array.isArray(entry.value) ? entry.value : null;
-      const raw = String(definition ? (definition.label ?? "") : (entry.value ?? ""));
-      const parts = raw.split(/\\s+[—-]\\s+/);
-      const declaredTypes = definition?.record_types;
-      const recordTypes = Array.isArray(declaredTypes) ? declaredTypes.join(", ") :
-        (typeof declaredTypes === "string" ? declaredTypes : "");
-      const choicesEntry = entriesByKey.get(entry.key + "_values");
-      addDictionaryEditorRow(entry.key, parts.length > 1 ? parts[0].trim() : raw,
-        parts.length > 1 ? parts.slice(1).join(" - ").trim() : "", entry.group,
-        choicesEntry ? String(choicesEntry.value ?? "") : "",
-        groupLabels.get(Number(entry.group) || 1) || "", recordTypes);
-    }
+    const grouped = new Map();
+    const fields = dictionaryDoc.entries.filter(entry => {
+      if (entry.key === "id" || entry.key === "type" || /^__group_\d+$/.test(entry.key)) return false;
+      const base = entry.key.endsWith("_values") ? entry.key.slice(0, -7) : "";
+      return !(base && entriesByKey.has(base));
+    });
+    fields.forEach(entry => {
+      const group = Math.max(1, Number(entry.group) || 1);
+      if (!grouped.has(group)) grouped.set(group, []);
+      grouped.get(group).push(entry);
+    });
+    [...grouped.entries()].sort((a,b) => a[0]-b[0]).forEach(([group, entries]) => {
+      const section = createDictionaryGroup(group);
+      entries.forEach(entry => {
+        const definition = entry.value && typeof entry.value === "object" && !Array.isArray(entry.value) ? entry.value : null;
+        const raw = String(definition ? (definition.label ?? "") : (entry.value ?? ""));
+        const parts = raw.split(/\s+[—–-]\s+/);
+        const types = definition?.record_types === "all" ? ["all"] :
+          (Array.isArray(definition?.record_types) ? definition.record_types : (definition?.record_types ? [definition.record_types] : ["Individual"]));
+        const values = entriesByKey.get(entry.key + "_values");
+        addDictionaryEditorRow(entry.key, parts[0] || raw, parts.length > 1 ? parts.slice(1).join(" - ").trim() : "",
+          values ? String(values.value ?? "") : "", types, section);
+      });
+    });
   }
+  if (!dictionaryRowsEl.querySelector(".dictionary-group-section")) createDictionaryGroup();
+  installDictionaryFieldDropTargets();
   dictionaryModal.classList.add("open");
 }
 
 document.getElementById("edit-dictionary-btn").addEventListener("click", openDictionaryEditor);
 document.getElementById("close-dictionary-btn").addEventListener("click", () => dictionaryModal.classList.remove("open"));
 document.getElementById("cancel-dictionary-btn").addEventListener("click", () => dictionaryModal.classList.remove("open"));
-document.getElementById("add-dictionary-row-btn").addEventListener("click", () => addDictionaryEditorRow());
+document.getElementById("add-dictionary-group-btn").addEventListener("click", () => {
+  const section = createDictionaryGroup();
+  installDictionaryFieldDropTargets();
+});
 
 document.getElementById("save-dictionary-btn").addEventListener("click", () => {
-  const existingDictionary = state.docs.find(d => d.id === "@dictionary@" || d.type === "Dictionary");
-  const entries = [
-    { key: "id", value: "@dictionary@", group: 0 },
-    { key: "type", value: "Dictionary", group: 0 }
-  ];
+  const entries = [{ key: "id", value: "@dictionary@", group: 0 }, { key: "type", value: "Dictionary", group: 0 }];
   const keys = new Set();
-  const groupLabels = new Map();
   let error = "";
-  dictionaryRowsEl.querySelectorAll(".dictionary-row").forEach(row => {
-    const key = row.querySelector(".dict-key").value.trim();
-    const label = row.querySelector(".dict-label").value.trim();
-    const desc = row.querySelector(".dict-desc").value.trim();
-    const choicesRaw = row.querySelector(".dict-choices").value.trim();
-    const recordTypesRaw = row.querySelector(".dict-types").value.trim();
-    const group = Math.max(1, Number(row.querySelector(".dict-group").value) || 1);
-    const groupLabel = row.querySelector(".dict-group-label").value.trim();
-    if (groupLabel && !groupLabels.has(group)) groupLabels.set(group, groupLabel);
-    if (!key) return;
-    if (!/^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*$/.test(key) || key === "id" || key === "type") {
-      error = `Invalid dictionary key: ${key}`;
-      return;
-    }
-    if (keys.has(key)) {
-      error = `Duplicate dictionary key: ${key}`;
-      return;
-    }
-    keys.add(key);
-    const dictionaryLabel = label + (desc ? " — " + desc : "");
-    if (recordTypesRaw) {
-      const recordTypes = recordTypesRaw.split(",").map(type => type.trim()).filter(Boolean);
-      const allowedTypes = new Set(["Individual", "Family", "Source", "Repository", "Submitter", "all"]);
-      if (!recordTypes.length || recordTypes.some(type => !allowedTypes.has(type)) ||
-          (recordTypes.includes("all") && recordTypes.length > 1)) {
-        error = `Invalid record types for ${key}. Use Individual, Family, Source, Repository, Submitter, or all.`;
-        return;
+  let group = 0;
+  dictionaryRowsEl.querySelectorAll(".dictionary-group-section").forEach(section => {
+    group += 1;
+    section.querySelectorAll(".dictionary-row").forEach(row => {
+      const key = row.querySelector(".dict-key").value.trim();
+      const label = row.querySelector(".dict-label").value.trim();
+      const desc = row.querySelector(".dict-desc").value.trim();
+      const choicesRaw = row.querySelector(".dict-choices").value.trim();
+      const recordTypes = [...row.querySelectorAll(".dict-types-field input:checked")].map(input => input.value);
+      if (!key) return;
+      if (!/^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*$/.test(key) || key === "id" || key === "type" || /^__group_\d+$/.test(key)) { error = "Invalid dictionary key: " + key; return; }
+      if (keys.has(key)) { error = "Duplicate dictionary key: " + key; return; }
+      keys.add(key);
+      const dictionaryLabel = label + (desc ? " — " + desc : "");
+      if (recordTypes.length) entries.push({ key, value: { label: dictionaryLabel, record_types: recordTypes.includes("all") ? "all" : recordTypes }, group });
+      else entries.push({ key, value: dictionaryLabel, group });
+      if (choicesRaw) {
+        const parsed = parseDictionaryValues(choicesRaw);
+        const parts = choicesRaw.split("|").map(part => part.trim()).filter(Boolean);
+        if (!parts.length || parts.some(part => !part.includes("=") || !part.slice(0, part.indexOf("=")).trim()) || Object.keys(parsed).length !== parts.length) { error = "Invalid or duplicate choices for " + key + ". Use code=label pairs separated by |."; return; }
+        const valuesKey = key + "_values";
+        if (keys.has(valuesKey)) { error = "Dictionary key conflict: " + valuesKey; return; }
+        keys.add(valuesKey);
+        entries.push({ key: valuesKey, value: formatDictionaryValues(parsed), group });
       }
-      entries.push({ key, value: { label: dictionaryLabel, record_types: recordTypes.includes("all") ? "all" : recordTypes }, group });
-    } else {
-      entries.push({ key, value: dictionaryLabel, group });
-    }
-    if (choicesRaw) {
-      const parsed = parseDictionaryValues(choicesRaw);
-      const choiceParts = choicesRaw.split("|").map(part => part.trim()).filter(Boolean);
-      if (!choiceParts.length || choiceParts.some(part => !part.includes("=") || !part.slice(0, part.indexOf("=")).trim())) {
-        error = `Invalid choices for ${key}. Use code=label pairs separated by |.`;
-        return;
-      }
-      if (Object.keys(parsed).length !== choiceParts.length) {
-        error = `Duplicate or invalid choice code for ${key}.`;
-        return;
-      }
-      const valuesKey = key + "_values";
-      if (keys.has(valuesKey)) {
-        error = `Dictionary key conflict: ${valuesKey} is reserved for choices for ${key}.`;
-        return;
-      }
-      keys.add(valuesKey);
-      entries.push({ key: valuesKey, value: formatDictionaryValues(parsed), group });
-    }
+    });
   });
-  if (error) {
-    alert(error);
-    return;
-  }
-  for (const [group, label] of [...groupLabels.entries()].sort((a,b) => a[0] - b[0])) {
-    entries.push({ key: `__group_${group}`, value: label, group: 0 });
-  }
-
+  if (error) { alert(error); return; }
   let dictionaryDoc = state.docs.find(d => d.id === "@dictionary@" || d.type === "Dictionary");
-  if (!dictionaryDoc) {
-    dictionaryDoc = { id: "@dictionary@", type: "Dictionary", entries: [], map: {} };
-    state.docs.splice(1, 0, dictionaryDoc);
-  }
+  if (!dictionaryDoc) { dictionaryDoc = { id: "@dictionary@", type: "Dictionary", entries: [], map: {} }; state.docs.splice(1, 0, dictionaryDoc); }
   dictionaryDoc.entries = entries;
   dictionaryDoc.map = Object.fromEntries(entries.map(entry => [entry.key, entry.value]));
   dictionaryModal.classList.remove("open");

@@ -1,3 +1,9 @@
+## [1.16.1] - Unreleased
+
+### Changed
+- Redesigned the Field Dictionary editor around named, draggable groups and draggable fields; record types are now selected from supported options, and group numbering is maintained automatically.
+- Corrected the dictionary editor layout and label/description parsing while preserving the existing YAML dictionary structure.
+
 ## [1.16.0] - Unreleased
 
 ### Added
