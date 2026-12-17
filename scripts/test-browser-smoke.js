@@ -447,6 +447,7 @@ async function run() {
     const styles = getComputedStyle(document.documentElement);
     const color = token => styles.getPropertyValue(token).trim();
     const normalizeColor = value => {
+      if (!value) return "";
       const probe = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       const shape = document.createElementNS("http://www.w3.org/2000/svg", "rect");
       shape.style.stroke = value;
