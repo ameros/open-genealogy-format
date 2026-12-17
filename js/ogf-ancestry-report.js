@@ -654,7 +654,7 @@
     const renderedFamilyIds = new Set();
     const renderedSpouseIds = new Set();
     const generationMarkup = data.generations.map((generation, index) => {
-      const headingKey = generationNames[generation.index] || "Direct ancestors";
+      const headingKey = generationNames[generation.index] || `${ordinal(generation.index - 2)}-great-grandparents`;
       const heading = t(headingKey);
       const familyConfig = data.meta?.tree?.family || {};
       const partnerFields = configuredFields(familyConfig.partners);
