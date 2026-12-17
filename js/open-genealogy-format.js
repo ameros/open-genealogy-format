@@ -739,7 +739,18 @@ function parseNestedYamlValue(lines, startIndex, parentIndent) {
       else if(raw){result[k]=parseInlineYamlValue(raw);i++;}
       else{const child=nextContent(i+1);if(child<lines.length&&(lines[child].match(/^\s*/)||[""])[0].length>indent){const[v,next]=parseBlock(child,(lines[child].match(/^\s*/)||[""])[0].length);result[k]=v;i=next;}else{result[k]={};i++;}}
     }return[result,i];
-  }return parseBlock(first,firstIndent);
+  }
+  const [value, next] = parseBlock(first, firstIndent);
+  // Let the top-level stream parser see blank lines after a nested value.
+  // Those blank lines delimit dictionary sections; consuming them here
+  // would collapse all following fields into the same group.
+  let boundary = next;
+  while (boundary > startIndex) {
+    const previous = lines[boundary - 1];
+    if (previous.trim() && !previous.trim().startsWith("#")) break;
+    boundary--;
+  }
+  return [value, boundary];
 }
 
 function appendYamlNestedValue(out,key,value,indent=0){
