@@ -669,10 +669,12 @@
       };
       const renderFamily = (family, addHeading) => {
         renderedFamilyIds.add(plainId(family.id));
-        const headingHtml = addHeading
-          ? '<h2 class="generation-heading">' + escapeHtml(t("Family relationships")) + '</h2>'
-          : "";
-        return renderPerson({ ...family, type: family.type }, [t("Family relationship record")], headingHtml);
+        let markup = recordMarkup(family, [t("Family relationship record")], data);
+        if (addHeading) {
+          markup = markup.replace(/(<article class="record-card"[^>]*>)/,
+            '$1<h2 class="generation-heading">' + escapeHtml(t("Family relationships")) + '</h2>');
+        }
+        return markup;
       };
       let generationHeadingAdded = false;
       let spouseHeadingAdded = false;
