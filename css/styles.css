@@ -1090,6 +1090,23 @@ a:hover,
     content: url("../img/ogf-logo-inverted.png");
   }
 
+/* The add-record menu has longer localized labels. Give it a viewport-safe
+   width and a shrinkable text column so labels wrap instead of being clipped. */
+#add-record-menu {
+  width:min(340px, calc(100vw - 32px));
+  min-width:0;
+  max-width:calc(100vw - 32px);
+  box-sizing:border-box;
+}
+#add-record-menu button {
+  display:grid;
+  grid-template-columns:16px minmax(0, 1fr);
+  align-items:center;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  min-width:0;
+}
+
 /* Keep close-button hover feedback consistent across record cards, tree and timeline. */
 .tree-panel-close:hover:not(:disabled),
 .tree-close-btn:hover:not(:disabled),
