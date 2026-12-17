@@ -572,7 +572,6 @@
     .empty-value { color: var(--journal-muted); }
     .reference-id { color: var(--action); font: 8.5pt ui-monospace, SFMono-Regular, Menlo, monospace; }
     .reference-name { color: var(--journal-muted); }
-    .related-spouses { break-before: auto; page-break-before: auto; }
     .relationships, .related-submitters, .related-sources { break-before: page; page-break-before: always; }
     .map-link { margin-left: 2mm; font-size: 8pt; }
     .section-intro, .empty-state { color: var(--journal-muted); font-size: 8.5pt; }
@@ -615,47 +614,56 @@
       const contextualFamilies = (data.families || []).filter(family =>
         partnersForFamily(family).some(id => personIds.has(id))
       );
-      const spouseIds = new Set(contextualFamilies.flatMap(family => partnersForFamily(family))
-        .filter(id => !personIds.has(id) && (data.relatedSpouses || []).some(person => plainId(person.id) === id)));
-      const contextualSpouses = [...spouseIds].map(id => (data.relatedSpouses || []).find(person => plainId(person.id) === id)).filter(Boolean);
-      const peopleMarkup = generation.people.map(person => recordMarkup(person.doc, person.roles, data)).join("");
-      const spouseCards = contextualSpouses.map(person => recordMarkup(person, [t("Spouse")], data)).join("");
-      const familyCards = contextualFamilies.map(family => recordMarkup(family, [t("Family relationship record")], data)).join("");
-      const firstCard = recordMarkup(generation.people[0].doc, generation.people[0].roles, data).replace(
-        '<article class="record-card">',
-        '<article class="record-card"><h2 class="generation-heading">' + escapeHtml(t("Generation")) + ' ' + (generation.index + 1) +
-        " — " + escapeHtml(heading) + "</h2>"
-      );
-      const remainingPeople = generation.people.slice(1).map(person => recordMarkup(person.doc, person.roles, data)).join("");
-      return '<div class="record-pair' + (index === data.generations.length - 1 ? ' last-pair' : '') + '">' +
+      const spouseById = new Map();
+      for (const family of contextualFamilies) {
+        for (const id of partnersForFamily(family)) {
+          if (personIds.has(id)) continue;
+          const spouse = (data.relatedSpouses || []).find(person => plainId(person.id) === id);
+          if (spouse) spouseById.set(id, spouse);
+        }
+      }
+      const cards = [];
+      generation.people.forEach((person, personIndex) => {
+        let markup = recordMarkup(person.doc, person.roles, data);
+        if (personIndex === 0) {
+          markup = markup.replace('<article class="record-card">',
+            '<article class="record-card"><h2 class="generation-heading">' +
+            escapeHtml(t("Generation")) + ' ' + (generation.index + 1) + ' — ' + escapeHtml(heading) + '</h2>');
+        }
+        cards.push(markup);
+      });
+      if (spouseById.size) {
+        let firstSpouse = true;
+        for (const spouse of spouseById.values()) {
+          let markup = recordMarkup(spouse, [t("Spouse")], data);
+          if (firstSpouse) {
+            markup = markup.replace('<article class="record-card">',
+              '<article class="record-card"><h2 class="generation-heading">' + escapeHtml(t("Spouses")) + '</h2>');
+            firstSpouse = false;
+          }
+          cards.push(markup);
+        }
+      }
+      if (contextualFamilies.length) {
+        contextualFamilies.forEach((family, familyIndex) => {
+          let markup = recordMarkup(family, [t("Family relationship record")], data);
+          if (familyIndex === 0) {
+            markup = markup.replace('<article class="record-card">',
+              '<article class="record-card"><h2 class="generation-heading">' + escapeHtml(t("Family relationships")) + '</h2>');
+          }
+          cards.push(markup);
+        });
+      }
+      const pairs = [];
+      for (let cardIndex = 0; cardIndex < cards.length; cardIndex += 2) {
+        pairs.push(cards.slice(cardIndex, cardIndex + 2));
+      }
+      return pairs.map((pair, pairIndex) =>
+        '<div class="record-pair' + (index === data.generations.length - 1 && pairIndex === pairs.length - 1 ? ' last-pair' : '') + '">' +
         '<section class="generation" data-generation="' + (generation.index + 1) + '">' +
-        firstCard + remainingPeople +
-        (spouseCards ? '<div class="generation-spouses"><h3>' + escapeHtml(t("Spouses")) + '</h3>' + spouseCards + '</div>' : '') +
-        (familyCards ? '<div class="generation-families"><h3>' + escapeHtml(t("Family relationships")) + '</h3>' + familyCards + '</div>' : '') +
-        '</section></div>';
+        pair.join("") + '</section></div>'
+      ).join("");
     }).join("");
-    const familyPairs = [];
-    for (let index = 0; index < data.families.length; index += 2) {
-      familyPairs.push(data.families.slice(index, index + 2));
-    }
-    const relationshipsMarkup = familyPairs.length
-      ? familyPairs.map((pair, index) =>
-        '<div class="record-pair' + (index === familyPairs.length - 1 ? ' last-pair' : '') + '">' +
-        pair.map(family => recordMarkup(family, [t("Family relationship record")], data)).join("") +
-        "</div>"
-      ).join("")
-      : '<p class="empty-state">' + escapeHtml(t("No configured Family records connect this person to known descendants.")) + "</p>";
-    const spousePairs = [];
-    for (let index = 0; index < (data.relatedSpouses || []).length; index += 2) {
-      spousePairs.push(data.relatedSpouses.slice(index, index + 2));
-    }
-    const spouseMarkup = spousePairs.length
-      ? '<section class="related-spouses"><h2>' + escapeHtml(t("Spouses")) + '</h2>' +
-        spousePairs.map((pair, index) =>
-          '<div class="record-pair' + (index === spousePairs.length - 1 ? ' last-pair' : '') + '">' +
-          pair.map(person => recordMarkup(person, [t("Spouse")], data)).join("") + '</div>'
-        ).join("") + '</section>'
-      : "";
     const submitterMarkup = (data.submitters || []).length
       ? '<section class="related-submitters"><h2>' + escapeHtml(t("Submitters")) + '</h2>' +
         (data.submitters || []).map((doc, index) =>
