@@ -601,6 +601,19 @@ async function run() {
   , { timeout: 20000 });
   const combinedText = await combinedPage.locator("body").innerText();
   assert.match(combinedText, /John F\. Kennedy/);
+  const combinedTocPeople = await combinedPage.locator(".combined-toc a[href^='#person-']").evaluateAll(nodes =>
+    nodes.map(node => node.getAttribute("href").slice(1)));
+  const combinedReportPeople = await combinedPage.locator(
+    ".combined-proband .record-card h3[id^='person-'], .combined-branch .record-card h3[id^='person-']"
+  ).evaluateAll(nodes => [...new Set(nodes.map(node => node.id))]);
+  assert.ok(combinedTocPeople.length > 0,
+    "The complete family book contents must list Individual records, not only the three top-level sections.");
+  assert.deepEqual([...new Set(combinedTocPeople)].sort(), combinedReportPeople.sort(),
+    "Every Individual card in the proband, ancestor, and descendant sections must have one matching Contents entry.");
+  for (const id of combinedTocPeople) {
+    assert.equal(await combinedPage.locator("#" + CSS.escape(id)).count(), 1,
+      "Every person listed in the combined Contents must link to a unique Individual card.");
+  }
   const combinedOpeningCards = combinedPage.locator(".combined-proband .generation .record-card");
   assert.ok(await combinedOpeningCards.count() > 1,
     "The complete family report must retain the opening generation's people, spouse, and Family record cards.");
