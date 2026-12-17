@@ -34,7 +34,7 @@ assert.ok(viewerAppSourceForHelper.includes('class="dict-types-field"'), "Record
 assert.ok(viewerAppSourceForHelper.includes('class="dict-type-options"'), "Record types are selectable as readable checkbox chips");
 assert.ok(viewerAppSourceForHelper.includes('class="dictionary-row-fields"'), "Dictionary fields use a structured responsive card layout");
 assert.ok(viewerAppSourceForHelper.includes('raw.split(/\\s+[—–-]\\s+/)'), "Dictionary editor correctly splits labels and descriptions");
-assert.ok(viewerAppSourceForHelper.includes('class="dict-types"'), "Dictionary editor exposes record-type guidance");
+assert.ok(viewerAppSourceForHelper.includes('class="dict-types-field"'), "Dictionary editor exposes record-type guidance");
 assert.ok(viewerAppSourceForHelper.includes('record_types: recordTypes.includes("all") ? "all" : recordTypes'), "Dictionary editor saves record-type guidance without flattening it into a label");
 assert.ok(viewerAppSourceForHelper.includes('definition ? (definition.label ?? "")'), "Dictionary editor reads labels from structured dictionary definitions");
 assert.ok(viewerAppSourceForHelper.includes('!key.includes(".") && isDictionaryFieldAvailableForRecordType(state.dict[key], doc.type)'), "Add Field choices are filtered using the current record type");
