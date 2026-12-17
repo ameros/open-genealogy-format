@@ -711,7 +711,7 @@
         ).join("") + '</section>'
       : "";
     const title = displayTitle(proband);
-    const themeTokens = ["--aura", "--onAura", "--auraVariant", "--onAuraVariant", "--auraSoft", "--onAuraSoft", "--auraOutline", "--action", "--onAction", "--actionSoft", "--onActionSoft", "--accent", "--onAccent", "--accentSoft", "--onAccentSoft", "--muted", "--font-body"];
+    const themeTokens = ["--aura", "--onAura", "--auraVariant", "--onAuraVariant", "--auraSoft", "--onAuraSoft", "--auraOutline", "--action", "--onAction", "--actionSoft", "--onActionSoft", "--accent", "--onAccent", "--accentSoft", "--onAccentSoft", "--muted", "--font-body", "--treeNodeFace", "--treeNeutralOutline", "--treeMaleOutline", "--treeFemaleOutline", "--treeFamilyOutline", "--treePlaceholderOutline", "--treePlaceholderMark", "--treeFamilyText", "--treeMaleMark", "--treeFemaleMark"];
     const computedTheme = getComputedStyle(document.documentElement);
     const themeCss = ":root{" + themeTokens.map(token => {
       const value = computedTheme.getPropertyValue(token).trim();
