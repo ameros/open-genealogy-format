@@ -1879,7 +1879,7 @@ function renderEditorCard(container, doc) {
     const row = document.createElement("div");
     row.className = "edit-row";
     row.dataset.group = String(group);
-    row.dataset.multiple = Array.isArray(value) ? "true" : "false";
+    row.dataset.multiple = (Array.isArray(value) || isMultipleRelationshipField(key, doc.type, value)) ? "true" : "false";
     const keySelect = document.createElement("select");
     keySelect.className = "ekey";
     keySelect.appendChild(new Option("Select a dictionary field…", ""));
