@@ -27,7 +27,7 @@ assert.ok(viewerAppSourceForHelper.includes('const raw = String(definition ? (de
 assert.ok(viewerAppSourceForHelper.includes("raw.split(/\\s+[—–-]\\s+/)"), "dictionary labels and descriptions split on whitespace-surrounded dashes");
 assert.ok(/recordTypes,\s*values: valuesEntry/.test(viewerAppSourceForHelper), "parsed dictionary entries retain their record-type guidance");
 
-assert.ok(viewerAppSourceForHelper.includes('class="dictionary-group-section"'), "Dictionary editor uses named group sections");
+assert.ok(viewerAppSourceForHelper.includes('section.className = "dictionary-group-section"'), "Dictionary editor uses named group sections");
 assert.ok(viewerAppSourceForHelper.includes('class="field-drag-handle"'), "Dictionary fields can be dragged to reorder or move between groups");
 assert.ok(viewerAppSourceForHelper.includes('class="group-drag-handle"'), "Dictionary groups can be dragged to reorder");
 assert.ok(viewerAppSourceForHelper.includes('class="dict-types-field"'), "Record types are presented in a dedicated fieldset");
