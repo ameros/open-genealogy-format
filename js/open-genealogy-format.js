@@ -2864,10 +2864,6 @@ function openDictionaryEditor() {
 document.getElementById("edit-dictionary-btn").addEventListener("click", openDictionaryEditor);
 document.getElementById("close-dictionary-btn").addEventListener("click", () => dictionaryModal.classList.remove("open"));
 document.getElementById("cancel-dictionary-btn").addEventListener("click", () => dictionaryModal.classList.remove("open"));
-document.getElementById("add-dictionary-row-btn").addEventListener("click", () => {
-  const section = dictionaryRowsEl.querySelector(".dictionary-group-section:last-child") || createDictionaryGroup();
-  addDictionaryEditorRow("", "", "", "", ["Individual"], section);
-});
 document.getElementById("add-dictionary-group-btn").addEventListener("click", () => {
   const section = createDictionaryGroup();
   installDictionaryFieldDropTargets();
