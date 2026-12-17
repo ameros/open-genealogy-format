@@ -2156,3 +2156,19 @@ body.source-network-open .source-network-inspector h3 {
   left:auto;
   right:0;
 }
+
+
+/* Metadata-configured Family relationship list picker. */
+.relationship-picker { display:grid; gap:8px; min-width:0; width:100%; }
+.relationship-picker-selected { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.relationship-picker-chip { display:flex; align-items:center; gap:8px; min-width:0; padding:6px 8px; border:1px solid var(--auraOutline); border-radius:9px; background:var(--auraSoft); color:var(--onAuraSoft); }
+.relationship-picker-chip span { flex:1 1 auto; min-width:0; overflow-wrap:anywhere; font-size:12px; }
+.relationship-picker-chip button { flex:0 0 28px; width:28px; min-width:28px; height:28px; padding:0; border:1px solid var(--auraOutline); border-radius:7px; background:var(--auraVariant); color:var(--muted); font-size:15px; line-height:1; }
+.relationship-picker-chip button:hover:not(:disabled) { background:var(--actionSoft); color:var(--action); }
+.relationship-picker-chip .relationship-picker-remove { color:var(--danger); }
+.relationship-picker-search { width:100%; }
+.relationship-picker-results { display:flex; flex-direction:column; max-height:220px; overflow:auto; border:1px solid var(--auraOutline); border-radius:9px; background:var(--auraVariant); }
+.relationship-picker-result { width:100%; padding:8px 10px; border:0; border-radius:0; background:transparent; color:var(--onAuraVariant); text-align:left; font-size:12px; font-weight:400; }
+.relationship-picker-result:hover { background:var(--actionSoft); color:var(--onActionSoft); filter:none; }
+.relationship-picker-empty { padding:9px 10px; color:var(--muted); font-size:11px; }
+@media(max-width:760px) { .relationship-picker-chip { gap:5px; } .relationship-picker-chip button { flex-basis:26px; width:26px; min-width:26px; height:26px; } }
