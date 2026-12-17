@@ -7,7 +7,11 @@ id: "@dictionary@"
 type: Dictionary
 
 # Navne og identitet
-name: "Fulde navn — Navn som registreret"
+name:
+  label: "Fulde navn — Navn som registreret"
+  record_types:
+    - Individual
+    - Submitter
 given_name: "Fornavn — Fornavn"
 surname: "Efternavn — Familienavn"
 nickname: "Kælenavn — Uformelt eller alternativt navn"
