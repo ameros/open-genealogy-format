@@ -2121,7 +2121,7 @@ function renderEditorCard(container, doc) {
       input.value = currentValue;
       input.placeholder = isMultipleValue ? "One value per line" : "Value or @id@";
       if (isMultipleValue) input.rows = Math.min(5, Math.max(2, String(currentValue).split("\n").length));
-      const relationshipTargetTypes = getRelationshipTargetTypes(fieldKey, doc.type);
+
       if (relationshipTargetTypes && !isMultipleValue) {
         const listId = `relationship-options-${Math.random().toString(36).slice(2)}`;
         const datalist = document.createElement("datalist");
