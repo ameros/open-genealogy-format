@@ -700,8 +700,15 @@ async function run() {
     nodes.map(node => node.textContent).join("\\n"));
   assert.doesNotMatch(printBreakRules, /break-after:\\s*page;\\s*page-break-after:\\s*always/,
     "Family book cards must not force a new page after every record pair.");
-  assert.ok(await combinedPage.locator(".combined-toc a").count() === 3,
-    "The combined report contents should link to the proband and both family branches.");
+  const combinedTocBranchCoverage = await combinedPage.locator(".combined-branch").evaluateAll(nodes => {
+    const tocPeople = new Set([...document.querySelectorAll(".combined-toc a[href^='#person-']")]
+      .map(link => link.getAttribute("href").slice(1)));
+    return nodes.map(branch => [...branch.querySelectorAll(".record-card h3[id^='person-']")]
+      .some(person => tocPeople.has(person.id)));
+  });
+  assert.ok(combinedTocPeople.includes(combinedProbandAnchor) &&
+    combinedTocBranchCoverage.length === 2 && combinedTocBranchCoverage.every(Boolean),
+    "The combined report contents should link to the proband and people in both family branches.");
   await assertLocalAnchorsResolve(combinedPage, "Combined proband report");
   await assertNoLocalExternalLinks(combinedPage, "Combined proband report");
   const combinedPdfPath = path.join(ROOT, "test-results", "proband-family-report-jfk.pdf");
