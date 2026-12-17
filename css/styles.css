@@ -851,15 +851,10 @@ a:hover,
   main.tree-mode #tree-pane .tree-toolbar .tree-icon-button { width:40px; min-width:40px; height:40px; min-height:40px; }
 }
 
-/* Dictionary editor ordering controls: ordering belongs to the dictionary, not records. */
+/* Legacy ordering controls retained for older editor surfaces; do not override the grouped editor layout. */
 .dict-order-controls{display:flex;gap:2px;align-items:center}
 .dict-order-controls .icon-button{min-width:25px;padding:3px 5px}
 .dictionary-row .dict-group{max-width:58px}
-@media(max-width:760px){
-  .dictionary-row{grid-template-columns:1fr 1fr}
-  .dictionary-row .dict-desc,.dictionary-row .dict-choices{grid-column:1/-1}
-  .dictionary-row .dict-order-controls{grid-column:1/-1}
-}
 
 .field-group-heading{margin:0 0 7px;padding:0 0 5px;border-bottom:1px solid var(--auraOutline);color:var(--accent);font-size:12px;font-weight:500;letter-spacing:.02em}
 
