@@ -1097,14 +1097,20 @@ function rebuildFromEditor() {
           const companionBase = e.key.endsWith("_values") ? e.key.slice(0, -7) : "";
           // A *_values entry is metadata for its base field, not a field itself.
           if (companionBase && dictionaryEntries.has(companionBase)) continue;
-          const raw = String(e.value || "");
-          const parts = raw.split(/\s+[—–-]\s+/);
+          const definition = e.value && typeof e.value === "object" && !Array.isArray(e.value) ? e.value : null;
+          const raw = String(definition ? (definition.label ?? "") : (e.value ?? ""));
+          const parts = raw.split(/\\s+[—–-]\\s+/);
+          const declaredTypes = definition?.record_types;
+          const recordTypes = declaredTypes === "all" ? ["all"] :
+            (Array.isArray(declaredTypes) ? declaredTypes.map(type => String(type).trim()).filter(Boolean) :
+              (typeof declaredTypes === "string" && declaredTypes.trim() ? [declaredTypes.trim()] : ["Individual"]));
           const valuesEntry = dictionaryEntries.get(e.key + "_values");
           state.dict[e.key] = {
             label: parts.length > 1 ? parts[0].trim() : (raw || formatKeyLabel(e.key)),
             desc: parts.length > 1 ? parts.slice(1).join(" - ").trim() : "",
             group: e.group,
             order: Object.keys(state.dict).length,
+            recordTypes,
             values: valuesEntry ? parseDictionaryValues(valuesEntry.value) : null
           };
         }
