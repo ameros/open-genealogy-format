@@ -103,6 +103,26 @@ async function assertLocalAnchorsResolve(reportPage, label) {
   assert.deepEqual(broken, [], label + " contains local links whose target record or section does not exist.");
 }
 
+async function assertSortedDiagramChildren(reportPage, label) {
+  const groups = await reportPage.locator(".family-diagram svg").evaluateAll(svgs => svgs.map(svg => {
+    const marker = svg.querySelector(".ogf-tree-family-marker");
+    if (!marker) return [];
+    const familyY = Number(marker.getAttribute("cy"));
+    return [...svg.querySelectorAll("[data-person-id]")].filter(node => {
+      const rect = node.querySelector("rect");
+      return rect && Number(rect.getAttribute("y")) > familyY;
+    }).map(node => Number(node.getAttribute("data-birth-sort-key")));
+  }));
+  const checked = groups.filter(keys => keys.length > 1);
+  assert.ok(checked.length > 0, label + " should include a family diagram with multiple children for birth-order regression coverage.");
+  for (const keys of checked) {
+    for (let index = 1; index < keys.length; index += 1) {
+      assert.ok(keys[index - 1] <= keys[index],
+        label + " family diagram children must be ordered by birth date, with unknown dates last.");
+    }
+  }
+}
+
 async function run() {
   const port = await reservePort();
   const baseUrl = `${BASE_URL}:${port}`;
@@ -438,6 +458,7 @@ async function run() {
     "Each included Family record should have one compact relationship diagram when its relationships resolve.");
   assert.ok(await reportPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').count() > 0,
     "Diagram person nodes should link to their corresponding Individual cards.");
+  await assertSortedDiagramChildren(reportPage, "Ancestry report");
   const ancestryDiagramImageSources = await reportPage.locator(".family-diagram image").evaluateAll(nodes =>
     nodes.map(node => node.getAttribute("href") || node.getAttributeNS("http://www.w3.org/1999/xlink", "href")));
   assert.ok(ancestryDiagramImageSources.length > 0, "The ancestry family diagrams should include available portraits.");
@@ -519,6 +540,7 @@ async function run() {
     "Descendant Family records should render compact relationship diagrams.");
   assert.ok(await descendantsPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').count() > 0,
     "Descendant diagram person nodes should link to their corresponding Individual cards.");
+  await assertSortedDiagramChildren(descendantsPage, "Descendants report");
   const descendantsDiagramImageSources = await descendantsPage.locator(".family-diagram image").evaluateAll(nodes =>
     nodes.map(node => node.getAttribute("href") || node.getAttributeNS("http://www.w3.org/1999/xlink", "href")));
   assert.ok(descendantsDiagramImageSources.length > 0, "The descendants family diagrams should include available portraits.");
