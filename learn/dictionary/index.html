@@ -52,6 +52,27 @@ event.place: Place</code></pre>
 <p>For a field with a short list of choices, add a key ending in <code>_values</code>:</p>
 <pre><code>affiliation_values: &quot;A=Member | B=Associate | C=Honorary&quot;</code></pre>
 <p>The stored values stay short; the Viewer can display the labels after the equals signs. Use this only when a field has a known set of choices.</p>
+<h2 id="suggest-fields-by-record-type">Suggest fields by record type</h2>
+<p>The default dictionary can mark fields for the record types where they are most useful. Fields without a type declaration are treated as Individual fields in the built-in Viewer. Family, Source, Repository and Submitter fields can be marked explicitly; a field can also be shared by several types.</p>
+<p>For example:</p>
+<pre><code>husband:
+  label: Husband
+  record_types:
+    - Family
+
+source_title:
+  label: Source title
+  record_types:
+    - Source
+
+image_file:
+  label: Image file
+  record_types:
+    - Individual
+    - Family
+    - Source</code></pre>
+<p>These declarations only filter the <strong>Add Field</strong> suggestions when editing a built-in record type. They do not validate records, prevent other fields from being stored, or restrict imported data. Custom record types remain unrestricted. The dictionary remains descriptive, and the record&#39;s actual fields are always preserved.</p>
+<p>The Viewer loads the matching default dictionary for the selected language when creating a new empty project. You can still add, rename or edit dictionary entries in any language.</p>
 <h2 id="what-the-dictionary-does">What the dictionary does</h2>
 <p>The Viewer uses dictionary entries for labels, descriptions and the <strong>Add Field</strong> list. Add a custom field to the dictionary before adding it through that interface.</p>
 <p>The dictionary does not create facts or tell the Viewer which field is a birth date or family relationship. Those settings belong in <a href="../metadata/">Project settings (metadata)</a>.</p>
