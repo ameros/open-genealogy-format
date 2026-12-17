@@ -27,6 +27,11 @@ assert.ok(viewerAppSourceForHelper.includes('const raw = String(definition ? (de
 assert.ok(viewerAppSourceForHelper.includes("raw.split(/\\s+[—–-]\\s+/)"), "dictionary labels and descriptions split on whitespace-surrounded dashes");
 assert.ok(/recordTypes,\s*values: valuesEntry/.test(viewerAppSourceForHelper), "parsed dictionary entries retain their record-type guidance");
 
+assert.ok(viewerAppSourceForHelper.includes('class="dictionary-group-section"'), "Dictionary editor uses named group sections");
+assert.ok(viewerAppSourceForHelper.includes('class="field-drag-handle"'), "Dictionary fields can be dragged to reorder or move between groups");
+assert.ok(viewerAppSourceForHelper.includes('class="group-drag-handle"'), "Dictionary groups can be dragged to reorder");
+assert.ok(viewerAppSourceForHelper.includes('multiple size="3"'), "Record types are selected from a supported multi-select control");
+assert.ok(viewerAppSourceForHelper.includes('raw.split(/\\s+[—–-]\\s+/)'), "Dictionary editor correctly splits labels and descriptions");
 assert.ok(viewerAppSourceForHelper.includes('class="dict-types"'), "Dictionary editor exposes record-type guidance");
 assert.ok(viewerAppSourceForHelper.includes('record_types: recordTypes.includes("all") ? "all" : recordTypes'), "Dictionary editor saves record-type guidance without flattening it into a label");
 assert.ok(viewerAppSourceForHelper.includes('definition ? (definition.label ?? "")'), "Dictionary editor reads labels from structured dictionary definitions");
