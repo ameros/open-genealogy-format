@@ -52,32 +52,19 @@ The stored values stay short; the Viewer can display the labels after the equals
 
 ## Suggest fields by record type
 
-The default dictionary can mark fields for the record types where they are most useful. Fields without a type declaration are treated as Individual fields in the built-in Viewer. Family, Source, Repository and Submitter fields can be marked explicitly; a field can also be shared by several types.
-
-For example:
+Dictionary entries may optionally list the built-in record types for which they should appear in the Viewer’s **Add Field** suggestions. Unmarked entries default to Individual. A field may be shared by listing several types, or by using `all`.
 
 ```yaml
 husband:
   label: Husband
-  record_types:
-    - Family
-
-source_title:
-  label: Source title
-  record_types:
-    - Source
+  record_types: [Family]
 
 image_file:
   label: Image file
-  record_types:
-    - Individual
-    - Family
-    - Source
+  record_types: [Individual, Family, Source]
 ```
 
-These declarations only filter the **Add Field** suggestions when editing a built-in record type. They do not validate records, prevent other fields from being stored, or restrict imported data. Custom record types remain unrestricted. The dictionary remains descriptive, and the record's actual fields are always preserved.
-
-The Viewer loads the matching default dictionary for the selected language when creating a new empty project. You can still add, rename or edit dictionary entries in any language.
+These hints filter suggestions only. They do not validate records or restrict stored or imported fields; custom record types remain unrestricted. The Viewer uses the selected language’s default dictionary when creating a new project.
 
 ## What the dictionary does
 
