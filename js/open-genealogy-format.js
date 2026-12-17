@@ -1099,7 +1099,7 @@ function rebuildFromEditor() {
           if (companionBase && dictionaryEntries.has(companionBase)) continue;
           const definition = e.value && typeof e.value === "object" && !Array.isArray(e.value) ? e.value : null;
           const raw = String(definition ? (definition.label ?? "") : (e.value ?? ""));
-          const parts = raw.split(/\\s+[—–-]\\s+/);
+          const parts = raw.split(/\s+[—–-]\s+/);
           const declaredTypes = definition?.record_types;
           const recordTypes = declaredTypes === "all" ? ["all"] :
             (Array.isArray(declaredTypes) ? declaredTypes.map(type => String(type).trim()).filter(Boolean) :
