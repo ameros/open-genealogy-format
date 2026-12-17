@@ -321,10 +321,10 @@ async function run() {
   assert.equal(await reportPage.locator(".field-row dt").first().evaluate(el => getComputedStyle(el).textAlign), "left",
     "Field labels should be left-aligned like the Viewer card details.");
   assert.match(reportText, /Uwzględnione pokolenia:/);
-  assert.match(reportText, /Rodzeństwo probanda/);
+  assert.match(reportText, /Rodzeństwo probanta/);
   const siblingRoles = await reportPage.locator(".record-roles").allInnerTexts();
-  assert.ok(siblingRoles.some(role => role.includes("Rodzeństwo probanda")), "The proband siblings should be included.");
-  assert.ok(siblingRoles.filter(role => role.includes("Rodzeństwo")).every(role => role === "Rodzeństwo probanda"),
+  assert.ok(siblingRoles.some(role => role.includes("Rodzeństwo probanta")), "The proband siblings should be included.");
+  assert.ok(siblingRoles.filter(role => role.includes("Rodzeństwo")).every(role => role === "Rodzeństwo probanta"),
     "Only siblings of the proband should be included; ancestor siblings must not appear.");
   await reportPage.waitForFunction(() => {
     const image = document.querySelector(".record-image img");
@@ -648,7 +648,7 @@ async function run() {
   assert.ok(await combinedPage.locator(".combined-proband .record-card").count() > 1,
     "The opening generation must include the proband and the proband's siblings.");
   assert.ok((await combinedPage.locator(".combined-proband .record-roles").allInnerTexts())
-    .some(role => /Sibling of proband|Rodzeństwo probanda/.test(role)),
+    .some(role => /Sibling of proband|Rodzeństwo probanta/.test(role)),
     "The proband's siblings must remain in the opening generation of the combined family book.");
   assert.equal(await combinedPage.locator(".combined-proband > h2").count(), 0,
     "The combined book must not repeat a standalone Proband heading above generation 1.");
