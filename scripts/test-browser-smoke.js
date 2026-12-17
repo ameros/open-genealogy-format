@@ -245,7 +245,7 @@ async function run() {
   , { timeout: 30000 });
   await page.evaluate(async () => { await window.OGF_I18N.loadLanguage("pl"); });
   assert.equal(await page.evaluate(() => window.OGF_I18N.translate("Generation")), "Pokolenie");
-  assert.equal(await page.evaluate(() => window.OGF_I18N.translate("Grandparents")), "Dziadkowie");
+  assert.equal(await page.evaluate(() => window.OGF_I18N.translate("Direct ancestors")), "Bezpośredni przodkowie");
   await page.waitForFunction(() => {
     const image = document.querySelector('#card-container img[src*="John_F._Kennedy,_White_House_color_photo_portrait.jpg"]');
     return !!image && image.complete && image.naturalWidth > 0;
@@ -310,7 +310,7 @@ async function run() {
     "The configured gender field should not be printed as a text detail.");
   assert.doesNotMatch(reportText, /Deat\s+Y(?:\s|$)/i,
     "The configured deceased boolean marker should not be printed as a text detail.");
-  assert.match(reportText, /Pokolenie 2 — Rodzice/);
+  assert.match(reportText, /Pokolenie 2 — Bezpośredni przodkowie/);
   assert.ok(!reportText.includes("Generation 2") && !reportText.includes("Grandparents"), "Generation headings should be localized rather than hardcoded in English.");
   assert.ok(!/@[^@\s]+@/.test(reportText),
     "Person and Family identifiers should not be printed in the ancestry report.");
@@ -533,7 +533,7 @@ async function run() {
   assert.equal(descendantTextMarkers.length, 0,
     "The descendants report must not contain standalone greater-than text nodes.");
   assert.match(descendantsText, /Ta książka przedstawia wszystkich bezpośrednich potomków tej osoby/);
-  assert.match(descendantsText, /Children|Child|Grandchildren|Grandchild|Dzieci|Wnuki/,
+  assert.match(descendantsText, /Direct descendants|Bezpośredni potomkowie/,
     "The descendant report should include the proband's next generation when known.");
   assert.ok(await descendantsPage.locator(".generation .family-diagram").count() > 0,
     "The descendant report should interleave Family diagrams with the relevant generation's person cards.");
