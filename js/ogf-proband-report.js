@@ -198,11 +198,11 @@
     }
     const descendantNames = ["Proband", "Children", "Grandchildren", "Great-grandchildren"];
     descendants.generations.filter(generation => generation.index > 0).forEach(generation =>
-      appendGeneration(generation, descendantNames[generation.index] || "Descendants", descendantBranch)
+      appendGeneration(generation, descendantNames[generation.index] || `${generation.index - 2}x-great-grandchildren`, descendantBranch)
     );
-    const ancestorNames = ["Proband and siblings", "Parents", "Grandparents"];
+    const ancestorNames = ["Proband and siblings", "Parents", "Grandparents", "Great-grandparents"];
     ancestry.generations.filter(generation => generation.index > 0).forEach(generation =>
-      appendGeneration(generation, ancestorNames[generation.index] || "Direct ancestors", ancestorBranch)
+      appendGeneration(generation, ancestorNames[generation.index] || `${generation.index - 2}x-great-grandparents`, ancestorBranch)
     );
     toc.append(tocGenerations);
 
