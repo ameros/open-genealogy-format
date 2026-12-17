@@ -576,6 +576,18 @@ async function run() {
   , { timeout: 20000 });
   const combinedText = await combinedPage.locator("body").innerText();
   assert.match(combinedText, /John F\. Kennedy/);
+  const combinedSpouseCards = combinedPage.locator(".related-spouses .record-card");
+  assert.ok(await combinedSpouseCards.count() > 0,
+    "The complete family report must retain the proband's spouse Individual cards.");
+  const combinedSpouseAnchors = await combinedSpouseCards.locator("h3[id]").evaluateAll(nodes =>
+    nodes.map(node => node.id));
+  assert.ok(combinedSpouseAnchors.length > 0 &&
+    combinedSpouseAnchors.every(id => combinedPage.locator("#" + CSS.escape(id)).count() === 1),
+    "Every spouse card must retain a unique, resolvable Individual anchor.");
+  for (const id of combinedSpouseAnchors) {
+    assert.ok(await combinedPage.locator('.family-diagram a[href="#' + id + '"]').count() > 0,
+      "Every included spouse must be clickable from the corresponding Family diagram.");
+  }
   assert.ok(await combinedPage.locator(".combined-proband .record-card").count() > 1,
     "The opening generation must include the proband and the proband's siblings.");
   assert.ok((await combinedPage.locator(".combined-proband .record-roles").allInnerTexts())
