@@ -672,8 +672,8 @@
       generation.people.forEach((person, personIndex) => {
         let markup = recordMarkup(person.doc, person.roles, data);
         if (personIndex === 0) {
-          markup = markup.replace('<article class="record-card">',
-            '<article class="record-card"><h2 class="generation-heading">' +
+          markup = markup.replace(/(<article class="record-card"[^>]*>)/,
+            '$1<h2 class="generation-heading">' +
             escapeHtml(t("Generation")) + ' ' + (generation.index + 1) + ' — ' + escapeHtml(heading) + '</h2>');
         }
         cards.push(markup);
@@ -683,8 +683,8 @@
         for (const spouse of spouseById.values()) {
           let markup = recordMarkup(spouse, [t("Spouse")], data);
           if (firstSpouse) {
-            markup = markup.replace('<article class="record-card">',
-              '<article class="record-card"><h2 class="generation-heading">' + escapeHtml(t("Spouses")) + '</h2>');
+            markup = markup.replace(/(<article class="record-card"[^>]*>)/,
+              '$1<h2 class="generation-heading">' + escapeHtml(t("Spouses")) + '</h2>');
             firstSpouse = false;
           }
           cards.push(markup);
@@ -694,8 +694,8 @@
         contextualFamilies.forEach((family, familyIndex) => {
           let markup = recordMarkup(family, [t("Family relationship record")], data);
           if (familyIndex === 0) {
-            markup = markup.replace('<article class="record-card">',
-              '<article class="record-card"><h2 class="generation-heading">' + escapeHtml(t("Family relationships")) + '</h2>');
+            markup = markup.replace(/(<article class="record-card"[^>]*>)/,
+              '$1<h2 class="generation-heading">' + escapeHtml(t("Family relationships")) + '</h2>');
           }
           cards.push(markup);
         });
