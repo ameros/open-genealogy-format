@@ -2744,12 +2744,11 @@ document.getElementById("apply-replacer-btn").addEventListener("click", () => {
 const dictionaryModal = document.getElementById("dictionary-modal");
 const dictionaryRowsEl = document.getElementById("dictionary-rows");
 
-function createDictionaryGroup(label = "", groupId = 1) {
+function createDictionaryGroup(groupId = 1) {
   const section = document.createElement("section");
   section.className = "dictionary-group-section";
   section.dataset.groupId = String(groupId);
-  section.innerHTML = '<div class="dictionary-group-header"><button type="button" class="dictionary-drag-handle group-drag-handle" draggable="true" title="Drag to reorder group" aria-label="Drag to reorder group"><span aria-hidden="true">⠿</span></button><label class="dictionary-group-name-label">Group name<input class="dict-group-label" type="text" placeholder="e.g. Personal information"></label><span class="dictionary-group-hint">Drag fields to reorder or move between groups</span><button type="button" class="icon-button dictionary-remove-group" title="Remove empty group" aria-label="Remove empty group"><i class="icon-trash-2" aria-hidden="true"></i></button></div><div class="dictionary-group-fields"></div>';
-  section.querySelector(".dict-group-label").value = label;
+  section.innerHTML = '<div class="dictionary-group-header"><button type="button" class="dictionary-drag-handle group-drag-handle" draggable="true" title="Drag to reorder group" aria-label="Drag to reorder group"><span aria-hidden="true">⠿</span></button><span class="dictionary-group-hint">Drag to reorder this section; drag fields between sections</span><button type="button" class="icon-button dictionary-remove-group" title="Remove empty section" aria-label="Remove empty section"><i class="icon-trash-2" aria-hidden="true"></i></button></div><div class="dictionary-group-fields"></div>';
   section.querySelector(".dictionary-remove-group").addEventListener("click", () => {
     if (section.querySelector(".dictionary-row")) { alert("Move or remove the fields in this group before removing it."); return; }
     section.remove();
@@ -2775,7 +2774,7 @@ function createDictionaryGroup(label = "", groupId = 1) {
 }
 
 function addDictionaryEditorRow(key = "", label = "", desc = "", choices = "", recordTypes = ["Individual"], groupSection = null) {
-  const section = groupSection || dictionaryRowsEl.querySelector(".dictionary-group-section") || createDictionaryGroup("General");
+  const section = groupSection || dictionaryRowsEl.querySelector(".dictionary-group-section") || createDictionaryGroup();
   const row = document.createElement("div");
   row.className = "dictionary-row";
   const selectedTypes = Array.isArray(recordTypes) ? recordTypes : (recordTypes ? String(recordTypes).split(",").map(value => value.trim()) : ["Individual"]);
@@ -2840,7 +2839,7 @@ function openDictionaryEditor() {
       grouped.get(group).push(entry);
     });
     [...grouped.entries()].sort((a,b) => a[0]-b[0]).forEach(([group, entries]) => {
-      const section = createDictionaryGroup(groupLabels.get(group) || "", group);
+      const section = createDictionaryGroup(group);
       entries.forEach(entry => {
         const definition = entry.value && typeof entry.value === "object" && !Array.isArray(entry.value) ? entry.value : null;
         const raw = String(definition ? (definition.label ?? "") : (entry.value ?? ""));
@@ -2866,9 +2865,8 @@ document.getElementById("add-dictionary-row-btn").addEventListener("click", () =
   addDictionaryEditorRow("", "", "", "", ["Individual"], section);
 });
 document.getElementById("add-dictionary-group-btn").addEventListener("click", () => {
-  const section = createDictionaryGroup("");
+  const section = createDictionaryGroup();
   installDictionaryFieldDropTargets();
-  section.querySelector(".dict-group-label").focus();
 });
 
 document.getElementById("save-dictionary-btn").addEventListener("click", () => {
@@ -2878,7 +2876,6 @@ document.getElementById("save-dictionary-btn").addEventListener("click", () => {
   let group = 0;
   dictionaryRowsEl.querySelectorAll(".dictionary-group-section").forEach(section => {
     group += 1;
-    const groupLabel = section.querySelector(".dict-group-label").value.trim();
     section.querySelectorAll(".dictionary-row").forEach(row => {
       const key = row.querySelector(".dict-key").value.trim();
       const label = row.querySelector(".dict-label").value.trim();
@@ -2902,7 +2899,6 @@ document.getElementById("save-dictionary-btn").addEventListener("click", () => {
         entries.push({ key: valuesKey, value: formatDictionaryValues(parsed), group });
       }
     });
-    if (groupLabel) entries.push({ key: "__group_" + group, value: groupLabel, group: 0 });
   });
   if (error) { alert(error); return; }
   let dictionaryDoc = state.docs.find(d => d.id === "@dictionary@" || d.type === "Dictionary");
