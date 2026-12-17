@@ -611,6 +611,9 @@ async function run() {
   assert.equal(await combinedPage.locator(".combined-toc .toc-generations").evaluate(node =>
     getComputedStyle(node).gridTemplateColumns.split(" ").length), 3,
     "The combined contents must render as three columns.");
+  const combinedTocLabels = await combinedPage.locator(".combined-toc a[href^='#person-']").allTextContents();
+  assert.ok(combinedTocLabels.every(label => !/[♂♀]/u.test(label)),
+    "Gender symbols must not appear in the combined table of contents.");
   assert.ok(combinedTocPeople.length > 0,
     "The complete family book contents must list Individual records, not only the three top-level sections.");
   const combinedSpouseOnlyPeople = await combinedPage.locator(
