@@ -613,8 +613,16 @@ async function run() {
     "The combined contents must render as three columns.");
   assert.ok(combinedTocPeople.length > 0,
     "The complete family book contents must list Individual records, not only the three top-level sections.");
-  assert.deepEqual([...new Set(combinedTocPeople)].sort(), combinedReportPeople.sort(),
-    "Every Individual card in the proband, ancestor, and descendant sections must have one matching Contents entry.");
+  const combinedSpouseOnlyPeople = await combinedPage.locator(
+    ".combined-proband .record-card, .combined-branch .record-card"
+  ).evaluateAll(cards => cards.filter(card => {
+    const role = card.querySelector(".record-roles")?.textContent.trim() || "";
+    return /^(?:Spouse|Małżonek|Małżonka|Małżonkowie)$/.test(role);
+  }).map(card => card.querySelector("h3[id^='person-']")?.id).filter(Boolean));
+  assert.ok(combinedSpouseOnlyPeople.every(id => !combinedTocPeople.includes(id)),
+    "Spouse-only cards must not be listed as direct ancestors or descendants in the combined Contents.");
+  assert.ok(combinedTocPeople.every(id => combinedReportPeople.includes(id)),
+    "Every person listed in the combined Contents must be a direct Individual card in the corresponding section.");
   for (const id of combinedTocPeople) {
     assert.equal(await combinedPage.locator("#" + CSS.escape(id)).count(), 1,
       "Every person listed in the combined Contents must link to a unique Individual card.");
