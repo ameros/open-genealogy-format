@@ -158,7 +158,8 @@
     const toc = a.createElement("section");
     toc.className = "report-toc combined-toc";
     const tocTitle = a.createElement("h2"); tocTitle.textContent = t("Contents"); toc.append(tocTitle);
-    const tocList = a.createElement("ol");
+    const tocColumns = a.createElement("div");
+    tocColumns.className = "toc-generations";
     const appendPeople = (list, section) => {
       const seen = new Set();
       section.querySelectorAll('.record-card h3[id^="person-"]').forEach(personHeading => {
@@ -173,27 +174,19 @@
         list.append(item);
       });
     };
-    const probandItem = a.createElement("li");
-    const probandLink = a.createElement("a");
-    probandLink.href = "#" + personAnchor(probandId);
-    probandLink.textContent = t("Proband");
-    probandItem.append(probandLink);
-    const probandPeople = a.createElement("ol");
-    appendPeople(probandPeople, probandSection);
-    probandItem.append(probandPeople);
-    tocList.append(probandItem);
-    branches.forEach((branch, index) => {
-      const item = a.createElement("li");
-      const link = a.createElement("a");
-      link.href = "#combined-branch-" + index;
-      link.textContent = t(branch.key);
-      item.append(link);
+    const addTocColumn = (label, section) => {
+      const column = a.createElement("section");
+      column.className = "toc-generation";
+      const heading = a.createElement("h3");
+      heading.textContent = label;
       const people = a.createElement("ol");
-      appendPeople(people, branch.node);
-      item.append(people);
-      tocList.append(item);
-    });
-    toc.append(tocList);
+      appendPeople(people, section);
+      column.append(heading, people);
+      tocColumns.append(column);
+    };
+    addTocColumn(t("Proband"), probandSection);
+    branches.forEach(branch => addTocColumn(t(branch.key), branch.node));
+    toc.append(tocColumns);
 
     branches.forEach((branch,index) => {
       branch.node.id = "combined-branch-"+index;
