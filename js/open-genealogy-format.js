@@ -2825,8 +2825,6 @@ function openDictionaryEditor() {
   const dictionaryDoc = state.docs.find(d => d.id === "@dictionary@" || d.type === "Dictionary");
   if (dictionaryDoc) {
     const entriesByKey = new Map(dictionaryDoc.entries.map(entry => [entry.key, entry]));
-    const groupLabels = new Map(dictionaryDoc.entries.filter(entry => /^__group_\d+$/.test(entry.key))
-      .map(entry => [Number(entry.key.slice(8)), String(entry.value ?? "")]));
     const grouped = new Map();
     const fields = dictionaryDoc.entries.filter(entry => {
       if (entry.key === "id" || entry.key === "type" || /^__group_\d+$/.test(entry.key)) return false;
@@ -2852,7 +2850,7 @@ function openDictionaryEditor() {
       });
     });
   }
-  if (!dictionaryRowsEl.querySelector(".dictionary-group-section")) createDictionaryGroup("General");
+  if (!dictionaryRowsEl.querySelector(".dictionary-group-section")) createDictionaryGroup();
   installDictionaryFieldDropTargets();
   dictionaryModal.classList.add("open");
 }
