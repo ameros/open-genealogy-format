@@ -40,8 +40,21 @@
       .replace(/\b(?:ABT|ABOUT|CAL|EST|BEF|BEFORE|AFT|AFTER|FROM|TO|BET|AND)\b/g, " ")
       .replace(/[?~%]/g, " ")
       .replace(/\s+/g, " ").trim();
-    const months = { JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6,
-      JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12 };
+    const normalizedDate = date.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+    const months = {
+      JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6,
+      JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12,
+      STY: 1, STYCZEN: 1, STYCZNIA: 1,
+      LUT: 2, LUTY: 2, LUTEGO: 2,
+      KWI: 4, KWIECIEN: 4, KWIETNIA: 4,
+      CZE: 6, CZERWIEC: 6, CZERWCA: 6,
+      LIP: 7, LIPIEC: 7, LIPCA: 7,
+      SIE: 8, SIERPIEN: 8, SIERPNIA: 8,
+      WRZ: 9, WRZESIEN: 9, WRZESNIA: 9,
+      PAZ: 10, PAZDZIERNIK: 10, PAZDZIERNIKA: 10,
+      LIS: 11, LISTOPAD: 11, LISTOPADA: 11,
+      GRU: 12, GRUDZIEN: 12, GRUDNIA: 12
+    };
     let year, month = 0, day = 0, match;
     if ((match = date.match(/^(\d{4,})-(\d{2})-(\d{2})$/))) {
       year = Number(match[1]); month = Number(match[2]); day = Number(match[3]);
