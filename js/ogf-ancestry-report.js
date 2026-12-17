@@ -639,11 +639,10 @@
       ...(data.submitters || []).map(doc => plainId(doc.id)),
       ...(data.sources || []).map(doc => plainId(doc.id))
     ]);
-    const ordinal = value => value + (value % 100 >= 11 && value % 100 <= 13 ? "th" : ({1:"st",2:"nd",3:"rd"}[value % 10] || "th"));
-    const generationNames = ["Proband and siblings", "Parents", "Grandparents", "Great-grandparents"];
+    const generationNames = ["Proband and siblings", "Direct ancestors"];
     const tocMarkup = '<section class="report-toc"><h2>' + escapeHtml(t("Contents")) + '</h2><div class="toc-generations">' +
       data.generations.map(generation => {
-        const headingKey = generationNames[generation.index] || `${ordinal(generation.index - 2)}-great-grandparents`;
+        const headingKey = generationNames[generation.index] || "Direct ancestors";
         return '<section class="toc-generation"><h3>' + escapeHtml(t("Generation")) + ' ' + (generation.index + 1) +
           ' — ' + escapeHtml(t(headingKey)) + '</h3><ol>' +
           generation.people.map(person => '<li><a href="#' + escapeHtml(personAnchor(person.doc.id)) + '">' +
@@ -654,7 +653,7 @@
     const renderedFamilyIds = new Set();
     const renderedSpouseIds = new Set();
     const generationMarkup = data.generations.map((generation, index) => {
-      const headingKey = generationNames[generation.index] || `${ordinal(generation.index - 2)}-great-grandparents`;
+      const headingKey = generationNames[generation.index] || "Direct ancestors";
       const heading = t(headingKey);
       const familyConfig = data.meta?.tree?.family || {};
       const partnerFields = configuredFields(familyConfig.partners);
