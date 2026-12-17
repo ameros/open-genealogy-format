@@ -1,3 +1,10 @@
+## [1.16.3] - Unreleased
+
+### Fixed
+- Fixed the complete family report merging of Individual spouse cards. Individual anchors are now used to identify and retain spouse records, keeping Family diagram links clickable and preventing an empty spouses section.
+- Preserved the selected tree theme's diagram palette in ancestry and descendant PDFs by carrying the computed tree color tokens into each standalone report.
+- Interleaved Individual cards by partner pair, followed immediately by the corresponding spouse card (when needed) and Family relationship diagram, in ancestry, descendant, and complete family PDFs. This keeps each couple's details and marriage diagram together before moving to the next couple. Generation, spouse, and Family headings are embedded in the first matching record card so headings stay with their content across printed pages.
+
 ## [1.16.2] - Unreleased
 
 ### Added

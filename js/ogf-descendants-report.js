@@ -529,7 +529,7 @@
     .record-image { display: table-cell; width: 28%; max-width: 28%; min-height: 72mm; margin: 0; padding-right: 6mm; vertical-align: top; }
     .record-image-placeholder { min-height: 72mm; }
     .record-image-empty { visibility: hidden; }
-    .record-image img { display: block; width: 100%; max-height: 72mm; object-fit: contain; object-position: top left; }
+    .record-image img { display: block; width: 100%; max-height: 72mm; object-fit: contain; object-position: top center; }
     .image-caption { margin: 1.5mm 0 0; color: var(--journal-muted); font-size: 7pt; text-align: center; }
     .record-content { display: table-cell; width: 72%; min-width: 0; vertical-align: top; }
     .record-content header { display: block; margin: 0 0 1.5mm; padding: 0; border: 0; background: transparent; box-shadow: none; }
@@ -572,7 +572,6 @@
     .empty-value { color: var(--journal-muted); }
     .reference-id { color: var(--action); font: 8.5pt ui-monospace, SFMono-Regular, Menlo, monospace; }
     .reference-name { color: var(--journal-muted); }
-    .related-spouses { break-before: page; page-break-before: always; }
     .relationships, .related-submitters, .related-sources { break-before: page; page-break-before: always; }
     .map-link { margin-left: 2mm; font-size: 8pt; }
     .section-intro, .empty-state { color: var(--journal-muted); font-size: 8.5pt; }
@@ -595,61 +594,90 @@
       ...(data.submitters || []).map(doc => plainId(doc.id)),
       ...(data.sources || []).map(doc => plainId(doc.id))
     ]);
+    const ordinal = value => value + (value % 100 >= 11 && value % 100 <= 13 ? "th" : ({1:"st",2:"nd",3:"rd"}[value % 10] || "th"));
     const generationNames = ["Proband", "Children", "Grandchildren", "Great-grandchildren"];
     const tocMarkup = '<section class="report-toc"><h2>' + escapeHtml(t("Contents")) + '</h2><div class="toc-generations">' +
       data.generations.map(generation => {
-        const headingKey = generationNames[generation.index] || "Descendants";
+        const headingKey = generationNames[generation.index] || `${ordinal(generation.index - 2)}-great-grandchildren`;
         return '<section class="toc-generation"><h3>' + escapeHtml(t("Generation")) + ' ' + (generation.index + 1) +
           ' — ' + escapeHtml(t(headingKey)) + '</h3><ol>' +
           generation.people.map(person => '<li><a href="#' + escapeHtml(personAnchor(person.doc.id)) + '">' +
             escapeHtml(displayTitle(person.doc)) + '</a></li>').join("") +
           '</ol></section>';
       }).join("") + '</div></section>';
-    const generationPairs = [];
-    for (const generation of data.generations) {
-      const headingKey = generationNames[generation.index] || "Descendants";
+    const renderedFamilyIds = new Set();
+    const renderedSpouseIds = new Set();
+    const generationMarkup = data.generations.map((generation, index) => {
+      const headingKey = generationNames[generation.index] || `${ordinal(generation.index - 2)}-great-grandchildren`;
       const heading = t(headingKey);
-      for (let index = 0; index < generation.people.length; index += 2) {
-        generationPairs.push({
-          number: generation.index + 1,
-          heading,
-          people: generation.people.slice(index, index + 2)
-        });
+      const familyConfig = data.meta?.tree?.family || {};
+      const partnerFields = configuredFields(familyConfig.partners);
+      const partnersForFamily = family => fieldReferences(family, partnerFields);
+      const generationPeople = generation.people;
+      const familyList = (data.families || []).filter(family => !renderedFamilyIds.has(plainId(family.id)));
+      const renderedCards = [];
+      const renderPerson = (person, headingHtml = "") => {
+        const doc = person.doc || person;
+        const isRelatedSpouse = (data.relatedSpouses || []).some(spouse => plainId(spouse.id) === plainId(doc.id));
+        const roles = person.roles || (isRelatedSpouse ? [t("Spouse")] : []);
+        let markup = recordMarkup(doc, roles, data);
+        if (headingHtml) markup = markup.replace(/(<article class="record-card"[^>]*>)/, '$1' + headingHtml);
+        return markup;
+      };
+      const renderFamily = (family, addHeading) => {
+        renderedFamilyIds.add(plainId(family.id));
+        let markup = recordMarkup(family, [t("Family relationship record")], data);
+        if (addHeading) {
+          markup = markup.replace(/(<article class="record-card"[^>]*>)/,
+            '$1<h2 class="generation-heading">' + escapeHtml(t("Family relationships")) + '</h2>');
+        }
+        return markup;
+      };
+      let generationHeadingAdded = false;
+      let spouseHeadingAdded = false;
+      let familyHeadingAdded = false;
+      for (let personIndex = 0; personIndex < generationPeople.length; personIndex += 2) {
+        const pair = generationPeople.slice(personIndex, personIndex + 2);
+        const pairIds = new Set(pair.map(person => plainId(person.doc.id)));
+        for (const person of pair) {
+          const headingHtml = !generationHeadingAdded
+            ? '<h2 class="generation-heading">' + escapeHtml(t("Generation")) + ' ' +
+              (generation.index + 1) + ' — ' + escapeHtml(heading) + '</h2>'
+            : "";
+          renderedCards.push(renderPerson(person, headingHtml));
+          generationHeadingAdded = true;
+        }
+        const pairFamilies = familyList.filter(family =>
+          !renderedFamilyIds.has(plainId(family.id)) &&
+          partnersForFamily(family).some(id => pairIds.has(id))
+        );
+        for (const family of pairFamilies) {
+          const partnerIds = partnersForFamily(family);
+          for (const id of partnerIds) {
+            if (pairIds.has(id) || renderedSpouseIds.has(id)) continue;
+            const spouse = (data.relatedSpouses || []).find(person => plainId(person.id) === id);
+            if (!spouse) continue;
+            renderedSpouseIds.add(id);
+            const spouseHeading = !spouseHeadingAdded
+              ? '<h2 class="generation-heading">' + escapeHtml(t("Spouses")) + '</h2>'
+              : "";
+            renderedCards.push(renderPerson(spouse, spouseHeading));
+            spouseHeadingAdded = true;
+          }
+          renderedCards.push(renderFamily(family, !familyHeadingAdded));
+          familyHeadingAdded = true;
+        }
       }
-    }
-    const generationMarkup = generationPairs.map((pair, index) =>
-      '<div class="record-pair' + (index === generationPairs.length - 1 ? ' last-pair' : '') + '">' +
-      '<section class="generation">' +
-      recordMarkup(pair.people[0].doc, pair.people[0].roles, data).replace(
-        '<article class="record-card">',
-        '<article class="record-card"><h2 class="generation-heading">' + escapeHtml(t("Generation")) + ' ' + pair.number +
-        " — " + escapeHtml(pair.heading) + "</h2>"
-      ) +
-      pair.people.slice(1).map(person => recordMarkup(person.doc, person.roles, data)).join("") +
-      "</section></div>"
-    ).join("");
-    const familyPairs = [];
-    for (let index = 0; index < data.families.length; index += 2) {
-      familyPairs.push(data.families.slice(index, index + 2));
-    }
-    const relationshipsMarkup = familyPairs.length
-      ? familyPairs.map((pair, index) =>
-        '<div class="record-pair' + (index === familyPairs.length - 1 ? ' last-pair' : '') + '">' +
-        pair.map(family => recordMarkup(family, [t("Family relationship record")], data)).join("") +
-        "</div>"
-      ).join("")
-      : '<p class="empty-state">' + escapeHtml(t("No configured Family records connect this person to known descendants.")) + "</p>";
-    const spousePairs = [];
-    for (let index = 0; index < (data.relatedSpouses || []).length; index += 2) {
-      spousePairs.push(data.relatedSpouses.slice(index, index + 2));
-    }
-    const spouseMarkup = spousePairs.length
-      ? '<section class="related-spouses"><h2>' + escapeHtml(t("Spouses")) + '</h2>' +
-        spousePairs.map((pair, index) =>
-          '<div class="record-pair' + (index === spousePairs.length - 1 ? ' last-pair' : '') + '">' +
-          pair.map(person => recordMarkup(person, [t("Spouse")], data)).join("") + '</div>'
-        ).join("") + '</section>'
-      : "";
+      const pairs = [];
+      for (let cardIndex = 0; cardIndex < renderedCards.length; cardIndex += 2) {
+        pairs.push(renderedCards.slice(cardIndex, cardIndex + 2));
+      }
+      return '<section class="generation" data-generation="' + (generation.index + 1) + '">' +
+        pairs.map((pair, pairIndex) =>
+          '<div class="record-pair' + (index === data.generations.length - 1 && pairIndex === pairs.length - 1 ? ' last-pair' : '') + '">' +
+          pair.join("") + '</div>'
+        ).join("") + '</section>';
+    }).join("");
     const submitterMarkup = (data.submitters || []).length
       ? '<section class="related-submitters"><h2>' + escapeHtml(t("Submitters")) + '</h2>' +
         (data.submitters || []).map((doc, index) =>
@@ -665,7 +693,7 @@
         ).join("") + '</section>'
       : "";
     const title = displayTitle(proband);
-    const themeTokens = ["--aura", "--onAura", "--auraVariant", "--onAuraVariant", "--auraSoft", "--onAuraSoft", "--auraOutline", "--action", "--onAction", "--actionSoft", "--onActionSoft", "--accent", "--onAccent", "--accentSoft", "--onAccentSoft", "--muted", "--font-body"];
+    const themeTokens = ["--aura", "--onAura", "--auraVariant", "--onAuraVariant", "--auraSoft", "--onAuraSoft", "--auraOutline", "--action", "--onAction", "--actionSoft", "--onActionSoft", "--accent", "--onAccent", "--accentSoft", "--onAccentSoft", "--muted", "--font-body", "--treeNodeFace", "--treeNeutralOutline", "--treeMaleOutline", "--treeFemaleOutline", "--treeFamilyOutline", "--treePlaceholderOutline", "--treePlaceholderMark", "--treeFamilyText", "--treeMaleMark", "--treeFemaleMark"];
     const computedTheme = getComputedStyle(document.documentElement);
     const themeCss = ":root{" + themeTokens.map(token => {
       const value = computedTheme.getPropertyValue(token).trim();
@@ -684,10 +712,7 @@
       escapeHtml(title) + '</p><p class="report-note">' + escapeHtml(t("Generations included")) + ": " + data.generations.length +
       ((data.siblingCounts?.total || 0) > 0 ? " · " + escapeHtml(t("Siblings shown: {shown} of {total}")
         .replace("{shown}", data.siblingCounts.shown).replace("{total}", data.siblingCounts.total)) : "") + "</p></header>" +
-      generationMarkup + spouseMarkup +
-      '<section class="relationships"><h2>' + escapeHtml(t("Relationships — original Family records")) + '</h2>' +
-      '<p class="section-intro">' + escapeHtml(t("The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.")) + '</p>' +
-      relationshipsMarkup + "</section>" + submitterMarkup + sourceMarkup +
+      generationMarkup + submitterMarkup + sourceMarkup +
       '<footer><a href="https://ameros.github.io/open-genealogy-format/" target="_blank" rel="noopener" class="project-link" style="text-decoration:none">' + escapeHtml(t("Generated from the current OGF project")) + "</a></footer></main><script>" +
       'const images = [...document.images];' +
       'for (const image of images) image.addEventListener("error", () => {' +

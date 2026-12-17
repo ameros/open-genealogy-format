@@ -148,7 +148,7 @@
     // complete generation in the opening section; only later generations
     // belong to the direct-ancestor branch.
     const ancestorBranch = collectBranch(main, probandId, true);
-    const descendantBranch = collectBranch(descMain, probandId);
+    const descendantBranch = collectBranch(descMain, probandId, true);
     const countCards = section => section.querySelectorAll(cardSelector).length;
     const branches = [
       { key:"Ancestors", node:ancestorBranch, count:countCards(ancestorBranch) },
@@ -158,13 +158,54 @@
     const toc = a.createElement("section");
     toc.className = "report-toc combined-toc";
     const tocTitle = a.createElement("h2"); tocTitle.textContent = t("Contents"); toc.append(tocTitle);
-    const tocList = a.createElement("ol");
-    const tocItems = [{label:t("Proband"), id:personAnchor(probandId)}, ...branches.map((b,i)=>({label:t(b.key),id:"combined-branch-"+i}))];
-    tocItems.forEach(item => {
-      const li=a.createElement("li"), link=a.createElement("a");
-      link.href="#"+item.id; link.textContent=item.label; li.append(link); tocList.append(li);
-    });
-    toc.append(tocList);
+    const tocGenerations = a.createElement("div");
+    tocGenerations.className = "toc-generations";
+    const personHeadingMap = section => new Map([...section.querySelectorAll('.record-card h3[id^="person-"]')]
+      .map(personHeading => [personHeading.id, personHeading]));
+    const appendGeneration = (generation, label, section) => {
+      const headings = personHeadingMap(section);
+      const generationBlock = a.createElement("section");
+      generationBlock.className = "toc-generation";
+      const heading = a.createElement("h3");
+      heading.textContent = t("Generation") + " " + (generation.index + 1) + (label ? " — " + t(label) : "");
+      const people = a.createElement("ol");
+      const seen = new Set();
+      generation.people.forEach(person => {
+        const id = personAnchor(person.doc.id);
+        const personHeading = headings.get(id);
+        if (!personHeading || seen.has(id)) return;
+        seen.add(id);
+        const item = a.createElement("li");
+        const link = a.createElement("a");
+        link.href = "#" + id;
+        const nameHeading = personHeading.cloneNode(true);
+        nameHeading.querySelectorAll(".person-gender").forEach(symbol => symbol.remove());
+        link.textContent = nameHeading.textContent.trim();
+        item.append(link);
+        people.append(item);
+      });
+      if (people.childElementCount) {
+        generationBlock.append(heading, people);
+        tocGenerations.append(generationBlock);
+      }
+    };
+    const probandTocGeneration = ancestry.generations.find(generation => generation.index === 0);
+    if (probandTocGeneration) {
+      appendGeneration({
+        ...probandTocGeneration,
+        people: probandTocGeneration.people.filter(person => plainId(person.doc.id) === probandId)
+      }, "Proband and siblings", probandSection);
+    }
+    const ordinal = value => value + (value % 100 >= 11 && value % 100 <= 13 ? "th" : ({1:"st",2:"nd",3:"rd"}[value % 10] || "th"));
+    const descendantNames = ["Proband", "Children", "Grandchildren", "Great-grandchildren"];
+    descendants.generations.filter(generation => generation.index > 0).forEach(generation =>
+      appendGeneration(generation, descendantNames[generation.index] || `${ordinal(generation.index - 2)}-great-grandchildren`, descendantBranch)
+    );
+    const ancestorNames = ["Proband and siblings", "Parents", "Grandparents"];
+    ancestry.generations.filter(generation => generation.index > 0).forEach(generation =>
+      appendGeneration(generation, ancestorNames[generation.index] || "", ancestorBranch)
+    );
+    toc.append(tocGenerations);
 
     branches.forEach((branch,index) => {
       branch.node.id = "combined-branch-"+index;
@@ -187,15 +228,33 @@
     const descRelationship = descMain.querySelector(".relationships");
     const mergedRelationships = relationship || a.createElement("section");
     if (!relationship) { mergedRelationships.className="relationships"; mergedRelationships.innerHTML="<h2>"+escapeHtml(t("Relationships — original Family records"))+"</h2>"; }
-    const seenCards = new Set([...mergedRelationships.querySelectorAll(cardSelector)].map(card=>card.id));
+    // Individual record cards carry their navigation anchor on the heading,
+    // not on the article element. Use that anchor as the identity when merging
+    // auxiliary sections so spouse cards are not mistaken for anonymous cards.
+    const recordCardKey = card => card.id || card.querySelector("h3[id]")?.id || "";
+    const seenCards = new Set([...mergedRelationships.querySelectorAll(cardSelector)]
+      .map(recordCardKey).filter(Boolean));
     if (descRelationship) {
       descRelationship.querySelectorAll(cardSelector).forEach(card => {
-        if (card.id && !seenCards.has(card.id)) {
+        const cardKey = recordCardKey(card);
+        if (cardKey && !seenCards.has(cardKey)) {
           const pair = a.createElement("div"); pair.className="record-pair"; pair.append(card.cloneNode(true)); mergedRelationships.append(pair);
-          seenCards.add(card.id);
+          seenCards.add(cardKey);
         }
       });
     }
+    // Merging independently generated reports can change which Family card
+    // becomes first. Keep the Family heading attached to that card.
+    const firstFamilyCard = mergedRelationships.querySelector(cardSelector);
+    if (firstFamilyCard && ![...firstFamilyCard.querySelectorAll(":scope > .generation-heading")]
+      .some(heading => heading.textContent.trim() === t("Family relationships"))) {
+      const familyHeading = a.createElement("h2");
+      familyHeading.className = "generation-heading";
+      familyHeading.textContent = t("Family relationships");
+      const layout = firstFamilyCard.querySelector(".record-layout");
+      firstFamilyCard.insertBefore(familyHeading, layout || firstFamilyCard.firstChild);
+    }
+
     const auxiliary = a.createElement("div");
     auxiliary.className="combined-auxiliary";
     for (const selector of [".related-spouses",".related-submitters",".related-sources"]) {
@@ -205,12 +264,16 @@
         let target=auxiliary.querySelector(selector);
         if (!target) { target=a.createElement("section"); target.className=selector.slice(1); const h=section.querySelector("h2"); if(h) target.append(h.cloneNode(true)); auxiliary.append(target); }
         section.querySelectorAll(cardSelector).forEach(card => {
-          if (card.id && !seenCards.has(card.id)) {
-            const pair=a.createElement("div"); pair.className="record-pair"; pair.append(card.cloneNode(true)); target.append(pair); seenCards.add(card.id);
+          const cardKey = recordCardKey(card);
+          if (cardKey && !seenCards.has(cardKey)) {
+            const pair=a.createElement("div"); pair.className="record-pair"; pair.append(card.cloneNode(true)); target.append(pair); seenCards.add(cardKey);
           }
         });
       }
     }
+
+    const spouseSection = auxiliary.querySelector(".related-spouses");
+    if (spouseSection) spouseSection.remove();
 
     const intro=main.querySelector(".report-intro");
     const introDescriptions=intro?.querySelectorAll(".intro-description");
@@ -224,6 +287,7 @@
     main.append(toc);
     if (header) main.append(header);
     main.append(probandSection);
+    if (spouseSection) main.append(spouseSection);
     branches.forEach(branch=>main.append(branch.node));
     if (mergedRelationships.querySelector(cardSelector)) main.append(mergedRelationships);
     if (auxiliary.childElementCount) main.append(auxiliary);
