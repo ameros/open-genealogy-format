@@ -7,7 +7,11 @@ id: "@dictionary@"
 type: Dictionary
 
 # Namen und Identität
-name: "Vollständiger Name — Erfasster Name"
+name:
+  label: "Vollständiger Name — Erfasster Name"
+  record_types:
+    - Individual
+    - Submitter
 given_name: "Vorname — Vor- oder Rufname"
 surname: "Nachname — Familienname"
 nickname: "Spitzname — Informeller oder alternativer Name"
