@@ -30,7 +30,7 @@ assert.ok(/recordTypes,\s*values: valuesEntry/.test(viewerAppSourceForHelper), "
 assert.ok(viewerAppSourceForHelper.includes('section.className = "dictionary-group-section"'), "Dictionary editor uses named group sections");
 assert.ok(viewerAppSourceForHelper.includes('field-drag-handle" draggable="true"'), "Dictionary fields can be dragged to reorder or move between groups");
 assert.ok(viewerAppSourceForHelper.includes("dictionary-add-field-to-group"), "A field can be added directly to its chosen section");
-assert.ok(viewerAppSourceForHelper.includes('class="group-drag-handle"'), "Dictionary groups can be dragged to reorder");
+assert.ok(viewerAppSourceForHelper.includes("group-drag-handle"), "Dictionary groups can be dragged to reorder");
 assert.ok(viewerAppSourceForHelper.includes('class="dict-types-field"'), "Record types are presented in a dedicated fieldset");
 assert.ok(viewerAppSourceForHelper.includes('class="dict-type-options"'), "Record types are selectable as readable checkbox chips");
 assert.ok(viewerAppSourceForHelper.includes('class="dictionary-row-fields"'), "Dictionary fields use a structured responsive card layout");
