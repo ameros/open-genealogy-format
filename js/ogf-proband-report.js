@@ -167,7 +167,7 @@
       const generationBlock = a.createElement("section");
       generationBlock.className = "toc-generation";
       const heading = a.createElement("h3");
-      heading.textContent = t("Generation") + " " + (generation.index + 1) + " — " + t(label);
+      heading.textContent = t("Generation") + " " + (generation.index + 1) + (label ? " — " + t(label) : "");
       const people = a.createElement("ol");
       const seen = new Set();
       generation.people.forEach(person => {
