@@ -165,8 +165,8 @@
     "Parent": "Ouder",
     "Ancestor": "Voorouder",
     "Family": "Familie",
-    "Family relationship diagram": "Diagram van familierelaties",
-    "Family relationship record": "Familierelatierecord",
+    "Family relationship diagram": "Relatiediagram",
+    "Family relationship record": "Relatierecord",
     "No configured Family records connect this person to known ancestors.": "Er zijn geen geconfigureerde Family-records die deze persoon verbinden met bekende voorouders.",
     "The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.": "De onderstaande records worden weergegeven zoals ze in de OGF-gegevens zijn opgeslagen. Verwijzingen behouden hun oorspronkelijke identificatie; opgeloste namen zijn alleen toegevoegd voor de leesbaarheid.",
     "Generated from the current OGF project": "Gegenereerd vanuit het huidige OGF-project",
@@ -193,7 +193,8 @@
     "Preparing descendant report…": "Afstammelingenrapport voorbereiden…",
     "No configured Family records connect this person to known descendants.": "Er zijn geen geconfigureerde Family-records die deze persoon verbinden met bekende afstammelingen.",
     "is the person through whose eyes we begin to look at the family's history": "Met deze persoon begint onze ontdekking van de familiegeschiedenis",
-    "Contents": "Inhoud"
+    "Contents": "Inhoud",
+    "Family relationships": "Relaties"
   },
   "dictionaryLabels": {
     "name": "Volledige naam",
