@@ -27,18 +27,7 @@ assert.ok(viewerAppSourceForHelper.includes('const raw = String(definition ? (de
 assert.ok(viewerAppSourceForHelper.includes("raw.split(/\\s+[—–-]\\s+/)"), "dictionary labels and descriptions split on whitespace-surrounded dashes");
 assert.ok(/recordTypes,\s*values: valuesEntry/.test(viewerAppSourceForHelper), "parsed dictionary entries retain their record-type guidance");
 
-assert.ok(viewerAppSourceForHelper.includes('section.className = "dictionary-group-section"'), "Dictionary editor uses named group sections");
-assert.ok(viewerAppSourceForHelper.includes('field-drag-handle" draggable="true"'), "Dictionary fields can be dragged to reorder or move between groups");
-assert.ok(viewerAppSourceForHelper.includes("dictionary-add-field-to-group"), "A field can be added directly to its chosen section");
-assert.ok(viewerAppSourceForHelper.includes("group-drag-handle"), "Dictionary groups can be dragged to reorder");
-assert.ok(viewerAppSourceForHelper.includes('class="dict-types-field"'), "Record types are presented in a dedicated fieldset");
-assert.ok(viewerAppSourceForHelper.includes('class="dict-type-options"'), "Record types are selectable as readable checkbox chips");
-assert.ok(viewerAppSourceForHelper.includes('class="dictionary-row-fields"'), "Dictionary fields use a structured responsive card layout");
-assert.ok(viewerAppSourceForHelper.includes('raw.split(/\\s+[—–-]\\s+/)'), "Dictionary editor correctly splits labels and descriptions");
-assert.ok(viewerAppSourceForHelper.includes('class="dict-types-field"'), "Dictionary editor exposes record-type guidance");
-assert.ok(viewerAppSourceForHelper.includes('record_types: recordTypes.includes("all") ? "all" : recordTypes'), "Dictionary editor saves record-type guidance without flattening it into a label");
-assert.ok(viewerAppSourceForHelper.includes('definition ? (definition.label ?? "")'), "Dictionary editor reads labels from structured dictionary definitions");
-assert.ok(viewerAppSourceForHelper.includes('!key.includes(".") && isDictionaryFieldAvailableForRecordType(state.dict[key], doc.type)'), "Add Field choices are filtered using the current record type");
+// Dictionary editor interactions and saved output are covered by Playwright in test-browser-smoke.js.\n// Keep this file focused on parser and data-transformation behaviour.
 
 
 assert.ok(viewerAppSourceForHelper.includes("function parseYamlStream(text)"), "YAML stream parser is present");
