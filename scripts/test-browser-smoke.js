@@ -581,10 +581,11 @@ async function run() {
     "The complete family report must retain the proband's spouse Individual cards.");
   const combinedSpouseAnchors = await combinedSpouseCards.locator("h3[id]").evaluateAll(nodes =>
     nodes.map(node => node.id));
-  assert.ok(combinedSpouseAnchors.length > 0 &&
-    combinedSpouseAnchors.every(id => combinedPage.locator("#" + CSS.escape(id)).count() === 1),
-    "Every spouse card must retain a unique, resolvable Individual anchor.");
+  assert.ok(combinedSpouseAnchors.length > 0,
+    "Every spouse card must retain its Individual anchor.");
   for (const id of combinedSpouseAnchors) {
+    assert.equal(await combinedPage.locator("#" + CSS.escape(id)).count(), 1,
+      "Every spouse card must have a unique, resolvable Individual anchor.");
     assert.ok(await combinedPage.locator('.family-diagram a[href="#' + id + '"]').count() > 0,
       "Every included spouse must be clickable from the corresponding Family diagram.");
   }
