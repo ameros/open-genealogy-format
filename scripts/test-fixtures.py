@@ -69,7 +69,7 @@ for dictionary_path in sorted((ROOT / "defaults").glob("dictionary*.yaml")):
     assert dictionary["individual"].get("record_types") == ["Submitter"], f"{dictionary_path.name}: Submitter link field must be Submitter-only"
     for field in ("image_file", "image_title"):
         assert dictionary[field].get("record_types") == ["Individual", "Family", "Source"], f"{dictionary_path.name}: {field} must retain shared media availability"
-    assert isinstance(dictionary["name"], str), f"{dictionary_path.name}: unmarked Individual fields keep the simple scalar form"
+    assert dictionary["name"].get("record_types") == ["Individual", "Submitter"], f"{dictionary_path.name}: name remains available to both Individual and Submitter records"
 
 # Load each sample independently. Samples are separate examples and do not
 # need matching record IDs or identical content.
