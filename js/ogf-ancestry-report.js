@@ -651,29 +651,35 @@
           '</ol></section>';
       }).join("") + '</div></section>';
 
-    const generationPairs = [];
-    for (const generation of data.generations) {
+    const generationMarkup = data.generations.map((generation, index) => {
       const headingKey = generationNames[generation.index] || "Direct ancestors";
       const heading = t(headingKey);
-      for (let index = 0; index < generation.people.length; index += 2) {
-        generationPairs.push({
-          number: generation.index + 1,
-          heading,
-          people: generation.people.slice(index, index + 2)
-        });
-      }
-    }
-    const generationMarkup = generationPairs.map((pair, index) =>
-      '<div class="record-pair' + (index === generationPairs.length - 1 ? ' last-pair' : '') + '">' +
-      '<section class="generation">' +
-      recordMarkup(pair.people[0].doc, pair.people[0].roles, data).replace(
+      const personIds = new Set(generation.people.map(person => plainId(person.doc.id)));
+      const familyConfig = data.meta?.tree?.family || {};
+      const partnerFields = configuredFields(familyConfig.partners);
+      const partnersForFamily = family => fieldReferences(family, partnerFields);
+      const contextualFamilies = (data.families || []).filter(family =>
+        partnersForFamily(family).some(id => personIds.has(id))
+      );
+      const spouseIds = new Set(contextualFamilies.flatMap(family => partnersForFamily(family))
+        .filter(id => !personIds.has(id) && (data.relatedSpouses || []).some(person => plainId(person.id) === id)));
+      const contextualSpouses = [...spouseIds].map(id => (data.relatedSpouses || []).find(person => plainId(person.id) === id)).filter(Boolean);
+      const peopleMarkup = generation.people.map(person => recordMarkup(person.doc, person.roles, data)).join("");
+      const spouseCards = contextualSpouses.map(person => recordMarkup(person, [t("Spouse")], data)).join("");
+      const familyCards = contextualFamilies.map(family => recordMarkup(family, [t("Family relationship record")], data)).join("");
+      const firstCard = recordMarkup(generation.people[0].doc, generation.people[0].roles, data).replace(
         '<article class="record-card">',
-        '<article class="record-card"><h2 class="generation-heading">' + escapeHtml(t("Generation")) + ' ' + pair.number +
-        " — " + escapeHtml(pair.heading) + "</h2>"
-      ) +
-      pair.people.slice(1).map(person => recordMarkup(person.doc, person.roles, data)).join("") +
-      "</section></div>"
-    ).join("");
+        '<article class="record-card"><h2 class="generation-heading">' + escapeHtml(t("Generation")) + ' ' + (generation.index + 1) +
+        " — " + escapeHtml(heading) + "</h2>"
+      );
+      const remainingPeople = generation.people.slice(1).map(person => recordMarkup(person.doc, person.roles, data)).join("");
+      return '<div class="record-pair' + (index === data.generations.length - 1 ? ' last-pair' : '') + '">' +
+        '<section class="generation" data-generation="' + (generation.index + 1) + '">' +
+        firstCard + remainingPeople +
+        (spouseCards ? '<div class="generation-spouses"><h3>' + escapeHtml(t("Spouses")) + '</h3>' + spouseCards + '</div>' : '') +
+        (familyCards ? '<div class="generation-families"><h3>' + escapeHtml(t("Family relationships")) + '</h3>' + familyCards + '</div>' : '') +
+        '</section></div>';
+    }).join("");
     const familyPairs = [];
     for (let index = 0; index < data.families.length; index += 2) {
       familyPairs.push(data.families.slice(index, index + 2));
@@ -730,10 +736,7 @@
       escapeHtml(title) + '</p><p class="report-note">' + escapeHtml(t("Generations included")) + ": " + data.generations.length +
       ((data.siblingCounts?.total || 0) > 0 ? " · " + escapeHtml(t("Siblings shown: {shown} of {total}")
         .replace("{shown}", data.siblingCounts.shown).replace("{total}", data.siblingCounts.total)) : "") + "</p></header>" +
-      generationMarkup.replace("</section></div>", "</section></div>" + spouseMarkup) +
-      '<section class="relationships"><h2>' + escapeHtml(t("Relationships — original Family records")) + '</h2>' +
-      '<p class="section-intro">' + escapeHtml(t("The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.")) + '</p>' +
-      relationshipsMarkup + "</section>" + submitterMarkup + sourceMarkup +
+      generationMarkup + submitterMarkup + sourceMarkup +
       '<footer><a href="https://ameros.github.io/open-genealogy-format/" target="_blank" rel="noopener" class="project-link" style="text-decoration:none">' + escapeHtml(t("Generated from the current OGF project")) + "</a></footer></main><script>" +
       'const images = [...document.images];' +
       'for (const image of images) image.addEventListener("error", () => {' +
