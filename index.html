@@ -30,7 +30,7 @@
 .dictionary-grid { display:grid; grid-template-columns:1fr .9fr 1.1fr 1.5fr 1.3fr 58px 1.2fr 130px 28px; gap:8px; align-items:center; }
 .dictionary-row { display:grid; grid-template-columns:1fr .9fr 1.1fr 1.5fr 58px 28px; gap:8px; align-items:center; }
 .dictionary-row input { min-width:0; width:100%; box-sizing:border-box; }
-@media (max-width:760px) { .dictionary-grid { display:none; } .dictionary-row { grid-template-columns:1fr 1fr; } .dictionary-row .dict-desc, .dictionary-row .dict-choices { grid-column:1 / -1; } .dictionary-row .dict-group { max-width:100px; } }
+@media (max-width:760px) { .dictionary-grid { display:none; } .dictionary-row { grid-template-columns:1fr 1fr; } .dictionary-row .dict-desc, .dictionary-row .dict-choices, .dictionary-row .dict-types { grid-column:1 / -1; } .dictionary-row .dict-group { max-width:100px; } }
 /* Keep layout-editing controls out of the way until the user points at a group/field. */
 .field-group { position:relative; margin-bottom:20px; }
 .field-group:last-child { margin-bottom:0; }
