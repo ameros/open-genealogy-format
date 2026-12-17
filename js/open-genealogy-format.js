@@ -879,6 +879,16 @@ function getRelationshipTargetTypes(fieldKey, recordType) {
     : null;
 }
 
+
+// A configured children field is inherently multi-valued. Other configured
+// relationship fields become multi-valued when the stored value is a YAML list.
+function isMultipleRelationshipField(fieldKey, recordType, currentValue) {
+  const family = state.meta?.tree?.family || {};
+  const childFields = Array.isArray(family.children) ? family.children : [];
+  return !!getRelationshipTargetTypes(fieldKey, recordType) &&
+    (childFields.includes(fieldKey) || Array.isArray(currentValue));
+}
+
 function getRecordTitle(doc, docMap) {
   const m = doc.map;
   if (doc.type === "Individual") {
@@ -1869,7 +1879,7 @@ function renderEditorCard(container, doc) {
     const row = document.createElement("div");
     row.className = "edit-row";
     row.dataset.group = String(group);
-    row.dataset.multiple = Array.isArray(value) ? "true" : "false";
+    row.dataset.multiple = (Array.isArray(value) || isMultipleRelationshipField(key, doc.type, value)) ? "true" : "false";
     const keySelect = document.createElement("select");
     keySelect.className = "ekey";
     keySelect.appendChild(new Option("Select a dictionary field…", ""));
@@ -1996,13 +2006,122 @@ function renderEditorCard(container, doc) {
         select.value = currentValue;
         return select;
       }
+      const relationshipTargetTypes = getRelationshipTargetTypes(fieldKey, doc.type);
+      if (relationshipTargetTypes && isMultipleRelationshipField(fieldKey, doc.type, value)) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "relationship-picker";
+        const valueStore = document.createElement("textarea");
+        valueStore.className = "eval relationship-picker-value";
+        valueStore.hidden = true;
+        const selected = String(currentValue || "").split(/\r?\n/).map(item => item.trim()).filter(Boolean);
+        const selectedList = document.createElement("div");
+        selectedList.className = "relationship-picker-selected";
+        selectedList.setAttribute("aria-label", "Selected people");
+        const search = document.createElement("input");
+        search.type = "search";
+        search.className = "relationship-picker-search";
+        search.placeholder = "Search people to add…";
+        search.setAttribute("aria-label", "Search existing people");
+        const results = document.createElement("div");
+        results.className = "relationship-picker-results";
+        results.hidden = true;
+        const docsById = Object.fromEntries(state.docs.map(item => [item.id, item]));
+        const normalizeReference = item => {
+          const raw = String(item || "").trim();
+          return raw.startsWith("@") && raw.endsWith("@") ? raw : "@" + raw.replace(/^@|@$/g, "") + "@";
+        };
+        const candidates = state.docs.filter(candidate =>
+          candidate.id !== doc.id && relationshipTargetTypes.includes(candidate.type)
+        ).map(candidate => ({
+          reference: normalizeReference(candidate.id),
+          label: getRecordTitle(candidate, docsById) || candidate.id,
+          id: candidate.id
+        }));
+        const renderSelected = () => {
+          selectedList.replaceChildren();
+          selected.forEach((reference, index) => {
+            const candidate = candidates.find(item => item.reference === normalizeReference(reference));
+            const chip = document.createElement("div");
+            chip.className = "relationship-picker-chip";
+            const name = document.createElement("span");
+            name.textContent = candidate?.label || reference;
+            const makeOrderButton = (symbol, title, disabled, delta) => {
+              const button = document.createElement("button");
+              button.type = "button";
+              button.className = "relationship-picker-order";
+              button.textContent = symbol;
+              button.title = title;
+              button.setAttribute("aria-label", title);
+              button.disabled = disabled;
+              button.addEventListener("click", () => {
+                const next = index + delta;
+                [selected[index], selected[next]] = [selected[next], selected[index]];
+                renderSelected();
+              });
+              return button;
+            };
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "relationship-picker-remove";
+            remove.textContent = "×";
+            remove.title = "Remove person";
+            remove.setAttribute("aria-label", "Remove " + name.textContent);
+            remove.addEventListener("click", () => {
+              selected.splice(index, 1);
+              renderSelected();
+            });
+            chip.append(
+              name,
+              makeOrderButton("↑", "Move up", index === 0, -1),
+              makeOrderButton("↓", "Move down", index === selected.length - 1, 1),
+              remove
+            );
+            selectedList.appendChild(chip);
+          });
+          valueStore.value = selected.map(normalizeReference).join("\n");
+        };
+        const renderResults = () => {
+          const query = search.value.trim().toLocaleLowerCase();
+          results.replaceChildren();
+          if (!query) { results.hidden = true; return; }
+          const matches = candidates.filter(item =>
+            !selected.some(reference => normalizeReference(reference) === item.reference) &&
+            (item.label + " " + item.id + " " + item.reference).toLocaleLowerCase().includes(query)
+          ).slice(0, 12);
+          for (const match of matches) {
+            const option = document.createElement("button");
+            option.type = "button";
+            option.className = "relationship-picker-result";
+            option.textContent = match.label;
+            option.addEventListener("click", () => {
+              selected.push(match.reference);
+              search.value = "";
+              renderSelected();
+              renderResults();
+              search.focus();
+            });
+            results.appendChild(option);
+          }
+          if (!matches.length) {
+            const empty = document.createElement("div");
+            empty.className = "relationship-picker-empty";
+            empty.textContent = "No matching people found.";
+            results.appendChild(empty);
+          }
+          results.hidden = false;
+        };
+        search.addEventListener("input", renderResults);
+        renderSelected();
+        wrapper.append(valueStore, selectedList, search, results);
+        return wrapper;
+      }
       const input = isMultipleValue ? document.createElement("textarea") : document.createElement("input");
       if (input.tagName === "INPUT") input.type = "text";
       input.className = "eval";
       input.value = currentValue;
       input.placeholder = isMultipleValue ? "One value per line" : "Value or @id@";
       if (isMultipleValue) input.rows = Math.min(5, Math.max(2, String(currentValue).split("\n").length));
-      const relationshipTargetTypes = getRelationshipTargetTypes(fieldKey, doc.type);
+
       if (relationshipTargetTypes && !isMultipleValue) {
         const listId = `relationship-options-${Math.random().toString(36).slice(2)}`;
         const datalist = document.createElement("datalist");
@@ -2037,9 +2156,14 @@ function renderEditorCard(container, doc) {
     }
     let valueInput = makeValueControl(key, initialValue);
     keySelect.addEventListener("change", () => {
-      const currentValue = row.querySelector(".eval").value;
+      const currentControl = row.querySelector(".eval");
+      const currentValue = currentControl?.value || "";
       const nextControl = makeValueControl(keySelect.value, currentValue);
-      row.querySelector(".eval").replaceWith(nextControl);
+      row.dataset.multiple = isMultipleRelationshipField(keySelect.value, doc.type, value) ||
+        (Array.isArray(value) && !isStructuredValue) ? "true" : "false";
+      const oldPicker = currentControl?.closest(".relationship-picker");
+      if (oldPicker) oldPicker.replaceWith(nextControl);
+      else currentControl?.replaceWith(nextControl);
       valueInput = nextControl;
     });
 
