@@ -597,7 +597,7 @@
     const generationNames = ["Proband", "Children", "Grandchildren", "Great-grandchildren"];
     const tocMarkup = '<section class="report-toc"><h2>' + escapeHtml(t("Contents")) + '</h2><div class="toc-generations">' +
       data.generations.map(generation => {
-        const headingKey = generationNames[generation.index] || "Descendants";
+        const headingKey = generationNames[generation.index] || `${generation.index - 2}x-great-grandchildren`;
         return '<section class="toc-generation"><h3>' + escapeHtml(t("Generation")) + ' ' + (generation.index + 1) +
           ' — ' + escapeHtml(t(headingKey)) + '</h3><ol>' +
           generation.people.map(person => '<li><a href="#' + escapeHtml(personAnchor(person.doc.id)) + '">' +
