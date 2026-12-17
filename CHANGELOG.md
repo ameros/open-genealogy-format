@@ -1,3 +1,13 @@
+## [1.16.0] - Unreleased
+
+### Added
+- Added advisory record-type hints to the default dictionaries so the Add Field picker offers Family, Source, Repository and Submitter fields only for their corresponding record types, while unmarked fields remain Individual defaults.
+- Added localized dictionary metadata across all supported default languages and preserved shared media fields for Individual, Family and Source records.
+- Added record-type guidance editing to the Dictionary editor; these hints do not validate or restrict stored or imported data.
+
+### Changed
+- Documented optional dictionary record-type guidance in the specification and field-dictionary guide. The OGF format and metadata contract versions remain unchanged.
+
 ## [1.15.1] - Unreleased
 
 ### Added
