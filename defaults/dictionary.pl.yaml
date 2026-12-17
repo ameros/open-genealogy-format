@@ -7,7 +7,11 @@ id: "@dictionary@"
 type: Dictionary
 
 # Imiona i tożsamość
-name: "Imię i nazwisko — Pełne imię i nazwisko osoby"
+name:
+  label: "Imię i nazwisko — Pełne imię i nazwisko osoby"
+  record_types:
+    - Individual
+    - Submitter
 given_name: "Imię — Imię lub imiona osoby"
 surname: "Nazwisko — Nazwisko rodowe lub używane"
 nickname: "Przydomek — Nieformalne lub alternatywne imię"
@@ -46,31 +50,77 @@ burial_place: "Miejsce pogrzebu — Miejsce związane z pogrzebem"
 source_reference: "Odwołanie do źródła — Odwołanie do rekordu źródła"
 
 # Wspólne pola multimedialne
-image_file: "Plik obrazu — Wspólne pole pliku obrazu lub multimediów dla osób, rodzin i źródeł"
-image_title: "Podpis zdjęcia — Podpis lub informacja o autorze wyświetlana pod portretem rekordu"
+image_file:
+  label: "Plik obrazu — Wspólne pole pliku obrazu lub multimediów dla osób, rodzin i źródeł"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Podpis zdjęcia — Podpis lub informacja o autorze wyświetlana pod portretem rekordu"
+  record_types:
+    - Individual
+    - Family
+    - Source
 
 # RODZINA
 
 # Partnerzy i dzieci
-husband: "Mąż"
-wife: "Żona"
-children: "Dzieci"
+husband:
+  label: "Mąż"
+  record_types:
+    - Family
+wife:
+  label: "Żona"
+  record_types:
+    - Family
+children:
+  label: "Dzieci"
+  record_types:
+    - Family
 # Małżeństwo
-marriage_date: "Data ślubu — Data związana ze zdarzeniem zawarcia małżeństwa"
-marriage_place: "Miejsce ślubu — Miejsce zawarcia małżeństwa"
+marriage_date:
+  label: "Data ślubu — Data związana ze zdarzeniem zawarcia małżeństwa"
+  record_types:
+    - Family
+marriage_place:
+  label: "Miejsce ślubu — Miejsce zawarcia małżeństwa"
+  record_types:
+    - Family
 # Rozwód
-divorce: "Rozwód — Informacja o odnotowanym rozwodzie"
-divorce_date: "Data rozwodu — Data związana ze zdarzeniem rozwodu"
+divorce:
+  label: "Rozwód — Informacja o odnotowanym rozwodzie"
+  record_types:
+    - Family
+divorce_date:
+  label: "Data rozwodu — Data związana ze zdarzeniem rozwodu"
+  record_types:
+    - Family
 
 # ŹRÓDŁA
 
 # Źródła
-source_title: "Tytuł źródła — Tytuł rekordu źródła"
-source_text: "Treść źródła — Tekst przepisany ze źródła lub z nim związany"
+source_title:
+  label: "Tytuł źródła — Tytuł rekordu źródła"
+  record_types:
+    - Source
+source_text:
+  label: "Treść źródła — Tekst przepisany ze źródła lub z nim związany"
+  record_types:
+    - Source
 
 # ARCHIWA
-repository_name: "Nazwa archiwum — Nazwa instytucji przechowującej źródło"
-repository_website: "Strona internetowa archiwum — Witryna instytucji przechowującej źródło"
+repository_name:
+  label: "Nazwa archiwum — Nazwa instytucji przechowującej źródło"
+  record_types:
+    - Repository
+repository_website:
+  label: "Strona internetowa archiwum — Witryna instytucji przechowującej źródło"
+  record_types:
+    - Repository
 
 # ZGŁASZAJĄCY
-individual: "Powiązana osoba — Rekord osoby powiązany z tym zgłaszającym, jeśli dotyczy"
+individual:
+  label: "Powiązana osoba — Rekord osoby powiązany z tym zgłaszającym, jeśli dotyczy"
+  record_types:
+    - Submitter

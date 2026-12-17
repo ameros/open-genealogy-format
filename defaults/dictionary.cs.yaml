@@ -7,7 +7,11 @@ id: "@dictionary@"
 type: Dictionary
 
 # Jména a identita
-name: "Celé jméno — Zaznamenané jméno"
+name:
+  label: "Celé jméno — Zaznamenané jméno"
+  record_types:
+    - Individual
+    - Submitter
 given_name: "Jméno — Křestní nebo osobní jména"
 surname: "Příjmení — Rodinné příjmení"
 nickname: "Přezdívka — Neformální nebo alternativní jméno"
@@ -45,32 +49,78 @@ burial_place: "Místo pohřbu — Místo pohřbu"
 source_reference: "Odkaz na pramen — Odkaz na záznam pramene"
 
 # Sdílená média
-image_file: "Soubor obrázku — Sdílené mediální pole pro osoby, rodiny a prameny"
-image_title: "Popisek obrázku — Popisek nebo kredit pod portrétem"
+image_file:
+  label: "Soubor obrázku — Sdílené mediální pole pro osoby, rodiny a prameny"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Popisek obrázku — Popisek nebo kredit pod portrétem"
+  record_types:
+    - Individual
+    - Family
+    - Source
 
 # RODINA
 
 # Partneři a děti
-husband: "Manžel"
-wife: "Manželka"
-children: "Děti"
+husband:
+  label: "Manžel"
+  record_types:
+    - Family
+wife:
+  label: "Manželka"
+  record_types:
+    - Family
+children:
+  label: "Děti"
+  record_types:
+    - Family
 # Manželství
-marriage_date: "Datum sňatku — Datum události sňatku"
-marriage_place: "Místo sňatku — Místo události sňatku"
+marriage_date:
+  label: "Datum sňatku — Datum události sňatku"
+  record_types:
+    - Family
+marriage_place:
+  label: "Místo sňatku — Místo události sňatku"
+  record_types:
+    - Family
 # Rozvod
-divorce: "Rozvedený/á — Zaznamenaná událost rozvodu"
-divorce_date: "Datum rozvodu — Datum události rozvodu"
+divorce:
+  label: "Rozvedený/á — Zaznamenaná událost rozvodu"
+  record_types:
+    - Family
+divorce_date:
+  label: "Datum rozvodu — Datum události rozvodu"
+  record_types:
+    - Family
 
 # PRAMENY
 
 # Prameny
-source_title: "Název pramene — Název záznamu pramene"
-source_text: "Text pramene — Přepsaný text nebo text spojený s pramenem"
+source_title:
+  label: "Název pramene — Název záznamu pramene"
+  record_types:
+    - Source
+source_text:
+  label: "Text pramene — Přepsaný text nebo text spojený s pramenem"
+  record_types:
+    - Source
 
 # REPOZITÁŘE
 # Repozitáře
-repository_name: "Název archivu — Název instituce uchovávající pramen"
-repository_website: "Web archivu — Webová stránka archivu"
+repository_name:
+  label: "Název archivu — Název instituce uchovávající pramen"
+  record_types:
+    - Repository
+repository_website:
+  label: "Web archivu — Webová stránka archivu"
+  record_types:
+    - Repository
 
 # PŘEDKLADATEL
-individual: "Propojená osoba — Osoba spojená s tímto předkladatelem, pokud existuje"
+individual:
+  label: "Propojená osoba — Osoba spojená s tímto předkladatelem, pokud existuje"
+  record_types:
+    - Submitter

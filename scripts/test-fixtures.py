@@ -50,6 +50,27 @@ for yaml_path in [*sorted(SAMPLES.glob("*.ogf.yaml")), *sorted((ROOT / "defaults
         if doc.get("id") == "@dictionary@":
             assert "# FIELD DICTIONARY (not family-history data)" in raw, f"{yaml_path.name}: missing @dictionary@ explanatory comment block"
 
+# Default dictionaries classify the smaller non-Individual record types.
+# Unmarked fields retain the built-in Individual default; shared media fields
+# are explicitly available to Individual, Family and Source records.
+for dictionary_path in sorted((ROOT / "defaults").glob("dictionary*.yaml")):
+    with dictionary_path.open(encoding="utf-8") as stream:
+        dictionary = list(yaml.safe_load_all(stream))[0]
+    assert dictionary.get("id") == "@dictionary@", f"{dictionary_path.name}: expected @dictionary@"
+    for field in ("husband", "wife", "children", "marriage_date", "marriage_place", "divorce", "divorce_date"):
+        definition = dictionary[field]
+        assert isinstance(definition, dict) and definition.get("record_types") == ["Family"], f"{dictionary_path.name}: {field} must be Family-only"
+    for field in ("source_title", "source_text"):
+        definition = dictionary[field]
+        assert isinstance(definition, dict) and definition.get("record_types") == ["Source"], f"{dictionary_path.name}: {field} must be Source-only"
+    for field in ("repository_name", "repository_website"):
+        definition = dictionary[field]
+        assert isinstance(definition, dict) and definition.get("record_types") == ["Repository"], f"{dictionary_path.name}: {field} must be Repository-only"
+    assert dictionary["individual"].get("record_types") == ["Submitter"], f"{dictionary_path.name}: Submitter link field must be Submitter-only"
+    for field in ("image_file", "image_title"):
+        assert dictionary[field].get("record_types") == ["Individual", "Family", "Source"], f"{dictionary_path.name}: {field} must retain shared media availability"
+    assert dictionary["name"].get("record_types") == ["Individual", "Submitter"], f"{dictionary_path.name}: name remains available to both Individual and Submitter records"
+
 # Load each sample independently. Samples are separate examples and do not
 # need matching record IDs or identical content.
 gedcom_docs = fixture_docs["sample-en-from-gedcom.ogf.yaml"]

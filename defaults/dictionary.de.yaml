@@ -7,7 +7,11 @@ id: "@dictionary@"
 type: Dictionary
 
 # Namen und Identität
-name: "Vollständiger Name — Erfasster Name"
+name:
+  label: "Vollständiger Name — Erfasster Name"
+  record_types:
+    - Individual
+    - Submitter
 given_name: "Vorname — Vor- oder Rufname"
 surname: "Nachname — Familienname"
 nickname: "Spitzname — Informeller oder alternativer Name"
@@ -45,31 +49,77 @@ burial_place: "Bestattungsort — Ort der Bestattung"
 source_reference: "Quellenverweis — Verweis auf einen Quellendatensatz"
 
 # Gemeinsam genutzte Medien
-image_file: "Bilddatei — Gemeinsames Medienfeld für Personen, Familien und Quellen"
-image_title: "Bildunterschrift — Bildunterschrift oder Quellenangabe unter dem Porträt"
+image_file:
+  label: "Bilddatei — Gemeinsames Medienfeld für Personen, Familien und Quellen"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Bildunterschrift — Bildunterschrift oder Quellenangabe unter dem Porträt"
+  record_types:
+    - Individual
+    - Family
+    - Source
 
 # FAMILIE
 
 # Partner und Kinder
-husband: "Ehemann"
-wife: "Ehefrau"
-children: "Kinder"
+husband:
+  label: "Ehemann"
+  record_types:
+    - Family
+wife:
+  label: "Ehefrau"
+  record_types:
+    - Family
+children:
+  label: "Kinder"
+  record_types:
+    - Family
 # Heirat
-marriage_date: "Heiratsdatum — Datum des Heiratsereignisses"
-marriage_place: "Heiratsort — Ort des Heiratsereignisses"
+marriage_date:
+  label: "Heiratsdatum — Datum des Heiratsereignisses"
+  record_types:
+    - Family
+marriage_place:
+  label: "Heiratsort — Ort des Heiratsereignisses"
+  record_types:
+    - Family
 # Scheidung
-divorce: "Geschieden — Erfasstes Scheidungsereignis"
-divorce_date: "Scheidungsdatum — Datum des Scheidungsereignisses"
+divorce:
+  label: "Geschieden — Erfasstes Scheidungsereignis"
+  record_types:
+    - Family
+divorce_date:
+  label: "Scheidungsdatum — Datum des Scheidungsereignisses"
+  record_types:
+    - Family
 
 # QUELLEN
 
 # Quellen
-source_title: "Quellentitel — Titel eines Quelldatensatzes"
-source_text: "Quellentext — Transkribierter oder zugeordneter Quellentext"
+source_title:
+  label: "Quellentitel — Titel eines Quelldatensatzes"
+  record_types:
+    - Source
+source_text:
+  label: "Quellentext — Transkribierter oder zugeordneter Quellentext"
+  record_types:
+    - Source
 
 # ARCHIVE
-repository_name: "Archivname — Name der Institution, die eine Quelle verwahrt"
-repository_website: "Archivwebsite — Website des Archivs"
+repository_name:
+  label: "Archivname — Name der Institution, die eine Quelle verwahrt"
+  record_types:
+    - Repository
+repository_website:
+  label: "Archivwebsite — Website des Archivs"
+  record_types:
+    - Repository
 
 # EINREICHER
-individual: "Zugeordnete Person — Zugeordnete Person dieses Einreichers, falls zutreffend"
+individual:
+  label: "Zugeordnete Person — Zugeordnete Person dieses Einreichers, falls zutreffend"
+  record_types:
+    - Submitter

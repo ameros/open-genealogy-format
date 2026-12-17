@@ -1039,9 +1039,9 @@ a:hover,
 /* Compact YAML action menu */
 .toolbar-menu-wrap { position:relative; display:inline-flex; align-items:center; }
 .toolbar-menu-caret { font-size:10px; margin-left:3px; }
-.toolbar-menu { position:absolute; z-index:1200; top:calc(100% + 7px); right:0; min-width:164px; padding:5px; background:var(--auraVariant); border:1px solid var(--auraOutline); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.16); }
+.toolbar-menu { position:absolute; z-index:1200; top:calc(100% + 7px); right:0; width:max-content; max-width:calc(100vw - 32px); box-sizing:border-box; min-width:164px; padding:5px; background:var(--auraVariant); border:1px solid var(--auraOutline); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.16); }
 .toolbar-menu[hidden] { display:none !important; }
-.toolbar-menu button { display:flex; align-items:center; gap:9px; width:100%; padding:9px 10px; border:0; border-radius:7px; background:transparent; color:inherit; text-align:left; white-space:nowrap; cursor:pointer; }
+.toolbar-menu button { display:flex; align-items:center; gap:9px; width:100%; min-width:0; box-sizing:border-box; padding:9px 10px; border:0; border-radius:7px; background:transparent; color:inherit; text-align:left; white-space:normal; overflow-wrap:anywhere; cursor:pointer; }
 .toolbar-menu button:hover, .toolbar-menu button:focus-visible { background:var(--auraSoft); outline:none; }
 
 /* Record reference helpers (OGF 1.5.0). */
@@ -1089,6 +1089,23 @@ a:hover,
 :root[data-color-mode="dark"] .brand-logo, :root[data-color-mode="dark"] .brand-logo {
     content: url("../img/ogf-logo-inverted.png");
   }
+
+/* The add-record menu has longer localized labels. Give it a viewport-safe
+   width and a shrinkable text column so labels wrap instead of being clipped. */
+#add-record-menu {
+  width:min(340px, calc(100vw - 32px));
+  min-width:0;
+  max-width:calc(100vw - 32px);
+  box-sizing:border-box;
+}
+#add-record-menu button {
+  display:grid;
+  grid-template-columns:16px minmax(0, 1fr);
+  align-items:center;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  min-width:0;
+}
 
 /* Keep close-button hover feedback consistent across record cards, tree and timeline. */
 .tree-panel-close:hover:not(:disabled),

@@ -1,7 +1,7 @@
 # Open Genealogy Format — Specification
 
 **Status:** Stable release  
-**Version:** 1.4.0
+**Version:** 1.5.0
 
 ## 1. Purpose
 
@@ -281,6 +281,14 @@ OGF field names are open. Importers must preserve source tag names and values;
 they must not silently translate source tags into a different OGF vocabulary.
 The field dictionary defines labels and presentation groups, but it is not a
 source-format mapping table. A user may rename imported fields explicitly.
+
+A dictionary entry may also include optional `record_types` guidance for the
+Viewer's Add Field suggestions. This is descriptive editor metadata only: it
+does not define a closed field schema, validate records, or limit which fields
+may be stored or imported. An omitted declaration in the built-in dictionary
+defaults to Individual suggestions; explicitly listed types may include
+multiple built-in record types, or `all`. Custom record types and existing
+record data remain unrestricted by these hints.
 
 Importers may flatten a unique hierarchical source path into a field key when
 that preserves the source structure without losing occurrence boundaries.

@@ -8,6 +8,31 @@ const vm = require("node:vm");
 const { explainDate } = require("../js/date-phrasing.js");
 const viewerAppPath = path.join(__dirname, "../js/open-genealogy-format.js");
 const viewerAppSourceForHelper = fs.readFileSync(viewerAppPath, "utf8");
+const typeFilterStart = viewerAppSourceForHelper.indexOf("const BUILT_IN_RECORD_TYPES = new Set(");
+const typeFilterEnd = viewerAppSourceForHelper.indexOf("\n}", typeFilterStart);
+assert.ok(typeFilterStart >= 0 && typeFilterEnd > typeFilterStart, "dictionary record-type filter is present");
+const isDictionaryFieldAvailableForRecordType = vm.runInNewContext(
+  `${viewerAppSourceForHelper.slice(typeFilterStart, typeFilterEnd + 2)}\nisDictionaryFieldAvailableForRecordType`
+);
+assert.equal(isDictionaryFieldAvailableForRecordType({}, "Individual"), true, "unmarked dictionary fields default to Individual");
+assert.equal(isDictionaryFieldAvailableForRecordType({}, "Family"), false, "unmarked fields are not offered for other built-in record types");
+assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["Family"] }, "Family"), true, "Family fields are offered for Family records");
+assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["Individual", "Submitter"] }, "Submitter"), true, "the shared name field is offered for Submitter records");
+assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["Family"] }, "Individual"), false, "Family-only fields are excluded from Individual choices");
+assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["Individual", "Family", "Source"] }, "Source"), true, "shared fields are offered to every declared type");
+assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["all"] }, "Repository"), true, "all-type fields are offered to every built-in type");
+assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["Family"] }, "CustomRecord"), true, "custom record types remain unrestricted");
+assert.ok(viewerAppSourceForHelper.includes("definition?.record_types"), "dictionary object definitions expose optional record_types metadata");
+assert.ok(viewerAppSourceForHelper.includes('const raw = String(definition ? (definition.label ?? "") : (e.value ?? ""))'), "dictionary labels are read from structured definitions instead of stringifying objects");
+assert.ok(viewerAppSourceForHelper.includes("raw.split(/\\s+[—–-]\\s+/)"), "dictionary labels and descriptions split on whitespace-surrounded dashes");
+assert.ok(/recordTypes,\s*values: valuesEntry/.test(viewerAppSourceForHelper), "parsed dictionary entries retain their record-type guidance");
+
+assert.ok(viewerAppSourceForHelper.includes('class="dict-types"'), "Dictionary editor exposes record-type guidance");
+assert.ok(viewerAppSourceForHelper.includes('record_types: recordTypes.includes("all") ? "all" : recordTypes'), "Dictionary editor saves record-type guidance without flattening it into a label");
+assert.ok(viewerAppSourceForHelper.includes('definition ? (definition.label ?? "")'), "Dictionary editor reads labels from structured dictionary definitions");
+assert.ok(viewerAppSourceForHelper.includes('!key.includes(".") && isDictionaryFieldAvailableForRecordType(state.dict[key], doc.type)'), "Add Field choices are filtered using the current record type");
+
+
 assert.ok(viewerAppSourceForHelper.includes("function parseYamlStream(text)"), "YAML stream parser is present");
 assert.ok(viewerAppSourceForHelper.includes("function serializeYamlStream(docs)"), "YAML stream serializer is present");
 const captionHelperStart = viewerAppSourceForHelper.indexOf("function getConfiguredImageCaption(");
