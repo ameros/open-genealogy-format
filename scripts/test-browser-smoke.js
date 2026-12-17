@@ -606,8 +606,8 @@ async function run() {
   const combinedReportPeople = await combinedPage.locator(
     ".combined-proband .record-card h3[id^='person-'], .combined-branch .record-card h3[id^='person-']"
   ).evaluateAll(nodes => [...new Set(nodes.map(node => node.id))]);
-  assert.equal(await combinedPage.locator(".combined-toc .toc-generations > .toc-column").count(), 3,
-    "The complete family book contents must use the same three-column section layout as the ancestry and descendant reports.");
+  assert.ok(await combinedPage.locator(".combined-toc .toc-generations > .toc-generation").count() >= 3,
+    "The complete family book contents must list each direct-line generation as a grid item, like the standalone reports.");
   assert.equal(await combinedPage.locator(".combined-toc .toc-generations").evaluate(node =>
     getComputedStyle(node).gridTemplateColumns.split(" ").length), 3,
     "The combined contents must render as three columns.");
