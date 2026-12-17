@@ -432,7 +432,8 @@ async function run() {
     "The report should inherit OGF typography.");
   assert.match(await reportPage.locator(".record-card").first().evaluate(el => getComputedStyle(el).backgroundColor),
     /rgb\(245, 248, 250\)/, "Record cards should use the cool Journal surface instead of the pink Viewer backdrop.");
-  assert.match(reportText, /Relacje — oryginalne rekordy Family/);
+  assert.ok(!reportText.includes("Relacje — oryginalne rekordy Family"),
+    "Family records should no longer be collected under a detached relationships heading.");
   assert.ok(!reportText.includes("@F800@"), "Family record identifiers should not be printed.");
   assert.equal(await reportPage.locator("#family-" + spouseOnlyFamilyId).count(), 0,
     "A spouse's separate marriage must not be included in an ancestry report when that spouse is only related through the proband.");
