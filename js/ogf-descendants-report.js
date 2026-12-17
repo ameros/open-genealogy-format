@@ -529,7 +529,7 @@
     .record-image { display: table-cell; width: 28%; max-width: 28%; min-height: 72mm; margin: 0; padding-right: 6mm; vertical-align: top; }
     .record-image-placeholder { min-height: 72mm; }
     .record-image-empty { visibility: hidden; }
-    .record-image img { display: block; width: 100%; max-height: 72mm; object-fit: contain; object-position: top left; }
+    .record-image img { display: block; width: 100%; max-height: 72mm; object-fit: contain; object-position: top center; }
     .image-caption { margin: 1.5mm 0 0; color: var(--journal-muted); font-size: 7pt; text-align: center; }
     .record-content { display: table-cell; width: 72%; min-width: 0; vertical-align: top; }
     .record-content header { display: block; margin: 0 0 1.5mm; padding: 0; border: 0; background: transparent; box-shadow: none; }
