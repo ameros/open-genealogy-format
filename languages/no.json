@@ -165,8 +165,8 @@
     "Parent": "Forelder",
     "Ancestor": "Forfar",
     "Family": "Familie",
-    "Family relationship diagram": "Diagram over familierelasjoner",
-    "Family relationship record": "Familierelasjonspost",
+    "Family relationship diagram": "Relasjonsdiagram",
+    "Family relationship record": "Relasjonsoppføring",
     "No configured Family records connect this person to known ancestors.": "Ingen konfigurerte Family-poster knytter denne personen til kjente forfedre.",
     "The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.": "Postene nedenfor vises slik de er lagret i OGF-dataene. Referansene beholder de opprinnelige identifikatorene; løste navn er bare lagt til for lesbarhet.",
     "Generated from the current OGF project": "Generert fra det gjeldende OGF-prosjektet",
@@ -193,7 +193,8 @@
     "Preparing descendant report…": "Forbereder etterkommerrapport…",
     "No configured Family records connect this person to known descendants.": "Ingen konfigurerte Family-poster knytter denne personen til kjente etterkommere.",
     "is the person through whose eyes we begin to look at the family's history": "Det er med denne personen vi begynner å utforske familiens historie",
-    "Contents": "Innhold"
+    "Contents": "Innhold",
+    "Family relationships": "Relasjoner"
   },
   "dictionaryLabels": {
     "name": "Fullt navn",
