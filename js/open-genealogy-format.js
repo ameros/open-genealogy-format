@@ -2779,18 +2779,18 @@ function addDictionaryEditorRow(key = "", label = "", desc = "", choices = "", r
   const row = document.createElement("div");
   row.className = "dictionary-row";
   const selectedTypes = Array.isArray(recordTypes) ? recordTypes : (recordTypes ? String(recordTypes).split(",").map(value => value.trim()) : ["Individual"]);
-  row.innerHTML = '<button type="button" class="dictionary-drag-handle field-drag-handle" draggable="true" title="Drag to reorder or move field" aria-label="Drag to reorder or move field"><i class="icon-grip-vertical" aria-hidden="true"></i></button><label>Key<input class="dict-key" type="text" placeholder="custom_field or event.date"></label><label>Label<input class="dict-label" type="text" placeholder="Field label"></label><label>Description<input class="dict-desc" type="text" placeholder="Optional description"></label><label>Choices (code=label)<input class="dict-choices" type="text" placeholder="M=Male | F=Female" title="Optional code=label choices, separated by |"></label><label>Record types<select class="dict-types" multiple size="3" aria-label="Record types"><option value="Individual">Individual</option><option value="Family">Family</option><option value="Source">Source</option><option value="Repository">Repository</option><option value="Submitter">Submitter</option><option value="all">All record types</option></select></label><button type="button" class="icon-button delete-entry-btn" title="Remove dictionary entry" aria-label="Remove dictionary entry"><i class="icon-trash-2" aria-hidden="true"></i></button>';
+  row.innerHTML = '<button type="button" class="dictionary-drag-handle field-drag-handle" draggable="true" title="Drag to reorder or move field" aria-label="Drag to reorder or move field"><i class="icon-grip-vertical" aria-hidden="true"></i></button><div class="dictionary-row-fields"><label>Key<input class="dict-key" type="text" placeholder="custom_field or event.date"></label><label>Label<input class="dict-label" type="text" placeholder="Field label"></label><label class="dictionary-wide-field">Description<input class="dict-desc" type="text" placeholder="Optional description"></label><label>Choices (code=label)<input class="dict-choices" type="text" placeholder="M=Male | F=Female" title="Optional code=label choices, separated by |"></label><fieldset class="dict-types-field"><legend>Available for record types</legend><div class="dict-type-options"><label><input type="checkbox" value="Individual"> Individual</label><label><input type="checkbox" value="Family"> Family</label><label><input type="checkbox" value="Source"> Source</label><label><input type="checkbox" value="Repository"> Repository</label><label><input type="checkbox" value="Submitter"> Submitter</label><label class="dict-type-all"><input type="checkbox" value="all"> All types</label></div></fieldset></div><button type="button" class="icon-button delete-entry-btn" title="Remove dictionary entry" aria-label="Remove dictionary entry"><i class="icon-trash-2" aria-hidden="true"></i></button>';
   row.querySelector(".dict-key").value = key;
   row.querySelector(".dict-label").value = label;
   row.querySelector(".dict-desc").value = desc;
   row.querySelector(".dict-choices").value = choices;
-  const typeSelect = row.querySelector(".dict-types");
-  [...typeSelect.options].forEach(option => { option.selected = selectedTypes.includes(option.value); });
-  typeSelect.addEventListener("change", () => {
-    const selected = [...typeSelect.selectedOptions].map(option => option.value);
-    if (selected.includes("all")) [...typeSelect.options].forEach(option => { option.selected = option.value === "all"; });
-    else typeSelect.querySelector('option[value="all"]').selected = false;
-  });
+  const typeInputs = [...row.querySelectorAll(".dict-types-field input")];
+  typeInputs.forEach(input => { input.checked = selectedTypes.includes(input.value); });
+  typeInputs.forEach(input => input.addEventListener("change", () => {
+    const allInput = typeInputs.find(item => item.value === "all");
+    if (input.value === "all" && input.checked) typeInputs.forEach(item => { if (item !== allInput) item.checked = false; });
+    else if (input.checked && allInput) allInput.checked = false;
+  }));
   row.querySelector(".delete-entry-btn").addEventListener("click", () => row.remove());
   const handle = row.querySelector(".field-drag-handle");
   handle.addEventListener("dragstart", event => {
@@ -2884,7 +2884,7 @@ document.getElementById("save-dictionary-btn").addEventListener("click", () => {
       const label = row.querySelector(".dict-label").value.trim();
       const desc = row.querySelector(".dict-desc").value.trim();
       const choicesRaw = row.querySelector(".dict-choices").value.trim();
-      const recordTypes = [...row.querySelector(".dict-types").selectedOptions].map(option => option.value);
+      const recordTypes = [...row.querySelectorAll(".dict-types-field input:checked")].map(input => input.value);
       if (!key) return;
       if (!/^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*$/.test(key) || key === "id" || key === "type" || /^__group_\d+$/.test(key)) { error = "Invalid dictionary key: " + key; return; }
       if (keys.has(key)) { error = "Duplicate dictionary key: " + key; return; }
