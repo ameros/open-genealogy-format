@@ -165,8 +165,8 @@
     "Parent": "Rodič",
     "Ancestor": "Předek",
     "Family": "Rodina",
-    "Family relationship diagram": "Schéma rodinných vztahů",
-    "Family relationship record": "Záznam rodinného vztahu",
+    "Family relationship diagram": "Diagram vztahů",
+    "Family relationship record": "Záznam vztahu",
     "No configured Family records connect this person to known ancestors.": "Žádné nakonfigurované záznamy Family nespojují tuto osobu se známými předky.",
     "The records below are shown as stored in the OGF data. References retain their original identifiers; resolved names are added only for readability.": "Níže uvedené záznamy jsou zobrazeny tak, jak jsou uloženy v datech OGF. Odkazy zachovávají původní identifikátory; rozpoznaná jména jsou doplněna pouze pro lepší čitelnost.",
     "Generated from the current OGF project": "Vygenerováno z aktuálního projektu OGF",
@@ -193,7 +193,8 @@
     "Preparing descendant report…": "Připravuje se zpráva o potomcích…",
     "No configured Family records connect this person to known descendants.": "Žádné nakonfigurované záznamy Family nespojují tuto osobu se známými potomky.",
     "is the person through whose eyes we begin to look at the family's history": "Právě s touto osobou začínáme objevovat historii rodiny",
-    "Contents": "Obsah"
+    "Contents": "Obsah",
+    "Family relationships": "Vztahy"
   },
   "dictionaryLabels": {
     "name": "Celé jméno",
