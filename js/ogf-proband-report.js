@@ -218,6 +218,9 @@
       }
     }
 
+    const spouseSection = auxiliary.querySelector(".related-spouses");
+    if (spouseSection) spouseSection.remove();
+
     const intro=main.querySelector(".report-intro");
     const introDescriptions=intro?.querySelectorAll(".intro-description");
     if (introDescriptions?.length) introDescriptions[introDescriptions.length - 1].textContent=t("This book brings together their direct ancestors and descendants.");
@@ -230,6 +233,7 @@
     main.append(toc);
     if (header) main.append(header);
     main.append(probandSection);
+    if (spouseSection) main.append(spouseSection);
     branches.forEach(branch=>main.append(branch.node));
     if (mergedRelationships.querySelector(cardSelector)) main.append(mergedRelationships);
     if (auxiliary.childElementCount) main.append(auxiliary);
