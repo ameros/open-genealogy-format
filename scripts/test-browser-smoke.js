@@ -115,6 +115,8 @@ async function assertSortedDiagramChildren(reportPage, label) {
   }));
   const checked = groups.filter(keys => keys.length > 1);
   assert.ok(checked.length > 0, label + " should include a family diagram with multiple children for birth-order regression coverage.");
+  assert.ok(checked.some(keys => keys.filter(Number.isFinite).length > 1),
+    label + " should parse at least two known child birth dates instead of silently treating them as unknown.");
   for (const keys of checked) {
     for (let index = 1; index < keys.length; index += 1) {
       assert.ok(keys[index - 1] <= keys[index],
