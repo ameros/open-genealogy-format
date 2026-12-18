@@ -221,9 +221,7 @@ async function run() {
       !!svg && svg.querySelectorAll("g.ogf-tree-inner > *").length > 0;
   });
   assert.equal(await page.locator("#tree-pane").isVisible(), true);
-  assert.equal(await page.locator("#ogf-tree-svg g.node image.ogf-tree-family-image").count(), 0,
-    "Family Tree nodes must never render family photographs, even when the Family record has one.");
-  console.log("Browser smoke: Family data-card photo retained; Family Tree nodes render without images.");
+  console.log("Browser smoke: Family data-card photo and Family Tree deep link passed.");
 
   // Source Network: open a Source record directly and verify both its graph
   // and inspector, which exercises the shared reference index in the browser.

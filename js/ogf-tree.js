@@ -316,8 +316,7 @@
         titleLines.push(...wrapSvgLabel(configuredTitle,20));
       }
       const treeConfig = configuredTree();
-      const familyConfig = treeConfig?.family || {};
-      const marriageConfig = familyConfig.marriage || {};
+      const marriageConfig = treeConfig?.family?.marriage || {};
       const marriageDate = configuredEventValue(map, marriageConfig, 'date');
       const marriagePlace = configuredEventValue(map, marriageConfig, 'place');
       const divorceConfig = treeConfig?.family?.divorce || {};
@@ -325,7 +324,7 @@
       const detailLines=[];
       if(marriageDate||marriagePlace)detailLines.push({icon:'⚭',kind:'marriage',text:[marriageDate,marriagePlace].filter(Boolean).join(', ')});
       if(divorce && !/^n$/i.test(divorce))detailLines.push({icon:'⚮',kind:'divorce',text:divorce==='Y'?'':divorce});
-      return {family:true,recordId:record.id,titleLines,detailLines,imageUrl:null};
+      return {family:true,recordId:record.id,titleLines,detailLines,imageUrl:app.getImageUrl?app.getImageUrl(record):null};
     }
     const treeConfig = configuredTree();
     const individualConfig = treeConfig?.individual || {};
@@ -341,7 +340,7 @@
     if(burialDate||burialPlace)detailLines.push({icon:'⩍',kind:'burial',text:[burialDate,burialPlace].filter(Boolean).join(', ')});
     const genderClass = app.getGenderClass ? app.getGenderClass(record) : 'unknown';
     const genderIcon=genderClass==='male'?'♂':genderClass==='female'?'♀':'';
-    return {family:false,titleLines:wrapSvgLabel(title,27).slice(0,3),detailLines,genderClass,genderIcon,imageUrl:individualConfig.show_image === false ? null : (app.getImageUrl?app.getImageUrl(record):null)};
+    return {family:false,titleLines:wrapSvgLabel(title,27).slice(0,3),detailLines,genderClass,genderIcon,imageUrl:app.getImageUrl?app.getImageUrl(record):null};
   }
 
   function appendSvgNodeLabel(nodeSelection,label) {
