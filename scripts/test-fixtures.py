@@ -79,9 +79,18 @@ english_docs = fixture_docs["sample-en.ogf.yaml"]
 people = {doc["id"]: doc for doc in gedcom_docs if doc.get("type") == "Individual"}
 families = [doc for doc in gedcom_docs if doc.get("type") == "Family"]
 sources = [doc for doc in gedcom_docs if doc.get("type") == "Source"]
+native_people = {doc["id"]: doc for doc in english_docs if doc.get("type") == "Individual"}
+native_families = [doc for doc in english_docs if doc.get("type") == "Family"]
+native_sources = [doc for doc in english_docs if doc.get("type") == "Source"]
 assert len(people) == 17, "Kennedy family sample must contain 17 independently curated Individual records"
 assert len(families) == 6, "Kennedy family sample must contain six Family records"
 assert len(sources) == 6, "Kennedy family sample must contain six source records"
+assert len(native_people) == 17, "OGF-native Kennedy sample must contain the same 17 Individual records"
+assert len(native_families) == 6, "OGF-native Kennedy sample must contain the same six Family records"
+assert len(native_sources) == 6, "OGF-native Kennedy sample must contain the same six Source records"
+assert {doc["id"] for doc in native_people.values()} == set(people), "OGF-native and GEDCOM-style samples must contain the same Individual IDs"
+assert {doc["id"] for doc in native_families} == {doc["id"] for doc in families}, "OGF-native and GEDCOM-style samples must contain the same Family IDs"
+assert {doc["id"] for doc in native_sources} == {doc["id"] for doc in sources}, "OGF-native and GEDCOM-style samples must contain the same Source IDs"
 assert people["@I1604@"]["name"] == "John F. Kennedy"
 assert people["@I1604@"]["birt_date"] == "29 MAY 1917"
 assert people["@I1604@"]["deat_date"] == "22 NOV 1963"
@@ -159,7 +168,11 @@ for dictionary, image_field, caption_field, source_field, marriage_source_field 
     assert dictionary[caption_field].get("record_types") == ["Individual", "Family", "Source"]
     assert dictionary[source_field].get("record_types") == ["Individual", "Family"]
     assert dictionary[marriage_source_field].get("record_types") == ["Family"]
-english_people = {doc["id"]: doc for doc in english_docs if doc.get("type") == "Individual"}
+english_people = native_people
+assert english_people["@I1604@"]["name"] == "John F. Kennedy"
+assert english_people["@I1604@"]["birth_date"] == "29 MAY 1917"
+assert english_people["@I1604@"]["death_date"] == "22 NOV 1963"
+assert english_people["@I1604@"]["image_file"] == "images/kennedy-family-hyannis-port-1962.jpg"
 assert english_people["@I1604@"].get("image_title"), "English sample must preserve the archival family-photo caption"
 
 # Repeated structured events fixture: occurrences must remain separate and ordered.
