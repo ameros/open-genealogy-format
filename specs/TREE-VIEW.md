@@ -40,6 +40,7 @@ tree:
     parents_death_event_label: Death of parent
 
   family:
+    show_image: false
     partners:
       - husband
       - wife
@@ -96,11 +97,15 @@ tree:
 - Unresolved references are reported in the tree status; they are not guessed.
 - Without relationship field configuration, the tree does not infer family
   relationships.
-- Portrait fields are configured once through the shared
-  `@meta@.image_field` setting; the same field or ordered field list applies
-  to every record type and is used by tree nodes and record details cards.
-  The optional `@meta@.image_caption` is displayed beneath portraits on record
-  details cards only; tree nodes do not render captions. See
+- Record-card images are configured through the shared
+  `@meta@.image_field` setting and remain attached to their own records.
+  The optional `@meta@.image_caption` is displayed beneath images on record
+  details cards only; tree nodes do not render captions.
+- `individual.show_image` and `family.show_image` control whether each
+  record type's configured image is also shown on its tree node. They default
+  to `true` for compatibility. Set `family.show_image: false` when a Family
+  record should retain its photograph on the data card but omit it from the
+  Family Tree node. This does not remove or alter the image data. See
   [Images and media](SPECIFICATION.md#12-images-and-media).
 
 ## Person Timeline
@@ -171,8 +176,10 @@ The renderer uses the same core mechanism as `gedcom-svg-tree`:
   title configuration;
 - Individual nodes show the configured birth, death and burial dates and
   places when those values exist. Individual and Family node portraits use the
-  shared `@meta@.image_field` mapping; no image field is inferred from its name,
-  and no empty portrait placeholder is shown when an image is absent;
+  shared `@meta@.image_field` mapping unless their respective
+  `show_image: false` setting suppresses the node image. Record-card images
+  remain unchanged; no image field is inferred from its name, and no empty
+  portrait placeholder is shown when an image is absent;
 - the shared `@meta@.gender` setting classifies Individual nodes;
   exact configured male/female values select the corresponding blue and rose
   node borders, while missing or unrecognized values use the neutral

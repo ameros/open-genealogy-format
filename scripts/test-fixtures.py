@@ -84,10 +84,10 @@ native_families = [doc for doc in english_docs if doc.get("type") == "Family"]
 native_sources = [doc for doc in english_docs if doc.get("type") == "Source"]
 assert len(people) == 17, "Kennedy family sample must contain 17 independently curated Individual records"
 assert len(families) == 6, "Kennedy family sample must contain six Family records"
-assert len(sources) == 6, "Kennedy family sample must contain six source records"
+assert len(sources) == 7, "Kennedy family sample must contain seven source records"
 assert len(native_people) == 17, "OGF-native Kennedy sample must contain the same 17 Individual records"
 assert len(native_families) == 6, "OGF-native Kennedy sample must contain the same six Family records"
-assert len(native_sources) == 6, "OGF-native Kennedy sample must contain the same six Source records"
+assert len(native_sources) == 7, "OGF-native Kennedy sample must contain the same seven Source records"
 assert {doc["id"] for doc in native_people.values()} == set(people), "OGF-native and GEDCOM-style samples must contain the same Individual IDs"
 assert {doc["id"] for doc in native_families} == {doc["id"] for doc in families}, "OGF-native and GEDCOM-style samples must contain the same Family IDs"
 assert {doc["id"] for doc in native_sources} == {doc["id"] for doc in sources}, "OGF-native and GEDCOM-style samples must contain the same Source IDs"
@@ -102,8 +102,10 @@ assert len(people["@I1605@"]["even"]) == 3, "Jacqueline's three documented name-
 assert people["@I1605@"]["even"][1]["date"] == "12 SEP 1953"
 assert people["@I1605@"]["even"][2]["date"] == "20 OCT 1968"
 assert families[0]["id"] == "@F799@"
-assert people["@I1604@"]["obje_file"] == "images/kennedy-family-hyannis-port-1962.jpg"
-assert "obje_file" not in families[0] and "obje_titl" not in families[0], "GEDCOM-style Family records must not carry the Individual's photograph"
+assert people["@I1604@"]["obje_file"] == "https://upload.wikimedia.org/wikipedia/commons/3/39/John_F._Kennedy%2C_White_House_color_photo_portrait_%28cropped_3x4%29_A.jpg"
+assert people["@I1604@"]["image_source"] == "@S7@"
+assert families[0]["obje_file"] == "images/kennedy-family-hyannis-port-1962.jpg" and families[0].get("obje_titl"), "GEDCOM-style Family record must retain its family photograph"
+assert gedcom_docs[0]["tree"]["family"]["show_image"] is False, "GEDCOM-style Family photo remains on its data card but is hidden on the tree node"
 assert any(doc.get("name") == "Patrick Joseph Kennedy" for doc in people.values())
 assert any(doc.get("name") == "John Francis Fitzgerald" for doc in people.values())
 
@@ -173,9 +175,11 @@ english_people = native_people
 assert english_people["@I1604@"]["name"] == "John F. Kennedy"
 assert english_people["@I1604@"]["birth_date"] == "29 MAY 1917"
 assert english_people["@I1604@"]["death_date"] == "22 NOV 1963"
-assert english_people["@I1604@"]["image_file"] == "images/kennedy-family-hyannis-port-1962.jpg"
-assert "image_file" not in native_families[0] and "image_title" not in native_families[0], "OGF-native Family records must not carry the Individual's photograph"
-assert english_people["@I1604@"].get("image_title"), "English sample must preserve the archival family-photo caption"
+assert english_people["@I1604@"]["image_file"] == "https://upload.wikimedia.org/wikipedia/commons/3/39/John_F._Kennedy%2C_White_House_color_photo_portrait_%28cropped_3x4%29_A.jpg"
+assert english_people["@I1604@"]["image_source"] == "@S7@"
+assert native_families[0]["image_file"] == "images/kennedy-family-hyannis-port-1962.jpg" and native_families[0].get("image_title"), "OGF-native Family record must retain its family photograph"
+assert english_docs[0]["tree"]["family"]["show_image"] is False, "OGF-native Family photo remains on its data card but is hidden on the tree node"
+assert english_dictionary["image_source"].get("record_types") == ["Individual"]
 
 # Repeated structured events fixture: occurrences must remain separate and ordered.
 event_docs = fixture_docs["sample-en-repeated-events.ogf.yaml"]

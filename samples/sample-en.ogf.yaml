@@ -41,6 +41,7 @@ tree:
   family:
     partners: [husband, wife]
     children: [children]
+    show_image: false
     marriage: { date: marriage_date, place: marriage_place, event_label: Marriage }
 date_approx: "About {date}"
 date_uncertain: "Possibly {date}"
@@ -95,6 +96,9 @@ marriage_source:
 source:
   label: Source
   record_types: [Individual, Family]
+image_source:
+  label: Image Source
+  record_types: [Individual]
 source_title:
   label: Source Title
   record_types: [Source]
@@ -125,8 +129,9 @@ burial_place: Arlington National Cemetery, Arlington, Virginia, USA
 burial_place_latitude: 38.879167
 burial_place_longitude: -77.072222
 occupation: 35th President of the United States
-image_file: images/kennedy-family-hyannis-port-1962.jpg
-image_title: John F. Kennedy with Jacqueline, Caroline and John Jr. / Cecil W. Stoughton / U.S. federal government work; public domain in the United States
+image_file: "https://upload.wikimedia.org/wikipedia/commons/3/39/John_F._Kennedy%2C_White_House_color_photo_portrait_%28cropped_3x4%29_A.jpg"
+image_title: "John F. Kennedy in the Oval Office, 11 July 1963 / Cecil W. Stoughton, White House"
+image_source: "@S7@"
 source: "@S1@"
 ---
 id: "@I1605@"
@@ -267,6 +272,8 @@ children:
 marriage_date: 12 SEP 1953
 marriage_place: St. Mary's Church, Newport, Rhode Island, USA
 marriage_source: "@S2@"
+image_file: images/kennedy-family-hyannis-port-1962.jpg
+image_title: "Kennedy family at Hyannis Port, 4 August 1962 / Cecil W. Stoughton / U.S. federal government work; public domain in the United States"
 source: "@S3@"
 ---
 id: "@F800@"
@@ -347,3 +354,9 @@ type: Source
 source_title: Jackie — National Archives Foundation
 source_url: https://archivesfoundation.org/newsletter/jackie/
 source_note: National Archives Foundation article documenting Jacqueline Kennedy's marriage to Aristotle Onassis on 20 October 1968.
+---
+id: "@S7@"
+type: Source
+source_title: John F. Kennedy in the Oval Office, 11 July 1963
+source_url: https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait_(cropped_3x4)_A.jpg
+source_note: Photograph by Cecil W. Stoughton, White House; National Archives Identifier 194255. Identified as a U.S. federal-government work and public domain in the United States; other jurisdictions may apply different rules.

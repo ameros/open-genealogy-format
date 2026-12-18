@@ -31,11 +31,11 @@ You can list more than one possible image field. The Viewer checks them in order
 
 Use relative paths, such as `individuals/alex-smith/photos/alex-smith.jpg`, rather than paths that only work on your computer. For a bundled sample, the Viewer resolves a relative image path from the folder containing that sample's YAML file. For example, `images/kennedy-family-hyannis-port-1962.jpg` is stored alongside the sample datasets in the repository.
 
-Attach an image to the record it is intended to illustrate. A portrait or biographical photograph can be stored on an **Individual** record; a photograph intended to illustrate a relationship can be stored on a **Family** record. In the Kennedy family sample, the 1962 photograph is used on John F. Kennedy's Individual record only. The Family record for John and Jacqueline contains their relationship and marriage data, without its own image, so the photograph does not appear on the Family node in the tree.
+Attach each image to the record it illustrates. In the Kennedy family sample, John F. Kennedy's **Individual** record uses his own portrait, while the **Family** record for John and Jacqueline retains the 1962 Hyannis Port family photograph. The Family record's metadata sets `tree.family.show_image: false`, so its photograph remains visible on the Family data card but is omitted from the Family Tree node.
 
 When opening a project or GEDCOM file from your own computer, the browser cannot discover an arbitrary local folder from a path in the data. In that case, choose **Select media folder** and select the folder containing the referenced media. Keep the folder structure when you move or back up the project. The OGF file stores the image path, not a copy of the photograph.
 
-See the examples in the Viewer: [John F. Kennedy's Individual record](../../index.html?sample=en-gedcom&individual=I1604) shows the archival photograph. The [Kennedy Family record for John and Jacqueline](../../index.html?sample=en-gedcom&family=F799) contains the relationship data without a separate image. You can also [inspect the GEDCOM sample YAML](../../samples/sample-en-from-gedcom.ogf.yaml).
+See the examples in the Viewer: [John F. Kennedy's Individual record](../../index.html?sample=en-gedcom&individual=I1604) shows his portrait, while the [Kennedy Family record for John and Jacqueline](../../index.html?sample=en-gedcom&family=F799) retains the shared family photograph. You can also [inspect the GEDCOM sample YAML](../../samples/sample-en-from-gedcom.ogf.yaml).
 
 ## Use an image on the web
 
@@ -52,4 +52,4 @@ Think about permission and privacy before sharing photographs or documents, espe
 
 ## Explore an example
 
-Open [John F. Kennedy's record in the Viewer](../../index.html?sample=en&individual=I1604) to see a locally stored archival family photograph, or [inspect the OGF-native sample YAML](../../samples/sample-en.ogf.yaml).
+Open [John F. Kennedy's record in the Viewer](../../index.html?sample=en&individual=I1604) to see his portrait, or [inspect the OGF-native sample YAML](../../samples/sample-en.ogf.yaml).

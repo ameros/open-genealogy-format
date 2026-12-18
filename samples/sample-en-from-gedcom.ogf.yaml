@@ -40,6 +40,7 @@ tree:
   family:
     partners: [husb, wife]
     children: [chil]
+    show_image: false
     marriage: { date: marr_date, place: marr_plac, event_label: Marriage }
     divorce: { date: div_date, event_label: Divorce }
 date_approx: "About {date}"
@@ -97,6 +98,9 @@ marr_sour:
 sour:
   label: Source
   record_types: [Individual, Family]
+image_source:
+  label: Image Source
+  record_types: [Individual]
 titl:
   label: Source Title
   record_types: [Source]
@@ -127,8 +131,9 @@ buri_plac: Arlington National Cemetery, Arlington, Virginia, USA
 buri_plac_map_lati: 38.879167
 buri_plac_map_long: -77.072222
 titl: 35th President of the United States
-obje_file: images/kennedy-family-hyannis-port-1962.jpg
-obje_titl: John F. Kennedy with Jacqueline, Caroline and John Jr. / Cecil W. Stoughton / U.S. federal government work; public domain in the United States
+obje_file: "https://upload.wikimedia.org/wikipedia/commons/3/39/John_F._Kennedy%2C_White_House_color_photo_portrait_%28cropped_3x4%29_A.jpg"
+obje_titl: "John F. Kennedy in the Oval Office, 11 July 1963 / Cecil W. Stoughton, White House"
+image_source: "@S7@"
 sour: "@S1@"
 ---
 id: "@I1605@"
@@ -283,6 +288,8 @@ chil:
 marr_date: 12 SEP 1953
 marr_plac: St. Mary's Church, Newport, Rhode Island, USA
 marr_sour: "@S2@"
+obje_file: images/kennedy-family-hyannis-port-1962.jpg
+obje_titl: "Kennedy family at Hyannis Port, 4 August 1962 / Cecil W. Stoughton / U.S. federal government work; public domain in the United States"
 sour: "@S3@"
 ---
 id: "@F800@"
@@ -363,3 +370,9 @@ type: Source
 titl: Jackie — National Archives Foundation
 www: https://archivesfoundation.org/newsletter/jackie/
 note: National Archives Foundation article documenting Jacqueline Kennedy's marriage to Aristotle Onassis on 20 October 1968.
+---
+id: "@S7@"
+type: Source
+titl: John F. Kennedy in the Oval Office, 11 July 1963
+www: https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait_(cropped_3x4)_A.jpg
+note: Photograph by Cecil W. Stoughton, White House; National Archives Identifier 194255. Identified as a U.S. federal-government work and public domain in the United States; other jurisdictions may apply different rules.
