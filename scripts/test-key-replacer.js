@@ -105,6 +105,17 @@ nested:
     assert.match(transformed.output, /# Keep this introductory comment/,
       "YAML comments should survive round-trip serialization.");
 
+    const legacyImageFields = await page.evaluate(input => {
+      const docs = window.OGFKeyReplacer.inspectDocuments(input);
+      const output = window.OGFKeyReplacer.transformDocuments(docs, new Map([["portrait", "photo"]]));
+      const parsed = window.OGFKeyReplacer.inspectDocuments(output);
+      const meta = parsed.find(doc => doc.contents.items.some(pair => pair.key?.value === "id" && pair.value?.value === "@meta@"));
+      const imageField = meta.contents.items.find(pair => pair.key?.value === "image_field");
+      return imageField.value.items.map(item => item.value);
+    }, source.replace("image_field:\\n  - portrait", "image_field:\\n  Individual: portrait\\n  Family:\\n    - family_photo"));
+    assert.deepEqual(legacyImageFields, ["photo", "family_photo"],
+      "Legacy per-record-type image_field settings should retain their existing ordered-list normalization.");
+
     const collision = await page.evaluate(input => {
       try {
         const docs = window.OGFKeyReplacer.inspectDocuments(input);
