@@ -317,9 +317,11 @@ async function run() {
     return syntheticId;
   });
   await page.locator("#export-menu-btn").click();
-  assert.match(await page.locator("#export-ancestry-pdf-action").innerText(), /Księga przodków PDF/);
+  assert.equal(await page.locator("#service-ancestry-report-action").getAttribute("href"),
+    "./services.html?interest=ancestry-report",
+    "The ancestry report menu entry should lead to its matching service description.");
   const reportPopupPromise = page.waitForEvent("popup");
-  await page.locator("#export-ancestry-pdf-action").click();
+  await page.evaluate(() => document.getElementById("export-ancestry-pdf-action")?.click());
   const reportPage = await reportPopupPromise;
   await reportPage.waitForFunction(() =>
     document.body.dataset.reportReady === "true" &&
@@ -536,8 +538,9 @@ async function run() {
   // the same selected Individual, without changing the ancestry report.
   const exportMenu = page.locator("#export-menu");
   if (!(await exportMenu.isVisible())) await page.locator("#export-menu-btn").click();
-  const descendantsAction = page.locator("#export-descendants-pdf-action");
-  assert.match(await descendantsAction.innerText(), /Descendants book PDF|Księga potomków PDF/);
+  assert.equal(await page.locator("#service-descendants-report-action").getAttribute("href"),
+    "./services.html?interest=descendants-report",
+    "The descendants report menu entry should lead to its matching service description.");
   const descendantsState = await page.evaluate(() => ({
     selectedId: window.OGFApp?.getSelectedId?.(),
     selectedType: window.OGFApp?.getDocs?.().find(doc => doc.id === window.OGFApp?.getSelectedId?.())?.type,
@@ -549,7 +552,7 @@ async function run() {
   assert.equal(descendantsState.disabled, false,
     "The separate descendants report action should remain enabled for the selected Individual.");
   const descendantsPopupPromise = page.waitForEvent("popup");
-  await descendantsAction.click();
+  await page.evaluate(() => document.getElementById("export-descendants-pdf-action")?.click());
   const descendantsPage = await descendantsPopupPromise;
   await descendantsPage.waitForFunction(() =>
     document.body.dataset.reportReady === "true" &&
@@ -624,11 +627,17 @@ async function run() {
   await descendantsPage.close();
   // The combined report starts with one proband card, then orders the two
   // direct-line branches from smaller to larger without dropping generations.
-  const combinedAction = page.locator("#export-proband-report-pdf-action");
-  assert.ok(await combinedAction.count() === 1, "The complete family report export should be available.");
-  assert.equal(await combinedAction.isDisabled(), false, "The complete family report should be enabled for an Individual.");
+  assert.equal(await page.locator("#service-complete-family-book-action").getAttribute("href"),
+    "./services.html?interest=complete-family-book",
+    "The complete family book menu entry should lead to its matching service description.");
+  const combinedActionState = await page.evaluate(() => ({
+    count: document.querySelectorAll("#export-proband-report-pdf-action").length,
+    disabled: document.getElementById("export-proband-report-pdf-action")?.disabled
+  }));
+  assert.equal(combinedActionState.count, 1, "The private report action should remain initialized behind the menu.");
+  assert.equal(combinedActionState.disabled, false, "The complete family report should remain enabled for an Individual.");
   const combinedPopupPromise = page.waitForEvent("popup");
-  await combinedAction.click();
+  await page.evaluate(() => document.getElementById("export-proband-report-pdf-action")?.click());
   const combinedPage = await combinedPopupPromise;
   await combinedPage.waitForFunction(() =>
     document.body.dataset.reportReady === "true" &&
@@ -759,7 +768,19 @@ async function run() {
     delete window.__ogfReportTestLocalObjectUrl;
   });
 
-  console.log("Browser smoke: JFK ancestry report content, local object-URL portrait embedding, print pagination, Polish localization and A4 landscape PDF generation passed.");
+  if (!(await page.locator("#export-menu").isVisible())) await page.locator("#export-menu-btn").click();
+  await page.locator("#service-descendants-report-action").click();
+  await page.waitForURL(/services\.html\?interest=descendants-report/);
+  await page.waitForFunction(() => document.getElementById("service-descendants-report")?.classList.contains("is-selected"));
+  assert.equal(await page.locator("#service-descendants-report").getAttribute("aria-current"), "true",
+    "The selected report service should be highlighted on the Services page.");
+  assert.match(await page.locator("#service-interest-notice").innerText(), /Descendants book/,
+    "The Services page should identify which report brought the visitor there.");
+  const contactUrl = new URL(await page.locator("#services-contact-link").getAttribute("href"));
+  assert.match(contactUrl.searchParams.get("subject") || "", /descendants book/i,
+    "The contact email should carry the visitor's selected report interest.");
+
+  console.log("Browser smoke: report generators, service-menu destinations, service-interest highlighting, contact prefill, local object-URL portrait embedding, print pagination, Polish localization and A4 landscape PDF generation passed.");
 }
 
 (async () => {

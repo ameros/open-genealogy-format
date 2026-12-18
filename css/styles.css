@@ -1062,6 +1062,17 @@ a:hover,
 .toolbar-menu[hidden] { display:none !important; }
 .toolbar-menu button { display:flex; align-items:center; gap:9px; width:100%; min-width:0; box-sizing:border-box; padding:9px 10px; border:0; border-radius:7px; background:transparent; color:inherit; text-align:left; white-space:normal; overflow-wrap:anywhere; cursor:pointer; }
 .toolbar-menu button:hover, .toolbar-menu button:focus-visible { background:var(--auraSoft); outline:none; }
+.toolbar-menu a {
+  display:flex; align-items:center; gap:10px; width:100%; min-height:36px;
+  box-sizing:border-box; padding:7px 10px; border-radius:8px;
+  color:var(--onAuraVariant); text-align:left; font-size:13px;
+  text-decoration:none; white-space:normal; overflow-wrap:anywhere;
+}
+.toolbar-menu a [class^="icon-"] { width:16px; height:16px; flex:0 0 16px; color:var(--muted); }
+.toolbar-menu a:hover, .toolbar-menu a:focus-visible {
+  color:var(--action); background:var(--actionSoft); outline:none; text-decoration:none;
+}
+.toolbar-menu a:hover [class^="icon-"], .toolbar-menu a:focus-visible [class^="icon-"] { color:var(--action); }
 
 /* Record reference helpers (OGF 1.5.0). */
 .record-title { display: flex; align-items: center; gap: 6px; }

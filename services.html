@@ -39,6 +39,7 @@
 <h1>Need a hand with your genealogy data?</h1>
 <p>You may have years of family-history research but not the time or tools to organise it, convert it to OGF, or turn it into a coherent project you can keep and share. I can help prepare the data and supporting files, then deliver a ready-to-use result.</p>
 <p>These are optional, individually scoped services. OGF itself remains an open project; you do not need to purchase a service to use the format or viewer.</p>
+<p id="service-interest-notice" class="services-note" hidden aria-live="polite"></p>
 </section>
 <section class="services-grid" aria-label="Available services">
 <article class="services-item">
@@ -54,19 +55,58 @@
 <p>Bring the genealogy data and its supporting material together as one portable project: the OGF YAML file, organised folders for individuals, families and sources, and linked photographs, documents, transcriptions and research notes. The aim is a bundle that can be moved, backed up and shared without losing the connections between records and evidence.</p>
 <p>See the Journal article: <a href="journal/organising-files/">Organising genealogy files and folders</a>.</p>
 </article>
+<article class="services-item" id="service-ancestry-report" data-service-interest="ancestry-report">
+<h2>Ancestry books</h2>
+<p>A structured account of a person's direct ancestors, with family context, photographs and supporting genealogical records.</p>
+</article>
+<article class="services-item" id="service-descendants-report" data-service-interest="descendants-report">
+<h2>Descendant books</h2>
+<p>A family-history publication following a person's descendants across generations, bringing people and their family connections together.</p>
+</article>
+<article class="services-item" id="service-complete-family-book" data-service-interest="complete-family-book">
+<h2>Complete family books</h2>
+<p>A combined publication bringing ancestry and descendant branches together around one selected person, with relevant family records and illustrations.</p>
+</article>
 <article class="services-item">
-<h2>Family books and print-ready files</h2>
-<p>Prepare a finished family-history book, a record-based report or a large-format family tree for printing. The scope can include layout, image preparation and checking the output before delivery.</p>
+<h2>Large-format family trees</h2>
+<p>Prepare a large-format family tree for printing. The scope can include layout, image preparation and checking the output before delivery.</p>
 </article>
 </section>
 <section class="services-note">
 <h2>Tell me what you are working on</h2>
 <p>Send a short description of your project. It helps to mention the current file format, approximate number of people or records, what you would like to receive, and any deadline. You do not need to have all the answers before getting in touch.</p>
-<a class="services-cta" href="mailto:m.amerek@gmail.com?subject=OGF%20%E2%80%93%20Genealogy%20project%20enquiry&amp;body=Hello%2C%0A%0AI%27d%20like%20to%20discuss%20help%20with%20a%20genealogy%20project.%0A%0AWhat%20I%20need%20help%20with%3A%0ACurrent%20file%20format%3A%0AApproximate%20number%20of%20people%20or%20records%3A%0ADesired%20result%3A%0ADeadline%20(if%20any)%3A%0A%0AAdditional%20details%3A%0A">Contact the author</a>
+<a class="services-cta" id="services-contact-link" href="mailto:m.amerek@gmail.com?subject=OGF%20%E2%80%93%20Genealogy%20project%20enquiry&amp;body=Hello%2C%0A%0AI%27d%20like%20to%20discuss%20help%20with%20a%20genealogy%20project.%0A%0AWhat%20I%20need%20help%20with%3A%0ACurrent%20file%20format%3A%0AApproximate%20number%20of%20people%20or%20records%3A%0ADesired%20result%3A%0ADeadline%20(if%20any)%3A%0A%0AAdditional%20details%3A%0A">Contact the author</a>
 <p class="services-email-fallback">If your email app does not open, you can copy this address: <span class="services-email">m.amerek@gmail.com</span></p>
 <p class="services-footnote">Each project is different, so I will first discuss its scope, expected deliverables and an individual quotation. No work begins until we have agreed on those details.</p>
 </section>
 </main>
 <footer class="site-footer"><div class="footer-inner">Open Genealogy Format · A project for working with and preserving family-history data.</div></footer>
+<script>
+(() => {
+  const interests = {
+    "ancestry-report": { label: "Ancestry book", target: "service-ancestry-report" },
+    "descendants-report": { label: "Descendants book", target: "service-descendants-report" },
+    "complete-family-book": { label: "Complete family book", target: "service-complete-family-book" }
+  };
+  const selected = interests[new URLSearchParams(window.location.search).get("interest")];
+  if (!selected) return;
+  const card = document.getElementById(selected.target);
+  const notice = document.getElementById("service-interest-notice");
+  const contact = document.getElementById("services-contact-link");
+  if (card) { card.classList.add("is-selected"); card.setAttribute("aria-current", "true"); }
+  if (notice) {
+    notice.hidden = false;
+    notice.textContent = "You came here to learn about: " + selected.label + ". The relevant service is highlighted below.";
+  }
+  if (contact) {
+    const subject = "OGF – Enquiry about " + selected.label.toLowerCase();
+    const body = "Hello,\n\nI'm interested in: " + selected.label + ".\n\nI'd like to discuss a genealogy project.\n\nCurrent file format:\nApproximate number of people or records:\nDesired result:\nDeadline (if any):\n\nAdditional details:\n";
+    contact.href = "mailto:m.amerek@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+})();
+</script>
+<style>
+.services-item.is-selected { border-color:var(--action); box-shadow:0 0 0 2px var(--actionSoft); }
+</style>
 </body>
 </html>
