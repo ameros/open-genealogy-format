@@ -302,7 +302,7 @@ async function run() {
     document.documentElement.dataset.printRequested === "true"
   , { timeout: 15000 });
   const reportText = await reportPage.locator("body").innerText();
-  assert.match(reportText, /Ta książka przedstawia wszystkich bezpośrednich przodków tej osoby/);
+  assert.match(reportText, /Ta książka przedstawia jej wszystkich bezpośrednich przodków/);
   assert.match(reportText, /John F\. Kennedy/);
   assert.match(reportText, /John F\. Kennedy\s+♂/,
     "The configured male gender should appear as a symbol beside the person’s name.");
