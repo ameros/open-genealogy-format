@@ -115,6 +115,10 @@ async function run() {
   page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   attachBrowserDiagnostics(page);
 
+  const ancestryReportSource = fs.readFileSync(path.join(ROOT, "js/ogf-ancestry-report.js"), "utf8");
+  assert.doesNotMatch(ancestryReportSource, /\\bOGFApp\\b|OGF_I18N/,
+    "The ancestry report must use the report context interface, not Viewer globals.");
+
   // Viewer: deep-link to JFK in the real GEDCOM sample and verify his own
   // portrait, record details and mapped burial place.
   await page.goto(baseUrl + "/index.html?sample=en-gedcom&individual=I1604", { waitUntil: "domcontentloaded" });
@@ -122,6 +126,19 @@ async function run() {
     const count = document.getElementById("tab-ind")?.textContent || "";
     return /Individuals \([1-9]\d*\)/.test(count);
   }, { timeout: 30000 });
+  const reportContextContract = await page.evaluate(() => {
+    const context = window.OGFReportContext;
+    const methods = [
+      "getDocs", "getMeta", "getDictionary", "getRecordTitle", "getGenderClass",
+      "getSelectedId", "getImageUrl", "getImageDisplayUrl", "getCachedImageBlob",
+      "translate", "dictionaryLabel"
+    ];
+    return !!context && methods.every(method => typeof context[method] === "function") &&
+      typeof context.language === "string";
+  });
+  assert.equal(reportContextContract, true,
+    "OGV should provide the complete report context contract before report modules load.");
+
   // The deep link selects the Individual directly; the record list may remain hidden.
   const individualCount = await page.locator("#tab-ind").innerText();
   assert.match(individualCount, /Individuals \([1-9]\d*\)/);
