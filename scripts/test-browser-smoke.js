@@ -302,7 +302,7 @@ async function run() {
     document.documentElement.dataset.printRequested === "true"
   , { timeout: 15000 });
   const reportText = await reportPage.locator("body").innerText();
-  assert.match(reportText, /Ta książka przedstawia wszystkich bezpośrednich przodków tej osoby/);
+  assert.match(reportText, /Ta książka przedstawia jej wszystkich bezpośrednich przodków/);
   assert.match(reportText, /John F\. Kennedy/);
   assert.match(reportText, /John F\. Kennedy\s+♂/,
     "The configured male gender should appear as a symbol beside the person’s name.");
@@ -543,7 +543,7 @@ async function run() {
   });
   assert.equal(descendantTextMarkers.length, 0,
     "The descendants report must not contain standalone greater-than text nodes.");
-  assert.match(descendantsText, /Ta książka przedstawia wszystkich bezpośrednich potomków tej osoby/);
+  assert.match(descendantsText, /Ta książka przedstawia jej wszystkich bezpośrednich potomków/);
   assert.match(descendantsText, /Children|Child|Grandchildren|Grandchild|Dzieci|Wnuki/,
     "The descendant report should include the proband's next generation when known.");
   assert.ok(await descendantsPage.locator(".generation .family-diagram").count() > 0,
