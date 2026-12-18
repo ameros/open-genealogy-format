@@ -585,3 +585,11 @@ for (const reportPath of ["../js/ogf-ancestry-report.js", "../js/ogf-descendants
 assert.match(viewerAppSourceForHelper, /child.tag === "CONC"\) value \+= String\(child.val \?\? ""\)/, "GEDCOM CONC appends without a separator");
 assert.match(viewerAppSourceForHelper, /child.tag === "CONT"\) value \+= "\\n"/, "GEDCOM CONT inserts a newline");
 assert.ok(viewerAppSourceForHelper.includes("function gedcomStructuralChildren("), "GEDCOM continuation tags are excluded from ordinary fields");
+
+// The Key Replacer now lives outside the Viewer and must not retain hidden UI hooks.
+const viewerHtmlForKeyReplacer = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+const viewerCssForKeyReplacer = fs.readFileSync(path.join(__dirname, "../css/styles.css"), "utf8");
+assert.doesNotMatch(viewerAppSourceForHelper, /Batch Key Replacer Logic|replace-keys-btn|settings-replace-keys-action/);
+assert.doesNotMatch(viewerHtmlForKeyReplacer, /replacer-modal|replacer-rows|replace-keys-btn|settings-replace-keys-action|value="replace-keys"/);
+assert.doesNotMatch(viewerCssForKeyReplacer, /replacer-grid/);
+assert.ok(fs.existsSync(path.join(__dirname, "../tools/key-replacer/index.html")), "standalone Key Replacer entry point is present");
