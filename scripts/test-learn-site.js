@@ -94,7 +94,7 @@ const guidedTourLinks = [
   ["repeated-groups", "?sample=en-repeated&amp;individual=I-1&amp;view=timeline"],
   ["metadata", "?sample=en-repeated&amp;individual=I-1&amp;view=timeline"],
   ["dictionary", "?sample=en-custom&amp;individual=I1"],
-  ["images", "?sample=en-gedcom&amp;individual=I1"],
+  ["images", "?sample=en&amp;individual=I1604"],
   ["explore-your-data", "?sample=en-timeline&amp;individual=I-T1&amp;view=timeline"],
   ["explore-your-data", "?family=F-T1&amp;sample=en-timeline&amp;view=tree"],
   ["explore-your-data", "?sample=en-source-network&amp;source=S1&amp;view=source-network"],
