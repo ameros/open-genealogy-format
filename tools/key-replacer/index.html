@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>OGF Key Replacer</title>
+  <style>
+    :root{font:15px/1.5 system-ui,sans-serif;color:#24342d;background:#f5f7f4}
+    *{box-sizing:border-box}body{margin:0;padding:32px 18px}
+    main{max-width:900px;margin:auto;background:#fff;border:1px solid #d9e2da;border-radius:14px;padding:26px;box-shadow:0 8px 30px #23332212}
+    h1{margin:0 0 6px;font-size:26px}p{color:#59675e}
+    .step{margin:24px 0 0;padding-top:18px;border-top:1px solid #e1e8e1}
+    label{font-weight:600}input[type=file]{display:block;margin:10px 0}
+    button{border:1px solid #9aab9d;border-radius:8px;padding:9px 14px;background:#edf3ed;color:#24342d;font:inherit;cursor:pointer}
+    button.primary{background:#285b42;color:#fff;border-color:#285b42}button:disabled{opacity:.45;cursor:not-allowed}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .status{margin-top:12px;padding:10px 12px;border-radius:8px;background:#eef3ee;color:#344b3b;white-space:pre-wrap}
+    .status.error{background:#fff0ee;color:#8b3026}
+    .key-list{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 70px;gap:8px;align-items:center;margin-top:14px}
+    .key-list .head{font-size:12px;font-weight:700;color:#66736a;border-bottom:1px solid #dce5dc;padding-bottom:7px}
+    .key-name{overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:13px}
+    .key-list input{width:100%;min-width:0;padding:8px;border:1px solid #cbd6cc;border-radius:7px;font:inherit}
+    .count{text-align:right;color:#66736a;font-size:12px}
+    .muted{font-size:13px;color:#68756b}
+    @media(max-width:620px){main{padding:18px}.key-list{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)}.key-list .count{display:none}.key-list .head:last-child{display:none}}
+    @media(prefers-color-scheme:dark){:root{color:#e4ece5;background:#17221b}main{background:#202d24;border-color:#3c4d40}.step{border-color:#3c4d40}.status{background:#293b2e;color:#d9eadc}.status.error{background:#492b28;color:#ffd9d3}button{background:#304235;color:#e4ece5;border-color:#536b59}button.primary{background:#397c57;border-color:#397c57;color:white}.key-list input{background:#18231c;color:#e4ece5;border-color:#536b59}.key-list .head,.count,.muted,p{color:#aab9ad}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>OGF Key Replacer</h1>
+  <p>Rename keys in an OGF YAML stream. The original file is never modified; the transformed dataset is downloaded as a new YAML file.</p>
+  <section class="step">
+    <label for="yaml-file">1. Choose an OGF YAML file</label>
+    <input id="yaml-file" type="file" accept=".yaml,.yml,.txt,application/yaml,text/yaml">
+    <div class="muted">The file is processed locally in your browser. It is not uploaded.</div>
+  </section>
+  <section class="step" aria-labelledby="mapping-heading">
+    <h2 id="mapping-heading">2. Define key replacements</h2>
+    <p class="muted">Leave a field unchanged to keep its key. A replacement applies consistently to matching keys in records and nested objects.</p>
+    <div id="key-list" class="key-list" aria-live="polite"></div>
+  </section>
+  <section class="step">
+    <h2>3. Download the result</h2>
+    <div class="toolbar">
+      <button id="apply-download" class="primary" type="button" disabled>Apply replacements and download YAML</button>
+      <button id="reset" type="button" disabled>Reset mappings</button>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite">Choose a YAML file to begin.</div>
+  </section>
+  <p class="muted">YAML parsing is provided by the open-source <a href="https://eemeli.org/yaml/" target="_blank" rel="noopener noreferrer">yaml</a> library. An internet connection is required to load the library when opening this page.</p>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
