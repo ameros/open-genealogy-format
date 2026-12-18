@@ -6,7 +6,7 @@ A small browser-based utility that accepts an OGF YAML multi-document file and d
 
 Open `index.html` in a modern browser, choose a `.yaml` or `.yml` file, edit the replacement names and download the result.
 
-The page loads the `yaml` JavaScript library (version 2.8.1, MIT licence) from jsDelivr, so an internet connection is currently required. See the [upstream licence](https://github.com/eemeli/yaml/blob/main/LICENSE). The selected genealogy file itself remains in the browser.
+The page loads the `yaml` JavaScript library (version 2.8.1, ISC licence) from jsDelivr, so an internet connection is currently required. See the [upstream licence](https://github.com/eemeli/yaml/blob/main/LICENSE). The selected genealogy file itself remains in the browser.
 
 ## Transformation rules
 
