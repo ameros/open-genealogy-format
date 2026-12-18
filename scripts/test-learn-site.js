@@ -84,7 +84,7 @@ const placesArticle = readPage("places-and-coordinates");
 for (const phrase of ["burial", "grave", "Arlington National Cemetery", "John F. Kennedy", "individual=I1604", "sample=en-gedcom"]) {
   assert.ok(placesArticle.includes(phrase), `places guide covers ${phrase}`);
 }
-assert.ok(placesArticle.includes("?sample=en-gedcom&amp;individual=I1604604&amp;view=map") && !placesArticle.includes("&amp;amp;"), "map deep link is escaped once");
+assert.ok(placesArticle.includes("?sample=en-gedcom&amp;individual=I1604&amp;view=map") && !placesArticle.includes("&amp;amp;"), "map deep link is escaped once");
 
 const guidedTourLinks = [
   ["how-ogf-works", "?sample=en-gedcom"],
