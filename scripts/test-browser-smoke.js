@@ -116,7 +116,7 @@ async function run() {
   attachBrowserDiagnostics(page);
 
   const ancestryReportSource = fs.readFileSync(path.join(ROOT, "js/ogf-ancestry-report.js"), "utf8");
-  assert.doesNotMatch(ancestryReportSource, /\\bOGFApp\\b|OGF_I18N/,
+  assert.doesNotMatch(ancestryReportSource, /\bOGFApp\b|OGF_I18N/,
     "The ancestry report must use the report context interface, not Viewer globals.");
 
   // Viewer: deep-link to JFK in the real GEDCOM sample and verify his own
