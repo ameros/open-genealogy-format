@@ -1,8 +1,8 @@
 (() => {
   "use strict";
-  const app = window.OGFApp;
+  const context = window.OGFReportContext;
   const button = document.getElementById("export-ancestry-pdf-action");
-  if (!app || !button) return;
+  if (!context || !button) return;
 
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, character => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -11,8 +11,8 @@
   const fullId = value => plainId(value) ? "@" + plainId(value) + "@" : "";
   const personAnchor = value => "person-" + encodeURIComponent(plainId(value));
   const familyAnchor = value => "family-" + encodeURIComponent(plainId(value));
-  const displayTitle = doc => app.getRecordTitle?.(doc) || doc.map?.name || doc.id;
-  const t = value => window.OGF_I18N?.translate?.(value) || value;
+  const displayTitle = doc => context.getRecordTitle?.(doc) || doc.map?.name || doc.id;
+  const t = value => context.translate?.(value) || value;
 
   function referenceIds(value) {
     if (value === null || value === undefined) return [];
@@ -28,9 +28,9 @@
   }
 
   function buildAncestry(proband) {
-    const docs = app.getDocs?.() || [];
-    const meta = app.getMeta?.() || {};
-    const dictionary = app.getDictionary?.() || {};
+    const docs = context.getDocs?.() || [];
+    const meta = context.getMeta?.() || {};
+    const dictionary = context.getDictionary?.() || {};
     const tree = meta.tree || {};
     const familyConfig = tree.family || {};
     const individualType = tree.individual_type || "Individual";
@@ -161,7 +161,7 @@
     const fallback = typeof info === "string" ? info
       : info && typeof info.label === "string" && info.label.trim() ? info.label
       : key.replace(/[_.]/g, " ").replace(/\b\w/g, character => character.toUpperCase());
-    return window.OGF_I18N?.dictionaryLabel?.(key, fallback) || t(fallback);
+    return context.dictionaryLabel?.(key, fallback) || t(fallback);
   }
   function configuredValueLabel(key, value, dictionary, meta) {
     const code = String(value ?? "");
@@ -287,10 +287,10 @@
   }
   function imageMarkup(doc, meta, imageSources) {
     let imageUrl = null;
-    try { imageUrl = app.getImageUrl?.(doc) || null; } catch (_) {}
+    try { imageUrl = context.getImageUrl?.(doc) || null; } catch (_) {}
     if (!imageUrl) return '<aside class="record-image record-image-empty" aria-hidden="true"><div class="record-image-placeholder"></div></aside>';
     let displayUrl = imageUrl;
-    try { displayUrl = new URL(app.getImageDisplayUrl?.(imageUrl) || imageUrl, document.baseURI).href; } catch (_) {}
+    try { displayUrl = new URL(context.getImageDisplayUrl?.(imageUrl) || imageUrl, document.baseURI).href; } catch (_) {}
     const embeddedUrl = imageSources?.get(plainId(doc.id));
     const src = embeddedUrl || displayUrl;
     const caption = meta.image_caption ? doc.map?.[meta.image_caption] : "";
@@ -367,12 +367,12 @@
       // CORS prevents embedding it. Browsers can display cross-origin SVG
       // images without exposing their bytes to JavaScript.
       try {
-        const original = app.getImageUrl?.(person);
+        const original = context.getImageUrl?.(person);
         return original ? new URL(original, document.baseURI).href : "";
       } catch (_) { return ""; }
     };
     const genderClass = person => {
-      try { return app.getGenderClass?.(person) || "unknown"; }
+      try { return context.getGenderClass?.(person) || "unknown"; }
       catch (_) { return "unknown"; }
     };
     const wrapLabel = (value, maxChars, maxLines) => {
@@ -474,7 +474,7 @@
       familyMarker + familyTitle + childNodes + '</svg></div>';
   }  function recordMarkup(doc, roles, data) {
     let hasImage = false;
-    try { hasImage = Boolean(app.getImageUrl?.(doc)); } catch (_) {}
+    try { hasImage = Boolean(context.getImageUrl?.(doc)); } catch (_) {}
     const isIndividual = doc.type === ((data.meta.tree || {}).individual_type || "Individual");
     const familyConfig = data.meta?.tree?.family || {};
     const familyRelationshipFields = doc.type === ((data.meta.tree || {}).family_type || "Family")
@@ -744,7 +744,7 @@
       const value = computedTheme.getPropertyValue(token).trim();
       return value ? token + ":" + value : "";
     }).filter(Boolean).join(";") + "}";
-    return '<!doctype html><html lang="' + escapeHtml(window.OGF_I18N?.language || data.meta.language || "en") + '">' +
+    return '<!doctype html><html lang="' + escapeHtml(context.language || data.meta.language || "en") + '">' +
       '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
       '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">' +
@@ -784,16 +784,16 @@
   }
 
   function updateAvailability() {
-    const selected = (app.getDocs?.() || []).find(doc => plainId(doc.id) === plainId(app.getSelectedId?.()));
-    const individualType = (app.getMeta?.()?.tree || {}).individual_type || "Individual";
+    const selected = (context.getDocs?.() || []).find(doc => plainId(doc.id) === plainId(context.getSelectedId?.()));
+    const individualType = (context.getMeta?.()?.tree || {}).individual_type || "Individual";
     button.disabled = !selected || selected.type !== individualType;
     button.title = button.disabled
       ? t("Select an Individual record to create an ancestry book")
       : t("Print this person's ancestry book or save it as PDF");
   }
   button.addEventListener("click", () => {
-    const selected = (app.getDocs?.() || []).find(doc => plainId(doc.id) === plainId(app.getSelectedId?.()));
-    const individualType = (app.getMeta?.()?.tree || {}).individual_type || "Individual";
+    const selected = (context.getDocs?.() || []).find(doc => plainId(doc.id) === plainId(context.getSelectedId?.()));
+    const individualType = (context.getMeta?.()?.tree || {}).individual_type || "Individual";
     if (!selected || selected.type !== individualType) return;
     const popup = window.open("", "_blank");
     if (!popup) {
@@ -806,14 +806,14 @@
       '</title></head><body style="font:14px sans-serif;padding:24px">' + escapeHtml(t("Preparing ancestry book…")) + '</body></html>');
     popup.document.close();
     (async () => {
-      const familyConfig = app.getMeta?.()?.tree?.family || {};
+      const familyConfig = context.getMeta?.()?.tree?.family || {};
       const familyPersonFields = [
         ...configuredFields(familyConfig.partners),
         ...configuredFields(familyConfig.children)
       ];
       const familyPeople = (data.families || []).flatMap(family =>
         fieldReferences(family, familyPersonFields).map(id => data.byId.get(id)).filter(Boolean));
-      const individualType = app.getMeta?.()?.tree?.individual_type || "Individual";
+      const individualType = context.getMeta?.()?.tree?.individual_type || "Individual";
       // Diagram nodes may reference Individuals outside the report card list.
       // Embed portraits for every known Individual to avoid missing SVG images.
       const diagramPeople = [...(data.byId?.values?.() || [])].filter(doc => doc?.type === individualType);
@@ -830,12 +830,12 @@
       const unique = [...new Map(records.map(doc => [plainId(doc.id), doc])).values()];
       await Promise.all(unique.map(async doc => {
         let url = null;
-        try { url = app.getImageUrl?.(doc) || null; } catch (_) {}
+        try { url = context.getImageUrl?.(doc) || null; } catch (_) {}
         if (!url) return;
         try {
-          let blob = await app.getCachedImageBlob?.(url);
+          let blob = await context.getCachedImageBlob?.(url);
           if (!blob?.size || !blob.type?.startsWith("image/")) {
-            const displayUrl = app.getImageDisplayUrl?.(url) || url;
+            const displayUrl = context.getImageDisplayUrl?.(url) || url;
             const candidates = [...new Set([url, displayUrl].filter(Boolean))];
             for (const candidate of candidates) {
               try {
