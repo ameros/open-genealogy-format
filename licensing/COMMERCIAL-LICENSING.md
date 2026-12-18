@@ -1,21 +1,24 @@
 # Commercial licensing
 
-The OGF application and source code are available under the PolyForm Noncommercial License 1.0.0.
+The OGF application and source code are published under the PolyForm
+Noncommercial License 1.0.0. The public licence does not grant a general
+commercial-use permission. Whether a particular activity is noncommercial
+depends on the facts and on the licence's actual terms; this page is not a
+legal interpretation of every possible business or organisational use.
 
-Commercial use is not permitted under that license. This restriction includes
-use by a for-profit business or other commercial organization for its internal
-business operations, even if the software is not redistributed, sold, or
-exposed to customers.
+Anyone who needs rights beyond those granted by the public licence should
+obtain a separate written licence from the copyright holder before relying on
+the software for that activity. A separate licence may be available by
+arrangement; no additional permission is granted unless it is confirmed in
+writing.
 
-A separate written commercial license may be available directly from the
-copyright holder. No commercial permission is granted unless and until the
-copyright holder provides it in writing.
+For a licensing enquiry, contact the copyright holder through the contact
+details published in the repository profile. Do not include confidential
+information in a public GitHub issue.
 
-To ask about commercial licensing, open a GitHub issue in this repository
-with the title `Commercial licensing inquiry`, or contact the copyright
-holder through the contact details published in the repository profile.
-Do not include confidential information in a public issue.
+This notice is informational and is not legal advice. Organisations assessing
+whether a proposed use is permitted should review the complete
+[PolyForm Noncommercial License 1.0.0](../LICENSE) with qualified legal
+counsel.
 
-See the [licensing overview](README.md) for the scope of each license.
-
-Related: [Licensing overview](README.md) · [Software license](../LICENSE)
+See the [licensing overview](README.md) for the scope of each licence.

@@ -115,7 +115,7 @@ async function run() {
   page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   attachBrowserDiagnostics(page);
 
-  // Viewer: deep-link to JFK in the real GEDCOM sample and verify his local
+  // Viewer: deep-link to JFK in the real GEDCOM sample and verify his own
   // portrait, record details and mapped burial place.
   await page.goto(baseUrl + "/index.html?sample=en-gedcom&individual=I1604", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => {
@@ -131,13 +131,14 @@ async function run() {
     document.getElementById("card-container")?.innerText.includes("John F. Kennedy")
   );
   assert.match(await card.innerText(), /John F\. Kennedy/);
-  const kennedyPortrait = card.locator('img[src*="John_F._Kennedy,_White_House_color_photo_portrait.jpg"]');
+  const kennedyPortrait = card.locator('img.record-portrait');
   await kennedyPortrait.waitFor({ state: "visible" });
   await page.waitForFunction(() => {
-    const image = document.querySelector('#card-container img[src*="John_F._Kennedy,_White_House_color_photo_portrait.jpg"]');
-    return !!image && image.complete && image.naturalWidth > 0;
+    const image = document.querySelector("#card-container img.record-portrait");
+    return !!image && image.complete && image.naturalWidth > 0 &&
+      image.src.includes("John_F._Kennedy");
   });
-  assert.ok(!(await card.innerText()).includes("John_F._Kennedy,_White_House_color_photo_portrait.jpg"),
+  assert.ok(!(await card.innerText()).includes("kennedy-family-hyannis-port-1962.jpg"),
     "A configured image source must not be repeated as a visible field value when its portrait is displayed.");
   assert.ok(await card.locator('a[href*="google.com/maps"]').count() > 0,
     "The selected Individual card should expose its mapped burial place.");
@@ -200,9 +201,17 @@ async function run() {
   assert.match(await page.locator("#person-timeline-status").innerText(), /Events:/);
   console.log("Browser smoke: Person Timeline deep link and rendered events passed.");
 
-  // Family Tree: open the Kennedy Family record and verify the local family
-  // photograph is available alongside the rendered interactive tree.
-  const familyPhoto = await page.request.get(baseUrl + "/samples/usa-presidents/families/Kennedy-John-Jacqueline-799/JFK_and_family_in_Hyannis_Port,_04_August_1962.jpg");
+  // Family data cards retain their family photograph, but Family Tree nodes
+  // must never render images: those nodes do not scale with attached photos.
+  await page.goto(baseUrl + "/index.html?sample=en-gedcom&family=F799", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() =>
+    document.getElementById("card-container")?.innerText.includes("Jacqueline Kennedy")
+  );
+  await page.waitForFunction(() => {
+    const image = document.querySelector('#card-container img[src*="kennedy-family-hyannis-port-1962.jpg"]');
+    return !!image && image.complete && image.naturalWidth > 0;
+  }, { timeout: 30000 });
+  const familyPhoto = await page.request.get(baseUrl + "/samples/images/kennedy-family-hyannis-port-1962.jpg");
   assert.equal(familyPhoto.status(), 200, "The Kennedy family photograph should be served from local sample assets.");
   await page.goto(baseUrl + "/index.html?sample=en-gedcom&family=F799&view=tree", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("and opened the requested record/view."));
@@ -212,7 +221,7 @@ async function run() {
       !!svg && svg.querySelectorAll("g.ogf-tree-inner > *").length > 0;
   });
   assert.equal(await page.locator("#tree-pane").isVisible(), true);
-  console.log("Browser smoke: Family Tree deep link and rendered graph passed.");
+  console.log("Browser smoke: Family data-card photo and Family Tree deep link passed.");
 
   // Source Network: open a Source record directly and verify both its graph
   // and inspector, which exercises the shared reference index in the browser.
@@ -246,13 +255,8 @@ async function run() {
   await page.evaluate(async () => { await window.OGF_I18N.loadLanguage("pl"); });
   assert.equal(await page.evaluate(() => window.OGF_I18N.translate("Generation")), "Pokolenie");
   assert.equal(await page.evaluate(() => window.OGF_I18N.translate("Grandparents")), "Dziadkowie");
-  await page.waitForFunction(() => {
-    const image = document.querySelector('#card-container img[src*="John_F._Kennedy,_White_House_color_photo_portrait.jpg"]');
-    return !!image && image.complete && image.naturalWidth > 0;
-  });
   await page.evaluate(async () => {
-    const image = document.querySelector('#card-container img[src*="John_F._Kennedy,_White_House_color_photo_portrait.jpg"]');
-    const blob = await fetch(image.src).then(response => response.blob());
+    const blob = await fetch("/samples/images/kennedy-family-hyannis-port-1962.jpg").then(response => response.blob());
     const localObjectUrl = URL.createObjectURL(blob);
     window.__ogfReportTestOriginalGetImageUrl = window.OGFApp.getImageUrl;
     window.__ogfReportTestLocalObjectUrl = localObjectUrl;
@@ -342,7 +346,7 @@ async function run() {
   const duplicatedImageCaptions = await reportPage.locator(".image-caption").evaluateAll(nodes =>
     nodes.filter(node => node.closest(".record-card")?.querySelector(".record-fields")?.innerText.includes(node.textContent)).length);
   assert.equal(duplicatedImageCaptions, 0, "A portrait caption should not be repeated in the same record's data details.");
-  assert.ok(!reportText.includes("John_F._Kennedy,_White_House_color_photo_portrait.jpg"),
+  assert.ok(!reportText.includes("kennedy-family-hyannis-port-1962.jpg"),
     "A configured image source must not appear as a text field when its portrait is displayed in the PDF.");
   assert.ok(await reportPage.locator(".person-navigation-link").count() > 0,
     "Person cards should link to the relevant Family records.");
@@ -362,7 +366,7 @@ async function run() {
     "The spouse heading should be inline in the first spouse record card, not a detached section heading.");
   assert.ok(await reportPage.locator(".record-card > .generation-heading").filter({ hasText: /Relacje|Relationships/ }).count() > 0,
     "The Family heading should be inline in the first Family record card.");
-  const sourceCard = reportPage.locator(".related-sources .record-card").filter({ hasText: "inaugural address" });
+  const sourceCard = reportPage.locator(".related-sources .record-card").filter({ hasText: "John F. Kennedy biography" });
   assert.equal(await sourceCard.count(), 1,
     "Sources referenced by included Individual records should have their own cards in the report.");
   const sourceLink = reportPage.locator(".record-card").filter({ hasText: "John F. Kennedy" }).locator('a[href="#source-S1"]');
@@ -592,7 +596,7 @@ async function run() {
   assert.ok(descendantsAnchorBases.every(url => url.startsWith(descendantsDocumentUrl + "#")),
     "Descendants report fragment links must resolve against the report document.");
   await assertNoLocalExternalLinks(descendantsPage, "Descendants report");
-  const descendantsPdfPath = path.join(ROOT, "test-results", "descendants-report-jfk.pdf");
+  const descendantsPdfPath = path.join(ROOT, "test-results", "descendants-report-kennedy.pdf");
   await descendantsPage.pdf({ path: descendantsPdfPath, format: "A4", landscape: true, printBackground: true });
   const descendantsPdfBytes = fs.readFileSync(descendantsPdfPath);
   assert.equal(descendantsPdfBytes.subarray(0, 4).toString(), "%PDF", "Chromium should generate a valid descendants PDF.");

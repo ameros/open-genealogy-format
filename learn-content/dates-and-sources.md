@@ -46,5 +46,5 @@ A source tells you what a document says; it does not automatically prove every c
 
 ## Explore examples
 
-- Open the [GEDCOM-derived sample in the Viewer](../../index.html?sample=en-gedcom&individual=I1604) to inspect imported dates and source fields, or [read its YAML](../../samples/sample-en-from-gedcom.ogf.yaml).
+- Open the [Kennedy family GEDCOM-style sample in the Viewer](../../index.html?sample=en-gedcom&individual=I1604) to inspect preserved GEDCOM-style date values and source references, or [read its YAML](../../samples/sample-en-from-gedcom.ogf.yaml).
 - Open the [Source Network in the Viewer](../../index.html?sample=en-source-network&source=S1&view=source-network) to see sources linked to people, a family and an event, or [read its YAML](../../samples/sample-en-source-network.ogf.yaml).

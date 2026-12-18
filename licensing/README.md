@@ -6,12 +6,14 @@ Different parts of this repository have different licenses.
 |---|---|---|
 | OGF application and source code | PolyForm Noncommercial License 1.0.0 | [Root LICENSE](../LICENSE) and [commercial licensing](COMMERCIAL-LICENSING.md) |
 | OGF format specification and documentation | CC BY-NC 4.0 | [Format license](FORMAT-LICENSE.md) |
-| Third-party components | Their own upstream licenses | [Third-party notices](THIRD-PARTY-LICENSES.md) |
+| Newly authored sample datasets and sample annotations | CC BY-NC 4.0, with third-party material excluded | [Sample data license](../samples/LICENSE.md) and [image-source register](../samples/IMAGE-SOURCES.md) |
+| Third-party components and media | Their own upstream licences or rights statements | [Third-party notices](THIRD-PARTY-LICENSES.md) |
 | User-provided genealogical data | Not relicensed by this repository | Data owner's terms and applicable law |
 
 Do not describe the whole repository as being under one license. Each notice
-applies only to the material it identifies.
-
+applies only to the material it identifies. The sample-data licence does not
+claim copyright over historical facts and does not override the rights of
+photographers, archives, institutions or other third parties.
 
 ## Required Notice in the root license
 

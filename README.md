@@ -142,7 +142,3 @@ must not silently change its stored values or meaning.**
 
 _>> You wrote it - you read it <<_
 
----
-The tool is listed @ https://www.cyndislist.com
-
-Here you can add a link to the list: http://www.cyndislist.com/create-a-link-to-cyndis-list/

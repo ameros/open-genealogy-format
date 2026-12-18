@@ -6,13 +6,12 @@ used by the viewer, not only an isolated mock object.
 
 ## Fixture roles
 
-- `sample-en-from-gedcom.ogf.yaml` — imported GEDCOM values, original date
-  expressions (`ABT`, `BEF`, etc.), source references and imported record shapes.
+- `sample-en-from-gedcom.ogf.yaml` — independently assembled Kennedy family facts expressed with GEDCOM-style field keys, date notation, source references, marriage-specific names and an archival family photo.
 - `sample-en-repeated-events.ogf.yaml` — repeated structured occurrences and
   the association of each occurrence's own nested values.
 - `sample-en-person-timeline.ogf.yaml` — Person Timeline configuration,
   repeated event details, multiple marriages, divorce and linked child births.
-- `sample-en.ogf.yaml` — larger English dataset and broad viewer compatibility.
+- `sample-en.ogf.yaml` — OGF-native Kennedy family dataset, including contextual marriage names, three ancestor generations, siblings, descendants, source records and the family photograph.
 - `sample-pl.ogf.yaml` — a compact Polish-language dataset with localized field names, three individuals, one family and one source.
 - `sample-en-custom-keys.ogf.yaml` — a separate compact Morgan family dataset (three individuals, one family and one source) demonstrating custom field names, a matching dictionary, display settings and relationship mappings.
 
@@ -35,7 +34,7 @@ Then run:
 scripts/test-all.sh
 ```
 
-This checks version/changelog consistency, the Action–Accent–Aura token vocabulary and mobile dark-mode tree-node styling, and the repository Agent Skills setup; rebuilds and checks the public static learning pages and their links; validates that every sample is parseable YAML with valid document headers; checks key structural invariants in the GEDCOM and repeated-event fixtures; and runs date-phrase unit tests against real values found in the GEDCOM-derived sample. It requires Node.js and Python 3. The required Python package is declared in
+This checks version/changelog consistency, the Action–Accent–Aura token vocabulary and mobile dark-mode tree-node styling, and the repository Agent Skills setup; rebuilds and checks the public static learning pages and their links; validates that every sample is parseable YAML with valid document headers; checks key structural invariants in the GEDCOM and repeated-event fixtures; and runs date-phrase unit tests against date values preserved in the Kennedy family GEDCOM-style sample. It requires Node.js and Python 3. The required Python package is declared in
 `requirements-test.txt`; the runner prints the install command if it is missing.
 
 ## Adding a regression case
@@ -55,7 +54,7 @@ Do not replace existing sample data with synthetic fixtures if the existing
 sample already covers the behaviour. Prefer extending the existing sample so
 that it remains a useful end-to-end example as well as a regression fixture.
 
-The GEDCOM-derived English fixture currently contains 2,145 Individual records, 1,042 Family records and one Source record. The fixture test checks these counts so accidental truncation is detected. It also checks that every sample/default metadata and dictionary document carries its explanatory YAML comment block.
+The two Kennedy family fixtures each contain 17 Individual records, six Family records and six Source records. They are independently assembled from cited archival and institutional sources, not copied from the former Presidents GEDCOM dataset. It also checks that every sample/default metadata and dictionary document carries its explanatory YAML comment block.
 
 The JavaScript regression suite also checks the image-caption helper integrated in the main viewer script, including missing and empty values, without changing the source record.
 

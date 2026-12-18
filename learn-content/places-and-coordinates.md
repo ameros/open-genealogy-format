@@ -39,4 +39,4 @@ The Viewer recognises common latitude and longitude field endings, including GED
 
 ## See a real example
 
-The GEDCOM-derived sample includes John F. Kennedy's burial place and its coordinates. [Open his burial location in the Viewer](../../index.html?sample=en-gedcom&individual=I1604&view=map), or [inspect the sample YAML](../../samples/sample-en-from-gedcom.ogf.yaml).
+The Kennedy family sample includes John F. Kennedy's burial place and its coordinates. Its facts are independently assembled from the National Archives biography; the sample is not copied from the former Presidents dataset. [Open his burial location in the Viewer](../../index.html?sample=en-gedcom&individual=I1604&view=map), or [inspect the sample YAML](../../samples/sample-en-from-gedcom.ogf.yaml).

@@ -94,7 +94,7 @@ const guidedTourLinks = [
   ["repeated-groups", "?sample=en-repeated&amp;individual=I-1&amp;view=timeline"],
   ["metadata", "?sample=en-repeated&amp;individual=I-1&amp;view=timeline"],
   ["dictionary", "?sample=en-custom&amp;individual=I1"],
-  ["images", "?sample=en-gedcom&amp;individual=I1"],
+  ["images", "?sample=en&amp;individual=I1604"],
   ["explore-your-data", "?sample=en-timeline&amp;individual=I-T1&amp;view=timeline"],
   ["explore-your-data", "?family=F-T1&amp;sample=en-timeline&amp;view=tree"],
   ["explore-your-data", "?sample=en-source-network&amp;source=S1&amp;view=source-network"],
@@ -108,7 +108,7 @@ for (const [slug, query] of guidedTourLinks) {
 }
 
 const samplesArticle = readPage("samples");
-for (const phrase of ["sample=en-gedcom", "sample=pl", "sample=en-custom", "sample=en-repeated", "sample=en-timeline", "sample=en-source-network", "sample-en.ogf.yaml"]) {
+for (const phrase of ["sample=en", "sample=en-gedcom", "sample=pl", "sample=en-custom", "sample=en-repeated", "sample=en-timeline", "sample=en-source-network", "sample-en.ogf.yaml"]) {
   assert.ok(samplesArticle.includes(phrase), `sample catalogue includes ${phrase}`);
 }
 
