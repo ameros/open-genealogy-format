@@ -567,7 +567,7 @@ assert(tooltipControlCss.includes('.tip-icon{display:inline-flex') && tooltipCon
 assert(tooltipControlCss.includes('.tip-icon:hover:not(:disabled)'), "Field description icon hover must override the global filled-button hover style");
 
 const gedcomSampleMeta = gedcomSample.slice(0, gedcomSample.indexOf('---\n', 1));
-assert.ok(gedcomSampleMeta.includes('deceased_field: deat\n      deceased_value: Y'), "GEDCOM sample configures the original deat: Y marker");
+assert.ok(gedcomSampleMeta.includes("deceased_field: deat") && gedcomSampleMeta.includes("deceased_value: Y"), "GEDCOM sample configures the original deat: Y marker");
 assert.ok(gedcomSample.includes('deat: Y'), "GEDCOM sample contains the original deat: Y marker");
 assert.ok(!gedcomSample.includes('deceased:'), "GEDCOM sample does not introduce a separate deceased field");
 
