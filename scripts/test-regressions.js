@@ -290,7 +290,7 @@ assert.ok(viewerApp.includes("setCurrentSampleSource(filename)"), "loading a sam
 assert.ok(viewerApp.includes("setCurrentSampleSource(null)"), "starting a new project clears the sample YAML source link");
 assert.ok(!viewerHtml.includes("js/image-caption.js"), "viewer no longer loads a separate image-caption script");
 assert.ok(viewerApp.includes('className = "record-image-caption"'), "record cards render configured image captions");
-assert.ok(viewerApp.includes('imageCaptionEntry.value = mapping[imageCaptionEntry.value] || imageCaptionEntry.value'), "Replace keys updates the configured image-caption field");
+// Key Replacer metadata remapping, including image_caption, is covered by test-key-replacer.js.
 assert.ok(viewerCss.includes(".record-image-caption") && viewerCss.includes("font-style:italic"), "image captions use italic styling");
 assert.ok(viewerHtml.includes("toolbar-group--primary") && viewerHtml.includes("toolbar-group--navigation") && viewerHtml.includes("toolbar-group--actions"), "OGV 1.6.1 toolbar groups project, navigation and record/export actions");
 const projectGroupStart = viewerHtml.indexOf('id="project-menu-wrap"');
