@@ -120,6 +120,7 @@ sex: M
 birt_date: 29 MAY 1917
 birt_plac: Brookline, Massachusetts, USA
 deat_date: 22 NOV 1963
+deat: Y
 deat_plac: Dallas, Texas, USA
 buri_date: 25 NOV 1963
 buri_plac: Arlington National Cemetery, Arlington, Virginia, USA
@@ -138,6 +139,7 @@ sex: F
 birt_date: 28 JUL 1929
 birt_plac: Southampton, New York, USA
 deat_date: 19 MAY 1994
+deat: Y
 deat_plac: New York City, New York, USA
 even:
   - type: Name History
@@ -157,6 +159,7 @@ name: Joseph Patrick Kennedy Sr.
 sex: M
 birt_date: 06 SEP 1888
 deat_date: 18 NOV 1969
+deat: Y
 ---
 id: "@I1607@"
 type: Individual
@@ -164,6 +167,7 @@ name: Rose Elizabeth Fitzgerald Kennedy
 sex: F
 birt_date: 22 JUL 1890
 deat_date: 22 JAN 1995
+deat: Y
 ---
 id: "@I1608@"
 type: Individual
@@ -171,6 +175,7 @@ name: Joseph Patrick Kennedy Jr.
 sex: M
 birt_date: 25 JUL 1915
 deat_date: 12 AUG 1944
+deat: Y
 ---
 id: "@I1609@"
 type: Individual
@@ -178,6 +183,7 @@ name: Rose Marie Kennedy
 sex: F
 birt_date: 13 SEP 1918
 deat_date: 7 JAN 2005
+deat: Y
 ---
 id: "@I1610@"
 type: Individual
@@ -185,6 +191,7 @@ name: Robert Francis Kennedy
 sex: M
 birt_date: 20 NOV 1925
 deat_date: 6 JUN 1968
+deat: Y
 ---
 id: "@I1611@"
 type: Individual
@@ -199,6 +206,7 @@ name: John Fitzgerald Kennedy Jr.
 sex: M
 birt_date: 25 NOV 1960
 deat_date: 16 JUL 1999
+deat: Y
 sour: "@S1@"
 ---
 id: "@I1613@"
@@ -207,6 +215,7 @@ name: Aristotle Onassis
 sex: M
 birt_date: 15 JAN 1906
 deat_date: 15 MAR 1975
+deat: Y
 ---
 id: "@I1614@"
 type: Individual
@@ -214,6 +223,7 @@ name: John Vernou Bouvier III
 sex: M
 birt_date: 19 MAY 1891
 deat_date: 3 AUG 1957
+deat: Y
 ---
 id: "@I1615@"
 type: Individual
@@ -228,6 +238,7 @@ birth_name: Caroline Lee Bouvier
 sex: F
 birt_date: 3 MAR 1933
 deat_date: 15 FEB 2019
+deat: Y
 ---
 id: "@I1617@"
 type: Individual
@@ -235,6 +246,7 @@ name: Patrick Joseph Kennedy
 sex: M
 birt_date: 14 JAN 1858
 deat_date: 18 MAY 1929
+deat: Y
 ---
 id: "@I1618@"
 type: Individual
@@ -242,6 +254,7 @@ name: Mary Augusta Hickey
 sex: F
 birt_date: 6 DEC 1857
 deat_date: 20 MAY 1923
+deat: Y
 ---
 id: "@I1619@"
 type: Individual
@@ -249,6 +262,7 @@ name: John Francis Fitzgerald
 sex: M
 birt_date: 11 FEB 1863
 deat_date: 2 OCT 1950
+deat: Y
 ---
 id: "@I1620@"
 type: Individual
@@ -256,6 +270,7 @@ name: Mary Josephine Hannon
 sex: F
 birt_date: 31 OCT 1865
 deat_date: 8 MAY 1964
+deat: Y
 ---
 id: "@F799@"
 type: Family
