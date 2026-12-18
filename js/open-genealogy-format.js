@@ -2737,145 +2737,6 @@ function convertGedcomToOgf(gedText) {
   return serializeYamlStream(outDocs);
 }
 
-// Batch Key Replacer Logic
-const replacerModal = document.getElementById("replacer-modal");
-const replacerRowsEl = document.getElementById("replacer-rows");
-
-document.getElementById("replace-keys-btn").addEventListener("click", () => {
-  const counts = {};
-  function countNestedKeys(value) {
-    if (Array.isArray(value)) {
-      value.forEach(countNestedKeys);
-    } else if (value && typeof value === "object") {
-      for (const [nestedKey, nestedValue] of Object.entries(value)) {
-        counts[nestedKey] = (counts[nestedKey] || 0) + 1;
-        countNestedKeys(nestedValue);
-      }
-    }
-  }
-  for (const doc of state.docs) {
-    for (const e of doc.entries) {
-      if (e.key === "id" || e.key === "type") continue;
-      if (doc.id === "@dictionary@" && e.key.includes(".")) continue;
-      counts[e.key] = (counts[e.key] || 0) + 1;
-      if (doc.id !== "@meta@" && doc.id !== "@dictionary@") countNestedKeys(e.value);
-    }
-  }
-  replacerRowsEl.innerHTML = "";
-  const keys = Object.keys(counts);
-  if (keys.length === 0) {
-    replacerRowsEl.innerHTML = `<div style="color:var(--muted)">No custom keys found in the current YAML stream.</div>`;
-  } else {
-    for (const k of keys) {
-      const row = document.createElement("div");
-      row.className = "replacer-grid";
-      row.innerHTML = `
-        <code style="background:var(--auraSoft); padding:4px 6px; border-radius:4px;">${escapeHtml(k)}</code>
-        <span style="text-align:center; color:var(--muted);">&rarr;</span>
-        <input type="text" data-old-key="${escapeHtml(k)}" value="${escapeHtml(k)}" placeholder="New key name">
-        <span style="color:var(--muted); font-size:12px;">${counts[k]}x</span>
-      `;
-      replacerRowsEl.appendChild(row);
-    }
-  }
-  replacerModal.classList.add("open");
-});
-
-document.getElementById("close-replacer-btn").addEventListener("click", () => replacerModal.classList.remove("open"));
-document.getElementById("cancel-replacer-btn").addEventListener("click", () => replacerModal.classList.remove("open"));
-
-document.getElementById("apply-replacer-btn").addEventListener("click", () => {
-  const mapping = {};
-  replacerRowsEl.querySelectorAll("input[data-old-key]").forEach(inp => {
-    const oldK = inp.dataset.oldKey;
-    const newK = inp.value.trim();
-    if (newK && newK !== oldK) {
-      mapping[oldK] = newK;
-    }
-  });
-
-  if (Object.keys(mapping).length > 0) {
-    // Refuse collisions rather than silently merging or overwriting fields.
-    for (const doc of state.docs) {
-      const mapDictionaryPath = key => key.split(".").map(part => mapping[part] || part).join(".");
-      const resultingKeys = doc.entries.map(entry =>
-        doc.id === "@dictionary@" && entry.key.includes(".")
-          ? mapDictionaryPath(entry.key)
-          : (mapping[entry.key] || entry.key)
-      );
-      const seen = new Set();
-      const duplicate = resultingKeys.find(key => seen.has(key) || !seen.add(key));
-      let nestedDuplicate = null;
-      const checkNested = value => {
-        if (Array.isArray(value)) { value.forEach(checkNested); return; }
-        if (!value || typeof value !== "object") return;
-        const nestedKeys = Object.keys(value).map(key => mapping[key] || key);
-        const nestedSeen = new Set();
-        nestedDuplicate = nestedKeys.find(key => nestedSeen.has(key) || !nestedSeen.add(key)) || nestedDuplicate;
-        Object.values(value).forEach(checkNested);
-      };
-      if (doc.id !== "@meta@" && doc.id !== "@dictionary@") doc.entries.forEach(entry => checkNested(entry.value));
-      if (duplicate || nestedDuplicate) {
-        const conflict = duplicate || nestedDuplicate;
-        alert(`Replacement would create duplicate key "${conflict}" in ${doc.id}. No keys were changed.`);
-        return;
-      }
-    }
-    for (const doc of state.docs) {
-      for (const e of doc.entries) {
-        if (doc.id === "@dictionary@" && e.key.includes(".")) {
-          e.key = e.key.split(".").map(part => mapping[part] || part).join(".");
-        } else if (mapping[e.key]) e.key = mapping[e.key];
-        if (doc.id !== "@meta@" && doc.id !== "@dictionary@") {
-          const renameNestedKeys = value => {
-            if (Array.isArray(value)) return value.map(renameNestedKeys);
-            if (value && typeof value === "object") {
-              return Object.fromEntries(Object.entries(value).map(([nestedKey, nestedValue]) => [
-                mapping[nestedKey] || nestedKey, renameNestedKeys(nestedValue)
-              ]));
-            }
-            return value;
-          };
-          e.value = renameNestedKeys(e.value);
-        }
-      }
-      // image_field and image_caption store field names as metadata values,
-      // not YAML keys. Keep those references aligned with renamed data keys.
-      if (doc.id === "@meta@" || doc.type === "Meta") {
-        const genderEntry = doc.entries.find(entry => entry.key === "gender");
-        if (genderEntry && genderEntry.value && typeof genderEntry.value === "object" && !Array.isArray(genderEntry.value)) {
-          if (typeof genderEntry.value.field === "string") {
-            genderEntry.value.field = mapping[genderEntry.value.field] || genderEntry.value.field;
-          }
-        }
-        const imageCaptionEntry = doc.entries.find(entry => entry.key === "image_caption");
-        if (imageCaptionEntry && typeof imageCaptionEntry.value === "string") {
-          imageCaptionEntry.value = mapping[imageCaptionEntry.value] || imageCaptionEntry.value;
-        }
-        const imageFieldEntry = doc.entries.find(entry => entry.key === "image_field");
-        if (imageFieldEntry) {
-          const configured = imageFieldEntry.value;
-          if (typeof configured === "string") {
-            imageFieldEntry.value = mapping[configured] || configured;
-          } else if (Array.isArray(configured)) {
-            imageFieldEntry.value = configured.map(field => typeof field === "string" ? (mapping[field] || field) : field);
-          } else if (configured && typeof configured === "object") {
-            // Legacy per-record-type mappings are normalized to one shared
-            // ordered field list. The shared configuration then applies to
-            // every record type.
-            const fields = Object.values(configured).flatMap(value => Array.isArray(value) ? value : [value]);
-            imageFieldEntry.value = [...new Set(fields
-              .filter(field => typeof field === "string")
-              .map(field => mapping[field] || field))];
-          }
-        }
-      }
-    }
-    syncDocsToEditor();
-  }
-  replacerModal.classList.remove("open");
-});
-
 // Dictionary editor: the dictionary is the only source of fields available in card editors.
 const dictionaryModal = document.getElementById("dictionary-modal");
 const dictionaryRowsEl = document.getElementById("dictionary-rows");
@@ -3266,7 +3127,6 @@ document.getElementById("save-metadata-btn").addEventListener("click", () => {
 
 document.getElementById("config-select").addEventListener("change", event => {
   const action = event.target.value; event.target.value = "";
-  if (action === "replace-keys") document.getElementById("replace-keys-btn").click();
   if (action === "dictionary") openDictionaryEditor();
   if (action === "metadata") openMetadataEditor();
 });
@@ -3319,9 +3179,6 @@ document.getElementById("settings-metadata-action")?.addEventListener("click", (
 document.getElementById("settings-yaml-action")?.addEventListener("click", () => {
   closeSettingsMenu?.(); document.getElementById("yaml-pane").classList.remove("hidden");
   document.getElementById("yaml-editor")?.focus();
-});
-document.getElementById("settings-replace-keys-action")?.addEventListener("click", () => {
-  closeSettingsMenu?.(); document.getElementById("replace-keys-btn")?.click();
 });
 document.getElementById("export-pdf-action")?.addEventListener("click", () => {
   closeExportMenu?.(); openSaveModal();
