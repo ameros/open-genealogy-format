@@ -228,7 +228,7 @@ async function run() {
       !!node.querySelector(".ogf-svg-family-name") &&
       !!node.querySelector(".ogf-svg-family-detail");
   });
-  const familyNodeText = await familyNode.innerText();
+  const familyNodeText = await familyNode.evaluate(el => el.textContent || "");
   assert.match(familyNodeText, /Jacqueline Kennedy/);
   assert.match(familyNodeText, /John F\. Kennedy/);
   assert.match(familyNodeText, /12 SEP 1953/);
