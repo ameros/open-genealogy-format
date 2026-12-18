@@ -165,7 +165,6 @@
         <button id="settings-dictionary-action" type="button"><i class="icon-book" aria-hidden="true"></i> Edit dictionary</button>
         <button id="settings-metadata-action" type="button"><i class="icon-sliders-horizontal" aria-hidden="true"></i> Edit metadata</button>
         <button id="settings-yaml-action" type="button"><i class="icon-code" aria-hidden="true"></i> Edit YAML</button>
-        <button id="settings-replace-keys-action" type="button"><i class="icon-arrow-left-right" aria-hidden="true"></i> Replace keys</button>
         <div class="toolbar-menu-divider"></div>
         <div class="theme-menu-controls" aria-label="Colour theme">
           <label for="ogf-color-theme">Colour theme</label>
@@ -215,8 +214,8 @@
     <label class="toolbar-select-wrap" aria-label="Load a sample"><select id="sample-select" class="toolbar-select">
       <option value="">Project / samples…</option><option value="new">New empty project</option><option value="en">English — Kennedy family (OGF fields)</option><option value="en-gedcom">English — Kennedy family (GEDCOM-style fields)</option><option value="pl">Polski — polskie klucze</option><option value="en-custom">English — custom keys</option><option value="en-repeated">English — repeated events and groups</option><option value="en-timeline">English — Person Timeline</option><option value="en-source-network">English — Source Network</option><option value="en-marriage-names">English — name changes through marriages</option><option value="en-naming-traditions">English — naming traditions and marriage names</option>
     </select></label>
-    <select id="config-select"><option value="">Configuration…</option><option value="replace-keys">Replace keys</option><option value="dictionary">Edit dictionary</option><option value="metadata">Edit metadata</option></select>
-    <button id="replace-keys-btn" type="button"></button><button id="edit-dictionary-btn" type="button"></button>
+    <select id="config-select"><option value="">Configuration…</option><option value="dictionary">Edit dictionary</option><option value="metadata">Edit metadata</option></select>
+    <button id="edit-dictionary-btn" type="button"></button>
     <button id="import-ged-btn" type="button"></button>
     <button id="load-media-btn" type="button"></button>
     <button id="save-project-btn" type="button"></button>
@@ -359,32 +358,6 @@
 </div>
 
 <div id="tooltip"></div>
-
-<!-- Key Replacer Modal -->
-<div class="modal-backdrop" id="replacer-modal">
-  <div class="modal">
-    <div class="modal-header">
-      <span>Batch Rename / Replace YAML Keys</span>
-      <button id="close-replacer-btn" class="icon-button" type="button" title="Close" aria-label="Close"><i class="icon-x" aria-hidden="true"></i></button>
-    </div>
-    <div class="modal-body">
-      <p style="font-size:13px; color:var(--muted)">
-        Rename keys across all records (and <code>@dictionary@</code>) in one click. Leave replacement blank or unchanged to keep a key as-is.
-      </p>
-      <div class="replacer-grid" style="font-weight:600; color:var(--muted); border-bottom:1px solid var(--auraOutline); padding-bottom:6px;">
-        <span>Current Key</span>
-        <span></span>
-        <span>New Key Name</span>
-        <span>Count</span>
-      </div>
-      <div id="replacer-rows" style="display:flex; flex-direction:column; gap:8px;"></div>
-    </div>
-    <div class="modal-footer">
-      <button id="cancel-replacer-btn">Cancel</button>
-      <button class="primary" id="apply-replacer-btn">Apply Key Replacements</button>
-    </div>
-  </div>
-</div>
 
 <!-- Dictionary Editor Modal -->
 <div class="modal-backdrop" id="dictionary-modal">
