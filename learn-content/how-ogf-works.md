@@ -32,6 +32,6 @@ An OGF file is not tied to one genealogy application. You can keep it with your 
 
 ## Try an example
 
-Open the [English example in the OGF Viewer](../../index.html?sample=en-gedcom), or [read its YAML file](../../samples/sample-en-from-gedcom.ogf.yaml). The [English sample](../../samples/sample-en.ogf.yaml) uses the same underlying people, families and sources with more descriptive field names.
+Open the [Kennedy family example with GEDCOM-style fields](../../index.html?sample=en-gedcom), or [read its YAML file](../../samples/sample-en-from-gedcom.ogf.yaml). The [OGF-native version](../../index.html?sample=en) uses the same independently assembled people, families and sources with descriptive OGF field names.
 
 Next: [Your first OGF file](../first-steps/).

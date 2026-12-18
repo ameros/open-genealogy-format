@@ -32,6 +32,7 @@ function getConfiguredImageCaption(record, configuredField) {
 }
 
 const SAMPLE_FILES = {
+  en: "samples/sample-en.ogf.yaml",
   "en-gedcom": "samples/sample-en-from-gedcom.ogf.yaml",
   pl: "samples/sample-pl.ogf.yaml",
   "en-custom": "samples/sample-en-custom-keys.ogf.yaml",

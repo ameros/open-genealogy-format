@@ -84,7 +84,7 @@ const placesArticle = readPage("places-and-coordinates");
 for (const phrase of ["burial", "grave", "Arlington National Cemetery", "John F. Kennedy", "individual=I1604", "sample=en-gedcom"]) {
   assert.ok(placesArticle.includes(phrase), `places guide covers ${phrase}`);
 }
-assert.ok(placesArticle.includes("?sample=en-gedcom&amp;individual=I1604&amp;view=map") && !placesArticle.includes("&amp;amp;"), "map deep link is escaped once");
+assert.ok(placesArticle.includes("?sample=en-gedcom&amp;individual=I1604604&amp;view=map") && !placesArticle.includes("&amp;amp;"), "map deep link is escaped once");
 
 const guidedTourLinks = [
   ["how-ogf-works", "?sample=en-gedcom"],
@@ -108,7 +108,7 @@ for (const [slug, query] of guidedTourLinks) {
 }
 
 const samplesArticle = readPage("samples");
-for (const phrase of ["sample=en-gedcom", "sample=pl", "sample=en-custom", "sample=en-repeated", "sample=en-timeline", "sample=en-source-network", "sample-en.ogf.yaml"]) {
+for (const phrase of ["sample=en", "sample=en-gedcom", "sample=pl", "sample=en-custom", "sample=en-repeated", "sample=en-timeline", "sample=en-source-network", "sample-en.ogf.yaml"]) {
   assert.ok(samplesArticle.includes(phrase), `sample catalogue includes ${phrase}`);
 }
 

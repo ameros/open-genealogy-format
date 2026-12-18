@@ -79,15 +79,23 @@ english_docs = fixture_docs["sample-en.ogf.yaml"]
 people = {doc["id"]: doc for doc in gedcom_docs if doc.get("type") == "Individual"}
 families = [doc for doc in gedcom_docs if doc.get("type") == "Family"]
 sources = [doc for doc in gedcom_docs if doc.get("type") == "Source"]
-assert len(people) == 2145, "GEDCOM-derived sample must retain all 2,145 individual records"
-assert len(families) == 1042, "GEDCOM-derived sample must retain all 1,042 family records"
-assert len(sources) == 1, "GEDCOM-derived sample must retain its source record"
-assert people["@I25@"]["birt_date"] == "ABT 1825"
-assert people["@I25@"]["deat_date"] == "ABT 1865"
-assert len(people["@I1@"]["even"]) == 2, "GEDCOM-derived sample must preserve both repeated EVEN structures"
-assert people["@I1@"]["even"][0]["type"] == "Name Change"
-assert people["@I1@"]["even"][1]["type"] == "inauguration"
-assert any(doc.get("birt_date") == "BEF 16 DEC 1884" or doc.get("deat_date") == "BEF 16 DEC 1884" for doc in people.values())
+assert len(people) == 17, "Kennedy family sample must contain 17 independently curated Individual records"
+assert len(families) == 6, "Kennedy family sample must contain six Family records"
+assert len(sources) == 6, "Kennedy family sample must contain six source records"
+assert people["@I1604@"]["name"] == "John F. Kennedy"
+assert people["@I1604@"]["birt_date"] == "29 MAY 1917"
+assert people["@I1604@"]["deat_date"] == "22 NOV 1963"
+assert people["@I1604@"]["buri_plac"] == "Arlington National Cemetery, Arlington, Virginia, USA"
+assert people["@I1604@"]["buri_plac_map_lati"] == 38.879167
+assert people["@I1604@"]["buri_plac_map_long"] == -77.072222
+assert people["@I1605@"]["birth_name"] == "Jacqueline Lee Bouvier"
+assert len(people["@I1605@"]["even"]) == 3, "Jacqueline's three documented name-history entries must remain ordered"
+assert people["@I1605@"]["even"][1]["date"] == "12 SEP 1953"
+assert people["@I1605@"]["even"][2]["date"] == "20 OCT 1968"
+assert families[0]["id"] == "@F799@"
+assert people["@I1604@"]["obje_file"] == "images/kennedy-family-hyannis-port-1962.jpg"
+assert any(doc.get("name") == "Patrick Joseph Kennedy" for doc in people.values())
+assert any(doc.get("name") == "John Francis Fitzgerald" for doc in people.values())
 
 
 # Polish-language sample: localized dictionary labels and representative records
@@ -131,19 +139,28 @@ assert custom_family.get("child_id") == "@I1@"
 assert str(custom_family.get("marriage_date")) == "1978-06-24"
 assert custom_by_id["@S1@"].get("title") == "Example birth registration"
 assert custom_by_id["@S1@"].get("website") == "https://example.org/birth-registration"
-assert custom_by_id["@I1@"].get("full_name") != next(doc for doc in gedcom_docs if doc.get("id") == "@I1@").get("name"), "Custom-key sample must remain a distinct dataset, not a copy of the GEDCOM-derived sample"
+assert custom_people["@I1@"].get("full_name") != people["@I1604@"].get("name"), "Custom-key sample must remain distinct from the Kennedy family dataset"
 
 # Image captions are configured as a field name and read from ordinary record data.
 english_meta = next(doc for doc in english_docs if doc.get("id") == "@meta@")
 gedcom_meta = next(doc for doc in gedcom_docs if doc.get("id") == "@meta@")
-assert english_meta.get("image_field") == "obje_file"
-assert english_meta.get("image_caption") == "obje_titl"
+assert english_meta.get("image_field") == "image_file"
+assert english_meta.get("image_caption") == "image_title"
 assert gedcom_meta.get("image_caption") == "obje_titl"
 assert gedcom_meta.get("tree", {}).get("individual", {}).get("birth", {}).get("event_label") == "Birth"
 assert gedcom_meta.get("tree", {}).get("family", {}).get("marriage", {}).get("event_label") == "Marriage"
+english_dictionary = next(doc for doc in english_docs if doc.get("id") == "@dictionary@")
+gedcom_dictionary = next(doc for doc in gedcom_docs if doc.get("id") == "@dictionary@")
+for dictionary, image_field, caption_field, source_field, marriage_source_field in [
+    (english_dictionary, "image_file", "image_title", "source", "marriage_source"),
+    (gedcom_dictionary, "obje_file", "obje_titl", "sour", "marr_sour"),
+]:
+    assert dictionary[image_field].get("record_types") == ["Individual", "Family", "Source"]
+    assert dictionary[caption_field].get("record_types") == ["Individual", "Family", "Source"]
+    assert dictionary[source_field].get("record_types") == ["Individual", "Family"]
+    assert dictionary[marriage_source_field].get("record_types") == ["Family"]
 english_people = {doc["id"]: doc for doc in english_docs if doc.get("type") == "Individual"}
-assert english_people["@I1@"].get("obje_titl"), "English image-caption fixture must contain a real caption value"
-assert english_people["@I2@"].get("obje_titl"), "English sample must preserve another image caption"
+assert english_people["@I1604@"].get("image_title"), "English sample must preserve the archival family-photo caption"
 
 # Repeated structured events fixture: occurrences must remain separate and ordered.
 event_docs = fixture_docs["sample-en-repeated-events.ogf.yaml"]

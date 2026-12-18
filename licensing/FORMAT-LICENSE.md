@@ -20,20 +20,17 @@ Suggested attribution:
 licensed under CC BY-NC 4.0."
 
 This notice applies to the OGF specification and documentation,
-not to software source code, third-party components, or genealogical
-data files unless those materials are expressly identified as covered.
+not to software source code, sample datasets, third-party components,
+or users' genealogical data unless those materials are expressly
+identified as covered.
+
+The repository's newly authored sample datasets and sample annotations
+have a separate CC BY-NC 4.0 notice in [samples/LICENSE.md](../samples/LICENSE.md).
+Third-party photographs and other media retain their own rights statements;
+they are not relicensed by that sample-data notice.
 
 Software implementations and source code in this repository are
 separately licensed under the PolyForm Noncommercial License 1.0.0.
 See the repository's [software license](../LICENSE).
-
-Important scope note:
-CC BY-NC 4.0 restricts use for purposes that are primarily intended
-for commercial advantage or monetary compensation. It does not
-automatically prohibit every use by a commercial organization in
-every circumstance. If the intent is to prohibit all internal use
-by commercial companies, including activity that might otherwise be
-characterized as non-commercial, obtain legal advice and use
-separately drafted terms for that restriction.
 
 Related: [Licensing overview](README.md) · [Software license](../LICENSE)

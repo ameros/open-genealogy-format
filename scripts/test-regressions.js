@@ -248,12 +248,12 @@ assert.equal(explainDate("ABT circa the year 1825", meta), null, "qualifiers wit
 assert.equal(explainDate("ABT 16 MAY 1825", meta), "About 16 MAY 1825", "qualified full GEDCOM dates remain supported");
 assert.equal(explainDate("ABT 1825", { date_approx: "Circa {date}" }), "Circa 1825", "metadata templates override defaults");
 
-// Use the real GEDCOM-derived sample as an input fixture, not merely a copied
-// synthetic example. Check the actual qualifier strings in that file.
+// Check that the independently curated GEDCOM-style sample preserves the
+// source date notation for its documented Kennedy family events.
 const gedcomSample = fs.readFileSync(path.join(__dirname, "../samples/sample-en-from-gedcom.ogf.yaml"), "utf8");
-for (const rawDate of ["ABT 1825", "ABT 1865", "BEF 16 DEC 1884"]) {
-  assert.ok(gedcomSample.includes(rawDate), `GEDCOM sample must retain ${rawDate}`);
-  assert.ok(explainDate(rawDate, meta), `GEDCOM sample date ${rawDate} must be humanized`);
+for (const rawDate of ["29 MAY 1917", "12 SEP 1953", "22 NOV 1963"]) {
+  assert.ok(gedcomSample.includes(rawDate), `Kennedy sample must retain ${rawDate}`);
+  assert.equal(explainDate(rawDate, meta), null, `Exact GEDCOM date ${rawDate} must remain unqualified`);
 }
 
 console.log(`Date phrasing regression tests passed (${cases.length} cases + GEDCOM sample checks).`);

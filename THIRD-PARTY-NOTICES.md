@@ -1,15 +1,13 @@
 # Third-party notices
 
-## Lucide
+OGF includes third-party libraries, fonts and icon assets. They remain subject
+to their respective upstream licences and are not relicensed under OGF's
+application licence.
 
-OGV's bundled icon set follows the Lucide outline icon design language.
-Lucide is an open-source icon library distributed under the ISC License.
-The license text is included in [`licenses/LUCIDE-LICENSE.txt`](licenses/LUCIDE-LICENSE.txt).
+- See the [third-party component inventory](licensing/THIRD-PARTY-LICENSES.md)
+  for versions, upstream projects and licence identifiers.
+- The bundled Lucide Static icon font includes its complete licence and
+  attribution notices in [assets/lucide/LICENSE](assets/lucide/LICENSE).
 
-Project: https://lucide.dev/
-Source: https://github.com/lucide-icons/lucide
-
-
-## Lucide Static 1.84.0
-
-Lucide icon font subset from lucide-static 1.84.0, ISC License. License text: `assets/lucide/LICENSE`. Only glyphs used by OGV are declared in `css/lucide-icons.css`.
+Retain the applicable upstream notices when redistributing the corresponding
+third-party assets.
