@@ -103,6 +103,7 @@ assert people["@I1605@"]["even"][1]["date"] == "12 SEP 1953"
 assert people["@I1605@"]["even"][2]["date"] == "20 OCT 1968"
 assert families[0]["id"] == "@F799@"
 assert people["@I1604@"]["obje_file"] == "images/kennedy-family-hyannis-port-1962.jpg"
+assert "obje_file" not in families[0] and "obje_titl" not in families[0], "GEDCOM-style Family records must not carry the Individual's photograph"
 assert any(doc.get("name") == "Patrick Joseph Kennedy" for doc in people.values())
 assert any(doc.get("name") == "John Francis Fitzgerald" for doc in people.values())
 
@@ -173,6 +174,7 @@ assert english_people["@I1604@"]["name"] == "John F. Kennedy"
 assert english_people["@I1604@"]["birth_date"] == "29 MAY 1917"
 assert english_people["@I1604@"]["death_date"] == "22 NOV 1963"
 assert english_people["@I1604@"]["image_file"] == "images/kennedy-family-hyannis-port-1962.jpg"
+assert "image_file" not in native_families[0] and "image_title" not in native_families[0], "OGF-native Family records must not carry the Individual's photograph"
 assert english_people["@I1604@"].get("image_title"), "English sample must preserve the archival family-photo caption"
 
 # Repeated structured events fixture: occurrences must remain separate and ordered.
