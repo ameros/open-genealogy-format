@@ -40,7 +40,6 @@ tree:
     parents_death_event_label: Death of parent
 
   family:
-    show_image: false
     partners:
       - husband
       - wife
@@ -101,11 +100,9 @@ tree:
   `@meta@.image_field` setting and remain attached to their own records.
   The optional `@meta@.image_caption` is displayed beneath images on record
   details cards only; tree nodes do not render captions.
-- `individual.show_image` and `family.show_image` control whether each
-  record type's configured image is also shown on its tree node. They default
-  to `true` for compatibility. Set `family.show_image: false` when a Family
-  record should retain its photograph on the data card but omit it from the
-  Family Tree node. This does not remove or alter the image data. See
+- Individual nodes may show their configured portraits. Family nodes never
+  display images, regardless of whether the Family record has an attached
+  photograph. Family photographs remain available on Family data cards. See
   [Images and media](SPECIFICATION.md#12-images-and-media).
 
 ## Person Timeline
@@ -175,11 +172,10 @@ The renderer uses the same core mechanism as `gedcom-svg-tree`:
   and `family_display_field` metadata; the tree does not define a parallel
   title configuration;
 - Individual nodes show the configured birth, death and burial dates and
-  places when those values exist. Individual and Family node portraits use the
-  shared `@meta@.image_field` mapping unless their respective
-  `show_image: false` setting suppresses the node image. Record-card images
-  remain unchanged; no image field is inferred from its name, and no empty
-  portrait placeholder is shown when an image is absent;
+  places when those values exist. Individual node portraits use the shared
+  `@meta@.image_field` mapping; Family nodes never render images. Record-card
+  images remain unchanged; no image field is inferred from its name, and no
+  empty portrait placeholder is shown when an image is absent;
 - the shared `@meta@.gender` setting classifies Individual nodes;
   exact configured male/female values select the corresponding blue and rose
   node borders, while missing or unrecognized values use the neutral

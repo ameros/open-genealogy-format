@@ -40,7 +40,6 @@ tree:
   family:
     partners: [husb, wife]
     children: [chil]
-    show_image: false
     marriage: { date: marr_date, place: marr_plac, event_label: Marriage }
     divorce: { date: div_date, event_label: Divorce }
 date_approx: "About {date}"

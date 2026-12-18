@@ -408,8 +408,8 @@ const treeSource = fs.readFileSync(path.join(__dirname, "../js/ogf-tree.js"), "u
 const timelineSource = fs.readFileSync(path.join(__dirname, "../js/ogf-timeline.js"), "utf8");
 assert.ok(treeSource.includes("icon:'♥'") && treeSource.includes("icon:'🕊'"), 'tree event markers use lightweight text glyphs for birth and the new dove');
 assert.ok(treeSource.includes("icon:'⚭'") && treeSource.includes("icon:'⚮'"), 'family nodes retain the original marriage and divorce text symbols');
-assert.ok(treeSource.includes("familyConfig.show_image === false"), "Family tree nodes can hide a photo without removing it from the Family data card");
-assert.ok(treeSource.includes("individualConfig.show_image === false"), "Individual tree portraits can be independently hidden without changing the data card");
+assert.ok(treeSource.includes("imageUrl:null"), "Family tree nodes never render images, independently of Family record-card images");
+assert.ok(treeSource.includes("individualConfig.show_image === false"), "Individual tree portraits remain independently configurable");
 assert.ok(treeSource.includes("genderIcon=genderClass==='male'?'♂':genderClass==='female'?'♀':''"), 'gender markers retain the original Unicode symbols');
 assert.ok(treeSource.includes("icon:'⩍'"), 'burial marker retains the original tombstone glyph');
 assert.ok(treeSource.includes("['🕊', '🕊']"), 'standalone SVG export preserves the dove marker');
