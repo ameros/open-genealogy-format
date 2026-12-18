@@ -201,8 +201,8 @@ async function run() {
   assert.match(await page.locator("#person-timeline-status").innerText(), /Events:/);
   console.log("Browser smoke: Person Timeline deep link and rendered events passed.");
 
-  // Family data cards retain their family photograph, but Family Tree nodes
-  // must never render images: those nodes do not scale with attached photos.
+  // Family data cards retain their full details. Family Tree nodes use a
+  // compact label: family photo, partner names and marriage date only.
   await page.goto(baseUrl + "/index.html?sample=en-gedcom&family=F799", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() =>
     document.getElementById("card-container")?.innerText.includes("Jacqueline Kennedy")
@@ -221,7 +221,27 @@ async function run() {
       !!svg && svg.querySelectorAll("g.ogf-tree-inner > *").length > 0;
   });
   assert.equal(await page.locator("#tree-pane").isVisible(), true);
-  console.log("Browser smoke: Family data-card photo and Family Tree deep link passed.");
+  const familyNode = page.locator("#ogf-tree-svg g.node.ogf-dagre-family").first();
+  await page.waitForFunction(() => {
+    const node = document.querySelector("#ogf-tree-svg g.node.ogf-dagre-family");
+    return !!node?.querySelector(".ogf-tree-family-image") &&
+      !!node.querySelector(".ogf-svg-family-name") &&
+      !!node.querySelector(".ogf-svg-family-detail");
+  });
+  const familyNodeText = await familyNode.innerText();
+  assert.match(familyNodeText, /Jacqueline Kennedy/);
+  assert.match(familyNodeText, /John F\. Kennedy/);
+  assert.match(familyNodeText, /12 SEP 1953/);
+  assert.doesNotMatch(familyNodeText, /Newport|Rhode Island|St\. Mary/);
+  assert.doesNotMatch(familyNodeText, /divorc/i);
+  const familyLabelBounds = await familyNode.locator(".ogf-svg-node-label").evaluate(el => {
+    const box = el.getBBox();
+    return { left: box.x, right: box.x + box.width, top: box.y, bottom: box.y + box.height };
+  });
+  assert.ok(familyLabelBounds.left >= -117 && familyLabelBounds.right <= 117 &&
+    familyLabelBounds.top >= -117 && familyLabelBounds.bottom <= 117,
+    "Family node photo and text label should remain comfortably inside the 250-unit circular node.");
+  console.log("Browser smoke: Family node photo, partner names and marriage date-only label passed.");
 
   // Source Network: open a Source record directly and verify both its graph
   // and inspector, which exercises the shared reference index in the browser.
