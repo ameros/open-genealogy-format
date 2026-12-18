@@ -318,12 +318,11 @@
       const treeConfig = configuredTree();
       const marriageConfig = treeConfig?.family?.marriage || {};
       const marriageDate = configuredEventValue(map, marriageConfig, 'date');
-      const marriagePlace = configuredEventValue(map, marriageConfig, 'place');
-      const divorceConfig = treeConfig?.family?.divorce || {};
-      const divorce = configuredEventValue(map, divorceConfig, 'date');
+      // Family Tree nodes are deliberately concise: partner names and the
+      // marriage date identify the relationship. Places and other Family
+      // events remain available on the full Family record card.
       const detailLines=[];
-      if(marriageDate||marriagePlace)detailLines.push({icon:'⚭',kind:'marriage',text:[marriageDate,marriagePlace].filter(Boolean).join(', ')});
-      if(divorce && !/^n$/i.test(divorce))detailLines.push({icon:'⚮',kind:'divorce',text:divorce==='Y'?'':divorce});
+      if(marriageDate)detailLines.push({icon:'⚭',kind:'marriage',text:marriageDate});
       return {family:true,recordId:record.id,titleLines,detailLines,imageUrl:app.getImageUrl?app.getImageUrl(record):null};
     }
     const treeConfig = configuredTree();

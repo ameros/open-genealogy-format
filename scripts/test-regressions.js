@@ -407,7 +407,7 @@ assert.equal(nextRecordId("Individual"), "individual-4", "deleted or previously 
 const treeSource = fs.readFileSync(path.join(__dirname, "../js/ogf-tree.js"), "utf8");
 const timelineSource = fs.readFileSync(path.join(__dirname, "../js/ogf-timeline.js"), "utf8");
 assert.ok(treeSource.includes("icon:'♥'") && treeSource.includes("icon:'🕊'"), 'tree event markers use lightweight text glyphs for birth and the new dove');
-assert.ok(treeSource.includes("icon:'⚭'") && treeSource.includes("icon:'⚮'"), 'family nodes retain the original marriage and divorce text symbols');
+assert.ok(treeSource.includes("icon:'⚭'") && treeSource.includes("text:marriageDate") && !treeSource.includes("icon:'⚮'"), 'Family Tree nodes show the marriage date without place or divorce details');
 assert.ok(treeSource.includes("genderIcon=genderClass==='male'?'♂':genderClass==='female'?'♀':''"), 'gender markers retain the original Unicode symbols');
 assert.ok(treeSource.includes("icon:'⩍'"), 'burial marker retains the original tombstone glyph');
 assert.ok(treeSource.includes("['🕊', '🕊']"), 'standalone SVG export preserves the dove marker');

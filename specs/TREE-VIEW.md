@@ -177,8 +177,9 @@ The renderer uses the same core mechanism as `gedcom-svg-tree`:
   exact configured male/female values select the corresponding blue and rose
   node borders, while missing or unrecognized values use the neutral
   pink-to-blue gradient border;
-- Family nodes show the configured Family title and configured marriage
-  date/place fields when present;
+- Family nodes show the configured Family title and marriage date when
+  present. The compact node label omits marriage places and other Family
+  events; the full details remain available on the Family record card;
 - hover highlighting based on graph predecessors (ancestors) and successors
   (descendants), dimming unrelated branches;
 - D3 zoom/pan, fit-to-tree, and re-centering when another node is selected.
