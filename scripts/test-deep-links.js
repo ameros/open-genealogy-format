@@ -59,12 +59,12 @@ const expectedLearningLinks = [
   ["how-ogf-works", "sample=en-gedcom", "How OGF works opens the English example"],
   ["first-steps", "sample=en-custom&individual=I1", "First steps opens the Custom Keys sample"],
   ["people-and-families", "sample=pl&family=F1&view=tree", "People and families opens the Polish Family Tree"],
-  ["dates-and-sources", "sample=en-gedcom&individual=I1604604", "Dates and sources opens the Kennedy family GEDCOM-style example"],
+  ["dates-and-sources", "sample=en-gedcom&individual=I1604", "Dates and sources opens the Kennedy family GEDCOM-style example"],
   ["dates-and-sources", "sample=en-source-network&source=S1&view=source-network", "Dates and sources opens the Source Network"],
   ["repeated-groups", "sample=en-repeated&individual=I-1&view=timeline", "Repeated groups opens its Person Timeline"],
   ["metadata", "sample=en-repeated&individual=I-1&view=timeline", "Metadata opens the repeated-event timeline configuration"],
   ["dictionary", "sample=en-custom&individual=I1", "Dictionary opens the Custom Keys sample"],
-  ["images", "sample=en-gedcom&individual=I1", "Images opens John F. Kennedy's family photograph"],
+  ["images", "sample=en&individual=I1604", "Images opens John F. Kennedy's family photograph in the OGF-native sample"],
   ["explore-your-data", "sample=en-timeline&individual=I-T1&view=timeline", "Explore guide opens the Person Timeline"],
   ["explore-your-data", "family=F-T1&sample=en-timeline&view=tree", "Explore guide opens the Family Tree"],
   ["explore-your-data", "sample=en-source-network&source=S1&view=source-network", "Explore guide opens the Source Network"],
@@ -100,7 +100,7 @@ function sampleHasRecord(yaml, id, type) {
 assert.match(samples.gedcom, /id: "@I1604@"[\s\S]*?name: John F\. Kennedy[\s\S]*?buri_plac: Arlington National Cemetery[\s\S]*?buri_plac_map_lati: 38\.879167[\s\S]*?buri_plac_map_long: -77\.072222/, "GEDCOM sample retains JFK coordinate fixture");
 assert.ok(sampleHasRecord(samples.native, "I1604", "Individual"), "OGF-native sample link targets JFK's Individual");
 assert.ok(sampleHasRecord(samples.gedcom, "I1604", "Individual"), "Map deep link targets an Individual");
-assert.ok(sampleHasRecord(samples.gedcom, "I1604", "Individual"), "Image deep link targets JFK's Individual record");
+assert.ok(sampleHasRecord(samples.native, "I1604", "Individual"), "Image deep link targets JFK's Individual record in the OGF-native sample");
 assert.ok(sampleHasRecord(samples.custom, "I1", "Individual"), "Custom Keys deep link targets an Individual");
 assert.ok(sampleHasRecord(samples.polish, "F1", "Family"), "Polish tree deep link targets a Family");
 assert.ok(sampleHasRecord(samples.repeated, "I-1", "Individual"), "Repeated Events deep link targets an Individual");
