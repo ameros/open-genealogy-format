@@ -125,7 +125,7 @@ main{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:18
     --onDangerSoft: hsl(0, 70%, 88%);
   }:root[data-color-mode="dark"] header,:root[data-color-mode="dark"] #directory-pane,:root[data-color-mode="dark"] #directory-pane,:root[data-color-mode="dark"] #inspector-pane,:root[data-color-mode="dark"] #inspector-pane,:root[data-color-mode="dark"] #yaml-pane,:root[data-color-mode="dark"] #yaml-pane,:root[data-color-mode="dark"] .modal,:root[data-color-mode="dark"] .modal{background:var(--auraVariant)}:root[data-color-mode="dark"] .toolbar-select,:root[data-color-mode="dark"] .toolbar-select,:root[data-color-mode="dark"] .tabs button,:root[data-color-mode="dark"] .tabs button,:root[data-color-mode="dark"] .dir-row input,:root[data-color-mode="dark"] .dir-row input,:root[data-color-mode="dark"] #sort-select,:root[data-color-mode="dark"] #sort-select,:root[data-color-mode="dark"] input[type=text],:root[data-color-mode="dark"] input[type=text],:root[data-color-mode="dark"] input[type=number],:root[data-color-mode="dark"] input[type=number],:root[data-color-mode="dark"] textarea,:root[data-color-mode="dark"] textarea,:root[data-color-mode="dark"] select,:root[data-color-mode="dark"] select,:root[data-color-mode="dark"] .field-group-toolbar,:root[data-color-mode="dark"] .field-group-toolbar,:root[data-color-mode="dark"] button.secondary,:root[data-color-mode="dark"] button.secondary,:root[data-color-mode="dark"] .icon-button,:root[data-color-mode="dark"] .icon-button{background:var(--auraSoft);color:var(--onAuraVariant)}:root[data-color-mode="dark"] .record-item:hover,:root[data-color-mode="dark"] .record-item:hover,:root[data-color-mode="dark"] .record-item.selected,:root[data-color-mode="dark"] .record-item.selected{background:var(--actionSoft)}:root[data-color-mode="dark"] .date-badge,:root[data-color-mode="dark"] .date-badge,:root[data-color-mode="dark"] #tooltip,:root[data-color-mode="dark"] #tooltip{background:var(--actionSoft);color:var(--onActionSoft)}:root[data-color-mode="dark"] .field-row,:root[data-color-mode="dark"] .field-row{border-color:var(--auraOutline)}:root[data-color-mode="dark"] .field-label,:root[data-color-mode="dark"] .field-label,:root[data-color-mode="dark"] .field-label-text,:root[data-color-mode="dark"] .field-label-text{color:var(--muted)}
 
-/* Compact controls and Font Awesome toolbar icons */
+/* Compact controls and toolbar icons */
 button {
   padding: 5px 9px;
   min-height: 28px;
@@ -288,7 +288,7 @@ header { gap: 6px; padding: 9px 14px; }
 #tree-pane { min-width:0; min-height:520px; overflow:hidden; border:1px solid var(--auraOutline); border-radius:14px; background:var(--auraVariant); }
 #tree-pane[hidden], #directory-pane[hidden] { display:none !important; }
 main.tree-mode { grid-template-columns:minmax(300px, .85fr) minmax(0, 1.35fr); align-items:stretch; }
-/* Match gedcom-svg-tree: the selected record card stays to the left of the tree. */
+/* Keep the selected record card to the left of the tree. */
 main.tree-mode #inspector-pane { grid-column:1; grid-row:1; min-width:0; min-height:min(72vh,760px); max-height:min(78vh,820px); overflow:auto; }
 main.tree-mode #tree-pane { grid-column:2; grid-row:1; min-width:0; }
 .tree-toolbar {
@@ -465,7 +465,7 @@ main.tree-mode #inspector-pane .card-header { padding-left:58px; }
 }
 .tree-close-btn:hover { background:var(--actionSoft) !important; color:var(--action) !important; }
 
-/* Match gedcom-svg-tree's yellow Family nodes and green current/hover node. */
+/* Distinguish Family nodes from the current and hovered person nodes. */
 #ogf-tree-svg .node rect {
   fill:var(--auraVariant);
   stroke:var(--auraOutline);
@@ -645,14 +645,13 @@ a:hover,
   font-family:"Poppins","Outfit",sans-serif;
   font-weight:400;
 }
-/* The requested burial mark is a Unicode symbol, not a Font Awesome glyph. */
+/* The burial mark uses a Unicode symbol. */
 #ogf-tree-svg .ogf-tree-event-icon.ogf-tree-burial-icon {
   font-family:"Poppins","Outfit",sans-serif;
   font-weight:400;
 }
 
-/* Gender symbols follow GEDCOM SVG Tree 1.3.5: standard Unicode signs,
-   deliberately rendered with the normal text font, not Font Awesome. */
+/* Gender symbols use standard Unicode signs and the normal text font. */
 #ogf-tree-svg .ogf-tree-gender-symbol {
   font-family:"Poppins","Outfit",sans-serif;
   font-weight:400;

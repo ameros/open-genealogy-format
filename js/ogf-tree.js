@@ -1,11 +1,9 @@
 /*
- * OGF-native adapter for the tree-building and layout mechanism used by
- * gedcom-svg-tree / NodeFamily.Tree.
+ * OGF-native tree adapter.
  *
- * OGF records remain the source of truth. This module only adapts configured
- * Family -> Individual references into the ordered traversal expected by the
- * original NodeFamily algorithm, then delegates positioning and routing to
- * dagre-d3. It does not create or rewrite genealogy facts.
+ * OGF records remain the source of truth. This module adapts configured
+ * Family -> Individual references into an ordered traversal, then delegates
+ * positioning and routing to dagre-d3. It does not create or rewrite genealogy facts.
  */
 (() => {
   'use strict';
@@ -982,9 +980,8 @@
       else unembeddedImageCount += 1;
     }));
 
-    // Font Awesome glyphs are rendered by a webfont loaded by the application.
-    // A standalone SVG cannot rely on that external font. The tree's tspan also
-    // contains a trailing separator, so normalize whitespace before matching.
+    // A standalone SVG cannot rely on the application's icon fonts. The tree's
+    // tspan also contains a trailing separator, so normalize whitespace before matching.
     // Use actual Unicode code points (not literal backslash-u strings).
     const portableIcons = new Map([
       ['♥', '♥'], // birth
