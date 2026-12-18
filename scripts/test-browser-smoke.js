@@ -131,10 +131,10 @@ async function run() {
     document.getElementById("card-container")?.innerText.includes("John F. Kennedy")
   );
   assert.match(await card.innerText(), /John F\. Kennedy/);
-  const kennedyPortrait = card.locator('img.field-image-preview');
+  const kennedyPortrait = card.locator('img.record-portrait');
   await kennedyPortrait.waitFor({ state: "visible" });
   await page.waitForFunction(() => {
-    const image = document.querySelector("#card-container img.field-image-preview");
+    const image = document.querySelector("#card-container img.record-portrait");
     return !!image && image.complete && image.naturalWidth > 0 &&
       image.src.includes("John_F._Kennedy");
   });

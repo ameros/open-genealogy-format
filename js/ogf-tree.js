@@ -325,7 +325,7 @@
       const detailLines=[];
       if(marriageDate||marriagePlace)detailLines.push({icon:'⚭',kind:'marriage',text:[marriageDate,marriagePlace].filter(Boolean).join(', ')});
       if(divorce && !/^n$/i.test(divorce))detailLines.push({icon:'⚮',kind:'divorce',text:divorce==='Y'?'':divorce});
-      return {family:true,recordId:record.id,titleLines,detailLines,imageUrl:null};
+      return {family:true,recordId:record.id,titleLines,detailLines,imageUrl:familyConfig.show_image === false ? null : (app.getImageUrl?app.getImageUrl(record):null)};
     }
     const treeConfig = configuredTree();
     const individualConfig = treeConfig?.individual || {};

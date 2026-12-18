@@ -105,6 +105,7 @@ assert families[0]["id"] == "@F799@"
 assert people["@I1604@"]["obje_file"] == "https://upload.wikimedia.org/wikipedia/commons/3/39/John_F._Kennedy%2C_White_House_color_photo_portrait_%28cropped_3x4%29_A.jpg"
 assert people["@I1604@"]["image_source"] == "@S7@"
 assert families[0]["obje_file"] == "images/kennedy-family-hyannis-port-1962.jpg" and families[0].get("obje_titl"), "GEDCOM-style Family record must retain its family photograph"
+assert gedcom_docs[0]["tree"]["family"]["show_image"] is False, "GEDCOM-style Family photo remains on its data card but is hidden on the tree node"
 assert any(doc.get("name") == "Patrick Joseph Kennedy" for doc in people.values())
 assert any(doc.get("name") == "John Francis Fitzgerald" for doc in people.values())
 
@@ -177,6 +178,7 @@ assert english_people["@I1604@"]["death_date"] == "22 NOV 1963"
 assert english_people["@I1604@"]["image_file"] == "https://upload.wikimedia.org/wikipedia/commons/3/39/John_F._Kennedy%2C_White_House_color_photo_portrait_%28cropped_3x4%29_A.jpg"
 assert english_people["@I1604@"]["image_source"] == "@S7@"
 assert native_families[0]["image_file"] == "images/kennedy-family-hyannis-port-1962.jpg" and native_families[0].get("image_title"), "OGF-native Family record must retain its family photograph"
+assert english_docs[0]["tree"]["family"]["show_image"] is False, "OGF-native Family photo remains on its data card but is hidden on the tree node"
 assert english_dictionary["image_source"].get("record_types") == ["Individual"]
 
 # Repeated structured events fixture: occurrences must remain separate and ordered.

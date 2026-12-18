@@ -41,6 +41,7 @@ tree:
   family:
     partners: [husband, wife]
     children: [children]
+    show_image: false
     marriage: { date: marriage_date, place: marriage_place, event_label: Marriage }
 date_approx: "About {date}"
 date_uncertain: "Possibly {date}"
