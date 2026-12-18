@@ -73,7 +73,7 @@ nested:
         ["old_key", "new_key"]
       ]));
       const parsed = window.OGFKeyReplacer.inspectDocuments(output);
-      const get = (doc, key) => doc.contents.items.find(pair => pair.key?.value === key)?.value;
+      const get = (doc, key) => (doc.contents || doc).items.find(pair => pair.key?.value === key)?.value;
       const meta = parsed.find(doc => get(doc, "id")?.value === "@meta@");
       const dictionary = parsed.find(doc => get(doc, "id")?.value === "@dictionary@");
       const person = parsed.find(doc => get(doc, "id")?.value === "@I1@");
