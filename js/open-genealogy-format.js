@@ -595,10 +595,12 @@ function getCachedReferenceIndex() {
   return referenceIndexCache;
 }
 
-// Per-session ID high-water marks. Existing records are scanned on demand;
-// counters remain in memory for the current session so deletions do not cause
-// immediate ID reuse. No internal state document is written to project data.
+// Per-session ID high-water marks prevent immediate reuse after a record is deleted.
 const idCounters = Object.create(null);
+
+function resetRecordIdCounters() {
+  window.OGFRecordIds?.resetCounters(idCounters);
+}
 
 function unquote(val) {
   if (typeof val !== "string") return val;
@@ -3716,6 +3718,7 @@ async function loadNewProject() {
     state.selectedId = null;
     state.editMode = false;
     resetDirectoryView();
+    resetRecordIdCounters();
     rebuildFromEditor();
     status.textContent = `New empty project · ${loadedLanguage} defaults loaded`;
     status.style.color = "var(--success)";
@@ -3776,6 +3779,7 @@ async function loadSample(language, requestedIndividualId = null, requestedDeepL
     state.selectedId = null;
     state.editMode = false;
     resetDirectoryView();
+    resetRecordIdCounters();
     rebuildFromEditor();
 
     if (requestedDeepLink) {
@@ -3860,18 +3864,7 @@ document.getElementById("search-input").addEventListener("input", renderDirector
 document.getElementById("sort-select").addEventListener("change", renderDirectory);
 
 function nextRecordId(type) {
-  const prefixes = { Individual: "individual", Family: "family", Source: "source", Repository: "repository", Submitter: "submitter" };
-  const prefix = prefixes[type] || String(type || "record").toLowerCase();
-  const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const pattern = new RegExp("^" + escaped + "-(\\d+)$");
-  let highest = Number(idCounters[type] || 0);
-  for (const doc of state.docs) {
-    const match = String(doc.id || "").match(pattern);
-    if (match) highest = Math.max(highest, Number(match[1]));
-  }
-  const id = `${prefix}-${highest + 1}`;
-  idCounters[type] = highest + 1;
-  return id;
+  return window.OGFRecordIds.nextRecordId(type, state.docs, idCounters);
 }
 
 document.getElementById("add-ind-btn").addEventListener("click", () => {
@@ -3988,6 +3981,7 @@ document.getElementById("ged-input").addEventListener("change", e => {
     state.selectedId = null;
     state.editMode = false;
     resetDirectoryView();
+    resetRecordIdCounters();
     document.getElementById("yaml-editor").value = convertGedcomToOgf(ev.target.result);
     rebuildFromEditor();
     reviewUnknownLifeStatuses("gedcom");
@@ -4088,6 +4082,7 @@ document.getElementById("yaml-input").addEventListener("change", e => {
     state.editMode = false;
     setCurrentSampleSource(null);
     resetDirectoryView();
+    resetRecordIdCounters();
     document.getElementById("yaml-editor").value = ev.target.result;
     rebuildFromEditor();
     reviewUnknownLifeStatuses();
