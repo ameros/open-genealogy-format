@@ -1,0 +1,81 @@
+---
+# OGF FILE METADATA (not family-history data)
+# METADANE PLIKU OGF (nie są to dane genealogiczne)
+# Określają sposób interpretacji i prezentacji rekordów przez przeglądarkę OGF.
+# Zawierają ustawienia wyświetlania i wspólne mapowania pól; nie zawierają faktów genealogicznych.
+id: "@meta@"
+type: Meta
+format_version: 1
+version: 3
+language: "pl"
+encoding: UTF-8
+
+# Domyślne pola używane do identyfikacji rekordów w przeglądarce.
+individual_display_field: name
+family_display_field: "{$wife.name} & {$husband.name}"
+
+# Mapuje zapisane wartości płci na etykiety oraz wskazuje wartości używane przy prezentacji i rysowaniu drzewa.
+gender:
+  field: sex
+  values:
+    - M
+    - F
+    - U
+  labels:
+    M: Mężczyzna
+    F: Kobieta
+    U: Nieznana
+  male: M
+  female: F
+
+# Wspólne pola multimedialne
+image_field: image_file
+image_caption: image_title
+
+# Łączy typy rekordów i pola ze zdarzeniami prezentowanymi w drzewie genealogicznym.
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    birth:
+      date: birth_date
+      place: birth_place
+      event_label: Urodzenie
+    death:
+      date: death_date
+      place: death_place
+      event_label: Śmierć
+    burial:
+      date: burial_date
+      place: burial_place
+      event_label: Pogrzeb
+    additional_dates: []
+    children_birth_event_label: Narodziny dziecka
+    spouse_death_event_label: Śmierć współmałżonka
+    children_death_event_label: Śmierć dziecka
+    parents_death_event_label: Śmierć rodzica
+  family:
+    partners:
+      - husband
+      - wife
+    children:
+      - children
+    marriage:
+      date: marriage_date
+      place: marriage_place
+      event_label: Ślub
+    divorce:
+      date: divorce_date
+      event_label: Rozwód
+
+
+# Szablony opisów dat przybliżonych, niepewnych i określonych w inny sposób. Oryginalne wartości dat pozostają bez zmian.
+date_approx: "Około {date}"
+date_uncertain: "Prawdopodobnie {date}"
+date_range: "Między {start} a {end}"
+date_before: "Nie później niż {date}"
+date_after: "Nie wcześniej niż {date}"
+date_calculated: "Obliczono: {date}"
+date_estimated: "Szacowana data: {date}"
+date_from: "Od {date}"
+date_to: "Do {date}"

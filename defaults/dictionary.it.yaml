@@ -1,0 +1,125 @@
+---
+# FIELD DICTIONARY (not family-history data)
+# DIZIONARIO DEI CAMPI (non sono dati genealogici)
+# Descrive i campi usati nei record OGF. Etichette e descrizioni aiutano i visualizzatori a mostrare e modificare i campi.
+# Il dizionario è descrittivo e non costituisce un elenco chiuso di campi consentiti.
+id: "@dictionary@"
+type: Dictionary
+
+# Nomi e identità
+name:
+  label: "Nome completo — Nome registrato"
+  record_types:
+    - Individual
+    - Submitter
+given_name: "Nome — Nome proprio"
+surname: "Cognome — Cognome di famiglia"
+nickname: "Soprannome — Nome informale o alternativo"
+
+# Sesso
+sex: "Sesso — Valore registrato"
+
+# Nascita
+birth_date: "Data di nascita — Data associata alla nascita"
+birth_place: "Luogo di nascita — Luogo associato alla nascita"
+
+# Proprietà individuali
+occupation: "Occupazione — Professione registrata"
+education: "Istruzione — Studi o qualifica registrati"
+title: "Titolo personale — Titolo personale o formale registrato"
+
+# Eventi
+event_type: "Tipo evento — Tipo di evento generale"
+event_date: "Data evento — Data associata a un evento generale"
+event_place: "Luogo evento — Luogo associato a un evento generale"
+event_description: "Descrizione evento — Descrizione o nota di un evento generale"
+
+# Fatti — informazioni sulla persona non necessariamente associate a un evento specifico.
+
+# Morte
+death_date: "Data di morte — Data associata alla morte"
+death_place: "Luogo di morte — Luogo associato alla morte"
+cause_of_death: "Causa della morte — Causa di morte registrata"
+
+# Sepoltura
+burial_date: "Data di sepoltura — Data associata alla sepoltura"
+burial_place: "Luogo di sepoltura — Luogo associato alla sepoltura"
+
+# Riferimenti e web
+source_reference: "Riferimento fonte — Riferimento a una fonte"
+
+# Media condivisi
+image_file:
+  label: "File immagine — Campo multimediale condiviso per persone, famiglie e fonti"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Didascalia immagine — Didascalia o credito sotto il ritratto"
+  record_types:
+    - Individual
+    - Family
+    - Source
+
+# FAMIGLIA
+
+# Partner e figli
+husband:
+  label: "Marito"
+  record_types:
+    - Family
+wife:
+  label: "Moglie"
+  record_types:
+    - Family
+children:
+  label: "Figli"
+  record_types:
+    - Family
+# Matrimonio
+marriage_date:
+  label: "Data di matrimonio — Data associata al matrimonio"
+  record_types:
+    - Family
+marriage_place:
+  label: "Luogo di matrimonio — Luogo associato al matrimonio"
+  record_types:
+    - Family
+# Divorzio
+divorce:
+  label: "Divorziato — Evento di divorzio registrato"
+  record_types:
+    - Family
+divorce_date:
+  label: "Data di divorzio — Data associata al divorzio"
+  record_types:
+    - Family
+
+# FONTI
+
+# Fonti
+source_title:
+  label: "Titolo della fonte — Titolo di una fonte"
+  record_types:
+    - Source
+source_text:
+  label: "Testo della fonte — Testo trascritto o associato a una fonte"
+  record_types:
+    - Source
+
+# ARCHIVI
+repository_name:
+  label: "Nome archivio — Nome dell’istituzione che conserva una fonte"
+  record_types:
+    - Repository
+repository_website:
+  label: "Sito archivio — Sito web dell’archivio"
+  record_types:
+    - Repository
+
+# SEGNALANTE
+individual:
+  label: "Individuo collegato — Persona associata a questo intestatario, se applicabile"
+  record_types:
+    - Submitter

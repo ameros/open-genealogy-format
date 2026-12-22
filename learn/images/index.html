@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photographs and other images · OGF Learn</title>
+<meta name="description" content="Link photographs to records and keep local image files with your project.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/learn/images/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Photographs and other images · OGF Learn">
+<meta property="og:description" content="Link photographs to records and keep local image files with your project.">
+<meta property="og:url" content="https://ameros.github.io/open-genealogy-format/learn/images/">
+<link rel="stylesheet" href="https://ameros.github.io/open-genealogy-format/css/editorial.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../../index.html">Open Genealogy Format <small>Learn · Practical guide</small></a><nav class="header-links" aria-label="Main navigation"><a href="../../index.html">OGF viewer</a><a href="https://ameros.github.io/open-genealogy-format/journal/">Journal</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
+<div class="layout"><nav class="article-nav" aria-label="Guide pages"><strong>Learn OGF</strong><section class="article-nav-group"><span>Start with OGF</span><a href="../how-ogf-works/">How OGF works</a>
+<a href="../first-steps/">Your first OGF file</a>
+<a href="../people-and-families/">People and families</a></section>
+<section class="article-nav-group"><span>Record your research</span><a href="../dates-and-sources/">Dates and sources</a>
+<a href="../repeated-groups/">Repeated events and groups</a>
+<a href="../places-and-coordinates/">Places and map coordinates</a>
+<a href="#" aria-current="page">Photographs and other images</a></section>
+<section class="article-nav-group"><span>Organise your project</span><a href="../dictionary/">The field dictionary</a>
+<a href="../metadata/">Project settings (metadata)</a>
+<a href="../data-format/">Understanding the OGF data format</a></section>
+<section class="article-nav-group"><span>Explore your data</span><a href="../explore-your-data/">Three ways to explore your data</a>
+<a href="../samples/">Learn from the samples</a></section></nav><main><a class="back-link" href="../">← Guide overview</a><article><h1 id="photographs-and-other-images">Photographs and other images</h1>
+<p>Photographs can help bring family-history records to life. An OGF record can contain a path to an image on your computer or a direct web address.</p>
+<h2 id="tell-the-viewer-which-field-contains-the-image">Tell the Viewer which field contains the image</h2>
+<p>Set <code>image_field</code> in the <code>@meta@</code> document. Then use that field in the records that have images.</p>
+<pre><code>---
+id: &quot;@meta@&quot;
+type: Meta
+image_field: image_file
+
+---
+id: &quot;@I1@&quot;
+type: Individual
+name: Alex Smith
+image_file: individuals/alex-smith/photos/alex-smith.jpg</code></pre>
+<p>You can list more than one possible image field. The Viewer checks them in order and uses the first image it can load. Set <code>image_caption</code> if you want a field such as <code>caption</code> to appear below the image on a record card.</p>
+<h2 id="keep-local-images-with-the-project">Keep local images with the project</h2>
+<p>Use relative paths, such as <code>individuals/alex-smith/photos/alex-smith.jpg</code>, rather than paths that only work on your computer. For a bundled sample, the Viewer resolves a relative image path from the folder containing that sample&#39;s YAML file. For example, <code>images/kennedy-family-hyannis-port-1962.jpg</code> is stored alongside the sample datasets in the repository.</p>
+<p>Attach each image to the record it illustrates. In the Kennedy family sample, John F. Kennedy&#39;s <strong>Individual</strong> record uses his own portrait, while the <strong>Family</strong> record for John and Jacqueline retains the 1962 Hyannis Port family photograph. The photograph is attached to the Family record and is therefore available wherever that record&#39;s image is displayed.</p>
+<p>When opening a project or GEDCOM file from your own computer, the browser cannot discover an arbitrary local folder from a path in the data. In that case, choose <strong>Select media folder</strong> and select the folder containing the referenced media. Keep the folder structure when you move or back up the project. The OGF file stores the image path, not a copy of the photograph.</p>
+<p>See the examples in the Viewer: <a href="../../index.html?sample=en-gedcom&amp;individual=I1604">John F. Kennedy&#39;s Individual record</a> shows his portrait, while the <a href="../../index.html?sample=en-gedcom&amp;family=F799">Kennedy Family record for John and Jacqueline</a> retains the shared family photograph. You can also <a href="../../samples/sample-en-from-gedcom.ogf.yaml">inspect the GEDCOM sample YAML</a>.</p>
+<h2 id="use-an-image-on-the-web">Use an image on the web</h2>
+<p>You can also use a direct address to an image:</p>
+<pre><code>image_file: https://example.org/photos/alex-smith.jpg</code></pre>
+<p>Use an address that opens the image itself. Some services require a sign-in or block direct links, so check that other people can access it.</p>
+<p>Think about permission and privacy before sharing photographs or documents, especially when they show living people.</p>
+<h2 id="explore-an-example">Explore an example</h2>
+<p>Open <a href="../../index.html?sample=en&amp;individual=I1604">John F. Kennedy&#39;s record in the Viewer</a> to see his portrait, or <a href="../../samples/sample-en.ogf.yaml">inspect the OGF-native sample YAML</a>.</p><nav class="article-pagination" aria-label="Learning page navigation"><a class="previous" href="../places-and-coordinates/"><span>Previous</span><strong>Places and map coordinates</strong></a><a class="next" href="../dictionary/"><span>Next</span><strong>The field dictionary →</strong></a></nav></article></main></div>
+<footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
+</body></html>

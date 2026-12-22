@@ -1,0 +1,126 @@
+---
+# FIELD DICTIONARY (not family-history data)
+# SŁOWNIK PÓL (nie są to dane genealogiczne)
+# Opisuje pola używane w rekordach OGF. Etykiety i opisy pomagają przeglądarce wyświetlać i edytować pola.
+# Słownik ma charakter opisowy i nie tworzy zamkniętej listy dozwolonych pól.
+id: "@dictionary@"
+type: Dictionary
+
+# Imiona i tożsamość
+name:
+  label: "Imię i nazwisko — Pełne imię i nazwisko osoby"
+  record_types:
+    - Individual
+    - Submitter
+given_name: "Imię — Imię lub imiona osoby"
+surname: "Nazwisko — Nazwisko rodowe lub używane"
+nickname: "Przydomek — Nieformalne lub alternatywne imię"
+
+# Płeć
+sex: "Płeć — Zapisana wartość płci"
+
+# Urodzenie
+birth_date: "Data urodzenia — Data związana ze zdarzeniem narodzin"
+birth_place: "Miejsce urodzenia — Miejsce związane ze zdarzeniem narodzin"
+
+# Właściwości osoby
+occupation: "Zawód — Zapisany zawód lub wykonywana profesja"
+education: "Wykształcenie — Zapisane wykształcenie lub kwalifikacje"
+title: "Tytuł — Tytuł osobisty lub formalny"
+
+# Zdarzenia
+event_type: "Rodzaj zdarzenia — Typ zdarzenia ogólnego; wartości mogą być wyświetlane z użyciem słownika typów zdarzeń"
+event_date: "Data zdarzenia — Data związana ze zdarzeniem ogólnym"
+event_place: "Miejsce zdarzenia — Miejsce związane ze zdarzeniem ogólnym"
+event_description: "Opis zdarzenia — Opis lub uwaga dotycząca zdarzenia ogólnego"
+
+# Fakty — informacje o osobie, które nie muszą być związane z konkretnym zdarzeniem.
+# informacje o osobie, które nie muszą być związane z konkretnym zdarzeniem.
+
+# Śmierć
+death_date: "Data śmierci — Data związana ze zdarzeniem śmierci"
+death_place: "Miejsce śmierci — Miejsce związane ze zdarzeniem śmierci"
+cause_of_death: "Przyczyna śmierci — Zapisana przyczyna śmierci"
+
+# Pogrzeb
+burial_date: "Data pogrzebu — Data związana z pogrzebem"
+burial_place: "Miejsce pogrzebu — Miejsce związane z pogrzebem"
+
+# Odwołania i strony internetowe
+source_reference: "Odwołanie do źródła — Odwołanie do rekordu źródła"
+
+# Wspólne pola multimedialne
+image_file:
+  label: "Plik obrazu — Wspólne pole pliku obrazu lub multimediów dla osób, rodzin i źródeł"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Podpis zdjęcia — Podpis lub informacja o autorze wyświetlana pod portretem rekordu"
+  record_types:
+    - Individual
+    - Family
+    - Source
+
+# RODZINA
+
+# Partnerzy i dzieci
+husband:
+  label: "Mąż"
+  record_types:
+    - Family
+wife:
+  label: "Żona"
+  record_types:
+    - Family
+children:
+  label: "Dzieci"
+  record_types:
+    - Family
+# Małżeństwo
+marriage_date:
+  label: "Data ślubu — Data związana ze zdarzeniem zawarcia małżeństwa"
+  record_types:
+    - Family
+marriage_place:
+  label: "Miejsce ślubu — Miejsce zawarcia małżeństwa"
+  record_types:
+    - Family
+# Rozwód
+divorce:
+  label: "Rozwód — Informacja o odnotowanym rozwodzie"
+  record_types:
+    - Family
+divorce_date:
+  label: "Data rozwodu — Data związana ze zdarzeniem rozwodu"
+  record_types:
+    - Family
+
+# ŹRÓDŁA
+
+# Źródła
+source_title:
+  label: "Tytuł źródła — Tytuł rekordu źródła"
+  record_types:
+    - Source
+source_text:
+  label: "Treść źródła — Tekst przepisany ze źródła lub z nim związany"
+  record_types:
+    - Source
+
+# ARCHIWA
+repository_name:
+  label: "Nazwa archiwum — Nazwa instytucji przechowującej źródło"
+  record_types:
+    - Repository
+repository_website:
+  label: "Strona internetowa archiwum — Witryna instytucji przechowującej źródło"
+  record_types:
+    - Repository
+
+# ZGŁASZAJĄCY
+individual:
+  label: "Powiązana osoba — Rekord osoby powiązany z tym zgłaszającym, jeśli dotyczy"
+  record_types:
+    - Submitter

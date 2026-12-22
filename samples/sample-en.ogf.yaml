@@ -1,0 +1,361 @@
+---
+# OGF FILE METADATA (not family-history data)
+# An independently assembled, source-cited Kennedy family example.
+# The data demonstrate contextual names, marriages, ancestors, siblings,
+# descendants, source references and an archival family photograph.
+id: "@meta@"
+type: Meta
+format_version: 1
+version: 3
+language: en
+encoding: UTF-8
+individual_display_field: name
+family_display_field: "{wife_name || $wife.name} & {husband_name || $husband.name}"
+reference_display:
+  - field: wife
+    display: "{wife_name || $wife.name}"
+  - field: husband
+    display: "{husband_name || $husband.name}"
+gender:
+  field: sex
+  values: [M, F, U]
+  labels: { M: Male, F: Female, U: Unknown }
+  male: M
+  female: F
+image_field: image_file
+image_caption: image_title
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    birth: { date: birth_date, place: birth_place, event_label: Birth }
+    death: { date: death_date, place: death_place, event_label: Death }
+    burial: { date: burial_date, place: burial_place, event_label: Burial }
+    additional_dates:
+      - date: name_history.date
+        event_field: name_history.label
+    children_birth_event_label: Child born
+    spouse_death_event_label: Death of spouse
+    children_death_event_label: Death of child
+    parents_death_event_label: Death of parent
+  family:
+    partners: [husband, wife]
+    children: [children]
+    marriage: { date: marriage_date, place: marriage_place, event_label: Marriage }
+date_approx: "About {date}"
+date_uncertain: "Possibly {date}"
+date_range: "Between {start} and {end}"
+date_before: "On or before {date}"
+date_after: "On or after {date}"
+date_calculated: "Calculated {date}"
+date_estimated: "Estimated {date}"
+date_from: "From {date}"
+date_to: "Until {date}"
+---
+# FIELD DICTIONARY (not family-history data)
+# Labels for the OGF-native fields used by this example.
+id: "@dictionary@"
+type: Dictionary
+name: Name
+birth_name: Birth Name
+sex: Sex
+birth_date: Birth Date
+birth_place: Birth Place
+death_date: Death Date
+death_place: Death Place
+burial_date: Burial Date
+burial_place: Burial Place
+burial_place_latitude: Burial Place Latitude
+burial_place_longitude: Burial Place Longitude
+name_history: Name History
+husband:
+  label: Husband
+  record_types: [Family]
+wife:
+  label: Wife
+  record_types: [Family]
+children:
+  label: Children
+  record_types: [Family]
+husband_name:
+  label: Husband's name in this marriage
+  record_types: [Family]
+wife_name:
+  label: Wife's name in this marriage
+  record_types: [Family]
+marriage_date:
+  label: Marriage Date
+  record_types: [Family]
+marriage_place:
+  label: Marriage Place
+  record_types: [Family]
+marriage_source:
+  label: Marriage Source
+  record_types: [Family]
+source:
+  label: Source
+  record_types: [Individual, Family]
+image_source:
+  label: Image Source
+  record_types: [Individual]
+source_title:
+  label: Source Title
+  record_types: [Source]
+source_url:
+  label: Source URL
+  record_types: [Source]
+source_note:
+  label: Source Note
+  record_types: [Source]
+image_file:
+  label: Image File
+  record_types: [Individual, Family, Source]
+image_title:
+  label: Image Caption
+  record_types: [Individual, Family, Source]
+occupation: Occupation
+---
+id: "@I1604@"
+type: Individual
+name: John F. Kennedy
+sex: M
+birth_date: 29 MAY 1917
+birth_place: Brookline, Massachusetts, USA
+death_date: 22 NOV 1963
+death_place: Dallas, Texas, USA
+burial_date: 25 NOV 1963
+burial_place: Arlington National Cemetery, Arlington, Virginia, USA
+burial_place_latitude: 38.879167
+burial_place_longitude: -77.072222
+occupation: 35th President of the United States
+image_file: "https://upload.wikimedia.org/wikipedia/commons/3/39/John_F._Kennedy%2C_White_House_color_photo_portrait_%28cropped_3x4%29_A.jpg"
+image_title: "John F. Kennedy in the Oval Office, 11 July 1963 / Cecil W. Stoughton, White House"
+image_source: "@S7@"
+source: "@S1@"
+---
+id: "@I1605@"
+type: Individual
+name: Jacqueline Kennedy Onassis
+birth_name: Jacqueline Lee Bouvier
+sex: F
+birth_date: 28 JUL 1929
+birth_place: Southampton, New York, USA
+death_date: 19 MAY 1994
+death_place: New York City, New York, USA
+name_history:
+  - label: Birth name
+    date: 28 JUL 1929
+    note: Born Jacqueline Lee Bouvier.
+  - label: Name used during first marriage
+    date: 12 SEP 1953
+    note: Jacqueline Kennedy; the Family record retains this marriage-specific form.
+  - label: Name used during second marriage
+    date: 20 OCT 1968
+    note: Jacqueline Onassis; the Family record retains this marriage-specific form.
+source: "@S2@"
+---
+id: "@I1606@"
+type: Individual
+name: Joseph Patrick Kennedy Sr.
+sex: M
+birth_date: 06 SEP 1888
+death_date: 18 NOV 1969
+---
+id: "@I1607@"
+type: Individual
+name: Rose Elizabeth Fitzgerald Kennedy
+sex: F
+birth_date: 22 JUL 1890
+death_date: 22 JAN 1995
+---
+id: "@I1608@"
+type: Individual
+name: Joseph Patrick Kennedy Jr.
+sex: M
+birth_date: 25 JUL 1915
+death_date: 12 AUG 1944
+---
+id: "@I1609@"
+type: Individual
+name: Rose Marie Kennedy
+sex: F
+birth_date: 13 SEP 1918
+death_date: 7 JAN 2005
+---
+id: "@I1610@"
+type: Individual
+name: Robert Francis Kennedy
+sex: M
+birth_date: 20 NOV 1925
+death_date: 6 JUN 1968
+---
+id: "@I1611@"
+type: Individual
+name: Caroline Bouvier Kennedy
+sex: F
+birth_date: 27 NOV 1957
+source: "@S1@"
+---
+id: "@I1612@"
+type: Individual
+name: John Fitzgerald Kennedy Jr.
+sex: M
+birth_date: 25 NOV 1960
+death_date: 16 JUL 1999
+source: "@S1@"
+---
+id: "@I1613@"
+type: Individual
+name: Aristotle Onassis
+sex: M
+birth_date: 15 JAN 1906
+death_date: 15 MAR 1975
+---
+id: "@I1614@"
+type: Individual
+name: John Vernou Bouvier III
+sex: M
+birth_date: 19 MAY 1891
+death_date: 3 AUG 1957
+---
+id: "@I1615@"
+type: Individual
+name: Janet Norton Lee
+sex: F
+birth_date: 3 DEC 1907
+---
+id: "@I1616@"
+type: Individual
+name: Lee Radziwill
+birth_name: Caroline Lee Bouvier
+sex: F
+birth_date: 3 MAR 1933
+death_date: 15 FEB 2019
+---
+id: "@I1617@"
+type: Individual
+name: Patrick Joseph Kennedy
+sex: M
+birth_date: 14 JAN 1858
+death_date: 18 MAY 1929
+---
+id: "@I1618@"
+type: Individual
+name: Mary Augusta Hickey
+sex: F
+birth_date: 6 DEC 1857
+death_date: 20 MAY 1923
+---
+id: "@I1619@"
+type: Individual
+name: John Francis Fitzgerald
+sex: M
+birth_date: 11 FEB 1863
+death_date: 2 OCT 1950
+---
+id: "@I1620@"
+type: Individual
+name: Mary Josephine Hannon
+sex: F
+birth_date: 31 OCT 1865
+death_date: 8 MAY 1964
+---
+id: "@F799@"
+type: Family
+husband: "@I1604@"
+wife: "@I1605@"
+wife_name: Jacqueline Kennedy
+children:
+  - "@I1611@"
+  - "@I1612@"
+marriage_date: 12 SEP 1953
+marriage_place: St. Mary's Church, Newport, Rhode Island, USA
+marriage_source: "@S2@"
+image_file: images/kennedy-family-hyannis-port-1962.jpg
+image_title: "Kennedy family at Hyannis Port, 4 August 1962 / Cecil W. Stoughton / U.S. federal government work; public domain in the United States"
+source: "@S3@"
+---
+id: "@F800@"
+type: Family
+husband: "@I1606@"
+wife: "@I1607@"
+children:
+  - "@I1608@"
+  - "@I1604@"
+  - "@I1609@"
+  - "@I1610@"
+---
+id: "@F801@"
+type: Family
+husband: "@I1614@"
+wife: "@I1615@"
+children:
+  - "@I1605@"
+  - "@I1616@"
+---
+id: "@F802@"
+type: Family
+husband: "@I1613@"
+wife: "@I1605@"
+wife_name: Jacqueline Onassis
+marriage_date: 20 OCT 1968
+marriage_place: Skorpios, Greece
+marriage_source: "@S6@"
+---
+id: "@F803@"
+type: Family
+husband: "@I1617@"
+wife: "@I1618@"
+children:
+  - "@I1606@"
+source: "@S4@"
+---
+id: "@F804@"
+type: Family
+husband: "@I1619@"
+wife: "@I1620@"
+children:
+  - "@I1607@"
+source: "@S5@"
+---
+id: "@S1@"
+type: Source
+source_title: John F. Kennedy biography
+source_url: https://www.archives.gov/presidential-libraries/events/centennials/jfk100/bio
+source_note: National Archives biographical summary; used for JFK's birth, family, marriage and death details.
+---
+id: "@S2@"
+type: Source
+source_title: The Personal Papers of Jacqueline Kennedy Onassis — Finding Aid
+source_url: https://www.jfklibrary.org/sites/default/files/2018-04/JKO_Finding_Aid_February_2012.pdf
+source_note: John F. Kennedy Presidential Library and Museum finding aid; biographical note identifies Jacqueline's birth name, parents, sister and marriage to John F. Kennedy.
+---
+id: "@S3@"
+type: Source
+source_title: Kennedy family at Hyannis Port, 4 August 1962
+source_url: https://commons.wikimedia.org/wiki/File:JFK_and_family_in_Hyannis_Port,_04_August_1962.jpg
+source_note: Photograph by Cecil W. Stoughton, official White House photographer; U.S. federal-government work, public domain in the United States. Other jurisdictions may apply different rules.
+---
+id: "@S4@"
+type: Source
+source_title: "Joseph P. Kennedy Sr.: Family Patriarch"
+source_url: https://www.nps.gov/people/joseph-p-kennedy-patriarch-of-the-kennedys.htm
+source_note: U.S. National Park Service biography identifying Joseph's parents, Patrick Joseph Kennedy and Mary Augusta Hickey.
+---
+id: "@S5@"
+type: Source
+source_title: Generations of the Kennedy Family
+source_url: https://www.pbs.org/wgbh/americanexperience/features/generations-kennedy-family/
+source_note: PBS American Experience family chronology; identifies Rose Fitzgerald's parents, John F. Fitzgerald and Mary Josephine Hannon, and the Kennedy family relationships.
+---
+id: "@S6@"
+type: Source
+source_title: Jackie — National Archives Foundation
+source_url: https://archivesfoundation.org/newsletter/jackie/
+source_note: National Archives Foundation article documenting Jacqueline Kennedy's marriage to Aristotle Onassis on 20 October 1968.
+---
+id: "@S7@"
+type: Source
+source_title: John F. Kennedy in the Oval Office, 11 July 1963
+source_url: https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait_(cropped_3x4)_A.jpg
+source_note: Photograph by Cecil W. Stoughton, White House; National Archives Identifier 194255. Identified as a U.S. federal-government work and public domain in the United States; other jurisdictions may apply different rules.

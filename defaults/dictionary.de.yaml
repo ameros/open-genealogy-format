@@ -1,0 +1,125 @@
+---
+# FIELD DICTIONARY (not family-history data)
+# FELDWÖRTERBUCH (keine genealogischen Daten)
+# Beschreibt die in OGF-Datensätzen verwendeten Felder. Bezeichnungen und Beschreibungen helfen Viewern beim Anzeigen und Bearbeiten.
+# Das Wörterbuch ist beschreibend und keine abgeschlossene Liste zulässiger Felder.
+id: "@dictionary@"
+type: Dictionary
+
+# Namen und Identität
+name:
+  label: "Vollständiger Name — Erfasster Name"
+  record_types:
+    - Individual
+    - Submitter
+given_name: "Vorname — Vor- oder Rufname"
+surname: "Nachname — Familienname"
+nickname: "Spitzname — Informeller oder alternativer Name"
+
+# Geschlecht
+sex: "Geschlecht — Erfasster Wert"
+
+# Geburt
+birth_date: "Geburtsdatum — Datum des Geburtsereignisses"
+birth_place: "Geburtsort — Ort des Geburtsereignisses"
+
+# Persönliche Eigenschaften
+occupation: "Beruf — Erfasster Beruf"
+education: "Ausbildung — Erfasste Ausbildung oder Qualifikation"
+title: "Persönlicher Titel — Erfasster persönlicher oder formeller Titel"
+
+# Ereignisse
+event_type: "Ereignistyp — Typ eines allgemeinen Ereignisses"
+event_date: "Ereignisdatum — Datum eines allgemeinen Ereignisses"
+event_place: "Ereignisort — Ort eines allgemeinen Ereignisses"
+event_description: "Ereignisbeschreibung — Beschreibung oder Notiz zu einem allgemeinen Ereignis"
+
+# Fakten — Angaben zur Person, die nicht zwingend einem bestimmten Ereignis zugeordnet sind.
+
+# Tod
+death_date: "Sterbedatum — Datum des Todesereignisses"
+death_place: "Sterbeort — Ort des Todesereignisses"
+cause_of_death: "Todesursache — Erfasste Todesursache"
+
+# Bestattung
+burial_date: "Bestattungsdatum — Datum der Bestattung"
+burial_place: "Bestattungsort — Ort der Bestattung"
+
+# Referenzen und Web
+source_reference: "Quellenverweis — Verweis auf einen Quellendatensatz"
+
+# Gemeinsam genutzte Medien
+image_file:
+  label: "Bilddatei — Gemeinsames Medienfeld für Personen, Familien und Quellen"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Bildunterschrift — Bildunterschrift oder Quellenangabe unter dem Porträt"
+  record_types:
+    - Individual
+    - Family
+    - Source
+
+# FAMILIE
+
+# Partner und Kinder
+husband:
+  label: "Ehemann"
+  record_types:
+    - Family
+wife:
+  label: "Ehefrau"
+  record_types:
+    - Family
+children:
+  label: "Kinder"
+  record_types:
+    - Family
+# Heirat
+marriage_date:
+  label: "Heiratsdatum — Datum des Heiratsereignisses"
+  record_types:
+    - Family
+marriage_place:
+  label: "Heiratsort — Ort des Heiratsereignisses"
+  record_types:
+    - Family
+# Scheidung
+divorce:
+  label: "Geschieden — Erfasstes Scheidungsereignis"
+  record_types:
+    - Family
+divorce_date:
+  label: "Scheidungsdatum — Datum des Scheidungsereignisses"
+  record_types:
+    - Family
+
+# QUELLEN
+
+# Quellen
+source_title:
+  label: "Quellentitel — Titel eines Quelldatensatzes"
+  record_types:
+    - Source
+source_text:
+  label: "Quellentext — Transkribierter oder zugeordneter Quellentext"
+  record_types:
+    - Source
+
+# ARCHIVE
+repository_name:
+  label: "Archivname — Name der Institution, die eine Quelle verwahrt"
+  record_types:
+    - Repository
+repository_website:
+  label: "Archivwebsite — Website des Archivs"
+  record_types:
+    - Repository
+
+# EINREICHER
+individual:
+  label: "Zugeordnete Person — Zugeordnete Person dieses Einreichers, falls zutreffend"
+  record_types:
+    - Submitter

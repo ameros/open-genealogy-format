@@ -1,0 +1,124 @@
+---
+# FIELD DICTIONARY (not family-history data)
+# Describes fields used in OGF records. Labels and descriptions help viewers display and edit fields.
+# The dictionary is descriptive, not a closed list of allowed fields.
+id: "@dictionary@"
+type: Dictionary
+
+# Names and identity
+name:
+  label: "Full name — Name as recorded"
+  record_types:
+    - Individual
+    - Submitter
+given_name: "Given name — Given or personal names"
+surname: "Surname — Family name"
+nickname: "Nickname — Informal or alternative name"
+
+# Sex
+sex: "Sex — Recorded sex value"
+
+# Birth
+birth_date: "Date of birth — Date associated with the birth event"
+birth_place: "Place of birth — Place associated with the birth event"
+
+# Individual properties
+occupation: "Occupation — Recorded occupation or profession"
+education: "Education — Recorded education or qualification"
+title: "Personal title — Recorded personal or formal title"
+
+# Events
+event_type: "Event type — Type of a general event; values may be displayed using the event-type choices"
+event_date: "Event date — Date associated with a general event"
+event_place: "Event place — Place associated with a general event"
+event_description: "Event description — Description or note associated with a general event"
+
+# Facts — individual information not necessarily associated with a specific event.
+
+# Death
+death_date: "Date of death — Date associated with the death event"
+death_place: "Place of death — Place associated with the death event"
+cause_of_death: "Cause of death — Recorded cause of death"
+
+# Burial
+burial_date: "Date of burial — Date associated with the burial event"
+burial_place: "Place of burial — Place associated with the burial event"
+
+# References and web
+source_reference: "Source reference — Reference to a Source record"
+
+# Shared media
+image_file:
+  label: "Image file — Shared image/media field used for Individual, Family and Source records"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Image caption — Caption or credit displayed beneath the configured record portrait"
+  record_types:
+    - Individual
+    - Family
+    - Source
+
+# FAMILY
+
+# Partners and children
+husband:
+  label: "Husband"
+  record_types:
+    - Family
+wife:
+  label: "Wife"
+  record_types:
+    - Family
+children:
+  label: "Children"
+  record_types:
+    - Family
+# Marriage
+marriage_date:
+  label: "Date of marriage — Date associated with the marriage event"
+  record_types:
+    - Family
+marriage_place:
+  label: "Place of marriage — Place associated with the marriage event"
+  record_types:
+    - Family
+# Divorce
+divorce:
+  label: "Divorced — A divorce event recorded for the family"
+  record_types:
+    - Family
+divorce_date:
+  label: "Date of divorce — Date associated with the divorce event"
+  record_types:
+    - Family
+
+# SOURCES
+
+# Sources
+source_title:
+  label: "Source title — Title of a source record"
+  record_types:
+    - Source
+source_text:
+  label: "Source text — Text transcribed or associated with a source"
+  record_types:
+    - Source
+
+# REPOSITORIES
+repository_name:
+  label: "Repository name — Name of the institution holding a source"
+  record_types:
+    - Repository
+repository_website:
+  label: "Repository website — Website of the repository"
+  record_types:
+    - Repository
+
+# SUBMITTER
+individual:
+  label: "Related Individual — Individual record associated with this submitter, when applicable"
+  record_types:
+    - Submitter

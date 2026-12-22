@@ -1,0 +1,85 @@
+---
+# OGF FILE METADATA (not family-history data)
+# OGF-DATEIMETADATEN (keine genealogischen Daten)
+# Legen fest, wie ein OGF-Viewer Datensätze interpretiert und darstellt.
+# Sie enthalten Anzeigeeinstellungen und gemeinsame Feldzuordnungen, aber keine genealogischen Fakten.
+id: "@meta@"
+type: Meta
+format_version: 1
+version: 3
+language: "de"
+encoding: UTF-8
+
+# Standardfelder zur Identifizierung von Datensätzen im Viewer.
+individual_display_field: name
+family_display_field: "{$wife.name} & {$husband.name}"
+
+# Ordnet gespeicherte Geschlechtswerte Beschriftungen zu und legt Werte für Anzeige und Stammbaumdarstellung fest.
+gender:
+  field: sex
+  values:
+    - M
+    - F
+    - U
+  labels:
+    M: Männlich
+    F: Weiblich
+    U: Unbekannt
+  male: M
+  female: F
+
+# Gemeinsam genutzte Medien
+image_field: image_file
+image_caption: image_title
+
+# Ordnet Datensatztypen und Felder den Ereignissen zu, die im Stammbaum angezeigt werden.
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    birth:
+      date: birth_date
+      place: birth_place
+      event_label: Geburt
+    death:
+      date: death_date
+      place: death_place
+      event_label: Tod
+    burial:
+      date: burial_date
+      place: burial_place
+      event_label: Bestattung
+    additional_dates: []
+    children_birth_event_label: Geburt eines Kindes
+    spouse_death_event_label: Tod des Ehepartners
+    children_death_event_label: Tod eines Kindes
+    parents_death_event_label: Tod eines Elternteils
+  family:
+    partners:
+      - husband
+      - wife
+    children:
+      - children
+    marriage:
+      date: marriage_date
+      place: marriage_place
+      event_label: Heirat
+    divorce:
+      date: divorce_date
+      event_label: Scheidung
+
+
+# Vorlagen zur Anzeige ungefährer, unsicherer oder anderweitig eingeordneter Datumsangaben. Gespeicherte Originalwerte bleiben unverändert.
+date_approx: "Um {date}"
+
+date_uncertain: "Möglicherweise {date}"
+
+date_range: "Zwischen {start} und {end}"
+
+date_before: "Am {date} oder davor"
+
+date_after: "Am {date} oder danach"
+date_calculated: "Berechnet: {date}"
+date_estimated: "Geschätzt: {date}"
+date_from: "Ab {date}"
+date_to: "Bis {date}"

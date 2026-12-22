@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Places and map coordinates · OGF Learn</title>
+<meta name="description" content="Record place names and add coordinates when you need to find an exact location.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/learn/places-and-coordinates/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Places and map coordinates · OGF Learn">
+<meta property="og:description" content="Record place names and add coordinates when you need to find an exact location.">
+<meta property="og:url" content="https://ameros.github.io/open-genealogy-format/learn/places-and-coordinates/">
+<link rel="stylesheet" href="https://ameros.github.io/open-genealogy-format/css/editorial.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../../index.html">Open Genealogy Format <small>Learn · Practical guide</small></a><nav class="header-links" aria-label="Main navigation"><a href="../../index.html">OGF viewer</a><a href="https://ameros.github.io/open-genealogy-format/journal/">Journal</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
+<div class="layout"><nav class="article-nav" aria-label="Guide pages"><strong>Learn OGF</strong><section class="article-nav-group"><span>Start with OGF</span><a href="../how-ogf-works/">How OGF works</a>
+<a href="../first-steps/">Your first OGF file</a>
+<a href="../people-and-families/">People and families</a></section>
+<section class="article-nav-group"><span>Record your research</span><a href="../dates-and-sources/">Dates and sources</a>
+<a href="../repeated-groups/">Repeated events and groups</a>
+<a href="#" aria-current="page">Places and map coordinates</a>
+<a href="../images/">Photographs and other images</a></section>
+<section class="article-nav-group"><span>Organise your project</span><a href="../dictionary/">The field dictionary</a>
+<a href="../metadata/">Project settings (metadata)</a>
+<a href="../data-format/">Understanding the OGF data format</a></section>
+<section class="article-nav-group"><span>Explore your data</span><a href="../explore-your-data/">Three ways to explore your data</a>
+<a href="../samples/">Learn from the samples</a></section></nav><main><a class="back-link" href="../">← Guide overview</a><article><h1 id="places-and-map-coordinates">Places and map coordinates</h1>
+<p>A place name tells you where something happened. Coordinates can identify the exact point, which is useful for a grave, church, monument or family home.</p>
+<h2 id="what-coordinates-mean">What coordinates mean</h2>
+<p>Coordinates use two numbers:</p>
+<ul><li><strong>Latitude</strong> tells you how far north or south a place is.</li><li><strong>Longitude</strong> tells you how far east or west it is.</li></ul>
+<p>For example, <code>38.879167, -77.072222</code> is a point at Arlington National Cemetery in Virginia. Latitude comes first, then longitude.</p>
+<h2 id="find-and-check-a-point">Find and check a point</h2>
+<p>In Google Maps, search for the place and zoom in. For a specific grave or monument, select the exact point rather than the general cemetery or town label. Check the pin before saving the coordinates. They identify the point on the map; they do not prove that an event happened there.</p>
+<p>Google explains this in <a href="https://support.google.com/maps/answer/18539" target="_blank" rel="noopener noreferrer">Search by latitude and longitude in Google Maps</a>.</p>
+<h2 id="add-coordinates-to-a-record">Add coordinates to a record</h2>
+<p>Keep the place name as well as its coordinates:</p>
+<pre><code>buri_plac: Arlington National Cemetery
+buri_plac_map_lati: 38.879167
+buri_plac_map_long: -77.072222</code></pre>
+<p>The place name is easy to read. The matching latitude and longitude fields identify the map point. Use a matching prefix for each coordinate pair so the Viewer can tell which place they belong to.</p>
+<p>The Viewer recognises common latitude and longitude field endings, including GEDCOM-style coordinate fields. It can open the selected location in Google Maps.</p>
+<h2 id="see-a-real-example">See a real example</h2>
+<p>The Kennedy family sample includes John F. Kennedy&#39;s burial place and its coordinates. Its facts are independently assembled from the National Archives biography; the sample is not copied from the former Presidents dataset. <a href="../../index.html?sample=en-gedcom&amp;individual=I1604&amp;view=map">Open his burial location in the Viewer</a>, or <a href="../../samples/sample-en-from-gedcom.ogf.yaml">inspect the sample YAML</a>.</p><nav class="article-pagination" aria-label="Learning page navigation"><a class="previous" href="../repeated-groups/"><span>Previous</span><strong>Repeated events and groups</strong></a><a class="next" href="../images/"><span>Next</span><strong>Photographs and other images →</strong></a></nav></article></main></div>
+<footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
+</body></html>

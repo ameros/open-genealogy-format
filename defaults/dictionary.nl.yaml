@@ -1,0 +1,125 @@
+---
+# FIELD DICTIONARY (not family-history data)
+# VELDWOORDENBOEK (geen genealogische gegevens)
+# Beschrijft velden die in OGF-records worden gebruikt. Labels en beschrijvingen helpen viewers velden weer te geven en te bewerken.
+# Het woordenboek is beschrijvend en vormt geen gesloten lijst van toegestane velden.
+id: "@dictionary@"
+type: Dictionary
+
+# Namen en identiteit
+name:
+  label: "Volledige naam — Naam zoals vastgelegd"
+  record_types:
+    - Individual
+    - Submitter
+given_name: "Voornaam — Voor- of persoonlijke naam"
+surname: "Achternaam — Familienaam"
+nickname: "Bijnaam — Informele of alternatieve naam"
+
+# Geslacht
+sex: "Geslacht — Vastgelegde waarde"
+
+# Geboorte
+birth_date: "Geboortedatum — Datum van de geboortegebeurtenis"
+birth_place: "Geboorteplaats — Plaats van de geboortegebeurtenis"
+
+# Persoonlijke eigenschappen
+occupation: "Beroep — Vastgelegd beroep"
+education: "Opleiding — Vastgelegde opleiding of kwalificatie"
+title: "Persoonlijke titel — Vastgelegde persoonlijke of formele titel"
+
+# Gebeurtenissen
+event_type: "Gebeurtenistype — Type algemene gebeurtenis"
+event_date: "Gebeurtenisdatum — Datum van een algemene gebeurtenis"
+event_place: "Gebeurtenisplaats — Plaats van een algemene gebeurtenis"
+event_description: "Gebeurtenisbeschrijving — Beschrijving of notitie bij een algemene gebeurtenis"
+
+# Feiten — informatie over de persoon die niet noodzakelijk bij een specifieke gebeurtenis hoort.
+
+# Overlijden
+death_date: "Overlijdensdatum — Datum van de overlijdensgebeurtenis"
+death_place: "Overlijdensplaats — Plaats van de overlijdensgebeurtenis"
+cause_of_death: "Doodsoorzaak — Vastgelegde doodsoorzaak"
+
+# Begraving
+burial_date: "Begrafenisdatum — Datum van de begrafenis"
+burial_place: "Begraafplaats — Plaats van de begrafenis"
+
+# Verwijzingen en web
+source_reference: "Bronverwijzing — Verwijzing naar een bronrecord"
+
+# Gedeelde media
+image_file:
+  label: "Afbeeldingsbestand — Gedeeld mediaveld voor personen, families en bronnen"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Bijschrift — Bijschrift of naamsvermelding onder het portret"
+  record_types:
+    - Individual
+    - Family
+    - Source
+
+# FAMILIE
+
+# Partners en kinderen
+husband:
+  label: "Echtgenoot"
+  record_types:
+    - Family
+wife:
+  label: "Echtgenote"
+  record_types:
+    - Family
+children:
+  label: "Kinderen"
+  record_types:
+    - Family
+# Huwelijk
+marriage_date:
+  label: "Huwelijksdatum — Datum van de huwelijkgebeurtenis"
+  record_types:
+    - Family
+marriage_place:
+  label: "Huwelijksplaats — Plaats van de huwelijkgebeurtenis"
+  record_types:
+    - Family
+# Echtscheiding
+divorce:
+  label: "Gescheiden — Vastgelegde echtscheiding"
+  record_types:
+    - Family
+divorce_date:
+  label: "Echtscheidingsdatum — Datum van de echtscheiding"
+  record_types:
+    - Family
+
+# BRONNEN
+
+# Bronnen
+source_title:
+  label: "Brontitel — Titel van een bronrecord"
+  record_types:
+    - Source
+source_text:
+  label: "Brontekst — Getranscribeerde of bij een bron behorende tekst"
+  record_types:
+    - Source
+
+# BEWAARPLAATSEN
+repository_name:
+  label: "Archiefnaam — Naam van de instelling die een bron bewaart"
+  record_types:
+    - Repository
+repository_website:
+  label: "Archiefwebsite — Website van het archief"
+  record_types:
+    - Repository
+
+# INDIENER
+individual:
+  label: "Gekoppelde persoon — Persoon die bij deze indiener hoort, indien van toepassing"
+  record_types:
+    - Submitter

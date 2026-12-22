@@ -1,0 +1,85 @@
+---
+# OGF FILE METADATA (not family-history data)
+# METADATOS DEL ARCHIVO OGF (no son datos genealógicos)
+# Controlan cómo un visor OGF interpreta y presenta los registros.
+# Configuran la presentación y las correspondencias de campos compartidas; no contienen hechos genealógicos.
+id: "@meta@"
+type: Meta
+format_version: 1
+version: 3
+language: "es"
+encoding: UTF-8
+
+# Campos predeterminados utilizados para identificar registros en el visor.
+individual_display_field: name
+family_display_field: "{$wife.name} & {$husband.name}"
+
+# Relaciona los valores de sexo almacenados con sus etiquetas e identifica los valores usados en la presentación y el árbol.
+gender:
+  field: sex
+  values:
+    - M
+    - F
+    - U
+  labels:
+    M: Hombre
+    F: Mujer
+    U: Desconocido
+  male: M
+  female: F
+
+# Multimedia compartido
+image_field: image_file
+image_caption: image_title
+
+# Relaciona los tipos de registro y los campos con los eventos que se muestran en el árbol genealógico.
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    birth:
+      date: birth_date
+      place: birth_place
+      event_label: Nacimiento
+    death:
+      date: death_date
+      place: death_place
+      event_label: Fallecimiento
+    burial:
+      date: burial_date
+      place: burial_place
+      event_label: Sepultura
+    additional_dates: []
+    children_birth_event_label: Nacimiento de un hijo
+    spouse_death_event_label: Fallecimiento del cónyuge
+    children_death_event_label: Fallecimiento de un hijo
+    parents_death_event_label: Fallecimiento de un progenitor
+  family:
+    partners:
+      - husband
+      - wife
+    children:
+      - children
+    marriage:
+      date: marriage_date
+      place: marriage_place
+      event_label: Matrimonio
+    divorce:
+      date: divorce_date
+      event_label: Divorcio
+
+
+# Plantillas para mostrar fechas aproximadas, inciertas o con otras precisiones. Los valores originales almacenados no se modifican.
+date_approx: "Alrededor de {date}"
+
+date_uncertain: "Posiblemente {date}"
+
+date_range: "Entre {start} y {end}"
+
+date_before: "En o antes de {date}"
+
+date_after: "En o después de {date}"
+date_calculated: "Calculado: {date}"
+date_estimated: "Estimado: {date}"
+date_from: "Desde {date}"
+date_to: "Hasta {date}"

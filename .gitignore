@@ -1,0 +1,9 @@
+# Local Python test environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# OS/editor files
+.DS_Store
+.idea/
+.vscode/

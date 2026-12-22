@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The field dictionary · OGF Learn</title>
+<meta name="description" content="Give your field names clear labels and descriptions in the Viewer.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/learn/dictionary/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The field dictionary · OGF Learn">
+<meta property="og:description" content="Give your field names clear labels and descriptions in the Viewer.">
+<meta property="og:url" content="https://ameros.github.io/open-genealogy-format/learn/dictionary/">
+<link rel="stylesheet" href="https://ameros.github.io/open-genealogy-format/css/editorial.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../../index.html">Open Genealogy Format <small>Learn · Practical guide</small></a><nav class="header-links" aria-label="Main navigation"><a href="../../index.html">OGF viewer</a><a href="https://ameros.github.io/open-genealogy-format/journal/">Journal</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
+<div class="layout"><nav class="article-nav" aria-label="Guide pages"><strong>Learn OGF</strong><section class="article-nav-group"><span>Start with OGF</span><a href="../how-ogf-works/">How OGF works</a>
+<a href="../first-steps/">Your first OGF file</a>
+<a href="../people-and-families/">People and families</a></section>
+<section class="article-nav-group"><span>Record your research</span><a href="../dates-and-sources/">Dates and sources</a>
+<a href="../repeated-groups/">Repeated events and groups</a>
+<a href="../places-and-coordinates/">Places and map coordinates</a>
+<a href="../images/">Photographs and other images</a></section>
+<section class="article-nav-group"><span>Organise your project</span><a href="#" aria-current="page">The field dictionary</a>
+<a href="../metadata/">Project settings (metadata)</a>
+<a href="../data-format/">Understanding the OGF data format</a></section>
+<section class="article-nav-group"><span>Explore your data</span><a href="../explore-your-data/">Three ways to explore your data</a>
+<a href="../samples/">Learn from the samples</a></section></nav><main><a class="back-link" href="../">← Guide overview</a><article><h1 id="the-field-dictionary">The field dictionary</h1>
+<p>You can choose field names that make sense for your project. The dictionary tells the Viewer how to label those fields for readers.</p>
+<p>For example, your record may use <code>birth_date</code>, while the dictionary displays it as “Date of birth”. The value stays in the record; the dictionary only supplies the label.</p>
+<h2 id="add-labels-and-descriptions">Add labels and descriptions</h2>
+<pre><code>---
+id: &quot;@dictionary@&quot;
+type: Dictionary
+name: Full name
+birth_date: Date of birth
+birth_place: Place of birth</code></pre>
+<p>The dictionary key must match the field name used in your records. You can add a short explanation after the label:</p>
+<pre><code>birth_date: &quot;Date of birth — Date associated with the birth event&quot;</code></pre>
+<h2 id="describe-a-repeated-group">Describe a repeated group</h2>
+<p>For a group such as <code>event</code>, describe the group and its fields once:</p>
+<pre><code>event: Events
+event.type: Event type
+event.date: Date
+event.place: Place</code></pre>
+<p>The dotted keys describe fields inside each event. You do not need separate dictionary entries for <code>event_1</code>, <code>event_2</code> and so on.</p>
+<h2 id="offer-suggested-values">Offer suggested values</h2>
+<p>For a field with a short list of choices, add a key ending in <code>_values</code>:</p>
+<pre><code>affiliation_values: &quot;A=Member | B=Associate | C=Honorary&quot;</code></pre>
+<p>The stored values stay short; the Viewer can display the labels after the equals signs. Use this only when a field has a known set of choices.</p>
+<h2 id="suggest-fields-by-record-type">Suggest fields by record type</h2>
+<p>Dictionary entries may optionally list the built-in record types for which they should appear in the Viewer’s <strong>Add Field</strong> suggestions. Unmarked entries default to Individual. A field may be shared by listing several types, or by using <code>all</code>.</p>
+<pre><code>husband:
+  label: Husband
+  record_types: [Family]
+
+image_file:
+  label: Image file
+  record_types: [Individual, Family, Source]</code></pre>
+<p>These hints filter suggestions only. They do not validate records or restrict stored or imported fields; custom record types remain unrestricted. The Viewer uses the selected language’s default dictionary when creating a new project.</p>
+<h2 id="what-the-dictionary-does">What the dictionary does</h2>
+<p>The Viewer uses dictionary entries for labels, descriptions and the <strong>Add Field</strong> list. Add a custom field to the dictionary before adding it through that interface.</p>
+<p>The dictionary does not create facts or tell the Viewer which field is a birth date or family relationship. Those settings belong in <a href="../metadata/">Project settings (metadata)</a>.</p>
+<h2 id="try-the-sample">Try the sample</h2>
+<p>Open the <a href="../../index.html?sample=en-custom&amp;individual=I1">Custom Keys sample in the Viewer</a> to see custom field names and their labels, or <a href="../../samples/sample-en-custom-keys.ogf.yaml">inspect its YAML</a>.</p><nav class="article-pagination" aria-label="Learning page navigation"><a class="previous" href="../images/"><span>Previous</span><strong>Photographs and other images</strong></a><a class="next" href="../metadata/"><span>Next</span><strong>Project settings (metadata) →</strong></a></nav></article></main></div>
+<footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
+</body></html>

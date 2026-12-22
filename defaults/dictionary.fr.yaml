@@ -1,0 +1,125 @@
+---
+# FIELD DICTIONARY (not family-history data)
+# DICTIONNAIRE DES CHAMPS (pas des données généalogiques)
+# Décrit les champs utilisés dans les enregistrements OGF. Les libellés et descriptions aident les lecteurs à afficher et modifier les champs.
+# Le dictionnaire est descriptif et ne constitue pas une liste fermée de champs autorisés.
+id: "@dictionary@"
+type: Dictionary
+
+# Noms et identité
+name:
+  label: "Nom complet — Nom tel qu’enregistré"
+  record_types:
+    - Individual
+    - Submitter
+given_name: "Prénom — Prénom(s)"
+surname: "Nom — Nom de famille"
+nickname: "Surnom — Nom informel ou alternatif"
+
+# Sexe
+sex: "Sexe — Valeur enregistrée"
+
+# Naissance
+birth_date: "Date de naissance — Date associée à la naissance"
+birth_place: "Lieu de naissance — Lieu associé à la naissance"
+
+# Caractéristiques de la personne
+occupation: "Profession — Profession enregistrée"
+education: "Formation — Études ou qualification enregistrées"
+title: "Titre personnel — Titre personnel ou officiel enregistré"
+
+# Événements
+event_type: "Type d’événement — Type d’un événement général"
+event_date: "Date de l’événement — Date associée à un événement général"
+event_place: "Lieu de l’événement — Lieu associé à un événement général"
+event_description: "Description de l’événement — Description ou note d’un événement général"
+
+# Faits — informations sur la personne qui ne sont pas nécessairement liées à un événement précis.
+
+# Décès
+death_date: "Date de décès — Date associée au décès"
+death_place: "Lieu de décès — Lieu associé au décès"
+cause_of_death: "Cause du décès — Cause du décès enregistrée"
+
+# Inhumation
+burial_date: "Date d’inhumation — Date associée à l’inhumation"
+burial_place: "Lieu d’inhumation — Lieu associé à l’inhumation"
+
+# Références et sites web
+source_reference: "Référence de source — Référence vers une source"
+
+# Médias partagés
+image_file:
+  label: "Fichier image — Champ média partagé pour les personnes, familles et sources"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Légende de l’image — Légende ou crédit sous le portrait"
+  record_types:
+    - Individual
+    - Family
+    - Source
+
+# FAMILLE
+
+# Partenaires et enfants
+husband:
+  label: "Mari — Personne enregistrée comme mari"
+  record_types:
+    - Family
+wife:
+  label: "Épouse — Personne enregistrée comme épouse"
+  record_types:
+    - Family
+children:
+  label: "Enfants — Enfants de la famille"
+  record_types:
+    - Family
+# Mariage
+marriage_date:
+  label: "Date de mariage — Date associée au mariage"
+  record_types:
+    - Family
+marriage_place:
+  label: "Lieu du mariage — Lieu associé au mariage"
+  record_types:
+    - Family
+# Divorce
+divorce:
+  label: "Divorcé — Événement de divorce enregistré"
+  record_types:
+    - Family
+divorce_date:
+  label: "Date de divorce — Date associée au divorce"
+  record_types:
+    - Family
+
+# SOURCES
+
+# Sources
+source_title:
+  label: "Titre de la source — Titre d’une source"
+  record_types:
+    - Source
+source_text:
+  label: "Texte de la source — Texte transcrit ou associé à une source"
+  record_types:
+    - Source
+
+# DÉPÔTS
+repository_name:
+  label: "Nom du dépôt — Nom de l’institution conservant une source"
+  record_types:
+    - Repository
+repository_website:
+  label: "Site du dépôt — Site web du dépôt"
+  record_types:
+    - Repository
+
+# DÉPOSANT
+individual:
+  label: "Personne liée — Personne associée à ce déclarant, le cas échéant"
+  record_types:
+    - Submitter

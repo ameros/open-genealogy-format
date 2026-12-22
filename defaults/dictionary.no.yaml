@@ -1,0 +1,125 @@
+---
+# FIELD DICTIONARY (not family-history data)
+# FELTORDLISTE (ikke slektsdata)
+# Beskriver felter som brukes i OGF-poster. Etiketter og beskrivelser hjelper visere med å vise og redigere felter.
+# Ordlisten er beskrivende og er ikke en lukket liste over tillatte felter.
+id: "@dictionary@"
+type: Dictionary
+
+# Navn og identitet
+name:
+  label: "Fullt navn — Navn slik det er registrert"
+  record_types:
+    - Individual
+    - Submitter
+given_name: "Fornavn — Fornavn"
+surname: "Etternavn — Familienavn"
+nickname: "Kallenavn — Uformelt eller alternativt navn"
+
+# Kjønn
+sex: "Kjønn — Registrert verdi"
+
+# Fødsel
+birth_date: "Fødselsdato — Dato knyttet til fødselshendelsen"
+birth_place: "Fødested — Sted knyttet til fødselshendelsen"
+
+# Personlige egenskaper
+occupation: "Yrke — Registrert yrke"
+education: "Utdanning — Registrert utdanning eller kvalifikasjon"
+title: "Personlig tittel — Registrert personlig eller formell tittel"
+
+# Hendelser
+event_type: "Hendelsestype — Type generell hendelse"
+event_date: "Hendelsesdato — Dato knyttet til en generell hendelse"
+event_place: "Hendelsessted — Sted knyttet til en generell hendelse"
+event_description: "Hendelsesbeskrivelse — Beskrivelse eller notat om en generell hendelse"
+
+# Fakta — opplysninger om personen som ikke nødvendigvis er knyttet til en bestemt hendelse.
+
+# Død
+death_date: "Dødsdato — Dato knyttet til dødsfallet"
+death_place: "Dødssted — Sted knyttet til dødsfallet"
+cause_of_death: "Dødsårsak — Registrert dødsårsak"
+
+# Begravelse
+burial_date: "Begravelsesdato — Dato knyttet til begravelsen"
+burial_place: "Begravelsessted — Sted knyttet til begravelsen"
+
+# Referanser og nett
+source_reference: "Kildereferanse — Referanse til en kildepost"
+
+# Delte medier
+image_file:
+  label: "Bildefil — Delt mediefelt for personer, familier og kilder"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Bildetekst — Bildetekst eller kreditering under portrettet"
+  record_types:
+    - Individual
+    - Family
+    - Source
+
+# FAMILIE
+
+# Partnere og barn
+husband:
+  label: "Ektemann"
+  record_types:
+    - Family
+wife:
+  label: "Hustru"
+  record_types:
+    - Family
+children:
+  label: "Barn"
+  record_types:
+    - Family
+# Ekteskap
+marriage_date:
+  label: "Ekteskapsdato — Dato knyttet til ekteskapet"
+  record_types:
+    - Family
+marriage_place:
+  label: "Ekteskapssted — Sted knyttet til ekteskapet"
+  record_types:
+    - Family
+# Skilsmisse
+divorce:
+  label: "Skilt — Registrert skilsmissehendelse"
+  record_types:
+    - Family
+divorce_date:
+  label: "Skilsmissedato — Dato knyttet til skilsmissen"
+  record_types:
+    - Family
+
+# KILDER
+
+# Kilder
+source_title:
+  label: "Kildetittel — Tittel på en kildepost"
+  record_types:
+    - Source
+source_text:
+  label: "Kildetekst — Transkribert tekst eller tekst knyttet til en kilde"
+  record_types:
+    - Source
+
+# ARKIVER
+repository_name:
+  label: "Arkivnavn — Navn på institusjonen som oppbevarer en kilde"
+  record_types:
+    - Repository
+repository_website:
+  label: "Arkivnettsted — Arkivets nettsted"
+  record_types:
+    - Repository
+
+# INNSENDER
+individual:
+  label: "Tilknyttet person — Person knyttet til denne innsenderen, hvis aktuelt"
+  record_types:
+    - Submitter

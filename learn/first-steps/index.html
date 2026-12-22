@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first OGF file · OGF Learn</title>
+<meta name="description" content="Create a small OGF file and open it in the Viewer.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/learn/first-steps/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Your first OGF file · OGF Learn">
+<meta property="og:description" content="Create a small OGF file and open it in the Viewer.">
+<meta property="og:url" content="https://ameros.github.io/open-genealogy-format/learn/first-steps/">
+<link rel="stylesheet" href="https://ameros.github.io/open-genealogy-format/css/editorial.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../../index.html">Open Genealogy Format <small>Learn · Practical guide</small></a><nav class="header-links" aria-label="Main navigation"><a href="../../index.html">OGF viewer</a><a href="https://ameros.github.io/open-genealogy-format/journal/">Journal</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
+<div class="layout"><nav class="article-nav" aria-label="Guide pages"><strong>Learn OGF</strong><section class="article-nav-group"><span>Start with OGF</span><a href="../how-ogf-works/">How OGF works</a>
+<a href="#" aria-current="page">Your first OGF file</a>
+<a href="../people-and-families/">People and families</a></section>
+<section class="article-nav-group"><span>Record your research</span><a href="../dates-and-sources/">Dates and sources</a>
+<a href="../repeated-groups/">Repeated events and groups</a>
+<a href="../places-and-coordinates/">Places and map coordinates</a>
+<a href="../images/">Photographs and other images</a></section>
+<section class="article-nav-group"><span>Organise your project</span><a href="../dictionary/">The field dictionary</a>
+<a href="../metadata/">Project settings (metadata)</a>
+<a href="../data-format/">Understanding the OGF data format</a></section>
+<section class="article-nav-group"><span>Explore your data</span><a href="../explore-your-data/">Three ways to explore your data</a>
+<a href="../samples/">Learn from the samples</a></section></nav><main><a class="back-link" href="../">← Guide overview</a><article><h1 id="your-first-ogf-file">Your first OGF file</h1>
+<p>An OGF file is a text file. You can create one in a text editor and save it with a name such as <code>my-family.ogf.yaml</code>.</p>
+<p>OGF uses YAML, a simple way to write information with field names, colons and indentation. You only need a few basics to read or edit a small file.</p>
+<h2 id="start-with-one-person">Start with one person</h2>
+<pre><code>---
+id: &quot;@I1@&quot;
+type: Individual
+name: Alex Smith
+birth_date: &quot;25 NOV 1976&quot;
+birth_place: London</code></pre>
+<p>The three dashes start a new document. The <code>id</code> identifies this record, <code>type</code> says it describes a person, and the other fields hold the information.</p>
+<h2 id="add-another-record">Add another record</h2>
+<p>Each new person, family or source gets its own document and unique ID. Start it with <code>---</code>:</p>
+<pre><code>---
+id: &quot;@I2@&quot;
+type: Individual
+name: Jamie Taylor</code></pre>
+<p>Later, you can connect people with a Family record. See <a href="../people-and-families/">People and families</a>.</p>
+<h2 id="a-few-useful-habits">A few useful habits</h2>
+<ul><li>Use spaces, not tabs, to indent YAML.</li><li>Keep each new document separate with <code>---</code>.</li><li>Give every record a unique ID and keep it stable.</li><li>Put quotation marks around dates and values that could be read as numbers or special YAML values.</li></ul>
+<h2 id="open-your-file">Open your file</h2>
+<p>Open the <a href="../../index.html">OGF Viewer</a>, choose <strong>Open YAML file</strong>, and select your file. You can also start from a complete example in <a href="../samples/">Learn from the samples</a>.</p>
+<p>For a compact example with custom field names, open the <a href="../../index.html?sample=en-custom&amp;individual=I1">Custom Keys sample in the Viewer</a> or <a href="../../samples/sample-en-custom-keys.ogf.yaml">read its YAML</a>.</p>
+<p>Next: <a href="../people-and-families/">People and families</a>.</p><nav class="article-pagination" aria-label="Learning page navigation"><a class="previous" href="../how-ogf-works/"><span>Previous</span><strong>How OGF works</strong></a><a class="next" href="../people-and-families/"><span>Next</span><strong>People and families →</strong></a></nav></article></main></div>
+<footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
+</body></html>

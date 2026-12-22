@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People and families · OGF Learn</title>
+<meta name="description" content="Give each person one record and connect relatives through family records.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/learn/people-and-families/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+<meta property="og:type" content="article">
+<meta property="og:title" content="People and families · OGF Learn">
+<meta property="og:description" content="Give each person one record and connect relatives through family records.">
+<meta property="og:url" content="https://ameros.github.io/open-genealogy-format/learn/people-and-families/">
+<link rel="stylesheet" href="https://ameros.github.io/open-genealogy-format/css/editorial.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../../index.html">Open Genealogy Format <small>Learn · Practical guide</small></a><nav class="header-links" aria-label="Main navigation"><a href="../../index.html">OGF viewer</a><a href="https://ameros.github.io/open-genealogy-format/journal/">Journal</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
+<div class="layout"><nav class="article-nav" aria-label="Guide pages"><strong>Learn OGF</strong><section class="article-nav-group"><span>Start with OGF</span><a href="../how-ogf-works/">How OGF works</a>
+<a href="../first-steps/">Your first OGF file</a>
+<a href="#" aria-current="page">People and families</a></section>
+<section class="article-nav-group"><span>Record your research</span><a href="../dates-and-sources/">Dates and sources</a>
+<a href="../repeated-groups/">Repeated events and groups</a>
+<a href="../places-and-coordinates/">Places and map coordinates</a>
+<a href="../images/">Photographs and other images</a></section>
+<section class="article-nav-group"><span>Organise your project</span><a href="../dictionary/">The field dictionary</a>
+<a href="../metadata/">Project settings (metadata)</a>
+<a href="../data-format/">Understanding the OGF data format</a></section>
+<section class="article-nav-group"><span>Explore your data</span><a href="../explore-your-data/">Three ways to explore your data</a>
+<a href="../samples/">Learn from the samples</a></section></nav><main><a class="back-link" href="../">← Guide overview</a><article><h1 id="people-and-families">People and families</h1>
+<p>Give each person one record. Give that record a unique ID, then use the ID to connect the person to families and other records.</p>
+<h2 id="a-record-for-each-person">A record for each person</h2>
+<pre><code>---
+id: &quot;@I1@&quot;
+type: Individual
+name: Alex Smith
+birth_date: &quot;25 NOV 1976&quot;</code></pre>
+<p>The ID identifies the record. It should stay the same even if you later correct the name or learn that the person used another name.</p>
+<h2 id="connect-people-in-a-family-record">Connect people in a Family record</h2>
+<p>A Family record links people by their IDs. The field names below are examples; you can choose names that suit your project.</p>
+<pre><code>---
+id: &quot;@I2@&quot;
+type: Individual
+name: Jamie Taylor
+
+---
+id: &quot;@I3@&quot;
+type: Individual
+name: Casey Smith
+
+---
+id: &quot;@F1@&quot;
+type: Family
+partners:
+  - &quot;@I1@&quot;
+  - &quot;@I2@&quot;
+children:
+  - &quot;@I3@&quot;</code></pre>
+<p>The values between <code>@</code> signs are references to other records. They connect the family to the people without copying their names or details.</p>
+<p>A person can belong to more than one Family record, for example after a remarriage. Keep one Individual record for that person and create a separate Family record for each family relationship you need to describe.</p>
+<h2 id="keep-sources-separate-too">Keep sources separate too</h2>
+<p>A Source record describes a document, book, register or website. Link to it from the people, families or events it supports. See <a href="../dates-and-sources/">Dates and sources</a>.</p>
+<h2 id="explore-an-example">Explore an example</h2>
+<p>Open the <a href="../../index.html?sample=pl&amp;family=F1&amp;view=tree">Polish sample as a Family Tree in the Viewer</a>, or <a href="../../samples/sample-pl.ogf.yaml">inspect the sample YAML</a>. It uses Polish field names but the same Individual, Family and Source record types.</p><nav class="article-pagination" aria-label="Learning page navigation"><a class="previous" href="../first-steps/"><span>Previous</span><strong>Your first OGF file</strong></a><a class="next" href="../dates-and-sources/"><span>Next</span><strong>Dates and sources →</strong></a></nav></article></main></div>
+<footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
+</body></html>

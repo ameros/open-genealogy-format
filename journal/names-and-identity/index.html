@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Challenge of Names in Genealogy · Open Genealogy Journal</title>
+<meta name="description" content="What I learned while trying to record the names my grandmother used through her marriages.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/journal/names-and-identity/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/editorial.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Open Genealogy Journal">
+<meta property="og:title" content="The Challenge of Names in Genealogy">
+<meta property="og:description" content="What I learned while trying to record the names my grandmother used through her marriages.">
+<meta property="og:url" content="https://ameros.github.io/open-genealogy-format/journal/names-and-identity/">
+<meta property="og:image" content="https://ameros.github.io/open-genealogy-format/assets/journal/names-and-identity/social.jpg">
+<meta property="og:image:alt" content="OGF Viewer showing a family record with a contextual spouse name beside the corresponding YAML fields.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Challenge of Names in Genealogy">
+<meta name="twitter:description" content="What I learned while trying to record the names my grandmother used through her marriages.">
+<meta name="twitter:image" content="https://ameros.github.io/open-genealogy-format/assets/journal/names-and-identity/social.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The Challenge of Names in Genealogy","description":"What I learned while trying to record the names my grandmother used through her marriages.","datePublished":"2026-12-15","image":"https://ameros.github.io/open-genealogy-format/assets/journal/names-and-identity/social.jpg","mainEntityOfPage":"https://ameros.github.io/open-genealogy-format/journal/names-and-identity/","publisher":{"@type":"Organization","name":"Open Genealogy Journal"}}</script>
+</head>
+<body><header class="site-header"><div class="header-inner"><a class="brand" href="https://ameros.github.io/open-genealogy-format/journal/" aria-label="Open Genealogy Journal home">Open Genealogy Journal <small>Editorial articles</small></a><nav class="header-links" aria-label="Main navigation"><a href="https://ameros.github.io/open-genealogy-format/index.html">OGF Viewer</a><a href="https://ameros.github.io/open-genealogy-format/learn/">Learning Guide</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header><main class="journal-article"><a class="back-link" href="../">← Journal overview</a><div class="journal-cover-window" role="region" aria-label="Article cover image; scroll vertically to view the full image" tabindex="0"><img class="journal-cover" src="../../assets/journal/names-and-identity/cover.webp" alt="OGF Viewer showing a family record with a contextual spouse name beside the corresponding YAML fields." width="1600" height="900"></div><header class="journal-article-heading"><div class="journal-kicker">Names and identity</div><h1>The Challenge of Names in Genealogy</h1><p class="journal-deck">What I learned while trying to record the names my grandmother used through her marriages.</p><div class="journal-meta"><time datetime="2026-12-15">December 15, 2026</time><span>5 min read</span></div></header><article><p>I first ran into this while trying to sort out my grandmother&#39;s names and marriages in my family tree. I wanted to record the names she used at different points in her life, but I wasn&#39;t sure where each one belonged. Should every surname become another name on her Individual record? Or did some of them belong to the particular family relationship in which she used them?</p>
+<p>It turned out to be a bigger question than I expected. A name can be given at birth, adopted later, used professionally, or appear in a document because of a marriage. Those are different circumstances, and recording them all as just another name can lose some of the context.</p>
+<p>There are plenty of familiar examples. <a href="https://www.britannica.com/biography/Bill-Clinton" target="_blank" rel="noopener noreferrer">Bill Clinton</a>, born William Jefferson Blythe III, took the surname of his stepfather. <a href="https://www.pbs.org/kenburns/country-music/jack-white-biography" target="_blank" rel="noopener noreferrer">Jack White</a>, born John Anthony Gillis, took his then-wife Meg White&#39;s surname. And <a href="https://www.whitehousehistory.org/bios/jacqueline-kennedy" target="_blank" rel="noopener noreferrer">Jacqueline Bouvier</a> became Jacqueline Kennedy and later Jacqueline Onassis. The stories are different, but they all show that a person&#39;s name can reflect more than one part of their life.</p>
+<h2 id="gedcom-kept-adding-ways-to-describe-names">GEDCOM kept adding ways to describe names</h2>
+<p>GEDCOM has tried to accommodate this complexity by adding more ways to describe names and their parts. A <code>NAME</code> value can be accompanied by fields such as <code>GIVN</code>, <code>SURN</code>, <code>NICK</code>, <code>NPFX</code>, <code>SPFX</code> and <code>NSFX</code>. GEDCOM 5.5.1 also allows multiple <code>NAME</code> structures, with a <code>TYPE</code> to distinguish birth, maiden, married, immigrant or other names.</p>
+<p>That makes sense: each addition answers a real need. But it also shows how difficult it is to define one structure that covers naming traditions and personal histories everywhere. The specification itself recognises that naming conventions are dynamic and that not every system will process all the optional name pieces.</p>
+<p>Genealogy programs have added their own conventions as well. MyHeritage Family Tree Builder, for example, uses the non-standard <code>_MARNM</code> tag for a married name. Other software-specific tags can appear in exported GEDCOM files, too. They may work perfectly well in the program that created them, but another application needs to understand those extensions or the information may be lost or displayed differently. The <a href="https://ged4py.readthedocs.io/en/latest/techinfo.html" target="_blank" rel="noopener noreferrer">ged4py notes on MyHeritage&#39;s GEDCOM dialect</a> include examples.</p>
+<h2 id="what-i-tried-with-my-grandmother-s-marriages">What I tried with my grandmother&#39;s marriages</h2>
+<p>For my own problem, I tried looking at the name from the point of view of the marriage rather than treating it only as another name on the Individual record.</p>
+<p>If a surname was used in a particular marriage, perhaps it made sense to keep it on that Family record. The person would still have one Individual record, while each Family record could preserve the name used in that relationship.</p>
+<p>The existing <a href="../../index.html?sample=en-marriage-names">marriage-name sample</a> shows the idea with Jacqueline Kennedy Onassis. Her Individual record keeps her name and birth name. The first Family record carries the name used in that marriage:</p>
+<pre><code>id: &quot;@F1@&quot;
+type: Family
+husb: &quot;@I2@&quot;
+wife: &quot;@I1@&quot;
+wife_name: Jacqueline Kennedy</code></pre>
+<p>The second marriage refers to the same Individual, but does not need to repeat the contextual name:</p>
+<pre><code>id: &quot;@F2@&quot;
+type: Family
+husb: &quot;@I3@&quot;
+wife: &quot;@I1@&quot;</code></pre>
+<p>The Individual record already has the name Jacqueline Kennedy Onassis. Because this second Family record has no <code>wife_name</code>, the Viewer falls back to that Individual name. The marriage-specific name is only needed on the first Family record, where it differs from the name on the Individual.</p>
+<p>That is the part I found useful: the name can sit beside the relationship it belongs to, without creating another person or turning a marriage-specific name into the person&#39;s general name.</p>
+<p>The sample also includes the other side of the story. Jack White&#39;s Individual record keeps his birth name, John Anthony Gillis, while the Family record includes <code>husb_name: Jack White</code>. A surname change is not limited to wives, and the same arrangement can be used either way. This approach is specific to names tied to a relationship. A stage name, professional name or other personal variant is not tied to a particular relationship, so it may make more sense to record it with the Individual, under whatever field key you find useful. You can then use the <a href="../../learn/dictionary/">field dictionary</a> to give that field a clear label and place it alongside related name fields. The dictionary&#39;s order and grouping are preserved in the Viewer, so related names can be displayed together on the card. The useful distinction is the context a name belongs to, not one rule for every name.</p>
+<h2 id="the-data-and-the-display-name-are-not-the-same-thing">The data and the display name are not the same thing</h2>
+<p>This is the kind of problem I wanted Open Genealogy Format (OGF) and Open Genealogy Viewer (OGV) to address. OGF gives the data model room to represent names in the contexts where they belong, while the Viewer provides ways to present that information clearly. Together, they let me put this idea into practice without forcing every name into one predefined structure.</p>
+<p>In the sample, the metadata sets the Family title and the labels used for spouse references:</p>
+<pre><code>family_display_field: &quot;{wife_name || $wife.name} &amp; {husb_name || $husb.name}&quot;
+reference_display:
+  - field: wife
+    display: &quot;{wife_name || $wife.name}&quot;
+  - field: husb
+    display: &quot;{husb_name || $husb.name}&quot;</code></pre>
+<p>The Viewer can show the marriage-specific name when it is present, and fall back to the name on the linked Individual when it is not. The reference still points to the same person; only the displayed text changes. You can configure the display name without changing or duplicating the underlying data.</p>
+<p>I started with a practical question about my grandmother, but it led me to a wider one: does every piece of information about a person have to belong to the Individual record? Sometimes the context is part of the information. And it is useful when the format lets us preserve that context while the Viewer lets us choose how it appears.</p>
+<section class="article-end"><h2 id="explore-more">Explore more</h2>
+<ul><li><a href="../../index.html?sample=en-marriage-names">Open the marriage-name sample</a> to see Jacqueline Kennedy Onassis and Jack White in the Viewer.</li><li><a href="https://edge.fscdn.org/assets/img/documents/ged551-86e5da89bae6ec7ba6f10e6794275d7e.pdf" target="_blank" rel="noopener noreferrer">GEDCOM 5.5.1 specification</a> for its name structures and name types.</li><li><a href="../../specs/SPECIFICATION.md">OGF specification</a> for the open field model and configurable display names.</li><li><a href="../../learn/">OGF Learning Guide</a> for a practical introduction to the format and Viewer.</li></ul>
+</section></article></main><footer class="site-footer"><div class="footer-inner">Open Genealogy Journal · Editorial articles about genealogy, data and the stories between them.</div></footer></body></html>

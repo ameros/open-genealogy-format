@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ways to explore your data · OGF Learn</title>
+<meta name="description" content="Explore family relationships, life events and source connections in the OGF Viewer.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/learn/explore-your-data/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Three ways to explore your data · OGF Learn">
+<meta property="og:description" content="Explore family relationships, life events and source connections in the OGF Viewer.">
+<meta property="og:url" content="https://ameros.github.io/open-genealogy-format/learn/explore-your-data/">
+<link rel="stylesheet" href="https://ameros.github.io/open-genealogy-format/css/editorial.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../../index.html">Open Genealogy Format <small>Learn · Practical guide</small></a><nav class="header-links" aria-label="Main navigation"><a href="../../index.html">OGF viewer</a><a href="https://ameros.github.io/open-genealogy-format/journal/">Journal</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
+<div class="layout"><nav class="article-nav" aria-label="Guide pages"><strong>Learn OGF</strong><section class="article-nav-group"><span>Start with OGF</span><a href="../how-ogf-works/">How OGF works</a>
+<a href="../first-steps/">Your first OGF file</a>
+<a href="../people-and-families/">People and families</a></section>
+<section class="article-nav-group"><span>Record your research</span><a href="../dates-and-sources/">Dates and sources</a>
+<a href="../repeated-groups/">Repeated events and groups</a>
+<a href="../places-and-coordinates/">Places and map coordinates</a>
+<a href="../images/">Photographs and other images</a></section>
+<section class="article-nav-group"><span>Organise your project</span><a href="../dictionary/">The field dictionary</a>
+<a href="../metadata/">Project settings (metadata)</a>
+<a href="../data-format/">Understanding the OGF data format</a></section>
+<section class="article-nav-group"><span>Explore your data</span><a href="#" aria-current="page">Three ways to explore your data</a>
+<a href="../samples/">Learn from the samples</a></section></nav><main><a class="back-link" href="../">← Guide overview</a><article><h1 id="three-ways-to-explore-your-data">Three ways to explore your data</h1>
+<p>The OGF Viewer offers three views of the same records. Each view helps you notice a different kind of connection. They do not add facts or change your data.</p>
+<h2 id="family-tree">Family Tree</h2>
+<p>The Family Tree shows how people are connected through Family records. Those records need references to the relevant Individual records. In <code>@meta@</code>, tell the Viewer which Family fields contain partners and children.</p>
+<p>The field names are up to you. One project may use <code>husband</code> and <code>wife</code>; another may use <code>partners</code> and <code>children</code>. The metadata must match the fields in your records.</p>
+<h2 id="person-timeline">Person Timeline</h2>
+<p>The Person Timeline brings together dated events from a person&#39;s record, linked Family records and configured event groups. It can show birth, death, marriage and other events in date order.</p>
+<p>For repeated events, you can point to a date inside each group item, such as <code>event.date</code>, and use another field, such as <code>event.type</code>, as the event label. Each dated occurrence appears separately.</p>
+<h2 id="source-network">Source Network</h2>
+<p>The Source Network shows how a selected source connects to the people, families and events that refer to it. It helps you follow the evidence through your family-history records instead of viewing each citation in isolation.</p>
+<p>A source can support more than one person or event. The network view makes those connections easier to explore. See <a href="../dates-and-sources/">Dates and sources</a> to learn how to record sources and keep evidence clear.</p>
+<h2 id="open-the-examples">Open the examples</h2>
+<ul><li>Open the <a href="../../index.html?family=F-T1&amp;sample=en-timeline&amp;view=tree">Family Tree in the Viewer</a> to explore family relationships.</li><li>Open the <a href="../../index.html?sample=en-timeline&amp;individual=I-T1&amp;view=timeline">Person Timeline in the Viewer</a> to explore life events.</li><li>Open the <a href="../../index.html?sample=en-source-network&amp;source=S1&amp;view=source-network">Source Network in the Viewer</a> to follow source connections.</li><li><a href="../../samples/sample-en-person-timeline.ogf.yaml">Inspect the Person Timeline sample YAML</a> and <a href="../../samples/sample-en-source-network.ogf.yaml">Source Network sample YAML</a> to see how the records are linked.</li></ul>
+<p>For step-by-step configuration options, see the <a href="https://github.com/ameros/open-genealogy-format/blob/main/specs/TREE-VIEW.md" target="_blank" rel="noopener noreferrer">Tree View section of the OGF specification</a> and the <a href="https://github.com/ameros/open-genealogy-format/blob/main/VIEWER-GUIDE.md#explore-the-visual-views" target="_blank" rel="noopener noreferrer">Viewer Guide</a>.</p><nav class="article-pagination" aria-label="Learning page navigation"><a class="previous" href="../data-format/"><span>Previous</span><strong>Understanding the OGF data format</strong></a><a class="next" href="../samples/"><span>Next</span><strong>Learn from the samples →</strong></a></nav></article></main></div>
+<footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
+</body></html>

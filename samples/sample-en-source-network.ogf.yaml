@@ -1,0 +1,135 @@
+---
+# OGF FILE METADATA (not family-history data)
+# This document configures how an OGF file is interpreted and presented by a viewer.
+# It defines the versioned data-to-renderer contract, including shared
+# interpretation mappings and renderer-specific settings.
+# These settings do not describe people, events, or relationships themselves.
+id: "@meta@"
+type: Meta
+format_version: 1
+version: 3
+language: en
+encoding: UTF-8
+gender:
+  field: sex
+  values: [M, F, U]
+  labels:
+    M: Male
+    F: Female
+    U: Unknown
+  male: M
+  female: F
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    birth: { date: birt_date, place: birt_plac, event_label: Birth }
+    death: { date: deat_date, place: deat_plac, event_label: Death }
+    burial: { date: buri_date, place: buri_plac, event_label: Burial }
+    additional_dates: []
+    children_birth_event_label: Child born
+    spouse_death_event_label: Death of spouse
+    children_death_event_label: Death of child
+    parents_death_event_label: Death of parent
+  family:
+    partners: [husb, wife]
+    children: [chil]
+    marriage: { date: marr_date, place: marr_plac, event_label: Marriage }
+    divorce: { date: div_date, event_label: Divorce }
+---
+# FIELD DICTIONARY (not family-history data)
+# This document provides human-readable labels and optional value choices for
+# fields used in the records below. It helps OGF viewers display and edit fields
+# consistently; it does not contain genealogical facts or add data to records.
+id: "@dictionary@"
+type: Dictionary
+
+birt_date: Birth Date
+birt_plac: Birth Place
+birt_sour: Birth Source
+chil: Child
+even: Event
+even_date: Event Date
+even_plac: Event Place
+even_sour: Event Source
+even_type: Event Type
+husb: Husband
+marr_date: Marriage Date
+marr_plac: Marriage Place
+marr_sour: Marriage Source
+name: Name
+sex: Sex
+titl: Title
+auth: Author
+publ: Publication
+text: Text
+www: Website
+wife: Wife
+---
+id: "@I1@"
+type: Individual
+
+name: Arthur Reed
+sex: M
+birt_date: 14 MAY 1888
+birt_plac: Bath, Somerset, England
+birt_sour: "@S1@"
+---
+id: "@I2@"
+type: Individual
+
+name: Eleanor Reed
+sex: F
+birt_date: 2 FEB 1890
+birt_plac: Bath, Somerset, England
+birt_sour: "@S1@"
+---
+id: "@I3@"
+type: Individual
+
+name: Margaret Reed
+sex: F
+birt_date: 18 SEP 1915
+birt_plac: Bath, Somerset, England
+---
+id: "@F1@"
+type: Family
+
+husb: "@I1@"
+wife: "@I2@"
+chil: "@I3@"
+marr_date: 12 JUN 1912
+marr_plac: Bath, Somerset, England
+marr_sour: "@S1@"
+even:
+  - type: Household census
+    date: 1911
+    plac: Bath, Somerset, England
+    sour: "@S2@"
+---
+id: "@S1@"
+type: Source
+
+titl: Parish register of Bath
+
+auth: St Mary's Parish
+publ: Baptisms and marriages, 1880–1920
+text: The parish register records Arthur and Eleanor's births and their marriage.
+www: https://example.org/bath-parish-register
+---
+id: "@S2@"
+type: Source
+
+titl: 1911 census return
+
+auth: Census of England and Wales
+publ: 1911 census, Bath enumeration district
+text: The household return lists Arthur and Eleanor Reed at their Bath address.
+www: https://example.org/1911-census
+---
+id: "@U1@"
+type: Submitter
+
+name: Eleanor Reed
+individual: "@I2@"
+email: eleanor@example.org

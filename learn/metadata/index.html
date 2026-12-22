@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project settings (metadata) · OGF Learn</title>
+<meta name="description" content="Tell the Viewer which fields to use for names, images, relationships and timelines.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/learn/metadata/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Project settings (metadata) · OGF Learn">
+<meta property="og:description" content="Tell the Viewer which fields to use for names, images, relationships and timelines.">
+<meta property="og:url" content="https://ameros.github.io/open-genealogy-format/learn/metadata/">
+<link rel="stylesheet" href="https://ameros.github.io/open-genealogy-format/css/editorial.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../../index.html">Open Genealogy Format <small>Learn · Practical guide</small></a><nav class="header-links" aria-label="Main navigation"><a href="../../index.html">OGF viewer</a><a href="https://ameros.github.io/open-genealogy-format/journal/">Journal</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
+<div class="layout"><nav class="article-nav" aria-label="Guide pages"><strong>Learn OGF</strong><section class="article-nav-group"><span>Start with OGF</span><a href="../how-ogf-works/">How OGF works</a>
+<a href="../first-steps/">Your first OGF file</a>
+<a href="../people-and-families/">People and families</a></section>
+<section class="article-nav-group"><span>Record your research</span><a href="../dates-and-sources/">Dates and sources</a>
+<a href="../repeated-groups/">Repeated events and groups</a>
+<a href="../places-and-coordinates/">Places and map coordinates</a>
+<a href="../images/">Photographs and other images</a></section>
+<section class="article-nav-group"><span>Organise your project</span><a href="../dictionary/">The field dictionary</a>
+<a href="#" aria-current="page">Project settings (metadata)</a>
+<a href="../data-format/">Understanding the OGF data format</a></section>
+<section class="article-nav-group"><span>Explore your data</span><a href="../explore-your-data/">Three ways to explore your data</a>
+<a href="../samples/">Learn from the samples</a></section></nav><main><a class="back-link" href="../">← Guide overview</a><article><h1 id="project-settings-metadata">Project settings (metadata)</h1>
+<p>The <code>@meta@</code> document contains settings for the Viewer. It tells the Viewer which fields in your records to use for features such as names, pictures, family relationships and timelines.</p>
+<p>Metadata is not family-history information. A person&#39;s birth date belongs in the Individual record. The setting that tells the Viewer which field contains birth dates belongs in <code>@meta@</code>.</p>
+<h2 id="a-small-example">A small example</h2>
+<pre><code>---
+id: &quot;@meta@&quot;
+type: Meta
+format_version: 1
+version: 3
+language: en
+individual_display_field: name
+image_field: image_file
+tree:
+  individual:
+    birth:
+      date: birth_date
+      place: birth_place</code></pre>
+<p>Here, <code>individual_display_field</code> tells the Viewer which field to use as a person&#39;s main label. <code>image_field</code> identifies the image field. The <code>tree</code> settings connect the birth date and place fields to the Person Timeline and other relevant views.</p>
+<h2 id="settings-point-to-fields">Settings point to fields</h2>
+<p>The field names in metadata must match the names in your records. If your project uses <code>born</code> instead of <code>birth_date</code>, use <code>born</code> in the matching setting too. The Viewer does not guess field meanings from their names.</p>
+<p>You do not need to add every possible setting. Start with the features you use and add more when you need them. The <a href="../dictionary/">field dictionary</a> gives those same field names friendly labels; it does not replace metadata.</p>
+<h2 id="family-tree-and-person-timeline">Family Tree and Person Timeline</h2>
+<p>The <code>tree</code> settings connect Family fields to partner and child records, and connect date fields to timeline events. For example, you can tell the Viewer that <code>partners</code> and <code>children</code> contain references to Individual records, or that <code>event.date</code> is the date inside each item in a repeated event group.</p>
+<p>See <a href="../explore-your-data/">Three ways to explore your data</a> for a practical example. For every available setting and its exact meaning, use the <a href="https://github.com/ameros/open-genealogy-format/blob/main/specs/SPECIFICATION.md#7-metadata-meta" target="_blank" rel="noopener noreferrer">metadata section of the OGF specification</a>.</p>
+<h2 id="see-it-in-practice">See it in practice</h2>
+<p>Open the <a href="../../index.html?sample=en-repeated&amp;individual=I-1&amp;view=timeline">Repeated Events sample in the Viewer</a> to see metadata connect repeated event dates to the Person Timeline, or <a href="../../samples/sample-en-repeated-events.ogf.yaml">inspect its YAML</a>.</p><nav class="article-pagination" aria-label="Learning page navigation"><a class="previous" href="../dictionary/"><span>Previous</span><strong>The field dictionary</strong></a><a class="next" href="../data-format/"><span>Next</span><strong>Understanding the OGF data format →</strong></a></nav></article></main></div>
+<footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
+</body></html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeated events and groups · OGF Learn</title>
+<meta name="description" content="Keep the details of each event or repeated occurrence together.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/learn/repeated-groups/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Repeated events and groups · OGF Learn">
+<meta property="og:description" content="Keep the details of each event or repeated occurrence together.">
+<meta property="og:url" content="https://ameros.github.io/open-genealogy-format/learn/repeated-groups/">
+<link rel="stylesheet" href="https://ameros.github.io/open-genealogy-format/css/editorial.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../../index.html">Open Genealogy Format <small>Learn · Practical guide</small></a><nav class="header-links" aria-label="Main navigation"><a href="../../index.html">OGF viewer</a><a href="https://ameros.github.io/open-genealogy-format/journal/">Journal</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
+<div class="layout"><nav class="article-nav" aria-label="Guide pages"><strong>Learn OGF</strong><section class="article-nav-group"><span>Start with OGF</span><a href="../how-ogf-works/">How OGF works</a>
+<a href="../first-steps/">Your first OGF file</a>
+<a href="../people-and-families/">People and families</a></section>
+<section class="article-nav-group"><span>Record your research</span><a href="../dates-and-sources/">Dates and sources</a>
+<a href="#" aria-current="page">Repeated events and groups</a>
+<a href="../places-and-coordinates/">Places and map coordinates</a>
+<a href="../images/">Photographs and other images</a></section>
+<section class="article-nav-group"><span>Organise your project</span><a href="../dictionary/">The field dictionary</a>
+<a href="../metadata/">Project settings (metadata)</a>
+<a href="../data-format/">Understanding the OGF data format</a></section>
+<section class="article-nav-group"><span>Explore your data</span><a href="../explore-your-data/">Three ways to explore your data</a>
+<a href="../samples/">Learn from the samples</a></section></nav><main><a class="back-link" href="../">← Guide overview</a><article><h1 id="repeated-events-and-groups">Repeated events and groups</h1>
+<p>A person may have several residences, occupations, awards or other events. Give each occurrence its own item so that its date, place and notes stay together.</p>
+<pre><code>event:
+  - type: Residence
+    date: &quot;1900&quot;
+    place: London
+  - type: Residence
+    date: &quot;1910&quot;
+    place: Paris</code></pre>
+<p>Each item describes one residence. The date and place belong to that occurrence.</p>
+<h2 id="use-one-field-for-the-whole-group">Use one field for the whole group</h2>
+<p>Keep the field name as <code>event</code>. Do not create separate names such as <code>event_1</code> and <code>event_2</code>. The list already keeps the occurrences separate and in order.</p>
+<p>The dictionary can describe the group once and label the fields inside it:</p>
+<pre><code>---
+id: &quot;@dictionary@&quot;
+type: Dictionary
+event: Events
+event.type: Event type
+event.date: Date
+event.place: Place</code></pre>
+<p>The dotted names describe fields inside each event. They are not new top-level fields.</p>
+<h2 id="show-events-on-a-timeline">Show events on a timeline</h2>
+<p>The Person Timeline can show dated items from a repeated group. The Viewer needs to know which field contains the date and, optionally, which field contains the event label. These settings belong in <code>@meta@</code>. See <a href="../explore-your-data/">Three ways to explore your data</a>.</p>
+<h2 id="try-the-sample">Try the sample</h2>
+<p>Open the <a href="../../index.html?sample=en-repeated&amp;individual=I-1&amp;view=timeline">Repeated Events sample in the Viewer</a> to see separate event and residence entries, or <a href="../../samples/sample-en-repeated-events.ogf.yaml">inspect its YAML</a>.</p><nav class="article-pagination" aria-label="Learning page navigation"><a class="previous" href="../dates-and-sources/"><span>Previous</span><strong>Dates and sources</strong></a><a class="next" href="../places-and-coordinates/"><span>Next</span><strong>Places and map coordinates →</strong></a></nav></article></main></div>
+<footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
+</body></html>

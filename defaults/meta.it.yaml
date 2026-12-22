@@ -1,0 +1,85 @@
+---
+# OGF FILE METADATA (not family-history data)
+# METADATI DEL FILE OGF (non sono dati genealogici)
+# Definiscono come un visualizzatore OGF interpreta e presenta i record.
+# Configurano la visualizzazione e le mappature condivise dei campi; non contengono fatti genealogici.
+id: "@meta@"
+type: Meta
+format_version: 1
+version: 3
+language: "it"
+encoding: UTF-8
+
+# Campi predefiniti usati per identificare i record nel visualizzatore.
+individual_display_field: name
+family_display_field: "{$wife.name} & {$husband.name}"
+
+# Associa i valori di sesso registrati alle etichette e identifica quelli usati per la visualizzazione e l’albero.
+gender:
+  field: sex
+  values:
+    - M
+    - F
+    - U
+  labels:
+    M: Uomo
+    F: Donna
+    U: Sconosciuto
+  male: M
+  female: F
+
+# Media condivisi
+image_field: image_file
+image_caption: image_title
+
+# Associa i tipi di record e i campi agli eventi mostrati nell’albero genealogico.
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    birth:
+      date: birth_date
+      place: birth_place
+      event_label: Nascita
+    death:
+      date: death_date
+      place: death_place
+      event_label: Morte
+    burial:
+      date: burial_date
+      place: burial_place
+      event_label: Sepoltura
+    additional_dates: []
+    children_birth_event_label: Nascita di un figlio
+    spouse_death_event_label: Morte del coniuge
+    children_death_event_label: Morte di un figlio
+    parents_death_event_label: Morte di un genitore
+  family:
+    partners:
+      - husband
+      - wife
+    children:
+      - children
+    marriage:
+      date: marriage_date
+      place: marriage_place
+      event_label: Matrimonio
+    divorce:
+      date: divorce_date
+      event_label: Divorzio
+
+
+# Modelli per visualizzare date approssimative, incerte o altrimenti qualificate. I valori originali memorizzati restano invariati.
+date_approx: "Circa {date}"
+
+date_uncertain: "Possibilmente {date}"
+
+date_range: "Tra {start} e {end}"
+
+date_before: "Il {date} o prima"
+
+date_after: "Il {date} o dopo"
+date_calculated: "Calcolato: {date}"
+date_estimated: "Stimato: {date}"
+date_from: "Dal {date}"
+date_to: "Fino al {date}"

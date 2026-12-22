@@ -1,0 +1,85 @@
+---
+# OGF FILE METADATA (not family-history data)
+# OGF-BESTANDSMETADATA (geen genealogische gegevens)
+# Bepalen hoe een OGF-viewer records interpreteert en presenteert.
+# Ze bevatten weergave-instellingen en gedeelde veldkoppelingen, geen genealogische feiten.
+id: "@meta@"
+type: Meta
+format_version: 1
+version: 3
+language: "nl"
+encoding: UTF-8
+
+# Standaardvelden waarmee records in de viewer worden aangeduid.
+individual_display_field: name
+family_display_field: "{$wife.name} & {$husband.name}"
+
+# Koppelt opgeslagen geslachtswaarden aan labels en bepaalt welke waarden voor weergave en de stamboom worden gebruikt.
+gender:
+  field: sex
+  values:
+    - M
+    - F
+    - U
+  labels:
+    M: Man
+    F: Vrouw
+    U: Onbekend
+  male: M
+  female: F
+
+# Gedeelde media
+image_field: image_file
+image_caption: image_title
+
+# Koppelt recordtypen en velden aan gebeurtenissen die in de stamboom worden weergegeven.
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    birth:
+      date: birth_date
+      place: birth_place
+      event_label: Geboorte
+    death:
+      date: death_date
+      place: death_place
+      event_label: Overlijden
+    burial:
+      date: burial_date
+      place: burial_place
+      event_label: Begrafenis
+    additional_dates: []
+    children_birth_event_label: Geboorte van kind
+    spouse_death_event_label: Overlijden van partner
+    children_death_event_label: Overlijden van kind
+    parents_death_event_label: Overlijden van ouder
+  family:
+    partners:
+      - husband
+      - wife
+    children:
+      - children
+    marriage:
+      date: marriage_date
+      place: marriage_place
+      event_label: Huwelijk
+    divorce:
+      date: divorce_date
+      event_label: Echtscheiding
+
+
+# Sjablonen voor het weergeven van geschatte, onzekere of anderszins gekwalificeerde datums. Opgeslagen oorspronkelijke waarden blijven ongewijzigd.
+date_approx: "Ongeveer {date}"
+
+date_uncertain: "Mogelijk {date}"
+
+date_range: "Tussen {start} en {end}"
+
+date_before: "Op of vóór {date}"
+
+date_after: "Op of na {date}"
+date_calculated: "Berekend: {date}"
+date_estimated: "Geschat: {date}"
+date_from: "Vanaf {date}"
+date_to: "Tot {date}"

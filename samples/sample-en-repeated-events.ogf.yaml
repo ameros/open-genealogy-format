@@ -1,0 +1,84 @@
+---
+# Demonstrates repeated structured source occurrences. All people and events
+# in this sample are fictional and exist only to illustrate the OGF structure.
+# OGF FILE METADATA (not family-history data)
+# This document configures how an OGF file is interpreted and presented by a viewer.
+# It defines the versioned data-to-renderer contract, including shared
+# interpretation mappings and renderer-specific settings.
+# These settings do not describe people, events, or relationships themselves.
+id: "@meta@"
+type: Meta
+format_version: 1
+version: 3
+language: en
+encoding: UTF-8
+date_approx: "About {date}"
+date_uncertain: "Possibly {date}"
+date_range: "Between {start} and {end}"
+date_before: "On or before {date}"
+date_after: "On or after {date}"
+date_calculated: "Calculated {date}"
+date_estimated: "Estimated {date}"
+date_from: "From {date}"
+date_to: "Until {date}"
+gender:
+  field: sex
+  values:
+    - M
+    - F
+    - U
+  labels:
+    M: Male
+    F: Female
+    U: Unknown
+  male: M
+  female: F
+individual_display_field: name
+tree:
+  individual_type: Individual
+  family_type: Family
+  individual:
+    additional_dates:
+      - date: resi.date
+        event_label: Residence
+      - date: even.date
+        event_field: even.type
+  family:
+    partners: []
+    children: []
+---
+# FIELD DICTIONARY (not family-history data)
+# This document provides human-readable labels and optional value choices for
+# fields used in the records below. It helps OGF viewers display and edit fields
+# consistently; it does not contain genealogical facts or add data to records.
+id: "@dictionary@"
+type: Dictionary
+name: Name
+sex: Sex
+resi: Residence
+resi.date: Date
+resi.plac: Place
+even: Event
+even.type: Event type
+even.date: Date
+even.plac: Place
+even.note: Notes
+---
+id: "@I-1@"
+type: Individual
+name: Alex Example
+sex: M
+resi:
+  - date: "1900"
+    plac: London
+  - date: "1910"
+    plac: Paris
+even:
+  - type: Name Change
+    date: "1920"
+    plac: London
+    note: First fictional event occurrence
+  - type: Occupation Change
+    date: "1930"
+    plac: Paris
+    note: Second fictional event occurrence

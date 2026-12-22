@@ -1,0 +1,125 @@
+---
+# FIELD DICTIONARY (not family-history data)
+# FÄLTORDLISTA (inte släktforskningsdata)
+# Beskriver fält som används i OGF-poster. Etiketter och beskrivningar hjälper visare att visa och redigera fält.
+# Ordlistan är beskrivande och utgör inte en sluten lista över tillåtna fält.
+id: "@dictionary@"
+type: Dictionary
+
+# Namn och identitet
+name:
+  label: "Fullständigt namn — Namn som registrerat"
+  record_types:
+    - Individual
+    - Submitter
+given_name: "Förnamn — För- eller personnamn"
+surname: "Efternamn — Familjenamn"
+nickname: "Smeknamn — Informellt eller alternativt namn"
+
+# Kön
+sex: "Kön — Registrerat värde"
+
+# Födelse
+birth_date: "Födelsedatum — Datum för födelsehändelsen"
+birth_place: "Födelseort — Plats för födelsehändelsen"
+
+# Personliga egenskaper
+occupation: "Yrke — Registrerat yrke"
+education: "Utbildning — Registrerad utbildning eller kvalifikation"
+title: "Personlig titel — Registrerad personlig eller formell titel"
+
+# Händelser
+event_type: "Händelsetyp — Typ av allmän händelse"
+event_date: "Händelsedatum — Datum för en allmän händelse"
+event_place: "Händelseplats — Plats för en allmän händelse"
+event_description: "Händelsebeskrivning — Beskrivning eller anteckning om en allmän händelse"
+
+# Fakta — uppgifter om personen som inte nödvändigtvis hör till en viss händelse.
+
+# Död
+death_date: "Dödsdatum — Datum för dödshändelsen"
+death_place: "Dödsort — Plats för dödshändelsen"
+cause_of_death: "Dödsorsak — Registrerad dödsorsak"
+
+# Begravning
+burial_date: "Begravningsdatum — Datum för begravningen"
+burial_place: "Begravningsplats — Plats för begravningen"
+
+# Referenser och webb
+source_reference: "Källreferens — Referens till en källpost"
+
+# Delade medier
+image_file:
+  label: "Bildfil — Delat mediafält för personer, familjer och källor"
+  record_types:
+    - Individual
+    - Family
+    - Source
+image_title:
+  label: "Bildtext — Bildtext eller kreditering under porträttet"
+  record_types:
+    - Individual
+    - Family
+    - Source
+
+# FAMILJ
+
+# Partner och barn
+husband:
+  label: "Make"
+  record_types:
+    - Family
+wife:
+  label: "Maka"
+  record_types:
+    - Family
+children:
+  label: "Barn"
+  record_types:
+    - Family
+# Äktenskap
+marriage_date:
+  label: "Vigsel datum — Datum för vigselhändelsen"
+  record_types:
+    - Family
+marriage_place:
+  label: "Vigselplats — Plats för vigselhändelsen"
+  record_types:
+    - Family
+# Skilsmässa
+divorce:
+  label: "Skild — Registrerad skilsmässohändelse"
+  record_types:
+    - Family
+divorce_date:
+  label: "Skilsmässodatum — Datum för skilsmässan"
+  record_types:
+    - Family
+
+# KÄLLOR
+
+# Källor
+source_title:
+  label: "Källtitel — Titel på en källpost"
+  record_types:
+    - Source
+source_text:
+  label: "Källtext — Transkriberad eller tillhörande källtext"
+  record_types:
+    - Source
+
+# ARKIV
+repository_name:
+  label: "Arkivnamn — Namn på institutionen som förvarar en källa"
+  record_types:
+    - Repository
+repository_website:
+  label: "Arkivwebbplats — Arkivets webbplats"
+  record_types:
+    - Repository
+
+# UPPGIFTSLÄMNARE
+individual:
+  label: "Relaterad person — Person kopplad till denna uppgiftslämnare, om tillämpligt"
+  record_types:
+    - Submitter
