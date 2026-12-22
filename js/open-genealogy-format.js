@@ -2717,7 +2717,7 @@ function convertGedcomToOgf(gedText) {
     }
   }
   for (const [key, definition] of [...importedKeys.entries()].sort((a, b) => a[1].group - b[1].group)) {
-    const label = key.replace(/^_+/, "").replace(/_/g, " ").replace(/\\b\\w/g, c => c.toUpperCase());
+    const label = key.replace(/^_+/, "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
     dictionaryEntries.push({
       key,
       value: { label, record_types: [...definition.recordTypes] },
@@ -2729,7 +2729,7 @@ function convertGedcomToOgf(gedText) {
   for (const [path, definition] of [...nestedDictionaryPaths.entries()].sort((a, b) =>
     a[1].group - b[1].group || a[0].localeCompare(b[0]))) {
     const leaf = path.split(".").pop();
-    const label = leaf.replace(/^_+/, "").replace(/_/g, " ").replace(/\\b\\w/g, c => c.toUpperCase());
+    const label = leaf.replace(/^_+/, "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
     dictionaryEntries.push({
       key: path,
       value: { label, record_types: [...definition.recordTypes] },
