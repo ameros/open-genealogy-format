@@ -252,7 +252,7 @@
         <button id="tree-zoom-out" class="tree-icon-button" type="button" aria-label="Zoom out" title="Zoom out"><i class="icon-minus" aria-hidden="true"></i></button>
         <button id="tree-zoom-in" class="tree-icon-button" type="button" aria-label="Zoom in" title="Zoom in"><i class="icon-plus" aria-hidden="true"></i></button>
         <button id="tree-reset" class="tree-icon-button" type="button" aria-label="Focus selected person and immediate family" title="Focus selected person and immediate family"><i class="icon-focus" aria-hidden="true"></i></button>
-        <button id="tree-save-export-btn" class="tree-icon-button" type="button" aria-label="Export tree" title="Export the currently displayed tree as PDF / SVG"><i class="icon-download" aria-hidden="true"></i></button>
+        <button id="tree-save-export-btn" class="tree-icon-button" type="button" aria-label="Export tree" title="Export the currently displayed tree as PDF / SVG / YAML"><i class="icon-download" aria-hidden="true"></i></button>
         <button id="tree-show-details" class="tree-icon-button" type="button" aria-label="Show details for the selected record" title="Show details for the selected record"><i class="icon-panel-right" aria-hidden="true"></i></button>
       </div>
       <div class="tree-toolbar-generations">
@@ -437,6 +437,7 @@
         <label for="save-file-format">Format</label>
         <select id="save-file-format">
           <option value="pdf">PDF — print with photos</option>
+          <option value="yaml">OGF YAML — displayed tree</option>
         </select>
       </div>
       <div class="save-form-field" id="svg-print-options" hidden>
@@ -484,7 +485,7 @@
 <script src="js/ogf-ancestry-report.js"></script>
 <script src="js/ogf-descendants-report.js"></script>
 <script src="js/ogf-proband-report.js"></script>
-<script src="js/ogf-tree.js?v=1.12.1-switch-layout-tooltip"></script><script src="js/ogf-network.js"></script>
+<script src="js/ogf-tree.js?v=1.17.0-displayed-yaml-export"></script><script src="js/ogf-network.js"></script>
 <script src="js/ogf-timeline.js"></script>
 
 <script>

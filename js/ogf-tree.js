@@ -1095,6 +1095,9 @@
       return true;
     },
     getSelectedId: () => selectedId,
+    getVisibleRecordIds: () => graph && currentAdapter
+      ? graph.nodes().filter(id => currentAdapter.records.has(id))
+      : [],
     isAvailable: () => !pane.hidden && !!graph && graph.nodeCount() > 0 && !!inner.node()?.childElementCount,
     exportSvg: (filename, options = {}) => exportCurrentTreeSvg(filename, { ...options, includeImages: false }),
     exportPrintPdf: (filename, options = {}) => exportCurrentTreeSvg(filename, { ...options, includeImages: true })

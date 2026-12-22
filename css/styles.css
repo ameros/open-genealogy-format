@@ -2171,3 +2171,6 @@ body.source-network-open .source-network-inspector h3 {
 .relationship-picker-result:hover { background:var(--actionSoft); color:var(--onActionSoft); filter:none; }
 .relationship-picker-empty { padding:9px 10px; color:var(--muted); font-size:11px; }
 @media(max-width:760px) { .relationship-picker-chip { gap:5px; } .relationship-picker-chip button { flex-basis:26px; width:26px; min-width:26px; height:26px; } }
+
+
+/* OGV 1.17.0 — YAML export scope chooser. */

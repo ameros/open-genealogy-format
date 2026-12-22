@@ -774,6 +774,43 @@ function parseYamlStream(text){
   }return docs;
 }
 
+function collectYamlReferenceIds(value, refs = new Set()) {
+  if (typeof value === "string") {
+    (value.match(/@[^@\s]+@/g) || []).forEach(token => refs.add(token));
+  } else if (Array.isArray(value)) {
+    value.forEach(item => collectYamlReferenceIds(item, refs));
+  } else if (value && typeof value === "object") {
+    Object.values(value).forEach(item => collectYamlReferenceIds(item, refs));
+  }
+  return refs;
+}
+
+function selectDisplayedTreeDocs(docs, visibleIds, meta = {}) {
+  const sourceDocs = Array.isArray(docs) ? docs : [];
+  const docsById = new Map(sourceDocs.filter(doc => doc && doc.id != null).map(doc => [String(doc.id), doc]));
+  const tree = meta.tree || {};
+  const treeTypes = new Set([tree.individual_type || "Individual", tree.family_type || "Family"]);
+  const includedIds = new Set((visibleIds || []).map(String));
+  const pending = [...includedIds].map(id => docsById.get(id)).filter(Boolean);
+  // Follow supporting-record references, but do not expand into additional
+  // Individuals or Families outside the currently displayed tree.
+  while (pending.length) {
+    const source = pending.shift();
+    for (const token of collectYamlReferenceIds(source.map || {})) {
+      const innerId = token.slice(1, -1);
+      const target = docsById.get(token) || docsById.get(innerId);
+      if (!target || treeTypes.has(target.type) || includedIds.has(String(target.id))) continue;
+      includedIds.add(String(target.id));
+      pending.push(target);
+    }
+  }
+  return sourceDocs.filter(doc => doc && (
+    doc.type === "Meta" || doc.type === "Dictionary" ||
+    String(doc.id) === "@meta@" || String(doc.id) === "@dictionary@" ||
+    includedIds.has(String(doc.id))
+  ));
+}
+
 function serializeYamlStream(docs){
   return docs.map(doc=>{const out=["---"];let prevGroup=null;for(const entry of doc.entries){if(prevGroup!==null&&entry.group!==prevGroup)out.push("");prevGroup=entry.group;if(entry.value===null||entry.value===undefined)out.push(entry.key+":");else appendYamlNestedValue(out,entry.key,entry.value);}return out.join("\n");}).join("\n")+"\n";
 }
@@ -3602,18 +3639,37 @@ document.getElementById("yaml-open-action")?.addEventListener("click", () => {
   closeYamlMenu();
   document.getElementById("yaml-input")?.click();
 });
-document.getElementById("yaml-download-action")?.addEventListener("click", () => {
-  const yaml = document.getElementById("yaml-editor")?.value || "";
+function getSelectedYamlSource(docs) {
+  const source = document.getElementById("yaml-editor")?.value || "";
+  const originalById = new Map();
+  for (const chunk of source.split(/^---\s*$/gm)) {
+    const parsed = parseYamlStream(chunk);
+    if (parsed.length === 1 && parsed[0].id) originalById.set(String(parsed[0].id), chunk);
+  }
+  return docs.map(doc => {
+    const original = originalById.get(String(doc.id));
+    return original !== undefined
+      ? `---\n${original.replace(/^\s*\n/, "")}`.trimEnd()
+      : serializeYamlStream([doc]).trimEnd();
+  }).join("\n") + "\n";
+}
+
+function downloadYamlFile(yaml, filename) {
   const blob = new Blob([yaml], { type: "text/yaml;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
-  const sampleName = (currentSampleSourcePath || "").split("/").pop()?.replace(/\.ogf\.ya?ml$/i, "");
   anchor.href = url;
-  anchor.download = `${sampleName || "family-tree"}.ogf.yaml`;
+  anchor.download = filename;
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+document.getElementById("yaml-download-action")?.addEventListener("click", () => {
+  const yaml = document.getElementById("yaml-editor")?.value || "";
+  const sampleName = (currentSampleSourcePath || "").split("/").pop()?.replace(/\.ogf\.ya?ml$/i, "");
+  downloadYamlFile(yaml, normalizedExportName(sampleName || "family-tree", ".ogf.yaml"));
   closeYamlMenu();
 });
 document.addEventListener("click", event => {
@@ -4065,18 +4121,21 @@ function normalizedExportName(rawName, extension) {
 function updateSaveFormatHelp() {
   const format = saveFileFormat.value;
   const isPdf = format === "pdf";
+  const isYaml = format === "yaml";
   if (svgPrintOptions) svgPrintOptions.hidden = !isPdf;
   saveFormatHelp.textContent = isPdf
     ? (window.OGFTree?.isAvailable?.()
       ? "Opens a print layout with the rendered tree and photographs. Choose Fit to one page or Actual size; the browser print dialog saves the PDF."
       : "PDF export is available when the tree view is open and a tree has been rendered. Open the tree view first.")
-    : "Saves the complete OGF project, including records, dictionary and metadata.";
-  if (isPdf) saveFileName.placeholder = "family-tree";
+    : isYaml
+      ? "Downloads a self-contained OGF fragment containing the records in the displayed tree, metadata, dictionary and linked supporting records."
+      : "Saves the complete OGF project, including records, dictionary and metadata.";
+  if (isPdf || isYaml) saveFileName.placeholder = isYaml ? "family-tree-displayed" : "family-tree";
 }
 
 function openSaveModal() {
-  // YAML download is available from the YAML toolbar menu. This dialog is
-  // reserved for tree PDF export; SVG remains under Advanced export formats.
+  // The tree-view export dialog uses the current rendered tree for PDF, YAML
+  // and advanced SVG exports. The general project menu retains full YAML only.
   saveFileFormat.value = "pdf";
   updateSaveFormatHelp();
   saveModal?.classList.add("open");
@@ -4100,7 +4159,8 @@ async function runTreeExport(format) {
     return;
   }
   const isPdf = format === "pdf";
-  const filename = normalizedExportName(saveFileName.value, isPdf ? ".pdf" : ".svg");
+  const isYaml = format === "yaml";
+  const filename = normalizedExportName(saveFileName.value, isPdf ? ".pdf" : isYaml ? ".ogf.yaml" : ".svg");
   // Open synchronously from the click handler so popup blockers do not
   // prevent the browser's native print-to-PDF workflow.
   const printWindow = isPdf ? window.open("about:blank", "_blank") : null;
@@ -4108,9 +4168,17 @@ async function runTreeExport(format) {
     saveFormatHelp.textContent = "The print window was blocked. Allow pop-ups for this OGF site and try again.";
     return;
   }
-  const trigger = isPdf ? confirmSaveButton : advancedSvgButton;
+  const trigger = isPdf || isYaml ? confirmSaveButton : advancedSvgButton;
   try {
     if (trigger) trigger.disabled = true;
+    if (isYaml) {
+      const visibleIds = window.OGFTree.getVisibleRecordIds?.() || [];
+      if (!visibleIds.length) throw new Error("The displayed Family Tree has no records to export.");
+      const docs = selectDisplayedTreeDocs(state.docs, visibleIds, state.meta);
+      downloadYamlFile(getSelectedYamlSource(docs), filename);
+      closeSaveModal();
+      return;
+    }
     const exportOptions = {
       pageSize: svgPageSize?.value || "A1",
       orientation: svgPageOrientation?.value || "landscape",
@@ -4133,7 +4201,7 @@ async function runTreeExport(format) {
 advancedSvgButton?.addEventListener("click", () => runTreeExport("svg"));
 
 confirmSaveButton?.addEventListener("click", () => {
-  runTreeExport("pdf");
+  runTreeExport(saveFileFormat?.value || "pdf");
 });
 
 document.addEventListener("keydown", event => {
