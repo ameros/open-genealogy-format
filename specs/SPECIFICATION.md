@@ -1,7 +1,7 @@
 # Open Genealogy Format — Specification
 
 **Status:** Stable release  
-**Version:** 1.5.0
+**Version:** 1.6.0
 
 ## 1. Purpose
 
@@ -257,6 +257,41 @@ identifier style is used, each identifier must be unique within the project.
 Existing identifiers—including imported GEDCOM identifiers—must be preserved
 exactly. When importing data, applications must not rename records or rewrite
 the references that point to them.
+
+#### Recommended identifier generation
+
+The record's `type` field is authoritative. Applications must not infer or
+change a record's type from its identifier prefix.
+
+When creating a record in an existing project, an application should try to
+recognize the numeric-suffix convention already used by records of that type.
+If the pattern is consistent, the new identifier should retain its prefix,
+separator, reference delimiters and numeric zero-padding, and use the next
+number after the highest existing suffix for that type. The number of records
+must not be used as the next number: gaps may be intentional or left by deleted
+records. Identifiers already present in the project must never be reused.
+
+If the type has no recognizable pattern, the application may infer a shared
+type-name or GEDCOM-style convention from other record types when that
+convention is clear. If the existing identifiers are absent, opaque or
+ambiguous, the recommended fallback is the GEDCOM-inspired convention:
+
+| OGF record type | Prefix | Example |
+|---|---|---|
+| Individual | `I` | `@I1@` |
+| Family | `F` | `@F1@` |
+| Source | `S` | `@S1@` |
+| Repository | `R` | `@R1@` |
+| Submitter | `U` | `@U1@` |
+
+The `@...` delimiters are part of the identifier in this convention, matching
+the familiar GEDCOM cross-reference form. The reserved `@meta@` and
+`@dictionary@` identifiers are fixed configuration records, not generated
+genealogical record IDs.
+
+This is a generation recommendation, not a closed identifier grammar. OGF
+identifiers remain opaque strings; importers and editors must preserve valid
+existing identifiers even when they do not match any listed pattern.
 
 
 ### 5.2 References
