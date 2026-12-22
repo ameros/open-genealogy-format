@@ -89,6 +89,15 @@ the GEDCOM-inspired prefixes described in the OGF specification. This affects
 only newly created records and never renumbers imported records or their
 references.
 
+After import, the Viewer does not rewrite these identifiers. When a user creates
+a new record, it examines the imported IDs for a consistent numeric-suffix
+pattern for that record type and continues it from the highest existing
+number. If the type has no clear pattern, the Viewer uses a recognizable
+project-wide convention when one can be inferred; otherwise it falls back to
+the GEDCOM-inspired prefixes described in the OGF specification. This affects
+only newly created records and never renumbers imported records or their
+references.
+
 ## 5. Preserving GEDCOM hierarchy and repeated occurrences
 
 GEDCOM uses hierarchical levels. The importer preserves source tag names and
