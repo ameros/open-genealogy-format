@@ -2677,46 +2677,64 @@ function convertGedcomToOgf(gedText) {
     { key: "id", value: "@dictionary@", group: 0 },
     { key: "type", value: "Dictionary", group: 0 }
   ];
+  // Keep the source-derived keys unchanged, while recording every record type
+  // in which each field occurs. The Add Field picker uses this metadata only
+  // for suggestions; it does not validate or rewrite imported records.
   const importedKeys = new Map();
+  function collectImportedField(map, key, importedGroup, recordType) {
+    let definition = map.get(key);
+    if (!definition) {
+      definition = { group: importedGroup, recordTypes: new Set() };
+      map.set(key, definition);
+    }
+    definition.recordTypes.add(recordType);
+  }
   for (const recordDoc of emittedRecordDocs) {
     for (const entry of recordDoc.entries) {
       if (entry.key === "id" || entry.key === "type") continue;
-      if (!importedKeys.has(entry.key)) {
-        importedKeys.set(entry.key, entry.group);
-      }
+      collectImportedField(importedKeys, entry.key, entry.group, recordDoc.type);
     }
   }
   const nestedDictionaryPaths = new Map();
-  function collectNestedDictionaryPaths(value, parentPath, importedGroup) {
+  function collectNestedDictionaryPaths(value, parentPath, importedGroup, recordType) {
     if (Array.isArray(value)) {
-      for (const item of value) collectNestedDictionaryPaths(item, parentPath, importedGroup);
+      for (const item of value) collectNestedDictionaryPaths(item, parentPath, importedGroup, recordType);
       return;
     }
     if (!value || typeof value !== "object") return;
     for (const [childKey, childValue] of Object.entries(value)) {
       const path = `${parentPath}.${childKey}`;
-      if (!nestedDictionaryPaths.has(path)) nestedDictionaryPaths.set(path, importedGroup);
-      collectNestedDictionaryPaths(childValue, path, importedGroup);
+      collectImportedField(nestedDictionaryPaths, path, importedGroup, recordType);
+      collectNestedDictionaryPaths(childValue, path, importedGroup, recordType);
     }
   }
   for (const recordDoc of emittedRecordDocs) {
     for (const entry of recordDoc.entries) {
       if (entry.key === "id" || entry.key === "type") continue;
       if (entry.value && typeof entry.value === "object") {
-        collectNestedDictionaryPaths(entry.value, entry.key, entry.group);
+        collectNestedDictionaryPaths(entry.value, entry.key, entry.group, recordDoc.type);
       }
     }
   }
-  for (const [key, importedGroup] of [...importedKeys.entries()].sort((a, b) => a[1] - b[1])) {
+  for (const [key, definition] of [...importedKeys.entries()].sort((a, b) => a[1].group - b[1].group)) {
     const label = key.replace(/^_+/, "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-    dictionaryEntries.push({ key, value: label, group: importedGroup });
+    dictionaryEntries.push({
+      key,
+      value: { label, record_types: [...definition.recordTypes] },
+      group: definition.group
+    });
   }
   // Nested paths provide one reusable definition per child field, independent
   // of how many repeated occurrences exist. They are not top-level record keys.
-  for (const [path, importedGroup] of [...nestedDictionaryPaths.entries()].sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]))) {
+  for (const [path, definition] of [...nestedDictionaryPaths.entries()].sort((a, b) =>
+    a[1].group - b[1].group || a[0].localeCompare(b[0]))) {
     const leaf = path.split(".").pop();
     const label = leaf.replace(/^_+/, "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-    dictionaryEntries.push({ key: path, value: label, group: importedGroup });
+    dictionaryEntries.push({
+      key: path,
+      value: { label, record_types: [...definition.recordTypes] },
+      group: definition.group
+    });
   }
   // Value-choice definitions are OGF presentation metadata, not GEDCOM facts.
   // Keep standard sex labels only when imported records actually use GEDCOM SEX.

@@ -25,7 +25,58 @@ assert.equal(isDictionaryFieldAvailableForRecordType({ recordTypes: ["Family"] }
 assert.ok(viewerAppSourceForHelper.includes("definition?.record_types"), "dictionary object definitions expose optional record_types metadata");
 assert.ok(viewerAppSourceForHelper.includes('const raw = String(definition ? (definition.label ?? "") : (e.value ?? ""))'), "dictionary labels are read from structured definitions instead of stringifying objects");
 assert.ok(viewerAppSourceForHelper.includes("raw.split(/\\s+[—–-]\\s+/)"), "dictionary labels and descriptions split on whitespace-surrounded dashes");
+
 assert.ok(/recordTypes,\s*values: valuesEntry/.test(viewerAppSourceForHelper), "parsed dictionary entries retain their record-type guidance");
+
+// Exercise the real GEDCOM converter, not just the record-type filter. Fields
+// shared by records must advertise every source record type in the generated
+// dictionary, while source-specific fields must remain scoped to their type.
+const gedcomConverterStart = viewerAppSourceForHelper.indexOf("function convertGedcomToOgf(");
+const gedcomConverterEnd = viewerAppSourceForHelper.indexOf("\n}\n\n// Batch Key Replacer Logic", gedcomConverterStart);
+assert.ok(gedcomConverterStart >= 0 && gedcomConverterEnd > gedcomConverterStart, "GEDCOM converter is available for import regressions");
+const convertGedcomToOgf = vm.runInNewContext(
+  `${viewerAppSourceForHelper.slice(gedcomConverterStart, gedcomConverterEnd + 2)}\nconvertGedcomToOgf`,
+  { serializeYamlStream: docs => JSON.stringify(docs), state: { meta: {} } }
+);
+const importedGedcom = convertGedcomToOgf(`0 HEAD
+1 SOUR Test
+0 @I1@ INDI
+1 NAME John /Doe/
+1 SOUR @S1@
+1 EVEN
+2 TYPE Military
+2 DATE 1944
+1 EVEN
+2 TYPE Civil
+2 DATE 1945
+0 @I2@ INDI
+1 NAME Jane /Doe/
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 MARR
+2 DATE 1940
+1 SOUR @S1@
+0 @S1@ SOUR
+1 TITL Census register
+0 TRLR`);
+const importedDocs = JSON.parse(importedGedcom);
+const importedDictionary = importedDocs.find(doc => doc.id === "@dictionary@");
+const importedDefinitions = Object.fromEntries(importedDictionary.entries.map(entry => [entry.key, entry.value]));
+assert.deepEqual(Array.from(importedDefinitions.name.record_types), ["Individual"], "Individual-only GEDCOM fields are scoped to Individual");
+assert.deepEqual(Array.from(importedDefinitions.husb.record_types), ["Family"], "Family relationship fields are scoped to Family");
+assert.deepEqual(Array.from(importedDefinitions.marr_date.record_types), ["Family"], "Family event fields are scoped to Family");
+assert.deepEqual(Array.from(importedDefinitions.titl.record_types), ["Source"], "Source fields are scoped to Source");
+assert.deepEqual(
+  Array.from(importedDefinitions.sour.record_types).sort(),
+  ["Family", "Individual"],
+  "a GEDCOM field used by multiple record types advertises all of them"
+);
+assert.deepEqual(
+  Array.from(importedDefinitions["even.type"].record_types),
+  ["Individual"],
+  "nested dictionary paths retain the type of the record containing them"
+);
 
 // Dictionary editor interactions and saved output are covered by Playwright in test-browser-smoke.js.\n// Keep this file focused on parser and data-transformation behaviour.
 

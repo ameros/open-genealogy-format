@@ -1,3 +1,8 @@
+## [1.16.4] - Unreleased
+
+### Fixed
+- Fixed GEDCOM-generated dictionary entries to retain every record type in which each imported field occurs. Shared fields are now suggested for all applicable record types, including Family, Source, Repository, and Submitter, without changing imported keys or record data.
+
 ## [1.16.3] - Unreleased
 
 ### Fixed
