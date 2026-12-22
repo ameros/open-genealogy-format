@@ -1,3 +1,8 @@
+## [1.18.0] - Unreleased
+
+### Added
+- Added consistent new-record identifier generation: the Viewer follows a recognizable per-type numeric-suffix convention already present in imported GEDCOM or YAML data, preserving its prefix, delimiters and zero-padding. When no reliable pattern can be inferred, it uses GEDCOM-inspired prefixes (`@I1@`, `@F1@`, `@S1@`, `@R1@`, `@U1@`). Existing identifiers and references remain unchanged.
+
 ## [1.17.0] - Unreleased
 
 ### Added
