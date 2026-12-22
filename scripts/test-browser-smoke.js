@@ -384,7 +384,7 @@ async function run() {
     const refs = value => {
       if (Array.isArray(value)) return value.flatMap(refs);
       if (value && typeof value === "object") return Object.values(value).flatMap(refs);
-      return [...String(value ?? "").matchAll(/@([^@\s]+)@/g)].map(match => match[1]);
+      return [...String(value ?? "").matchAll(/@([^@\\s]+)@/g)].map(match => match[1]);
     };
     const spouseId = docs.filter(doc => doc.type === familyType)
       .find(doc => refs(partnerFields.flatMap(key => doc.map?.[key] ?? [])).includes(probandId));
@@ -807,7 +807,7 @@ async function run() {
     "Both ancestor and descendant branch headings must be inside their first person card.");
   const printBreakRules = await combinedPage.locator("style").evaluateAll(nodes =>
     nodes.map(node => node.textContent).join("\\n"));
-  assert.doesNotMatch(printBreakRules, /break-after:\s*page;\s*page-break-after:\s*always/,
+  assert.doesNotMatch(printBreakRules, /break-after:\\s*page;\\s*page-break-after:\\s*always/,
     "Family book cards must not force a new page after every record pair.");
   const combinedTocBranchCoverage = await combinedPage.locator(".combined-branch").evaluateAll(nodes => {
     const tocPeople = new Set([...document.querySelectorAll(".combined-toc a[href^='#person-']")]
