@@ -417,7 +417,7 @@ assert.ok(viewerApp.includes('spouse_death_event_label: \"Death of spouse\"') &&
 
 // OGF 1.4.1 generated identifiers are type-qualified plain IDs; references
 // are explicitly delimited and both new and imported IDs remain resolvable.
-assert.ok(viewerApp.includes('Individual: "individual"') && viewerApp.includes('Family: "family"') && viewererAppHasReferenceFallback(), "new records use descriptive IDs and reference links resolve plain-ID targets");
+assert.ok(viewerApp.includes("window.OGFRecordIds.nextRecordId(type, state.docs, idCounters)") && viewererAppHasReferenceFallback(), "new records use the shared ID helper and reference links resolve wrapped or plain-ID targets");
 assert.ok(viewerApp.includes('reference.slice(1, -1) === targetId') && viewerApp.includes('reference === targetId'), "Referenced In backlinks match @plain-id@ references and legacy exact IDs");
 assert.ok(viewerApp.includes('blDiv.innerHTML = `<h4>Incoming references</h4>') && viewerApp.includes('`${formatKeyLabel(bl.key)}: ${getRecordTitle(bl.from, docMap)}`'), "incoming reference labels use neutral colon separators rather than English prepositions");
 assert.ok(viewerApp.includes('`📍 Google Maps: ${label}`') && !viewerApp.includes('Open coordinates in Google Maps'), "coordinate links use a neutral label-value construction");
