@@ -456,6 +456,37 @@ assert.equal(nextRecordId("Family"), "family-5", "Family sequence is independent
 assert.equal(nextRecordId("Source"), "source-1", "Source sequence starts independently");
 assert.equal(nextRecordId("Individual"), "individual-4", "deleted or previously allocated IDs are not reused in-session");
 const treeSource = fs.readFileSync(path.join(__dirname, "../js/ogf-tree.js"), "utf8");
+assert.ok(treeSource.includes("getVisibleRecordIds: () => graph && currentAdapter"), "Family Tree exposes IDs in its latest rendered graph");
+assert.ok(!viewerHtml.includes('id="yaml-export-modal"') && viewerHtml.includes('<option value="yaml">OGF YAML — displayed tree</option>'), "displayed-tree YAML is offered in the Family Tree export dialog, not the general project menu");
+assert.ok(viewerApp.includes('downloadYamlFile(yaml, filename)') && viewerApp.includes('downloadYamlFile(getSelectedYamlSource(docs), filename)'), "general YAML download and displayed-tree YAML export use separate scopes");
+const yamlSelectionStart = viewerApp.indexOf("function collectYamlReferenceIds(");
+const yamlSelectionEnd = viewerApp.indexOf("\nfunction serializeYamlStream(", yamlSelectionStart);
+assert.ok(yamlSelectionStart >= 0 && yamlSelectionEnd > yamlSelectionStart, "displayed-tree YAML selection helpers are present");
+const yamlSelectionHelpers = vm.runInNewContext(
+  `${viewerApp.slice(yamlSelectionStart, yamlSelectionEnd)}\n({ collectYamlReferenceIds, selectDisplayedTreeDocs })`,
+  { Set, Map, Array, Object, String }
+);
+const exportFixture = [
+  { id: "@meta@", type: "Meta", map: {} },
+  { id: "@dictionary@", type: "Dictionary", map: {} },
+  { id: "@P1@", type: "Individual", map: { source: "@S1@" } },
+  { id: "@F1@", type: "Family", map: { husband: "@P1@", children: ["@P2@"] } },
+  { id: "@P2@", type: "Individual", map: { name: "Displayed child" } },
+  { id: "@S1@", type: "Source", map: { repository: "@R1@", cited_person: "@P9@" } },
+  { id: "@R1@", type: "Repository", map: { name: "Archive" } },
+  { id: "@P9@", type: "Individual", map: { name: "Outside person" } },
+  { id: "@F9@", type: "Family", map: { husband: "@P9@" } }
+];
+const displayedExportDocs = yamlSelectionHelpers.selectDisplayedTreeDocs(
+  exportFixture, ["@P1@", "@F1@", "@P2@"],
+  { tree: { individual_type: "Individual", family_type: "Family" } }
+);
+assert.deepEqual(
+  displayedExportDocs.map(doc => doc.id),
+  ["@meta@", "@dictionary@", "@P1@", "@F1@", "@P2@", "@S1@", "@R1@"],
+  "displayed-tree YAML export includes configuration and linked support records without expanding to outside family branches"
+);
+
 const timelineSource = fs.readFileSync(path.join(__dirname, "../js/ogf-timeline.js"), "utf8");
 assert.ok(treeSource.includes("icon:'♥'") && treeSource.includes("icon:'🕊'"), 'tree event markers use lightweight text glyphs for birth and the new dove');
 assert.ok(treeSource.includes("icon:'⚭'") && treeSource.includes("text:marriageDate") && !treeSource.includes("icon:'⚮'"), 'Family Tree nodes show the marriage date without place or divorce details');
@@ -552,7 +583,7 @@ const lucideCss = fs.readFileSync(path.join(__dirname, '../css/lucide-icons.css'
 assert.ok(['git-branch','focus','panel-right','minus'].every(name => lucideCss.includes(`.icon-${name}::before`)), "all added tree toolbar Lucide glyphs are mapped in the local font CSS");
 assert.ok(treeSource.includes("button.title = 'Switch the layout';") && treeSource.includes("button.setAttribute('aria-label', button.title);"), "orientation control uses one fixed, neutral tooltip");
 assert.ok(treeSource.includes("orientation.value = orientation.value === 'horizontal' ? 'vertical' : 'horizontal';") && treeSource.includes("orientation.dispatchEvent(new Event('change', { bubbles: true }));"), "orientation button still switches the selected layout and triggers a redraw");
-assert.ok(viewerHtml.includes('ogf-tree.js?v=1.12.1-switch-layout-tooltip') && treeToolbarMarkup.includes('title="Switch the layout"'), "tree tooltip markup and script cache version are updated");
+assert.ok(viewerHtml.includes('ogf-tree.js?v=1.17.0-displayed-yaml-export') && treeToolbarMarkup.includes('title="Switch the layout"'), "tree tooltip markup and script cache version are updated");
 assert.ok(treeSource.includes("const icon = horizontal ? 'icon-network' : 'icon-git-branch';"), "orientation button shows the alternative layout icon rather than the current layout icon");
 assert.ok(viewerCss.includes('.tree-toolbar-generations { display:flex;') && viewerCss.includes('main.tree-mode #tree-pane .tree-toolbar-generations { order:3; flex:1 0 100%'), "mobile tree toolbar uses a deliberate second row for generation selectors");
 assert.ok(viewerCss.includes('main.tree-mode .tree-context-toolbar .tree-toolbar-close { order:4; margin-left:auto; align-self:center; }'), "mobile tree close control shares the generation-selector row and aligns to the right");

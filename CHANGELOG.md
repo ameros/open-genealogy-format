@@ -1,3 +1,8 @@
+## [1.17.0] - Unreleased
+
+### Added
+- Kept the general YAML download as a direct full-project export, and added an OGF YAML option to the Family Tree export dialog. The tree fragment follows the currently displayed records and retains metadata, dictionary definitions and linked supporting records without expanding into unrelated Individual or Family branches.
+
 ## [1.16.4] - Unreleased
 
 ### Fixed

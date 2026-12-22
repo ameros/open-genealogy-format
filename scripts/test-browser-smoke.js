@@ -143,6 +143,74 @@ async function run() {
   assert.ok(await card.locator('a[href*="google.com/maps"]').count() > 0,
     "The selected Individual card should expose its mapped burial place.");
   console.log("Browser smoke: Viewer sample loading, JFK deep link, local portrait and map link passed.");
+  // General project export downloads the full YAML directly, without a scope modal.
+  const originalYaml = await page.locator("#yaml-editor").inputValue();
+  await page.locator("#export-menu-btn").click();
+  const [fullDownload] = await Promise.all([
+    page.waitForEvent("download"),
+    page.locator("#export-yaml-action").click()
+  ]);
+  assert.equal(fs.readFileSync(await fullDownload.path(), "utf8"), originalYaml,
+    "The general YAML action downloads the complete original project stream.");
+  assert.equal(await page.locator("#yaml-export-modal").count(), 0,
+    "The general YAML download does not open a scope-selection dialog.");
+
+  // Switch into the Family Tree workspace before testing its contextual export.
+  await page.goto(baseUrl + "/index.html?sample=en-gedcom&individual=I1604&view=tree", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => {
+    const svg = document.getElementById("ogf-tree-svg");
+    return document.querySelector("main")?.classList.contains("tree-mode") &&
+      !!svg && svg.querySelectorAll("g.node").length > 0 &&
+      (window.OGFTree?.getVisibleRecordIds?.().length || 0) > 0;
+  }, { timeout: 30000 });
+
+  // Tree-context export offers the currently rendered subgraph as OGF YAML.
+  await page.locator("#tree-save-export-btn").click();
+  const treeExportModal = page.locator("#save-modal");
+  await treeExportModal.waitFor({ state: "visible" });
+  assert.equal(await page.locator("#save-file-format").inputValue(), "pdf",
+    "PDF remains the default tree export format.");
+  await page.locator("#save-file-format").selectOption("yaml");
+  await page.waitForFunction(() => document.getElementById("svg-print-options")?.hidden === true);
+  assert.match(await page.locator("#save-format-help").innerText(), /displayed tree/i);
+  const [treeDownload] = await Promise.all([
+    page.waitForEvent("download"),
+    page.locator("#confirm-save-btn").click()
+  ]);
+  const treeYaml = fs.readFileSync(await treeDownload.path(), "utf8");
+  assert.ok(treeYaml.length < originalYaml.length,
+    "Displayed-tree YAML contains fewer records than the complete project.");
+  assert.ok(treeYaml.includes('id: "@meta@"') && treeYaml.includes('id: "@dictionary@"'),
+    "Displayed-tree YAML retains metadata and dictionary documents.");
+  assert.ok(treeYaml.includes("@I1604@"), "Displayed-tree YAML retains the selected proband.");
+  assert.equal(await page.locator("#yaml-export-displayed").count(), 0,
+    "Tree export uses the shared format selector rather than a second YAML scope dialog.");
+  console.log("Browser smoke: full-project YAML download and displayed-tree YAML export passed.");
+
+  // Descendant depth must add another real generation, not merely redraw the
+  // same one-generation tree. This GEDCOM sample has a known three-generation
+  // chain: Janet Norton Lee -> Jacqueline Kennedy -> Caroline Kennedy.
+  await page.goto(baseUrl + "/index.html?sample=en-gedcom&individual=I1615&view=tree", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => {
+    const ids = window.OGFTree?.getVisibleRecordIds?.() || [];
+    return document.querySelector("main")?.classList.contains("tree-mode") &&
+      ids.includes("@I1615@") && ids.includes("@I1605@");
+  }, { timeout: 30000 });
+  const oneDescendantGeneration = await page.evaluate(() => window.OGFTree.getVisibleRecordIds());
+  assert.ok(oneDescendantGeneration.includes("@I1605@"),
+    "Descendants=1 should include the selected person's child.");
+  assert.ok(!oneDescendantGeneration.includes("@I1611@"),
+    "Descendants=1 should not include a grandchild.");
+  await page.locator("#tree-child-generations").selectOption("2");
+  await page.waitForFunction(() => (window.OGFTree?.getVisibleRecordIds?.() || []).includes("@I1611@"), { timeout: 10000 });
+  const twoDescendantGenerations = await page.evaluate(() => window.OGFTree.getVisibleRecordIds());
+  assert.ok(twoDescendantGenerations.includes("@I1611@"),
+    "Descendants=2 should include the grandchild in the next generation.");
+  assert.ok(twoDescendantGenerations.length > oneDescendantGeneration.length,
+    "Increasing descendant depth should expand the rendered tree.");
+  console.log("Browser smoke: Family Tree descendant generation control expands to grandchildren.");
+
+
   
   // Dictionary editor: exercise real user actions rather than checking HTML
   // source fragments. A new field must belong to the section where it was added,
