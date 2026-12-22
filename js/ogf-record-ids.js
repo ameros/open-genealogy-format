@@ -14,7 +14,7 @@
   });
 
   function parseNumericId(id) {
-    const match = String(id ?? "").trim().match(/^(@)?(.*?)(\\d+)(@)?$/);
+    const match = String(id ?? "").trim().match(/^(@)?(.*?)(\d+)(@)?$/);
     if (!match || match[1] !== match[4]) return null;
     return {
       prefix: match[2],
@@ -68,10 +68,15 @@
     const gedcomEvidence = parsed.filter(({ type, pattern }) =>
       GEDCOM_PREFIXES[type] &&
       pattern.prefix === GEDCOM_PREFIXES[type] &&
-      pattern.leading === "@" &&
-      pattern.trailing === "@"
+      pattern.leading === pattern.trailing
     );
-    if (gedcomEvidence.length) return { kind: "gedcom" };
+    const gedcomStyles = new Set(gedcomEvidence.map(({ pattern }) =>
+      `${pattern.leading}|${pattern.trailing}`
+    ));
+    if (gedcomStyles.size === 1 && gedcomEvidence.length) {
+      const pattern = gedcomEvidence[0].pattern;
+      return { kind: "gedcom", leading: pattern.leading, trailing: pattern.trailing };
+    }
 
     const fullNameEvidence = parsed
       .map(item => ({ ...item, details: getTypeNamePrefixDetails(item.type, item.pattern.prefix) }))
@@ -102,7 +107,22 @@
 
     if (typed.length) {
       const signatures = new Set(typed.map(patternSignature));
-      if (signatures.size !== 1) return null;
+      if (signatures.size !== 1) {
+        const global = inferGlobalConvention(docs);
+        if (global?.kind === "gedcom" && GEDCOM_PREFIXES[type]) {
+          return { prefix: GEDCOM_PREFIXES[type], leading: global.leading, trailing: global.trailing, width: 1 };
+        }
+        if (global?.kind === "type-name") {
+          return {
+            prefix: applyCase(getTypeSlug(type), global.casing) + global.separator,
+            leading: global.leading,
+            trailing: global.trailing,
+            width: 1
+          };
+        }
+        const prefix = GEDCOM_PREFIXES[type] || getTypeSlug(type);
+        return { prefix, leading: "@", trailing: "@", width: 1 };
+      }
       const pattern = typed[0];
       return {
         prefix: pattern.prefix,
@@ -116,8 +136,8 @@
     if (global?.kind === "gedcom" && GEDCOM_PREFIXES[type]) {
       return {
         prefix: GEDCOM_PREFIXES[type],
-        leading: "@",
-        trailing: "@",
+        leading: global.leading,
+        trailing: global.trailing,
         width: 1
       };
     }
