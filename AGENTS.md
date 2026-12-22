@@ -83,8 +83,11 @@ Skills contain the repeatable procedures. This file defines when they are requir
 
 - Every record is a top-level YAML document. `id` and `type` are the only
   reserved structural keys; all other field names are open vocabulary.
-- Preserve IDs and references exactly. Never renumber IDs, strip delimiters,
-  replace references with names, or break individual/family relationships.
+- Preserve existing IDs and references exactly. Never renumber imported IDs,
+  strip delimiters, replace references with names, or break relationships.
+- When creating new records, continue a recognizable per-type numeric ID pattern;
+  if it cannot be inferred safely, use the GEDCOM-inspired prefixes documented
+  in the specification. The explicit `type` field remains authoritative.
 - Preserve unknown fields, original source values and meaningful order. Do not
   infer facts, enrich data, translate values or normalize source data destructively.
 - Keep stored data separate from presentation and interpretation.
