@@ -110,7 +110,18 @@
       if (signatures.size !== 1) {
         const global = inferGlobalConvention(docs);
         if (global?.kind === "gedcom" && GEDCOM_PREFIXES[type]) {
-          return { prefix: GEDCOM_PREFIXES[type], leading: global.leading, trailing: global.trailing, width: 1 };
+          const prefix = GEDCOM_PREFIXES[type];
+          const leading = global.leading;
+          const trailing = global.trailing;
+          const matchingWidths = typed
+            .filter(item => item.prefix === prefix && item.leading === leading && item.trailing === trailing)
+            .map(item => item.width);
+          return {
+            prefix,
+            leading,
+            trailing,
+            width: matchingWidths.length ? Math.max(...matchingWidths) : 1
+          };
         }
         if (global?.kind === "type-name") {
           return {
@@ -175,6 +186,7 @@
     let highest = Number(counters[counterKey] || 0);
 
     for (const doc of records) {
+      if (String(doc?.type) !== String(type)) continue;
       const existing = parseNumericId(doc?.id);
       if (!existing || patternSignature(existing) !== patternSignature(pattern)) continue;
       highest = Math.max(highest, existing.number);
