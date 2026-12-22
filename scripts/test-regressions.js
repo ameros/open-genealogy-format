@@ -445,16 +445,47 @@ assert.ok(viewerApp.includes("option.label = choiceLabel"), "relationship autoco
 assert.ok(!viewerApp.includes("option.label = reference"), "relationship autocomplete does not expose @ID@ as the suggestion label");
 assert.ok(!viewerApp.includes("/(?:^|_)id$/"), "relationship detection does not infer semantics from _id suffixes");
 function viewererAppHasReferenceFallback() { return viewerApp.includes('docMap[token] || docMap[innerId]'); }
-const idGeneratorStart = viewerApp.indexOf("function nextRecordId(type) {");
-const idGeneratorEnd = viewerApp.indexOf("\n}", idGeneratorStart);
-assert.ok(idGeneratorStart >= 0 && idGeneratorEnd > idGeneratorStart, "record ID generator is present");
-const nextRecordId = vm.runInNewContext(
-  `const idCounters = Object.create(null); const state = { docs: [{id: "individual-2"}, {id: "@I3@"}, {id: "family-4"}] }; ${viewerApp.slice(idGeneratorStart, idGeneratorEnd + 2)}; nextRecordId`,
-);
-assert.equal(nextRecordId("Individual"), "individual-3", "Individual sequence scans existing plain IDs without confusing GEDCOM IDs");
-assert.equal(nextRecordId("Family"), "family-5", "Family sequence is independent");
-assert.equal(nextRecordId("Source"), "source-1", "Source sequence starts independently");
-assert.equal(nextRecordId("Individual"), "individual-4", "deleted or previously allocated IDs are not reused in-session");
+const recordIdHelpers = require("../js/ogf-record-ids.js");
+const gedcomIdCounters = Object.create(null);
+const gedcomIds = [
+  { id: "@I2@", type: "Individual" }, { id: "@I9@", type: "Individual" },
+  { id: "@F4@", type: "Family" }, { id: "@S12@", type: "Source" },
+  { id: "@R3@", type: "Repository" }, { id: "@U2@", type: "Submitter" }
+];
+assert.equal(recordIdHelpers.nextRecordId("Individual", gedcomIds, gedcomIdCounters), "@I10@", "GEDCOM-style Individual IDs continue from the maximum numeric suffix");
+assert.equal(recordIdHelpers.nextRecordId("Family", gedcomIds, gedcomIdCounters), "@F5@", "GEDCOM-style Family IDs use an independent sequence");
+assert.equal(recordIdHelpers.nextRecordId("Source", gedcomIds, gedcomIdCounters), "@S13@", "GEDCOM-style Source IDs continue independently");
+assert.equal(recordIdHelpers.nextRecordId("Repository", gedcomIds, gedcomIdCounters), "@R4@", "GEDCOM-style Repository prefix is recognized");
+assert.equal(recordIdHelpers.nextRecordId("Submitter", gedcomIds, gedcomIdCounters), "@U3@", "GEDCOM-style Submitter prefix is recognized");
+
+const yamlIdCounters = Object.create(null);
+const yamlIds = [
+  { id: "person_0007", type: "Individual" },
+  { id: "person_0012", type: "Individual" },
+  { id: "family_004", type: "Family" }
+];
+assert.equal(recordIdHelpers.nextRecordId("Individual", yamlIds, yamlIdCounters), "person_0013", "YAML imports retain their type-specific prefix, separator and zero-padding");
+assert.equal(recordIdHelpers.nextRecordId("Family", yamlIds, yamlIdCounters), "family_005", "Each record type continues its own imported numeric sequence");
+
+const inferredTypeNameCounters = Object.create(null);
+assert.equal(recordIdHelpers.nextRecordId("Family", [{ id: "individual-8", type: "Individual" }], inferredTypeNameCounters), "family-1", "A recognizable full-type naming convention is applied to record types not yet present");
+
+const inferredUnknownCounters = Object.create(null);
+assert.equal(recordIdHelpers.nextRecordId("Individual", [{ id: "P0003", type: "Individual" }, { id: "P0004", type: "Individual" }], inferredUnknownCounters), "P0005", "An unfamiliar but consistent per-type prefix is retained");
+
+const ambiguousCounters = Object.create(null);
+assert.equal(recordIdHelpers.nextRecordId("Individual", [{ id: "@I4@", type: "Individual" }, { id: "individual-9", type: "Individual" }], ambiguousCounters), "@I5@", "Ambiguous per-type patterns fall back to the GEDCOM-inspired convention");
+
+const fallbackCounters = Object.create(null);
+assert.equal(recordIdHelpers.nextRecordId("Individual", [], fallbackCounters), "@I1@", "An empty project starts with the GEDCOM-inspired Individual prefix");
+assert.equal(recordIdHelpers.nextRecordId("Family", [], fallbackCounters), "@F1@", "An empty project starts an independent Family sequence");
+
+const deletedIdCounters = Object.create(null);
+const firstAllocated = recordIdHelpers.nextRecordId("Individual", [{ id: "@I1@", type: "Individual" }], deletedIdCounters);
+assert.equal(firstAllocated, "@I2@", "The next ID follows the current maximum");
+assert.equal(recordIdHelpers.nextRecordId("Individual", [{ id: "@I1@", type: "Individual" }], deletedIdCounters), "@I3@", "IDs allocated in the current session are not reused after deletion");
+recordIdHelpers.resetCounters(deletedIdCounters);
+assert.equal(recordIdHelpers.nextRecordId("Individual", [{ id: "@I1@", type: "Individual" }], deletedIdCounters), "@I2@", "Loading another project resets the per-session high-water mark");
 const treeSource = fs.readFileSync(path.join(__dirname, "../js/ogf-tree.js"), "utf8");
 assert.ok(treeSource.includes("getVisibleRecordIds: () => graph && currentAdapter"), "Family Tree exposes IDs in its latest rendered graph");
 assert.ok(!viewerHtml.includes('id="yaml-export-modal"') && viewerHtml.includes('<option value="yaml">OGF YAML — displayed tree</option>'), "displayed-tree YAML is offered in the Family Tree export dialog, not the general project menu");
