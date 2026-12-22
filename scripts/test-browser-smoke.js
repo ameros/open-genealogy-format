@@ -216,6 +216,22 @@ async function run() {
     return yaml.includes('type: Individual') && document.getElementById("add-ind-btn");
   }, { timeout: 30000 });
   const beforeAddYaml = await page.locator("#yaml-editor").inputValue();
+  const importedIndividualNumbers = [...beforeAddYaml.matchAll(/^id:\\s*["']?@I(\\d+)@["']?\\s*$/gm)].map(match => Number(match[1]));
+  assert.ok(importedIndividualNumbers.length > 0, "GEDCOM-derived sample contains imported Individual IDs.");
+  const nextImportedIndividualNumber = Math.max(...importedIndividualNumbers) + 1;
+  await page.locator("#add-ind-btn").click();
+  const afterAddYaml = await page.locator("#yaml-editor").inputValue();
+  assert.ok(afterAddYaml.includes(`id: "@I${nextImportedIndividualNumber}@"`),
+    "A new Individual added after GEDCOM import continues the imported @I<number>@ sequence.");
+  console.log("Browser smoke: Add Individual continues the imported GEDCOM identifier convention.");
+
+  // A record added after loading the GEDCOM-derived YAML sample follows its imported IDs.
+  await page.goto(baseUrl + "/index.html?sample=en-gedcom", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => {
+    const yaml = document.getElementById("yaml-editor")?.value || "";
+    return yaml.includes('type: Individual') && document.getElementById("add-ind-btn");
+  }, { timeout: 30000 });
+  const beforeAddYaml = await page.locator("#yaml-editor").inputValue();
   const importedIndividualNumbers = [...beforeAddYaml.matchAll(/^id:\s*["']?@I(\\d+)@["']?\s*$/gm)].map(match => Number(match[1]));
   assert.ok(importedIndividualNumbers.length > 0, "GEDCOM-derived sample contains imported Individual IDs.");
   const nextImportedIndividualNumber = Math.max(...importedIndividualNumbers) + 1;
