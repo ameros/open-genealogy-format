@@ -46,6 +46,9 @@ const importedGedcom = convertGedcomToOgf(`0 HEAD
 1 EVEN
 2 TYPE Military
 2 DATE 1944
+1 EVEN
+2 TYPE Civil
+2 DATE 1945
 0 @I2@ INDI
 1 NAME Jane /Doe/
 0 @F1@ FAM
