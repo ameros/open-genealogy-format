@@ -472,6 +472,11 @@ assert.equal(recordIdHelpers.nextRecordId("Family", [{ id: "individual-8", type:
 
 const inferredUnknownCounters = Object.create(null);
 assert.equal(recordIdHelpers.nextRecordId("Individual", [{ id: "P0003", type: "Individual" }, { id: "P0004", type: "Individual" }], inferredUnknownCounters), "P0005", "An unfamiliar but consistent per-type prefix is retained");
+const samePrefixCounters = Object.create(null);
+assert.equal(recordIdHelpers.nextRecordId("Individual", [
+  { id: "P3", type: "Individual" }, { id: "P99", type: "Family" }
+], samePrefixCounters), "P4", "Numeric maxima are calculated independently for each record type");
+
 
 const ambiguousCounters = Object.create(null);
 assert.equal(recordIdHelpers.nextRecordId("Individual", [{ id: "@I4@", type: "Individual" }, { id: "individual-9", type: "Individual" }], ambiguousCounters), "@I5@", "Ambiguous per-type patterns fall back to the GEDCOM-inspired convention");
