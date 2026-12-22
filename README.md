@@ -14,6 +14,9 @@ It uses YAML multi-document files and keeps records, metadata and presentation s
 The format has an open field vocabulary: applications must preserve fields they
 do not recognize. Records are connected by stable identifiers, not by copied
 names. Import and display must not silently invent facts or change stored data.
+When the Viewer creates a new record, it follows a recognizable identifier
+pattern already used in that project; otherwise it uses GEDCOM-inspired
+type prefixes such as `@I1@` and `@F1@`.
 The dictionary defines useful OGF fields and labels; it does not translate tags
 from GEDCOM or other source formats. The viewer starts with an empty project by
 loading reusable defaults from `defaults/meta.yaml` and
