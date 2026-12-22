@@ -28,6 +28,14 @@ cannot be identified reliably, new records use GEDCOM-inspired prefixes such
 as `@I1@` for Individuals and `@F1@` for Families. Existing IDs and references
 are never rewritten.
 
+When you add a record, the Viewer tries to continue the identifier pattern already
+used by records of that type, counting from the highest existing number rather
+than the number of records. This works with identifiers imported from GEDCOM
+and with recognizable conventions in YAML projects. If the existing pattern
+cannot be identified reliably, new records use GEDCOM-inspired prefixes such
+as `@I1@` for Individuals and `@F1@` for Families. Existing IDs and references
+are never rewritten.
+
 ## Understand field names
 
 The dictionary supplies readable labels and organizes fields for display. A field key is still the data identifier: changing its label does not rename the stored key. Custom keys are allowed; add them to the dictionary when you want to give them a clear label or organize them for display.
