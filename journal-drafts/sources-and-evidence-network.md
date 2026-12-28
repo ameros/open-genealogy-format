@@ -6,6 +6,7 @@ category: Genealogy and data
 date: 2026-12-28
 status: draft
 image: assets/journal/sources-and-evidence-network/cover.webp
+social_image: assets/journal/sources-and-evidence-network/social.jpg
 image_alt: Split screen showing an OGF Source YAML record beside the Source Network graph in OGF Viewer.
 ---
 
