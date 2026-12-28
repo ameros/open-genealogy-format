@@ -37,9 +37,7 @@ for (const file of sources) {
     }
   }
 }
-const draftsDir = path.join(ROOT, "journal-drafts");");
-      const sampleText = fs.readFileSync(samplePath, "utf8");
-      assert.match(sampleText, new RegExp('^id:\\s*["\\x27]?@?' + escapedId + '@?["\\x27]?\\s*
+const draftsDir = path.join(ROOT, "journal-drafts");
 const drafts = fs.existsSync(draftsDir) ? fs.readdirSync(draftsDir).filter(file => file.endsWith(".md")) : [];
 assert.ok(drafts.includes("what-ogf-is-for.md"), "the OGF purpose article is kept in the draft directory");
 for (const file of drafts) {
