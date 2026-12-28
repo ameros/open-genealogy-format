@@ -134,8 +134,8 @@ The same mapping works for family records, where marriage and divorce dates can 
 
 ## Explore more
 
-- [Open the Person Timeline sample](../../index.html?sample=en-person-timeline&individual=I-T1) to see birth, death, baptism, repeated residences, general events and family dates together. Its [YAML source](../../samples/sample-en-person-timeline.ogf.yaml) shows the metadata configuration.
-- [Open the Repeated Events sample](../../index.html?sample=en-repeated-events&individual=I-1) to see how each occurrence keeps its own details. The [YAML source](../../samples/sample-en-repeated-events.ogf.yaml) shows the structure.
+- [Open the Person Timeline sample](../../index.html?sample=en-timeline&individual=I-T1) to see birth, death, baptism, repeated residences, general events and family dates together. Its [YAML source](../../samples/sample-en-person-timeline.ogf.yaml) shows the metadata configuration.
+- [Open the Repeated Events sample](../../index.html?sample=en-repeated&individual=I-1) to see how each occurrence keeps its own details. The [YAML source](../../samples/sample-en-repeated-events.ogf.yaml) shows the structure.
 - [GEDCOM 5.5.1 specification](https://edge.fscdn.org/assets/img/documents/ged551-86e5da89bae6ec7ba6f10e6794275d7e.pdf) for the generic FACT tag, event and attribute structures, and date definitions.
 - [OGF specification](../../specs/SPECIFICATION.md) for the open field model.
 - [OGF Learning Guide](../../learn/) for a practical introduction to metadata and the field dictionary.
