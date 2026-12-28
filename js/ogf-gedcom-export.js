@@ -125,5 +125,6 @@ function install(){
 }
 root.OGFGedcomExport={buildGedcom:buildGedcom,defaults:DEFAULTS};
 if(typeof module!=="undefined"&&module.exports)module.exports={buildGedcom:buildGedcom,defaults:DEFAULTS};
-if(typeof document!=="undefined"){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install);else install();}
+// This script is loaded at the end of index.html, after the export menu exists.
+if(typeof document!=="undefined")install();
 })(typeof window!=="undefined"?window:globalThis);
