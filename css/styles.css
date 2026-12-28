@@ -2174,3 +2174,85 @@ body.source-network-open .source-network-inspector h3 {
 
 
 /* OGV 1.17.0 — YAML export scope chooser. */
+
+
+/* Welcome feature disclosures shown before a record is selected. */
+.empty-state-welcome {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 30px 24px;
+  text-align: center;
+}
+.empty-state-welcome > p {
+  max-width: 680px;
+  margin: 10px auto 0;
+}
+.welcome-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 26px 0 0;
+  text-align: left;
+}
+.welcome-feature {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--auraOutline);
+  border-radius: 12px;
+  background: var(--auraVariant);
+  color: var(--onAuraVariant);
+  text-align: left;
+}
+.welcome-feature summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  color: var(--onAuraVariant);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+  list-style: none;
+}
+.welcome-feature summary::-webkit-details-marker { display: none; }
+.welcome-feature summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--action);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1;
+}
+.welcome-feature[open] summary {
+  border-bottom: 1px solid var(--auraOutline);
+}
+.welcome-feature[open] summary::after { content: "−"; }
+.welcome-feature-body {
+  padding: 12px 16px 15px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.welcome-feature-body p { margin: 0; }
+.welcome-feature-body strong {
+  color: var(--onAuraVariant);
+  font-weight: 600;
+}
+.welcome-feature-body a {
+  color: var(--action);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.welcome-feature summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+@media (max-width: 640px) {
+  .empty-state-welcome { padding: 24px 14px; }
+  .welcome-feature-grid { grid-template-columns: 1fr; gap: 9px; margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-feature, .welcome-feature summary { transition: none; }
+}

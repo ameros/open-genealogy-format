@@ -1376,13 +1376,39 @@ function renderInspectorDetailed() {
 
   if (!doc) {
     container.innerHTML = `
-                            <div class="empty-state" style="text-align:center">
-                              <h2>Start building your family history</h2>
+                            <section class="empty-state empty-state-welcome" aria-labelledby="welcome-heading">
+                              <h2 id="welcome-heading">Start building your family history</h2>
                               <p>
                                 Add your first person or family, or explore sample data
                                 to see how Open Genealogy Format works.
                               </p>
-                            </div>
+                              <div class="welcome-feature-grid" aria-label="Explore OGF features">
+                                <details class="welcome-feature">
+                                  <summary>Create &amp; Edit Free</summary>
+                                  <div class="welcome-feature-body">
+                                    <p>Use this <strong>free online family tree maker</strong> to build genealogy records <strong>from scratch</strong> or edit existing data directly in your browser. Work with individuals, families, sources and human-readable <strong>YAML</strong>, or <strong>import existing GEDCOM</strong> files. No sign-up required.</p>
+                                  </div>
+                                </details>
+                                <details class="welcome-feature">
+                                  <summary>Visualize &amp; Print Charts</summary>
+                                  <div class="welcome-feature-body">
+                                    <p><strong>Visualize your family tree</strong> with interactive <strong>vertical and horizontal tree charts</strong>, <strong>person timelines</strong> and a <strong>source network</strong> graph. Generate print-ready <strong>PDF family tree books</strong> (ancestry, descendants or complete), scalable <strong>SVGs</strong> and large-format plotter charts (<strong>A4 to A0</strong>).</p>
+                                  </div>
+                                </details>
+                                <details class="welcome-feature">
+                                  <summary>Customize &amp; Own Your Data</summary>
+                                  <div class="welcome-feature-body">
+                                    <p>Adapt field dictionaries, metadata and <strong>naming traditions</strong> to different languages and cultural conventions. Work with your own files and media folders, keeping your family data under your control.</p>
+                                  </div>
+                                </details>
+                                <details class="welcome-feature">
+                                  <summary>Learn Genealogy &amp; Explore</summary>
+                                  <div class="welcome-feature-body">
+                                    <p>Get started with interactive <a href="./learn/">online learning pages</a> and the built-in Viewer Guide. Explore real-world <strong>genealogy research issues</strong>, historical edge cases and data modelling in the <a href="./journal/">project Journal</a>.</p>
+                                  </div>
+                                </details>
+                              </div>
+                            </section>
                           `;
     return;
   }

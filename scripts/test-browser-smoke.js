@@ -115,6 +115,24 @@ async function run() {
   page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   attachBrowserDiagnostics(page);
 
+  // The initial empty Viewer state introduces the four feature areas and
+  // exposes useful search/social metadata before a project is opened.
+  await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
+  await page.locator("#card-container .welcome-feature").first().waitFor({ state: "visible" });
+  assert.equal(await page.locator("#card-container details.welcome-feature").count(), 4,
+    "The empty Viewer state presents four expandable feature cards.");
+  assert.match(await page.title(), /Free Online Family Tree Maker/i);
+  assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /Import GEDCOM/);
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),
+    "https://ameros.github.io/open-genealogy-format/");
+  assert.equal(await page.locator('meta[property="og:type"]').getAttribute("content"), "website");
+  assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute("content"), "summary");
+  await page.locator("#card-container .welcome-feature").nth(0).locator("summary").click();
+  assert.ok(await page.locator("#card-container .welcome-feature").nth(0).locator(".welcome-feature-body").isVisible(),
+    "Selecting a feature heading expands its description.");
+  assert.match(await page.locator("#card-container .welcome-feature").nth(0).innerText(), /free online family tree maker/i);
+  console.log("Browser smoke: homepage welcome feature cards, disclosure interaction and SEO metadata passed.");
+
   // Viewer: deep-link to JFK in the real GEDCOM sample and verify his own
   // portrait, record details and mapped burial place.
   await page.goto(baseUrl + "/index.html?sample=en-gedcom&individual=I1604", { waitUntil: "domcontentloaded" });
