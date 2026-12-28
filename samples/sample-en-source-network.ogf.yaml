@@ -97,6 +97,17 @@ even:
     plac: St Mary's Parish, Kraków
     sour: "@S1@"
 ---
+id: "@I5@"
+type: Individual
+
+name: Franciszek Wójcik
+sex: M
+even:
+  - type: Witness at Anna's birth
+    date: 12 MAY 1848
+    plac: St Mary's Parish, Kraków
+    sour: "@S1@"
+---
 id: "@F1@"
 type: Family
 
