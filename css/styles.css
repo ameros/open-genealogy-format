@@ -2183,6 +2183,9 @@ body.source-network-open .source-network-inspector h3 {
   padding: 30px 24px;
   text-align: center;
 }
+.empty-state-welcome h2 {
+  color: var(--accent);
+}
 .empty-state-welcome > p {
   max-width: 680px;
   margin: 10px auto 0;
