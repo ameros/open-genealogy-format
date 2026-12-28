@@ -11,6 +11,32 @@ assert.ok(sources.includes("gedcom-shared-standard.md"), "the first Journal arti
 assert.ok(sources.includes("organising-files.md"), "the second published Journal article source exists");
 assert.ok(sources.includes("names-and-identity.md"), "the third published Journal article source exists");
 assert.ok(sources.includes("facts-and-events.md"), "the fourth published Journal article source exists");
+// Journal deep links must use sample aliases understood by the Viewer, and
+// any record IDs in those links must exist in the selected sample file.
+const viewerSource = fs.readFileSync(path.join(ROOT, "js/open-genealogy-format.js"), "utf8");
+const sampleMapMatch = viewerSource.match(/const SAMPLE_FILES = \{([\s\S]*?)\n\};/);
+assert.ok(sampleMapMatch, "the Viewer exposes its sample alias map");
+const sampleFiles = Object.fromEntries([...sampleMapMatch[1].matchAll(/^\s*(?:"([^"]+)"|([a-z0-9-]+)):\s*"([^"]+)"/gm)]
+  .map(([, quotedKey, bareKey, file]) => [quotedKey || bareKey, file]));
+for (const file of sources) {
+  const articleSource = fs.readFileSync(path.join(SOURCE, file), "utf8");
+  for (const [, href] of articleSource.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+    const sampleMatch = href.match(/[?&]sample=([^&]+)/);
+    if (!sampleMatch) continue;
+    const sampleKey = decodeURIComponent(sampleMatch[1]);
+    assert.ok(sampleFiles[sampleKey], file + " links to a Viewer sample alias that exists: " + sampleKey);
+    const samplePath = path.join(ROOT, sampleFiles[sampleKey]);
+    assert.ok(fs.existsSync(samplePath), file + " links to an existing sample file: " + sampleFiles[sampleKey]);
+    const recordMatch = href.match(/[?&](individual|family|source)=([^&]+)/);
+    if (recordMatch) {
+      const recordId = decodeURIComponent(recordMatch[2]);
+      const sampleText = fs.readFileSync(samplePath, "utf8");
+      const expectedId = 'id: "@' + recordId + '@"';
+      assert.ok(sampleText.split("\n").some(line => line.trim() === expectedId),
+        file + " deep-links to an existing " + recordMatch[1] + " record: " + recordId);
+    }
+  }
+}
 const draftsDir = path.join(ROOT, "journal-drafts");
 const drafts = fs.existsSync(draftsDir) ? fs.readdirSync(draftsDir).filter(file => file.endsWith(".md")) : [];
 assert.ok(drafts.includes("what-ogf-is-for.md"), "the OGF purpose article is kept in the draft directory");
@@ -122,4 +148,3 @@ assert.ok(organisingSource.includes("individuals/clinton-william-1/portrait.jpg"
 assert.ok(organisingSource.includes("OGF Viewer"), "organising article uses the correct Viewer name");
 assert.ok(!organisingSource.includes("OGV Viewer"), "organising article does not use the wrong Viewer name");
 console.log(`OGF Journal checks passed (${published.length} published articles; ${drafts.length + sources.length - published.length} drafts excluded; ${linksChecked} local links checked).`);
-
