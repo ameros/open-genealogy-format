@@ -3,8 +3,8 @@ title: Facts, Events, and the Shape of a Timeline
 description: GEDCOM distinguishes events from attributes, but a person's life rarely fits neatly into that division.
 slug: facts-and-events
 category: Genealogy and data
-date: 2026-12-15
-status: draft
+date: 2026-12-28
+status: published
 image: assets/journal/facts-and-events/cover.webp
 image_alt: A genealogy record with dated details arranged into a person's timeline.
 ---

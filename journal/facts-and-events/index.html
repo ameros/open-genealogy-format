@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facts, Events, and the Shape of a Timeline · Open Genealogy Journal</title>
+<meta name="description" content="GEDCOM distinguishes events from attributes, but a person&#39;s life rarely fits neatly into that division.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/journal/facts-and-events/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/editorial.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Open Genealogy Journal">
+<meta property="og:title" content="Facts, Events, and the Shape of a Timeline">
+<meta property="og:description" content="GEDCOM distinguishes events from attributes, but a person&#39;s life rarely fits neatly into that division.">
+<meta property="og:url" content="https://ameros.github.io/open-genealogy-format/journal/facts-and-events/">
+<meta property="og:image" content="https://ameros.github.io/open-genealogy-format/assets/journal/facts-and-events/social.jpg">
+<meta property="og:image:alt" content="A genealogy record with dated details arranged into a person&#39;s timeline.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Facts, Events, and the Shape of a Timeline">
+<meta name="twitter:description" content="GEDCOM distinguishes events from attributes, but a person&#39;s life rarely fits neatly into that division.">
+<meta name="twitter:image" content="https://ameros.github.io/open-genealogy-format/assets/journal/facts-and-events/social.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Facts, Events, and the Shape of a Timeline","description":"GEDCOM distinguishes events from attributes, but a person's life rarely fits neatly into that division.","datePublished":"2026-12-28","image":"https://ameros.github.io/open-genealogy-format/assets/journal/facts-and-events/social.jpg","mainEntityOfPage":"https://ameros.github.io/open-genealogy-format/journal/facts-and-events/","publisher":{"@type":"Organization","name":"Open Genealogy Journal"}}</script>
+</head>
+<body><header class="site-header"><div class="header-inner"><a class="brand" href="https://ameros.github.io/open-genealogy-format/journal/" aria-label="Open Genealogy Journal home">Open Genealogy Journal <small>Editorial articles</small></a><nav class="header-links" aria-label="Main navigation"><a href="https://ameros.github.io/open-genealogy-format/index.html">OGF Viewer</a><a href="https://ameros.github.io/open-genealogy-format/learn/">Learning Guide</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header><main class="journal-article"><a class="back-link" href="../">← Journal overview</a><div class="journal-cover-window" role="region" aria-label="Article cover image; scroll vertically to view the full image" tabindex="0"><img class="journal-cover" src="../../assets/journal/facts-and-events/cover.webp" alt="A genealogy record with dated details arranged into a person&#39;s timeline." width="1600" height="900"></div><header class="journal-article-heading"><div class="journal-kicker">Genealogy and data</div><h1>Facts, Events, and the Shape of a Timeline</h1><p class="journal-deck">GEDCOM distinguishes events from attributes, but a person&#39;s life rarely fits neatly into that division.</p><div class="journal-meta"><time datetime="2026-12-28">December 28, 2026</time><span>6 min read</span></div></header><article><p>When you look at a person&#39;s life as a timeline, some entries seem obvious: birth, marriage, death. Others are less clear. A change of occupation, a move to another town, a period of residence, or an education can all be important moments in someone&#39;s story. Are these events, facts, or something in between?</p>
+<p>I ran into this distinction while looking at how genealogy data is stored. The terminology in GEDCOM makes it seem as though every piece of information should belong to one category or the other. The more I considered real records, the less certain that division became.</p>
+<h2 id="gedcom-separates-events-from-attributes">GEDCOM separates events from attributes</h2>
+<p>GEDCOM 5.5.1 has separate structures for individual events and individual attributes. An event describes something that happened: birth, christening, death, burial, graduation, retirement, and other occurrences. An attribute describes something about a person, such as occupation, education, physical description or residence. The distinction even appears in the tag names: GEDCOM 5.5.1 added a generic <code>FACT</code> tag to the attribute structure; earlier versions had used the generic <code>EVEN</code> tag for this purpose. The standard was making a deliberate distinction between a general event and a general fact or characteristic.</p>
+<p>The difference is mainly about how the information behaves over time. An event is generally understood as something that happened at a particular point. An attribute can describe a state or circumstance that lasted for a while. A person may have become a farmer on one date, for example, but being a farmer could describe many years of their life.</p>
+<p>GEDCOM gives both structures room for dates and places. That is where the distinction starts to feel less clear. A residence can have a date and a place just like an event. An occupation can have a period attached to it. And an event such as an apprenticeship can also describe a stretch of someone&#39;s life, depending on what the source actually says.</p>
+<h2 id="the-date-notation-carries-part-of-the-meaning">The date notation carries part of the meaning</h2>
+<p>In GEDCOM, the <code>DATE</code> tag appears beneath both event and attribute structures. The tag itself does not decide whether the information is an event or an attribute; its parent structure and the date expression both matter.</p>
+<p>For an event, a date normally places the occurrence at a point in time:</p>
+<pre><code>1 BIRT
+  2 DATE 14 MAR 1901</code></pre>
+<p>GEDCOM distinguishes a date range from a period. <code>BET 1900 AND 1905</code> means that an event happened on an unknown date somewhere within that range. <code>FROM 1920 TO 1940</code>, on the other hand, describes a period extending across those years. That second form is more natural for an attribute such as an occupation or residence:</p>
+<pre><code>1 OCCU Farmer
+  2 DATE FROM 1920 TO 1940</code></pre>
+<p>This is more than a choice of how to write a date. The notation tells the receiving application whether to place an occurrence somewhere within a range or to understand a span of time. The same years can therefore carry different meanings depending on the expression used.</p>
+<p>The distinction is useful when the source supports it. But the information recorded by a genealogist does not always arrive with such a neat interpretation. A note might say that someone lived in a village in 1905, without telling us when that residence began or ended. A document might record an occupation on one date, even though the occupation itself lasted much longer.</p>
+<h2 id="almost-anything-in-a-person-s-life-can-be-an-event">Almost anything in a person&#39;s life can be an event</h2>
+<p>In ordinary language, an event is simply something that happens. A person moves, starts work, changes their name, joins an organisation, leaves a country, attends school or lives somewhere new. Each can be treated as an event in a life story.</p>
+<p>That made me question why birth, death and burial are usually given special treatment. They are common, life-defining milestones, so GEDCOM gives them standard tags that applications can recognise without any project-specific configuration. They also make useful anchors for a person&#39;s life span. But that does not mean every other dated detail is fundamentally different. A baptism, a residence, a job or a journey can be just as relevant to understanding a life.</p>
+<p>I briefly considered whether the application should become event-driven: store everything as an event, give each occurrence a type, and build the rest of the interface around that model. It sounded consistent, but it would make the application impose a new structure on information that researchers may already have organised in useful ways.</p>
+<p>I eventually dropped that idea. The timeline did not need the application to settle the definition of every fact. It needed to know where the dates were and which other fields belonged with them.</p>
+<h2 id="a-timeline-needs-date-fields-and-their-context">A timeline needs date fields and their context</h2>
+<p>For a person&#39;s timeline, the useful instruction is much simpler: identify the fields that contain dates, then collect the related information around each date.</p>
+<p>That works with a flat group of fields:</p>
+<pre><code>employment_date: &quot;1920&quot;
+employment_place: London
+employment_role: Clerk</code></pre>
+<p>It also works with a structured group:</p>
+<pre><code>bapt:
+  date: &quot;28 MAR 1870&quot;
+  plac: St Mary&#39;s, London
+  officiant: Reverend Thomas Green</code></pre>
+<p>And it works with a list of repeated groups, where every occurrence keeps its own details:</p>
+<pre><code>resi:
+  - date: &quot;1885&quot;
+    plac: London
+    addr: 12 High Street
+  - date: &quot;1905&quot;
+    plac: Manchester
+    addr: 8 Market Street</code></pre>
+<p>In the last example, the two residences are separate occurrences. Each date stays connected to the place and address recorded alongside it. The timeline can show both without turning them into a new set of artificial event records.</p>
+<h2 id="configuring-the-timeline-in-ogf">Configuring the timeline in OGF</h2>
+<p>This is the approach I used in Open Genealogy Format (OGF) and the OGF Viewer. The data can use the field names and grouping that make sense to the researcher. The metadata tells the Viewer which date fields to interpret for the timeline.</p>
+<p>The configuration lives under the <code>tree</code> section of the <code>@meta@</code> document. Birth, death and burial can be mapped explicitly, while <code>additional_dates</code> identifies other date-bearing fields:</p>
+<pre><code>tree:
+  individual:
+    birth:
+      date: birth_date
+      place: birth_place
+      event_label: Birth
+    death:
+      date: death_date
+      place: death_place
+      event_label: Death
+    burial:
+      date: burial_date
+      place: burial_place
+      event_label: Burial
+    additional_dates:
+      - date: employment_date
+        event_label: Employment
+      - date: bapt.date
+        event_label: Baptism
+      - date: resi.date
+        event_label: Residence
+      - date: even.date
+        event_field: even.type
+  family:
+    marriage:
+      date: marr_date
+      place: marr_plac
+      event_label: Marriage
+    divorce:
+      date: div_date
+      event_label: Divorce</code></pre>
+<p>A date path can point to a simple field or to a nested field. When it points inside a repeated list, the Viewer finds each occurrence and keeps its sibling details together. An <code>event_label</code> gives the entry a display label; <code>event_field</code> lets the label come from the data itself. In the Person Timeline sample, for example, <code>even.type</code> supplies labels such as Employment and Community role for the generic <code>even</code> list.</p>
+<p>The same mapping works for family records, where marriage and divorce dates can be included in a person&#39;s timeline. These settings leave the records untouched; they simply tell the Viewer which dated groups to include.</p>
+<section class="article-end"><h2 id="explore-more">Explore more</h2>
+<ul><li><a href="../../index.html?sample=en-person-timeline&amp;individual=I-T1">Open the Person Timeline sample</a> to see birth, death, baptism, repeated residences, general events and family dates together. Its <a href="../../samples/sample-en-person-timeline.ogf.yaml">YAML source</a> shows the metadata configuration.</li><li><a href="../../index.html?sample=en-repeated-events&amp;individual=I-1">Open the Repeated Events sample</a> to see how each occurrence keeps its own details. The <a href="../../samples/sample-en-repeated-events.ogf.yaml">YAML source</a> shows the structure.</li><li><a href="https://edge.fscdn.org/assets/img/documents/ged551-86e5da89bae6ec7ba6f10e6794275d7e.pdf" target="_blank" rel="noopener noreferrer">GEDCOM 5.5.1 specification</a> for the generic FACT tag, event and attribute structures, and date definitions.</li><li><a href="../../specs/SPECIFICATION.md">OGF specification</a> for the open field model.</li><li><a href="../../learn/">OGF Learning Guide</a> for a practical introduction to metadata and the field dictionary.</li></ul>
+</section></article></main><footer class="site-footer"><div class="footer-inner">Open Genealogy Journal · Editorial articles about genealogy, data and the stories between them.</div></footer></body></html>
