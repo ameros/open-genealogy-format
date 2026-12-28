@@ -36,6 +36,39 @@ function inferGedcomPath(key){
  if(parts.some(part=>!part||!/^[A-Za-z0-9_]+$/.test(part)))return null;
  return parts.map(part=>part.toUpperCase()).join(".");
 }
+function createTagNode(){return {hasValue:false,value:undefined,children:new Map()};}
+function addTagPath(rootNode,path,value){
+ const tags=path.split(".");
+ let node=rootNode;
+ tags.forEach((tag,index)=>{
+  if(!node.children.has(tag))node.children.set(tag,createTagNode());
+  node=node.children.get(tag);
+  if(index===tags.length-1){node.hasValue=true;node.value=value;}
+ });
+}
+function emitTagNode(lines,tag,node,level){
+ const emitOne=(value,children)=>{
+  const own=value===undefined||value===null?"":textValue(value);
+  lines.push(level+" "+tag+(own!==""?" "+clean(own):""));
+  children.forEach((child,childTag)=>emitTagNode(lines,childTag,child,level+1));
+ };
+ if(node.hasValue&&Array.isArray(node.value)&&node.value.some(item=>item&&typeof item==="object")){
+  node.value.forEach(item=>{
+   const children=new Map(node.children);
+   if(item&&typeof item==="object")Object.keys(item).forEach(key=>{
+    if(key==="value")return;
+    const child=createTagNode();child.hasValue=true;child.value=item[key];children.set(key.toUpperCase(),child);
+   });
+   emitOne(item&&typeof item==="object"&&Object.prototype.hasOwnProperty.call(item,"value")?item.value:"",children);
+  });
+  return;
+ }
+ if(node.hasValue&&Array.isArray(node.value)){
+  node.value.forEach(value=>emitOne(value,node.children));
+  return;
+ }
+ emitOne(node.hasValue?node.value:undefined,node.children);
+}
 function append(lines,path,value,level){
  if(value===null||value===undefined)return;
  const tags=path.split(".");
@@ -63,6 +96,7 @@ function buildGedcom(docs,mappings){
  records.forEach(doc=>{
   lines.push("0 "+doc.id+" "+TYPES[doc.type]);
   const map=doc.map||Object.fromEntries((doc.entries||[]).map(e=>[e.key,e.value]));
+  const tagTree=createTagNode();
   Object.keys(map).forEach(key=>{
    if(key==="id"||key==="type"||map[key]===undefined||map[key]===null)return;
    const mapKey=doc.type+":"+key;
@@ -70,13 +104,15 @@ function buildGedcom(docs,mappings){
    if(configured==="-")return;
    if(configured&&configured!=="NOTE"){
     if(!validPath(configured))throw new Error("Invalid GEDCOM tag path for "+mapKey+": "+configured);
-    append(lines,configured,map[key],1);
+    addTagPath(tagTree,configured,map[key]);
    }else{
     const v=typeof map[key]==="string"?map[key]:JSON.stringify(map[key]);
-    lines.push("1 NOTE [OGF:"+key+"] "+clean(v));
+    addTagPath(tagTree,"NOTE","[OGF:"+key+"] "+clean(v));
     if(!configured)unresolved.push(mapKey);
    }
   });
+  tagTree.children.forEach((node,tag)=>emitTagNode(lines,tag,node,1));
+
  });
  lines.push("0 TRLR");
  return {text:lines.join("\n")+"\n",unresolved:Array.from(new Set(unresolved)),recordCount:records.length};
