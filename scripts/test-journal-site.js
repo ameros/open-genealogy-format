@@ -101,8 +101,8 @@ for (const article of published) {
   const imagePath = path.resolve(ROOT, article.image);
   assert.ok(fs.existsSync(imagePath), `${article.slug} cover image exists at its declared image path`);
   const socialImage = article.social_image || `assets/journal/${article.slug}/social.jpg`;
-  const socialImagePath = /^https?:\\/\\//i.test(socialImage)
-    ? path.join(ROOT, new URL(socialImage).pathname.replace(/^\\/open-genealogy-format\\//, ""))
+  const socialImagePath = socialImage.startsWith("http://") || socialImage.startsWith("https://")
+    ? path.join(ROOT, new URL(socialImage).pathname.replace("/open-genealogy-format/", ""))
     : path.resolve(ROOT, socialImage);
   assert.ok(fs.existsSync(socialImagePath), `${article.slug} social image exists at its declared or default path`);
   for (const match of html.matchAll(/href="([^\"]+)"/g)) {
