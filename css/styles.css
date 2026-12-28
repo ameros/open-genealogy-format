@@ -2174,3 +2174,61 @@ body.source-network-open .source-network-inspector h3 {
 
 
 /* OGV 1.17.0 — YAML export scope chooser. */
+
+
+/* Welcome feature cards shown before a record is selected. */
+.empty-state-welcome {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 30px 24px;
+  text-align: center;
+}
+.empty-state-welcome h2 {
+  color: var(--accent);
+}
+.empty-state-welcome > p {
+  max-width: 680px;
+  margin: 10px auto 0;
+}
+.welcome-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 0;
+  text-align: left;
+}
+.welcome-feature {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--auraOutline);
+  border-radius: 12px;
+  background: var(--auraVariant);
+  color: var(--onAuraVariant);
+  text-align: left;
+}
+.welcome-feature h3 {
+  margin: 0 0 9px;
+  color: var(--onAuraVariant);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.welcome-feature p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.welcome-feature strong {
+  color: var(--onAuraVariant);
+  font-weight: 500;
+}
+.welcome-feature a {
+  color: var(--action);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .empty-state-welcome { padding: 24px 14px; }
+  .welcome-feature-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
+}

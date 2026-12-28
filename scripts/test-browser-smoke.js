@@ -115,6 +115,30 @@ async function run() {
   page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   attachBrowserDiagnostics(page);
 
+  // The initial empty Viewer state presents all four feature descriptions
+  // immediately, with semantic articles and homepage search/social metadata.
+  await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
+  await page.locator("#card-container .welcome-feature").first().waitFor({ state: "visible" });
+  assert.equal(await page.locator("#card-container article.welcome-feature").count(), 4,
+    "The empty Viewer state presents four feature articles.");
+  assert.equal(await page.locator("#card-container details.welcome-feature").count(), 0,
+    "Feature descriptions are not hidden in disclosure controls.");
+  assert.equal(await page.locator("#card-container .welcome-feature h3").count(), 4,
+    "Every feature article has a visible heading.");
+  assert.equal(await page.locator("#card-container .welcome-feature p").count(), 4,
+    "Every feature description is visible immediately.");
+  for (const paragraph of await page.locator("#card-container .welcome-feature p").all()) {
+    assert.ok(await paragraph.isVisible(), "Feature descriptions are visible without interaction.");
+  }
+  assert.match(await page.title(), /Free Online Family Tree Maker/i);
+  assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /Import GEDCOM/);
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),
+    "https://ameros.github.io/open-genealogy-format/");
+  assert.equal(await page.locator('meta[property="og:type"]').getAttribute("content"), "website");
+  assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute("content"), "summary");
+  assert.match(await page.locator("#card-container .welcome-feature").nth(0).innerText(), /free online family tree maker/i);
+  console.log("Browser smoke: homepage feature articles, immediate descriptions and SEO metadata passed.");
+
   // Viewer: deep-link to JFK in the real GEDCOM sample and verify his own
   // portrait, record details and mapped burial place.
   await page.goto(baseUrl + "/index.html?sample=en-gedcom&individual=I1604", { waitUntil: "domcontentloaded" });
