@@ -83,7 +83,7 @@ function install(){
   catch(e) { /* Storage can be unavailable for locally opened files; export must still work. */ }
   const fields=[];
   docs.filter(d=>d&&TYPES[d.type]).forEach(d=>Object.keys(d.map||{}).forEach(k=>{if(k!=="id"&&k!=="type"&&!Object.prototype.hasOwnProperty.call(DEFAULTS,d.type+":"+k)&&!Object.prototype.hasOwnProperty.call(mappings,d.type+":"+k))fields.push(d.type+":"+k);}));
-  const overlay=document.createElement("div");overlay.className="modal-backdrop";overlay.style.zIndex="10050";
+  const overlay=document.createElement("div");overlay.className="modal-backdrop open";overlay.style.zIndex="10050";
   const modal=document.createElement("div");modal.className="modal";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.style.cssText="width:min(760px,96vw);max-height:88vh;overflow:auto";
   const heading=document.createElement("h2");heading.textContent="Export GEDCOM 5.5.1";
   const intro=document.createElement("p");intro.textContent="Known fields use standard GEDCOM tags. For other fields, enter a GEDCOM tag path (for example EVEN.DATE), NOTE for a labelled text fallback, or - to exclude. This does not change OGF data.";
