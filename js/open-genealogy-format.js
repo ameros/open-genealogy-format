@@ -1385,7 +1385,7 @@ function renderInspectorDetailed() {
                               <div class="welcome-feature-grid" aria-label="Explore OGF features">
                                 <article class="welcome-feature">
                                   <h3>Create &amp; Edit Free</h3>
-                                  <p>Use this <strong>free online family tree maker</strong> to build genealogy records <strong>from scratch</strong> or edit existing data directly in your browser. Work with individuals, families, sources and human-readable <strong>YAML</strong>, or <a href="#import-gedcom" data-import-gedcom><strong>import existing GEDCOM</strong></a> files. No sign-up required.</p>
+                                  <p>Use this <strong>free online family tree maker</strong> to build genealogy records <strong>from scratch</strong> or edit existing data directly in your browser. Work with individuals, families, sources and human-readable <strong>YAML</strong>, or <a href="#import-gedcom" data-import-gedcom>import existing GEDCOM</a> files. No sign-up required.</p>
                                 </article>
                                 <article class="welcome-feature">
                                   <h3>Visualize &amp; Print Charts</h3>
