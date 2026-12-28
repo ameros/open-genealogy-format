@@ -11,9 +11,9 @@ assert.ok(sources.includes("gedcom-shared-standard.md"), "the first Journal arti
 assert.ok(sources.includes("organising-files.md"), "the second published Journal article source exists");
 assert.ok(sources.includes("names-and-identity.md"), "the third published Journal article source exists");
 assert.ok(sources.includes("facts-and-events.md"), "the fourth published Journal article source exists");
-assert.ok(sources.includes("what-ogf-is-for.md"), "the OGF purpose article source exists");
 const draftsDir = path.join(ROOT, "journal-drafts");
 const drafts = fs.existsSync(draftsDir) ? fs.readdirSync(draftsDir).filter(file => file.endsWith(".md")) : [];
+assert.ok(drafts.includes("what-ogf-is-for.md"), "the OGF purpose article is kept in the draft directory");
 for (const file of drafts) {
   const raw = fs.readFileSync(path.join(draftsDir, file), "utf8");
   const front = (raw.match(/^---\s*\n([\s\S]*?)\n---/) || [])[1] || "";
@@ -46,15 +46,15 @@ assert.match(index, /"@type":"Blog"/, "Journal index has Blog structured data");
 assert.ok(index.includes("/css/editorial.css"), "Journal uses the same Greens-n-Roses stylesheet as Learn");
 assert.ok(index.includes("Learning Guide") && index.includes("OGF Viewer"), "Journal index links to the Guide and Viewer");
 assert.ok(index.includes("journal-home-intro") && !index.includes("class=\"journal-hero\""), "Journal home uses a compact introduction without a separate oversized hero image");
-assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/") && index.includes("names-and-identity/") && index.includes("facts-and-events/") && index.includes("what-ogf-is-for/"), "Journal home lists the established articles and the new OGF purpose article");
+assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/") && index.includes("names-and-identity/") && index.includes("facts-and-events/"), "Journal home lists the four published articles");
 const articleCardSlugs = [...index.matchAll(/<article class="journal-card">([\s\S]*?)<\/article>/g)].map(([, card]) => (card.match(/href="([^"]+)"/) || [])[1]);
-assert.deepEqual(articleCardSlugs, ["facts-and-events/", "what-ogf-is-for/", "names-and-identity/", "organising-files/", "gedcom-shared-standard/"], "Journal article cards are listed newest first, including same-day articles");
+assert.deepEqual(articleCardSlugs, ["facts-and-events/", "names-and-identity/", "organising-files/", "gedcom-shared-standard/"], "Journal article cards are listed newest first");
 assert.ok(fs.existsSync(path.join(OUTPUT, "names-and-identity", "index.html")), "the names article has a generated public page");
 assert.ok(index.includes("datetime=\"2026-12-15\">December 15, 2026"), "the names article displays its publication date");
 assert.ok(index.includes("datetime=\"2026-12-28\">December 28, 2026"), "the facts and events article displays its publication date");
 assert.ok(fs.existsSync(path.join(OUTPUT, "facts-and-events", "index.html")), "the facts and events article has a generated page");
-assert.ok(fs.existsSync(path.join(OUTPUT, "what-ogf-is-for", "index.html")), "the OGF purpose article has a generated page");
-assert.ok(index.includes("What I Want OGF to Be"), "the OGF purpose article appears in the Journal index");
+assert.ok(!fs.existsSync(path.join(OUTPUT, "what-ogf-is-for")), "the OGF purpose draft has no generated public page");
+assert.ok(!index.includes("what-ogf-is-for/") && !index.includes("What I Want OGF to Be"), "the OGF purpose draft is absent from the Journal index");
 assert.ok(index.includes("The Challenge of Names in Genealogy") && index.includes("5 min read"), "the names article card shows its current title and reading time");
 assert.ok(fs.readFileSync(path.join(SOURCE, "names-and-identity.md"), "utf8").includes("date: 2026-12-15"), "the names article source has today's publication date");
 const namesSource = fs.readFileSync(path.join(SOURCE, "names-and-identity.md"), "utf8");
@@ -115,6 +115,7 @@ for (const article of published) {
 }
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 for (const article of published) assert.ok(sitemap.includes(`/journal/${article.slug}/`), `sitemap includes ${article.slug}`);
+assert.ok(!sitemap.includes("/journal/what-ogf-is-for/"), "the OGF purpose draft is excluded from the sitemap");
 assert.ok(fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8").includes("sitemap.xml"), "robots.txt points to the sitemap");
 const organisingSource = fs.readFileSync(path.join(ROOT, "journal-content/organising-files.md"), "utf8");
 assert.ok(organisingSource.includes("individuals/clinton-william-1/portrait.jpg"), "organising article includes a YAML media path example");
