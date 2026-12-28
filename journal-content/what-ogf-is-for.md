@@ -21,8 +21,7 @@ Genealogy already has an established exchange format in GEDCOM, supported by a l
 For someone who keeps their research in an established genealogy program, the natural starting point is the GEDCOM file that program can export. I want OGF Viewer to offer another way to explore that material: follow family relationships, inspect individual records, work with sources and timelines, and produce reports or a self-contained project that can be shared or kept offline.
 
 That should not require changing the way someone has researched their family for years. They should be able to try the Viewer with data they already have.
-
-There is an important qualification: importing a GEDCOM file into another representation is a conversion, and conversions need to be treated carefully. I don't want to promise perfect two-way compatibility where it has not been demonstrated. I recommend keeping the original GEDCOM file, and I want OGF to be clear about anything an import cannot preserve or interpret.
+There is an important trade-off here: importing a GEDCOM file into OGF is a one-way conversion designed for readability, not a lossless round-trip editor. GEDCOM carries syntax designed for 1980s parsers—such as wrapping surnames in slashes (1 NAME Anna /Kowalska/), splitting long notes across arbitrary CONC and CONT lines, and relying on rigid tag hierarchies. OGF intentionally leaves that machinery behind so your files read like clean, ordinary text (name: "Anna Kowalska"). Because the two representations optimise for different goals, I recommend keeping your original GEDCOM file as your master archive if you rely on desktop software, and treating OGF as a readable layer for exploring, documenting, and publishing.
 
 ## For people who like working with the data itself
 
