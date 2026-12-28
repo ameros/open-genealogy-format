@@ -64,8 +64,10 @@ function download(data,name){
  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function install(){
- const menu=document.getElementById("export-menu");if(!menu||document.getElementById("export-gedcom-action"))return;
- const button=document.createElement("button");button.id="export-gedcom-action";button.type="button";button.textContent="Export GEDCOM 5.5.1";menu.appendChild(button);
+ const menu=document.getElementById("export-menu");
+ const button=document.getElementById("export-gedcom-action");
+ if(!menu||!button||button.dataset.gedcomExportBound==="true")return;
+ button.dataset.gedcomExportBound="true";
  button.addEventListener("click",()=>{
   let docs=[];
   try {
