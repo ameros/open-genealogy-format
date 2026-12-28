@@ -15,6 +15,27 @@ function textValue(v){if(v===null||v===undefined)return "";if(typeof v==="object
 function clean(v){return textValue(v).replace(/\r\n?/g,"\n").replace(/\n/g,"\n2 CONT ");}
 function validId(id){return typeof id==="string"&&/^@[^@\s]+@$/.test(id);}
 function validPath(path){return typeof path==="string"&&path.split(".").every(x=>/^[A-Za-z0-9_]+$/.test(x));}
+// GEDCOM imports create an import-specific dictionary whose field definitions
+// include record_types. In that context, flattened source paths can be restored
+// mechanically: marr_plac_map_lati -> MARR.PLAC.MAP.LATI. A leading underscore
+// belongs to the first extension tag (_MARNM), not to a path separator.
+function getImportedGedcomKeys(docs){
+ const dictionary=docs.find(d=>d&&d.id==="@dictionary@"&&d.type==="Dictionary");
+ const entries=dictionary?.entries||[];
+ const definitions=entries.filter(e=>e&&e.key!=="id"&&e.key!=="type"&&e.value&&
+   typeof e.value==="object"&&Array.isArray(e.value.record_types));
+ if(!definitions.length)return null;
+ return new Set(definitions.map(e=>e.key).filter(key=>!String(key).includes(".")));
+}
+function inferGedcomPath(key){
+ const source=String(key);
+ if(!source)return null;
+ const parts=source.startsWith("_")
+   ? ["_"+source.slice(1).split("_")[0], ...source.slice(1).split("_").slice(1)]
+   : source.split("_");
+ if(parts.some(part=>!part||!/^[A-Za-z0-9_]+$/.test(part)))return null;
+ return parts.map(part=>part.toUpperCase()).join(".");
+}
 function append(lines,path,value,level){
  if(value===null||value===undefined)return;
  const tags=path.split(".");
@@ -37,14 +58,14 @@ function buildGedcom(docs,mappings){
  if(!Array.isArray(docs))throw new TypeError("Expected OGF records.");
  const records=docs.filter(d=>d&&TYPES[d.type]), ids=new Set();
  records.forEach(d=>{if(!validId(String(d.id||"")))throw new Error('Record "'+(d.id||"(without id)")+'" cannot be exported: GEDCOM requires an @xref@ identifier. OGF IDs are not rewritten.');if(ids.has(d.id))throw new Error("Duplicate record identifier: "+d.id);ids.add(d.id);});
- const lines=["0 HEAD","1 SOUR OGF","2 NAME Open Genealogy Viewer","1 GEDC","2 VERS 5.5.1","2 FORM LINEAGE-LINKED","1 CHAR UTF-8"], unresolved=[];
+ const lines=["0 HEAD","1 SOUR OGF","2 NAME Open Genealogy Viewer","1 GEDC","2 VERS 5.5.1","2 FORM LINEAGE-LINKED","1 CHAR UTF-8"], unresolved=[];\n const importedGedcomKeys=getImportedGedcomKeys(docs);
  records.forEach(doc=>{
   lines.push("0 "+doc.id+" "+TYPES[doc.type]);
   const map=doc.map||Object.fromEntries((doc.entries||[]).map(e=>[e.key,e.value]));
   Object.keys(map).forEach(key=>{
    if(key==="id"||key==="type"||map[key]===undefined||map[key]===null)return;
    const mapKey=doc.type+":"+key;
-   const configured=Object.prototype.hasOwnProperty.call(mappings,mapKey)?mappings[mapKey]:DEFAULTS[mapKey];
+   const configured=Object.prototype.hasOwnProperty.call(mappings,mapKey)?mappings[mapKey]:(DEFAULTS[mapKey]|| (importedGedcomKeys?.has(key)?inferGedcomPath(key):undefined));
    if(configured==="-")return;
    if(configured&&configured!=="NOTE"){
     if(!validPath(configured))throw new Error("Invalid GEDCOM tag path for "+mapKey+": "+configured);
@@ -82,7 +103,7 @@ function install(){
   try { mappings=JSON.parse(root.localStorage.getItem("ogf-gedcom-export-mappings")||"{}"); }
   catch(e) { /* Storage can be unavailable for locally opened files; export must still work. */ }
   const fields=[];
-  docs.filter(d=>d&&TYPES[d.type]).forEach(d=>Object.keys(d.map||{}).forEach(k=>{if(k!=="id"&&k!=="type"&&!Object.prototype.hasOwnProperty.call(DEFAULTS,d.type+":"+k)&&!Object.prototype.hasOwnProperty.call(mappings,d.type+":"+k))fields.push(d.type+":"+k);}));
+  docs.filter(d=>d&&TYPES[d.type]).forEach(d=>Object.keys(d.map||{}).forEach(k=>{if(k!=="id"&&k!=="type"&&!Object.prototype.hasOwnProperty.call(DEFAULTS,d.type+":"+k)&&!(getImportedGedcomKeys(docs)?.has(k))&&!Object.prototype.hasOwnProperty.call(mappings,d.type+":"+k))fields.push(d.type+":"+k);}));
   const overlay=document.createElement("div");overlay.className="modal-backdrop open";overlay.style.zIndex="10050";
   const modal=document.createElement("div");modal.className="modal";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.style.cssText="width:min(760px,96vw);max-height:88vh;overflow:auto";
   const heading=document.createElement("h2");heading.textContent="Export GEDCOM 5.5.1";
