@@ -19,7 +19,7 @@ function append(lines,path,value,level){
  if(value===null||value===undefined)return;
  const tags=path.split(".");
  function emit(depth,item){
-  const tag=tags[depth], n=level+depth;
+  const tag=tags[depth].toUpperCase(), n=level+depth;
   if(Array.isArray(item)){item.forEach(x=>emit(depth,x));return;}
   if(item&&typeof item==="object"){
    const own=Object.prototype.hasOwnProperty.call(item,"value")?item.value:"";
