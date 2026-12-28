@@ -30,7 +30,14 @@ for (const file of sources) {
     const recordMatch = href.match(/[?&](individual|family|source)=([^&]+)/);
     if (recordMatch) {
       const recordId = decodeURIComponent(recordMatch[2]);
-      const escapedId = recordId.replace(/[.*+?^$()|[\]\\]/g, "\\const draftsDir = path.join(ROOT, "journal-drafts");");
+      const sampleText = fs.readFileSync(samplePath, "utf8");
+      const expectedId = 'id: "@' + recordId + '@"';
+      assert.ok(sampleText.split("\n").some(line => line.trim() === expectedId),
+        file + " deep-links to an existing " + recordMatch[1] + " record: " + recordId);
+    }
+  }
+}
+const draftsDir = path.join(ROOT, "journal-drafts");");
       const sampleText = fs.readFileSync(samplePath, "utf8");
       assert.match(sampleText, new RegExp('^id:\\s*["\\x27]?@?' + escapedId + '@?["\\x27]?\\s*
 const drafts = fs.existsSync(draftsDir) ? fs.readdirSync(draftsDir).filter(file => file.endsWith(".md")) : [];
