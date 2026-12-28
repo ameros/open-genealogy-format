@@ -183,7 +183,7 @@ async function run() {
   // download from an imported GEDCOM-derived project.
   await page.locator("#export-menu-btn").click();
   await page.locator("#export-gedcom-action").click();
-  const gedcomDialog = page.locator("#export-gedcom-action").locator("xpath=ancestor::body").locator('[role="dialog"]');
+  const gedcomDialog = page.locator(".modal-backdrop.open [role=\"dialog\"]");
   await gedcomDialog.waitFor({ state: "visible" });
   assert.match(await gedcomDialog.locator("h2").innerText(), /Export GEDCOM 5\.5\.1/);
   const [gedcomDownload] = await Promise.all([
