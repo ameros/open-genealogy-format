@@ -67,8 +67,18 @@ function install(){
  const menu=document.getElementById("export-menu");if(!menu||document.getElementById("export-gedcom-action"))return;
  const button=document.createElement("button");button.id="export-gedcom-action";button.type="button";button.textContent="Export GEDCOM 5.5.1";menu.appendChild(button);
  button.addEventListener("click",()=>{
-  const docs=root.OGFApp&&root.OGFApp.getDocs?root.OGFApp.getDocs():[];
-  let mappings={};try{mappings=JSON.parse(localStorage.getItem("ogf-gedcom-export-mappings")||"{}");}catch(e){}
+  let docs=[];
+  try {
+   if(!root.OGFApp||typeof root.OGFApp.getDocs!=="function") throw new Error("The project data is not ready. Please reload the Viewer and try again.");
+   docs=root.OGFApp.getDocs();
+   if(!Array.isArray(docs)) throw new Error("The current project data could not be read.");
+  } catch(e) {
+   alert(e.message||String(e));
+   return;
+  }
+  let mappings={};
+  try { mappings=JSON.parse(root.localStorage.getItem("ogf-gedcom-export-mappings")||"{}"); }
+  catch(e) { /* Storage can be unavailable for locally opened files; export must still work. */ }
   const fields=[];
   docs.filter(d=>d&&TYPES[d.type]).forEach(d=>Object.keys(d.map||{}).forEach(k=>{if(k!=="id"&&k!=="type"&&!Object.prototype.hasOwnProperty.call(DEFAULTS,d.type+":"+k)&&!Object.prototype.hasOwnProperty.call(mappings,d.type+":"+k))fields.push(d.type+":"+k);}));
   const overlay=document.createElement("div");overlay.className="modal-backdrop";overlay.style.zIndex="10050";
@@ -91,10 +101,24 @@ function install(){
   const close=()=>overlay.remove();cancel.addEventListener("click",close);overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
   save.addEventListener("click",()=>{
    const next=Object.assign({},mappings);modal.querySelectorAll("[data-map-key]").forEach(input=>{next[input.dataset.mapKey]=input.value.trim()||"NOTE";});
-   try{const result=buildGedcom(docs,next);localStorage.setItem("ogf-gedcom-export-mappings",JSON.stringify(next));download(result.text,"family-tree.ged");close();}
-   catch(e){error.textContent=e.message||String(e);error.hidden=false;}
+   try {
+    const result=buildGedcom(docs,next);
+    if(!result.recordCount) throw new Error("There are no GEDCOM-compatible records in the current project to export.");
+    // Remember mappings when storage is available, but never let a storage
+    // restriction (common with file:// projects) prevent the GEDCOM download.
+    try { root.localStorage.setItem("ogf-gedcom-export-mappings",JSON.stringify(next)); }
+    catch(storageError) { /* Mapping persistence is optional; the export is not. */ }
+    download(result.text,"family-tree.ged");
+    close();
+   } catch(e) {
+    error.textContent=e.message||String(e);
+    error.hidden=false;
+   }
   });
-  menu.closest(".toolbar-menu-wrap")?.querySelector("button")?.click();
+  // Close the menu explicitly. A synthetic click on its toggle can reopen it
+  // if the action is invoked from another entry point or after menu state changes.
+  menu.hidden=true;
+  document.getElementById("export-menu-btn")?.setAttribute("aria-expanded","false");
  });
 }
 root.OGFGedcomExport={buildGedcom:buildGedcom,defaults:DEFAULTS};
