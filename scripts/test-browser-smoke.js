@@ -137,6 +137,11 @@ async function run() {
   assert.equal(await page.locator('meta[property="og:type"]').getAttribute("content"), "website");
   assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute("content"), "summary");
   assert.match(await page.locator("#card-container .welcome-feature").nth(0).innerText(), /free online family tree maker/i);
+  const gedcomChooser = page.waitForEvent("filechooser");
+  await page.getByRole("link", { name: /import existing GEDCOM/i }).click();
+  await gedcomChooser;
+  assert.equal(await page.locator("#ged-input").getAttribute("accept"), ".ged,.gedcom",
+    "The homepage GEDCOM link opens the existing GEDCOM file picker.");
   console.log("Browser smoke: homepage feature articles, immediate descriptions and SEO metadata passed.");
 
   // Viewer: deep-link to JFK in the real GEDCOM sample and verify his own
