@@ -65,7 +65,7 @@ function buildGedcom(docs,mappings){
   Object.keys(map).forEach(key=>{
    if(key==="id"||key==="type"||map[key]===undefined||map[key]===null)return;
    const mapKey=doc.type+":"+key;
-   const configured=Object.prototype.hasOwnProperty.call(mappings,mapKey)?mappings[mapKey]:(DEFAULTS[mapKey]|| (importedGedcomKeys?.has(key)?inferGedcomPath(key):undefined));
+   const configured=importedGedcomKeys?.has(key)?inferGedcomPath(key):(Object.prototype.hasOwnProperty.call(mappings,mapKey)?mappings[mapKey]:DEFAULTS[mapKey]);
    if(configured==="-")return;
    if(configured&&configured!=="NOTE"){
     if(!validPath(configured))throw new Error("Invalid GEDCOM tag path for "+mapKey+": "+configured);
