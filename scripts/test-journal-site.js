@@ -47,7 +47,8 @@ assert.ok(index.includes("/css/editorial.css"), "Journal uses the same Greens-n-
 assert.ok(index.includes("Learning Guide") && index.includes("OGF Viewer"), "Journal index links to the Guide and Viewer");
 assert.ok(index.includes("journal-home-intro") && !index.includes("class=\"journal-hero\""), "Journal home uses a compact introduction without a separate oversized hero image");
 assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/") && index.includes("names-and-identity/") && index.includes("facts-and-events/") && index.includes("what-ogf-is-for/"), "Journal home lists the established articles and the new OGF purpose article");
-assert.ok(index.indexOf("facts-and-events/") < index.indexOf("what-ogf-is-for/") && index.indexOf("what-ogf-is-for/") < index.indexOf("names-and-identity/") && index.indexOf("names-and-identity/") < index.indexOf("organising-files/") && index.indexOf("organising-files/") < index.indexOf("gedcom-shared-standard/"), "Journal articles are listed newest first, including same-day articles");
+const articleCardSlugs = [...index.matchAll(/<article class="journal-card">([\\s\\S]*?)<\\/article>/g)].map(([, card]) => (card.match(/href="([^"]+)"/) || [])[1]);
+assert.deepEqual(articleCardSlugs, ["facts-and-events/", "what-ogf-is-for/", "names-and-identity/", "organising-files/", "gedcom-shared-standard/"], "Journal article cards are listed newest first, including same-day articles");
 assert.ok(fs.existsSync(path.join(OUTPUT, "names-and-identity", "index.html")), "the names article has a generated public page");
 assert.ok(index.includes("datetime=\"2026-12-15\">December 15, 2026"), "the names article displays its publication date");
 assert.ok(index.includes("datetime=\"2026-12-28\">December 28, 2026"), "the facts and events article displays its publication date");
