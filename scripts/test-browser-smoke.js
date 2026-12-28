@@ -179,6 +179,24 @@ async function run() {
   assert.equal(await page.locator("#yaml-export-modal").count(), 0,
     "The general YAML download does not open a scope-selection dialog.");
 
+  // GEDCOM export must open a visible mapping dialog and produce a real .ged
+  // download from an imported GEDCOM-derived project.
+  await page.locator("#export-menu-btn").click();
+  await page.locator("#export-gedcom-action").click();
+  const gedcomDialog = page.locator("#export-gedcom-action").locator("xpath=ancestor::body").locator('[role="dialog"]');
+  await gedcomDialog.waitFor({ state: "visible" });
+  assert.match(await gedcomDialog.locator("h2").innerText(), /Export GEDCOM 5\.5\.1/);
+  const [gedcomDownload] = await Promise.all([
+    page.waitForEvent("download"),
+    gedcomDialog.getByRole("button", { name: "Download GEDCOM" }).click()
+  ]);
+  assert.match(gedcomDownload.suggestedFilename(), /\.ged$/i);
+  const gedcomText = fs.readFileSync(await gedcomDownload.path(), "utf8");
+  assert.match(gedcomText, /2 VERS 5\.5\.1/);
+  assert.match(gedcomText, /0 @I1604@ INDI/);
+  assert.match(gedcomText, /0 TRLR/);
+  console.log("Browser smoke: GEDCOM export dialog visibility and imported-project .ged download passed.");
+
   // Switch into the Family Tree workspace before testing its contextual export.
   await page.goto(baseUrl + "/index.html?sample=en-gedcom&individual=I1604&view=tree", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => {
