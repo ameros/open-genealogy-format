@@ -4,7 +4,7 @@ description: OGF is not a campaign to replace GEDCOM. I want it to make family-h
 slug: what-ogf-is-for
 category: OGF and its purpose
 date: 2026-12-28
-status: published
+status: draft
 image: assets/journal/gedcom-shared-standard/cover.webp
 social_image: https://ameros.github.io/open-genealogy-format/assets/journal/gedcom-shared-standard/social.jpg
 image_alt: GEDCOM and YAML genealogy records shown side by side in text editors.
