@@ -39,8 +39,7 @@ tree:
 ---
 # FIELD DICTIONARY (not family-history data)
 # This document provides human-readable labels and optional value choices for
-# fields used in the records below. It helps OGF viewers display and edit fields
-# consistently; it does not contain genealogical facts or add data to records.
+# fields used in the records below.
 id: "@dictionary@"
 type: Dictionary
 
@@ -53,7 +52,7 @@ even_date: Event Date
 even_plac: Event Place
 even_sour: Event Source
 even_type: Event Type
-husb: Husband
+husb: Father
 marr_date: Marriage Date
 marr_plac: Marriage Place
 marr_sour: Marriage Source
@@ -62,74 +61,86 @@ sex: Sex
 titl: Title
 auth: Author
 publ: Publication
-text: Text
+text: Transcription and translation
 www: Website
-wife: Wife
+wife: Mother
 ---
 id: "@I1@"
 type: Individual
 
-name: Arthur Reed
-sex: M
-birt_date: 14 MAY 1888
-birt_plac: Bath, Somerset, England
+name: Anna Kowalska
+sex: F
+birt_date: 12 MAY 1848
+birt_plac: St Mary's Parish, Kraków
 birt_sour: "@S1@"
 ---
 id: "@I2@"
 type: Individual
 
-name: Eleanor Reed
-sex: F
-birt_date: 2 FEB 1890
-birt_plac: Bath, Somerset, England
-birt_sour: "@S1@"
+name: Piotr Kowalski
+sex: M
 ---
 id: "@I3@"
 type: Individual
 
-name: Margaret Reed
+name: Ewa Nowak
 sex: F
-birt_date: 18 SEP 1915
-birt_plac: Bath, Somerset, England
+---
+id: "@I4@"
+type: Individual
+
+name: Józef Zieliński
+sex: M
+even:
+  - type: Witness at Anna's birth
+    date: 12 MAY 1848
+    plac: St Mary's Parish, Kraków
+    sour: "@S1@"
+---
+id: "@I5@"
+type: Individual
+
+name: Franciszek Wójcik
+sex: M
+even:
+  - type: Witness at Anna's birth
+    date: 12 MAY 1848
+    plac: St Mary's Parish, Kraków
+    sour: "@S1@"
 ---
 id: "@F1@"
 type: Family
 
-husb: "@I1@"
-wife: "@I2@"
-chil: "@I3@"
-marr_date: 12 JUN 1912
-marr_plac: Bath, Somerset, England
-marr_sour: "@S1@"
+husb: "@I2@"
+wife: "@I3@"
+chil: "@I1@"
 even:
-  - type: Household census
-    date: 1911
-    plac: Bath, Somerset, England
-    sour: "@S2@"
+  - type: Parentage recorded
+    date: 12 MAY 1848
+    plac: St Mary's Parish, Kraków
+    sour: "@S1@"
 ---
 id: "@S1@"
 type: Source
 
-titl: Parish register of Bath
+titl: Birth certificate of Anna Kowalska
+auth: Civil Registrar of St Mary's Parish
+publ: Birth register, 1848, entry 27
+text: |
+  TRANSCRIPTION
+  On 12 May 1848 appeared before the registrar Piotr Kowalski, who
+  presented a female child born on the same day to him and his wife,
+  Ewa Nowak. The child was named Anna. The witnesses were Józef
+  Zieliński and Franciszek Wójcik.
 
-auth: St Mary's Parish
-publ: Baptisms and marriages, 1880–1920
-text: The parish register records Arthur and Eleanor's births and their marriage.
-www: https://example.org/bath-parish-register
----
-id: "@S2@"
-type: Source
-
-titl: 1911 census return
-
-auth: Census of England and Wales
-publ: 1911 census, Bath enumeration district
-text: The household return lists Arthur and Eleanor Reed at their Bath address.
-www: https://example.org/1911-census
+  TRANSLATION
+  Piotr Kowalski reported the birth of his daughter Anna, born on
+  12 May 1848 to Piotr and his wife Ewa Nowak. The entry names
+  Józef Zieliński and Franciszek Wójcik as witnesses.
 ---
 id: "@U1@"
 type: Submitter
 
-name: Eleanor Reed
-individual: "@I2@"
-email: eleanor@example.org
+name: Anna Kowalska
+individual: "@I1@"
+email: anna@example.org

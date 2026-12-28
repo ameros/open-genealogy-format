@@ -186,20 +186,19 @@ assert isinstance(example.get("even"), list) and len(example["even"]) == 2
 assert example["even"][0]["type"] == "Name Change"
 assert example["even"][1]["type"] == "Occupation Change"
 
-# Source Network fixture: one source is cited by a family and two individuals;
-# a second source is cited by a separate event within that same family.
+# Source Network fixture: one birth certificate is cited by the child's birth,
+# the parentage event, and both witnesses' recorded appearances.
 source_network_docs = fixture_docs["sample-en-source-network.ogf.yaml"]
 source_network_by_id = {doc["id"]: doc for doc in source_network_docs}
-assert len(source_network_docs) == 9, "Source Network sample must contain metadata, dictionary, 3 individuals, 1 family, 2 sources and 1 Submitter"
+assert len(source_network_docs) == 10, "Source Network sample must contain metadata, dictionary, 5 individuals, 1 family, 1 source and 1 Submitter"
 assert source_network_by_id["@I1@"].get("birt_sour") == "@S1@"
-assert source_network_by_id["@I2@"].get("birt_sour") == "@S1@"
 source_network_family = source_network_by_id["@F1@"]
-assert source_network_family.get("marr_sour") == "@S1@"
-assert source_network_family.get("even", [])[0].get("sour") == "@S2@"
+assert source_network_family.get("even", [])[0].get("sour") == "@S1@"
+for witness_id in ("@I4@", "@I5@"):
+    assert source_network_by_id[witness_id].get("even", [])[0].get("sour") == "@S1@"
 assert source_network_by_id["@S1@"].get("type") == "Source"
-assert source_network_by_id["@S2@"].get("type") == "Source"
 assert source_network_by_id["@U1@"].get("type") == "Submitter"
-assert source_network_by_id["@U1@"].get("individual") == "@I2@"
+assert source_network_by_id["@U1@"].get("individual") == "@I1@"
 
 # Marriage name-history fixture: one wife Individual is referenced by two families;
 # the first has a contextual-name override and the second exercises fallback.
