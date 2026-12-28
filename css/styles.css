@@ -2176,7 +2176,7 @@ body.source-network-open .source-network-inspector h3 {
 /* OGV 1.17.0 — YAML export scope chooser. */
 
 
-/* Welcome feature disclosures shown before a record is selected. */
+/* Welcome feature cards shown before a record is selected. */
 .empty-state-welcome {
   max-width: 1040px;
   margin: 0 auto;
@@ -2190,69 +2190,42 @@ body.source-network-open .source-network-inspector h3 {
 .welcome-feature-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 26px 0 0;
+  gap: 16px;
+  margin: 28px 0 0;
   text-align: left;
 }
 .welcome-feature {
   min-width: 0;
-  overflow: hidden;
+  padding: 20px;
   border: 1px solid var(--auraOutline);
   border-radius: 12px;
   background: var(--auraVariant);
   color: var(--onAuraVariant);
   text-align: left;
 }
-.welcome-feature summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
+.welcome-feature h3 {
+  margin: 0 0 9px;
   color: var(--onAuraVariant);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.45;
-  cursor: pointer;
-  list-style: none;
-}
-.welcome-feature summary::-webkit-details-marker { display: none; }
-.welcome-feature summary::after {
-  content: "+";
-  flex: 0 0 auto;
-  color: var(--action);
   font-size: 19px;
-  font-weight: 400;
-  line-height: 1;
+  font-weight: 500;
+  line-height: 1.35;
 }
-.welcome-feature[open] summary {
-  border-bottom: 1px solid var(--auraOutline);
-}
-.welcome-feature[open] summary::after { content: "−"; }
-.welcome-feature-body {
-  padding: 12px 16px 15px;
+.welcome-feature p {
+  margin: 0;
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
+  font-size: 16px;
+  line-height: 1.6;
 }
-.welcome-feature-body p { margin: 0; }
-.welcome-feature-body strong {
+.welcome-feature strong {
   color: var(--onAuraVariant);
-  font-weight: 600;
+  font-weight: 500;
 }
-.welcome-feature-body a {
+.welcome-feature a {
   color: var(--action);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.welcome-feature summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -3px;
-}
 @media (max-width: 640px) {
   .empty-state-welcome { padding: 24px 14px; }
-  .welcome-feature-grid { grid-template-columns: 1fr; gap: 9px; margin-top: 20px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .welcome-feature, .welcome-feature summary { transition: none; }
+  .welcome-feature-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
 }
