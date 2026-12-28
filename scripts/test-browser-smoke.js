@@ -301,6 +301,21 @@ async function run() {
   console.log("Browser smoke: Dictionary editor add-to-section and record-type persistence passed.");
 
 
+  // Journal sample links must open the corresponding Viewer samples from the article itself.
+  await page.goto(baseUrl + "/journal/facts-and-events/", { waitUntil: "domcontentloaded" });
+  await page.getByRole("link", { name: /Open the Person Timeline sample/ }).click();
+  await page.waitForURL(/sample=en-timeline/);
+  await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("and opened the requested record/view."));
+  assert.equal(new URL(page.url()).searchParams.get("individual"), "I-T1");
+  console.log("Browser smoke: Journal Person Timeline sample link passed.");
+
+  await page.goto(baseUrl + "/journal/facts-and-events/", { waitUntil: "domcontentloaded" });
+  await page.getByRole("link", { name: /Open the Repeated Events sample/ }).click();
+  await page.waitForURL(/sample=en-repeated/);
+  await page.waitForFunction(() => (document.getElementById("yaml-status")?.textContent || "").includes("and opened the requested record/view."));
+  assert.equal(new URL(page.url()).searchParams.get("individual"), "I-1");
+  console.log("Browser smoke: Journal Repeated Events sample link passed.");
+
   // Person Timeline: exercise the deep link through sample loading and verify
   // that the real SVG view is populated for the selected Individual.
   await page.goto(baseUrl + "/index.html?sample=en-timeline&individual=I-T1&view=timeline", { waitUntil: "domcontentloaded" });
