@@ -58,7 +58,8 @@ function buildGedcom(docs,mappings){
  if(!Array.isArray(docs))throw new TypeError("Expected OGF records.");
  const records=docs.filter(d=>d&&TYPES[d.type]), ids=new Set();
  records.forEach(d=>{if(!validId(String(d.id||"")))throw new Error('Record "'+(d.id||"(without id)")+'" cannot be exported: GEDCOM requires an @xref@ identifier. OGF IDs are not rewritten.');if(ids.has(d.id))throw new Error("Duplicate record identifier: "+d.id);ids.add(d.id);});
- const lines=["0 HEAD","1 SOUR OGF","2 NAME Open Genealogy Viewer","1 GEDC","2 VERS 5.5.1","2 FORM LINEAGE-LINKED","1 CHAR UTF-8"], unresolved=[];\n const importedGedcomKeys=getImportedGedcomKeys(docs);
+ const lines=["0 HEAD","1 SOUR OGF","2 NAME Open Genealogy Viewer","1 GEDC","2 VERS 5.5.1","2 FORM LINEAGE-LINKED","1 CHAR UTF-8"], unresolved=[];
+ const importedGedcomKeys=getImportedGedcomKeys(docs);
  records.forEach(doc=>{
   lines.push("0 "+doc.id+" "+TYPES[doc.type]);
   const map=doc.map||Object.fromEntries((doc.entries||[]).map(e=>[e.key,e.value]));
