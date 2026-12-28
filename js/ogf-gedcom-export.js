@@ -24,7 +24,7 @@ function append(lines,path,value,level){
   if(item&&typeof item==="object"){
    const own=Object.prototype.hasOwnProperty.call(item,"value")?item.value:"";
    lines.push(n+" "+tag+(own!==""?" "+clean(own):""));
-   Object.keys(item).forEach(k=>{if(k!=="value"&&/^[A-Za-z0-9_]+$/.test(k))append(lines,k,item[k],n+1);});
+   Object.keys(item).forEach(k=>{if(k!=="value"&&/^[A-Za-z0-9_]+$/.test(k))append(lines,k.toUpperCase(),item[k],n+1);});
    return;
   }
   if(depth<tags.length-1){lines.push(n+" "+tag);emit(depth+1,item);return;}
