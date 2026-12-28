@@ -27,6 +27,7 @@ function append(lines,path,value,level){
    Object.keys(item).forEach(k=>{if(k!=="value"&&/^[A-Za-z0-9_]+$/.test(k))append(lines,k,item[k],n+1);});
    return;
   }
+  if(depth<tags.length-1){lines.push(n+" "+tag);emit(depth+1,item);return;}
   lines.push(n+" "+tag+(textValue(item)!==""?" "+clean(item):""));
  }
  emit(0,value);
