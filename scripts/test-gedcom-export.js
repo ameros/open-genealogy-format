@@ -36,11 +36,22 @@ const importedResult=buildGedcom(importedDocs, {
  "Family:marr_husb_age":"NOTE",
  "Family:marr_plac_map_lati":"NOTE"
 });
-assert.match(importedResult.text,/1 MARR\\n2 HUSB\\n3 AGE 42/);
-assert.match(importedResult.text,/1 MARR\\n2 PLAC\\n3 MAP\\n4 LATI 52\\.1/);
-assert.match(importedResult.text,/1 MARR\\n2 SOUR @S1@/);
-assert.match(importedResult.text,/1 OBJE\\n2 FILE\\n3 FORM\\n4 MEDI jpeg/);
+assert.match(importedResult.text,/1 MARR\n2 HUSB\n3 AGE 42/);
+assert.match(importedResult.text,/1 MARR\n2 PLAC\n3 MAP\n4 LATI 52\\.1/);
+assert.match(importedResult.text,/1 MARR\n2 SOUR @S1@/);
+assert.match(importedResult.text,/1 OBJE\n2 FILE\n3 FORM\n4 MEDI jpeg/);
 assert.match(importedResult.text,/1 _MARNM Smith/);
 assert.deepEqual(importedResult.unresolved,[]);
+
+
+const hierarchyResult=buildGedcom([{id:"@I10@",type:"Individual",map:{
+ name:"Michał Amerek","name_givn":"Michał Łukasz","name_surn":"Amerek",
+ sex:"M",birt_date:"25 NOV 1976",birt_plac:"Kielce",
+ education:"Akademia Górniczo Hutnicza",occu:"programista"
+}}]);
+assert.match(hierarchyResult.text,/1 NAME Michał Amerek\n2 GIVN Michał Łukasz\n2 SURN Amerek/);
+assert.match(hierarchyResult.text,/1 BIRT\n2 DATE 25 NOV 1976\n2 PLAC Kielce/);
+assert.equal((hierarchyResult.text.match(/^1 BIRT$/gm)||[]).length,1);
+assert.equal((hierarchyResult.text.match(/^1 NAME(?: |$)/gm)||[]).length,1);
 
 console.log("GEDCOM export regressions passed.");
