@@ -18,4 +18,29 @@ assert.match(result.text,/0 TRLR/);
 assert.throws(()=>buildGedcom([{id:"I1",type:"Individual",map:{}}]),/@xref@ identifier/);
 assert.match(buildGedcom([{id:"@I3@",type:"Individual",map:{new_fact:"value"}}],{"Individual:new_fact":"EVEN.TYPE"}).text,/1 EVEN\n2 TYPE value/);
 assert.doesNotMatch(buildGedcom([{id:"@I4@",type:"Individual",map:{private_note:"x"}}],{"Individual:private_note":"-"}).text,/private_note/);
+
+const importedDictionary={
+ id:"@dictionary@",type:"Dictionary",entries:[
+  {key:"marr_husb_age",value:{label:"Marr Husb Age",record_types:["Family"]},group:1},
+  {key:"marr_plac_map_lati",value:{label:"Marr Plac Map Lati",record_types:["Family"]},group:1},
+  {key:"marr_sour",value:{label:"Marr Sour",record_types:["Family"]},group:1},
+  {key:"obje_file_form_medi",value:{label:"Obje File Form Medi",record_types:["Family"]},group:2},
+  {key:"_marnm",value:{label:"Marnm",record_types:["Individual"]},group:3}
+ ]
+};
+const importedDocs=[importedDictionary,
+ {id:"@F9@",type:"Family",map:{marr_husb_age:"42",marr_plac_map_lati:"52.1",marr_sour:"@S1@",obje_file_form_medi:"jpeg"}},
+ {id:"@I9@",type:"Individual",map:{_marnm:"Smith"}}
+];
+const importedResult=buildGedcom(importedDocs, {
+ "Family:marr_husb_age":"NOTE",
+ "Family:marr_plac_map_lati":"NOTE"
+});
+assert.match(importedResult.text,/1 MARR\\n2 HUSB\\n3 AGE 42/);
+assert.match(importedResult.text,/1 MARR\\n2 PLAC\\n3 MAP\\n4 LATI 52\\.1/);
+assert.match(importedResult.text,/1 MARR\\n2 SOUR @S1@/);
+assert.match(importedResult.text,/1 OBJE\\n2 FILE\\n3 FORM\\n4 MEDI jpeg/);
+assert.match(importedResult.text,/1 _MARNM Smith/);
+assert.deepEqual(importedResult.unresolved,[]);
+
 console.log("GEDCOM export regressions passed.");
