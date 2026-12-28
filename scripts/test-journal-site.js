@@ -11,6 +11,7 @@ assert.ok(sources.includes("gedcom-shared-standard.md"), "the first Journal arti
 assert.ok(sources.includes("organising-files.md"), "the second published Journal article source exists");
 assert.ok(sources.includes("names-and-identity.md"), "the third published Journal article source exists");
 assert.ok(sources.includes("facts-and-events.md"), "the fourth published Journal article source exists");
+assert.ok(sources.includes("what-ogf-is-for.md"), "the OGF purpose article source exists");
 const draftsDir = path.join(ROOT, "journal-drafts");
 const drafts = fs.existsSync(draftsDir) ? fs.readdirSync(draftsDir).filter(file => file.endsWith(".md")) : [];
 for (const file of drafts) {
@@ -45,12 +46,14 @@ assert.match(index, /"@type":"Blog"/, "Journal index has Blog structured data");
 assert.ok(index.includes("/css/editorial.css"), "Journal uses the same Greens-n-Roses stylesheet as Learn");
 assert.ok(index.includes("Learning Guide") && index.includes("OGF Viewer"), "Journal index links to the Guide and Viewer");
 assert.ok(index.includes("journal-home-intro") && !index.includes("class=\"journal-hero\""), "Journal home uses a compact introduction without a separate oversized hero image");
-assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/") && index.includes("names-and-identity/") && index.includes("facts-and-events/"), "Journal home lists all four published articles");
-assert.ok(index.indexOf("facts-and-events/") < index.indexOf("names-and-identity/") && index.indexOf("names-and-identity/") < index.indexOf("organising-files/") && index.indexOf("organising-files/") < index.indexOf("gedcom-shared-standard/"), "Journal articles are listed newest first");
+assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/") && index.includes("names-and-identity/") && index.includes("facts-and-events/") && index.includes("what-ogf-is-for/"), "Journal home lists the established articles and the new OGF purpose article");
+assert.ok(index.indexOf("facts-and-events/") < index.indexOf("what-ogf-is-for/") && index.indexOf("what-ogf-is-for/") < index.indexOf("names-and-identity/") && index.indexOf("names-and-identity/") < index.indexOf("organising-files/") && index.indexOf("organising-files/") < index.indexOf("gedcom-shared-standard/"), "Journal articles are listed newest first, including same-day articles");
 assert.ok(fs.existsSync(path.join(OUTPUT, "names-and-identity", "index.html")), "the names article has a generated public page");
 assert.ok(index.includes("datetime=\"2026-12-15\">December 15, 2026"), "the names article displays its publication date");
 assert.ok(index.includes("datetime=\"2026-12-28\">December 28, 2026"), "the facts and events article displays its publication date");
 assert.ok(fs.existsSync(path.join(OUTPUT, "facts-and-events", "index.html")), "the facts and events article has a generated page");
+assert.ok(fs.existsSync(path.join(OUTPUT, "what-ogf-is-for", "index.html")), "the OGF purpose article has a generated page");
+assert.ok(index.includes("What I Want OGF to Be"), "the OGF purpose article appears in the Journal index");
 assert.ok(index.includes("The Challenge of Names in Genealogy") && index.includes("5 min read"), "the names article card shows its current title and reading time");
 assert.ok(fs.readFileSync(path.join(SOURCE, "names-and-identity.md"), "utf8").includes("date: 2026-12-15"), "the names article source has today's publication date");
 const namesSource = fs.readFileSync(path.join(SOURCE, "names-and-identity.md"), "utf8");
@@ -94,9 +97,12 @@ for (const article of published) {
   assert.ok(html.includes('<div class="journal-cover-window"'), `${article.slug} has a bounded cover viewport`);
   assert.ok(html.indexOf('<div class="journal-cover-window"') < html.indexOf('<header class="journal-article-heading"'), `${article.slug} places the cover above the title`);
   assert.ok(html.includes('<img class="journal-cover"'), `${article.slug} has an article cover`);
-  const imagePath = path.join(ROOT, "assets/journal", article.slug, "cover.webp");
-  assert.ok(fs.existsSync(imagePath), `${article.slug} cover image exists`);
-  assert.ok(fs.existsSync(path.join(ROOT, "assets/journal", article.slug, "social.jpg")), `${article.slug} social image exists`);
+  const imagePath = path.resolve(ROOT, article.image);
+  assert.ok(fs.existsSync(imagePath), `${article.slug} cover image exists at its declared image path`);
+  const socialImagePath = article.social_image
+    ? path.join(ROOT, new URL(article.social_image).pathname.replace(/^\\/open-genealogy-format\\//, ""))
+    : path.join(ROOT, "assets/journal", article.slug, "social.jpg");
+  assert.ok(fs.existsSync(socialImagePath), `${article.slug} social image exists at its declared or default path`);
   for (const match of html.matchAll(/href="([^\"]+)"/g)) {
     const href = match[1].replace(/&amp;/g, "&");
     if (/^(?:https?:|mailto:|#)/i.test(href)) continue;
