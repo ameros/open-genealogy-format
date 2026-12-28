@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What I Want OGF to Be · Open Genealogy Journal</title>
+<meta name="description" content="OGF is not a campaign to replace GEDCOM. I want it to make family-history projects easier to explore, publish and, for those who enjoy it, edit as plain text.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ameros.github.io/open-genealogy-format/journal/what-ogf-is-for/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/editorial.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Open Genealogy Journal">
+<meta property="og:title" content="What I Want OGF to Be">
+<meta property="og:description" content="OGF is not a campaign to replace GEDCOM. I want it to make family-history projects easier to explore, publish and, for those who enjoy it, edit as plain text.">
+<meta property="og:url" content="https://ameros.github.io/open-genealogy-format/journal/what-ogf-is-for/">
+<meta property="og:image" content="https://ameros.github.io/open-genealogy-format/assets/journal/gedcom-shared-standard/social.jpg">
+<meta property="og:image:alt" content="GEDCOM and YAML genealogy records shown side by side in text editors.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What I Want OGF to Be">
+<meta name="twitter:description" content="OGF is not a campaign to replace GEDCOM. I want it to make family-history projects easier to explore, publish and, for those who enjoy it, edit as plain text.">
+<meta name="twitter:image" content="https://ameros.github.io/open-genealogy-format/assets/journal/gedcom-shared-standard/social.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What I Want OGF to Be","description":"OGF is not a campaign to replace GEDCOM. I want it to make family-history projects easier to explore, publish and, for those who enjoy it, edit as plain text.","datePublished":"2026-12-28","image":"https://ameros.github.io/open-genealogy-format/assets/journal/gedcom-shared-standard/social.jpg","mainEntityOfPage":"https://ameros.github.io/open-genealogy-format/journal/what-ogf-is-for/","publisher":{"@type":"Organization","name":"Open Genealogy Journal"}}</script>
+</head>
+<body><header class="site-header"><div class="header-inner"><a class="brand" href="https://ameros.github.io/open-genealogy-format/journal/" aria-label="Open Genealogy Journal home">Open Genealogy Journal <small>Editorial articles</small></a><nav class="header-links" aria-label="Main navigation"><a href="https://ameros.github.io/open-genealogy-format/index.html">OGF Viewer</a><a href="https://ameros.github.io/open-genealogy-format/learn/">Learning Guide</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header><main class="journal-article"><a class="back-link" href="../">← Journal overview</a><div class="journal-cover-window" role="region" aria-label="Article cover image; scroll vertically to view the full image" tabindex="0"><img class="journal-cover" src="../../assets/journal/gedcom-shared-standard/cover.webp" alt="GEDCOM and YAML genealogy records shown side by side in text editors." width="1600" height="900"></div><header class="journal-article-heading"><div class="journal-kicker">OGF and its purpose</div><h1>What I Want OGF to Be</h1><p class="journal-deck">OGF is not a campaign to replace GEDCOM. I want it to make family-history projects easier to explore, publish and, for those who enjoy it, edit as plain text.</p><div class="journal-meta"><time datetime="2026-12-28">December 28, 2026</time><span>3 min read</span></div></header><article><p>I started Open Genealogy Format because I wanted a clear way to describe genealogical data and a viewer that could do more with it. As the project grew, I began to think about whether OGF should become a format that other genealogy applications adopt.</p>
+<p>I&#39;m no longer sure that is the right ambition.</p>
+<p>Genealogy already has an established exchange format in GEDCOM, supported by a long history of applications and users. Asking people to move to another standard would be a large undertaking, and I don&#39;t think OGF needs that goal to be useful.</p>
+<h2 id="start-with-the-files-people-already-have">Start with the files people already have</h2>
+<p>For someone who keeps their research in an established genealogy program, the natural starting point is the GEDCOM file that program can export. I want OGF Viewer to offer another way to explore that material: follow family relationships, inspect individual records, work with sources and timelines, and produce reports or a self-contained project that can be shared or kept offline.</p>
+<p>That should not require changing the way someone has researched their family for years. They should be able to try the Viewer with data they already have. There is an important trade-off here: importing a GEDCOM file into OGF is a one-way conversion designed for readability, not a lossless round-trip editor. GEDCOM carries syntax designed for 1980s parsers—such as wrapping surnames in slashes (1 NAME Anna /Kowalska/), splitting long notes across arbitrary CONC and CONT lines, and relying on rigid tag hierarchies. OGF intentionally leaves that machinery behind so your files read like clean, ordinary text (name: &quot;Anna Kowalska&quot;). Because the two representations optimise for different goals, I recommend keeping your original GEDCOM file as your master archive if you rely on desktop software, and treating OGF as a readable layer for exploring, documenting, and publishing.</p>
+<h2 id="for-people-who-like-working-with-the-data-itself">For people who like working with the data itself</h2>
+<p>There is another audience I have in mind: people who would rather open a data file in a text editor than depend entirely on a graphical application.</p>
+<p>OGF uses YAML because it is approachable as plain text. A record can be read without a special editor, changed by hand, compared in version control and organised with ordinary files and folders. The field vocabulary is open, so a researcher can record details that do not fit a fixed list of predefined fields.</p>
+<p>For example, a simple individual record can look like this:</p>
+<pre><code>---
+id: &quot;@I1@&quot;
+type: Individual
+name: &quot;Anna Kowalska&quot;
+birth_date: &quot;ABT 1890&quot;
+birth_place: Kraków</code></pre>
+<p>You do not need to write YAML to use OGF Viewer. It is simply there for people who find this way of working useful.</p>
+<h2 id="not-a-bid-to-replace-gedcom">Not a bid to replace GEDCOM</h2>
+<p>I publish the OGF format and its specification openly. That does not mean I am trying to establish a new universal standard for genealogy applications, or expecting other developers to add OGF support.</p>
+<p>I see it as the project format behind a practical tool: a way to bring genealogical material into the Viewer, explore it, edit it and publish it. The text format also stands on its own for anyone who wants to create and maintain a project directly.</p>
+<p>That is a more modest aim than replacing an established standard, but it is one I can work towards and judge by whether the tool is genuinely useful.</p>
+<h2 id="two-useful-starting-points">Two useful starting points</h2>
+<p>If you already use genealogy software, try opening one of your GEDCOM files in the <a href="../../index.html">OGF Viewer</a>. Keep your original file unchanged while you explore the result.</p>
+<p>If you prefer to work directly with text, the <a href="../../learn/">OGF Learning Guide</a> introduces the YAML structure, records, metadata and dictionary. The <a href="../../specs/SPECIFICATION.md">OGF specification</a> describes the format in detail.</p>
+<p>For the background to my thinking about GEDCOM and the limits of moving data between applications, see <a href="../gedcom-shared-standard/">GEDCOM: A Shared Standard, but Is It Enough?</a>.</p></article></main><footer class="site-footer"><div class="footer-inner">Open Genealogy Journal · Editorial articles about genealogy, data and the stories between them.</div></footer></body></html>
