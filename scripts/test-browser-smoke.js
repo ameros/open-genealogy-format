@@ -141,7 +141,16 @@ async function run() {
   await page.waitForFunction(() => document.getElementById("welcome-heading")?.textContent === "Zacznij tworzyć historię swojej rodziny");
   assert.match(await page.locator("#card-container .welcome-feature").nth(0).innerText(), /Twórz i edytuj za darmo/);
   assert.match(await page.locator("#card-container .welcome-feature").nth(1).innerText(), /Wizualizuj i drukuj wykresy/);
+  await page.getByRole("button", { name: /viewer guide|help/i }).click();
+  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Przewodnik OGF Viewer");
+  assert.match(await page.locator("#viewer-help-content").innerText(), /Otwórz projekt lub wypróbuj przykład/);
+  await page.evaluate(() => window.OGF_I18N.loadLanguage("fr"));
+  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Guide de l’OGF Viewer");
+  assert.match(await page.locator("#viewer-help-content").innerText(), /Ouvrir un projet ou essayer un exemple/);
+  assert.doesNotMatch(await page.locator("#viewer-help-content").innerText(), /Przewodnik techniczny jest obecnie dostępny po angielsku/);
   await page.evaluate(() => window.OGF_I18N.loadLanguage("en"));
+  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "OGF Viewer Guide");
+  await page.evaluate(() => document.getElementById("viewer-help-modal").classList.remove("open"));
   await page.waitForFunction(() => document.getElementById("welcome-heading")?.textContent === "Start building your family history");
   const gedcomChooser = page.waitForEvent("filechooser");
   await page.getByRole("link", { name: /import GEDCOM/i }).click();
