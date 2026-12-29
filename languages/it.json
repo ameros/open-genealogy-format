@@ -212,7 +212,15 @@
     "9th-great-grandparents": "Antenati di 12ª generazione",
     "9th-great-grandchildren": "Discendenti di 12ª generazione",
     "10th-great-grandparents": "Antenati di 13ª generazione",
-    "10th-great-grandchildren": "Discendenti di 13ª generazione"
+    "10th-great-grandchildren": "Discendenti di 13ª generazione",
+    "Create & Edit Free": "Crea e modifica gratis",
+    "Use this free online family tree maker to build genealogy records from scratch or edit existing data directly in your browser. Work with individuals, families, sources and human-readable YAML, or import existing GEDCOM files. No sign-up required.": "Usa questo creatore gratuito di alberi genealogici online per creare dati da zero o modificare quelli esistenti nel browser. Gestisci persone, famiglie, fonti e YAML leggibile, oppure importa file GEDCOM. Nessuna registrazione.",
+    "Visualize & Print Charts": "Visualizza e stampa gli alberi",
+    "Visualize your family tree with interactive vertical and horizontal tree charts, person timelines and a source network graph. Generate print-ready PDF family tree books, scalable SVGs and large-format plotter charts (A4 to A0).": "Esplora alberi interattivi verticali e orizzontali, cronologie personali e reti di fonti. Crea libri genealogici PDF pronti per la stampa, file SVG e alberi di grande formato (A4–A0).",
+    "Customize & Own Your Data": "Personalizza e mantieni il controllo dei dati",
+    "Adapt field dictionaries, metadata and naming traditions to different languages and cultural conventions. Work with your own files and media folders, keeping your family data under your control.": "Adatta dizionari dei campi, metadati e tradizioni dei nomi a lingue e convenzioni culturali diverse. Usa i tuoi file e le tue cartelle multimediali, mantenendo il controllo dei dati familiari.",
+    "Learn Genealogy & Explore": "Impara la genealogia ed esplora",
+    "Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.": "Inizia con le pagine didattiche interattive e la guida integrata. Esplora le difficoltà reali della ricerca genealogica, i casi storici particolari e la modellazione dei dati nel Diario del progetto."
   },
   "dictionaryLabels": {
     "name": "Nome completo",
