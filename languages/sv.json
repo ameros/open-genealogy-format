@@ -212,7 +212,15 @@
     "9th-great-grandparents": "Anor i 12:e generationen",
     "9th-great-grandchildren": "Ättlingar i 12:e generationen",
     "10th-great-grandparents": "Anor i 13:e generationen",
-    "10th-great-grandchildren": "Ättlingar i 13:e generationen"
+    "10th-great-grandchildren": "Ättlingar i 13:e generationen",
+    "Create & Edit Free": "Skapa och redigera gratis",
+    "Use this free online family tree maker to build genealogy records from scratch or edit existing data directly in your browser. Work with individuals, families, sources and human-readable YAML, or import existing GEDCOM files. No sign-up required.": "Använd denna kostnadsfria släktträdstjänst online för att skapa genealogiska uppgifter från grunden eller redigera befintliga data i webbläsaren. Arbeta med personer, familjer, källor och läsbar YAML, eller importera GEDCOM-filer. Ingen registrering krävs.",
+    "Visualize & Print Charts": "Visualisera och skriv ut släktträd",
+    "Visualize your family tree with interactive vertical and horizontal tree charts, person timelines and a source network graph. Generate print-ready PDF family tree books, scalable SVGs and large-format plotter charts (A4 to A0).": "Utforska interaktiva vertikala och horisontella släktträd, personliga tidslinjer och ett källnätverk. Skapa utskriftsklara PDF-släktböcker, SVG-filer och släktträd i stort format (A4–A0).",
+    "Customize & Own Your Data": "Anpassa och behåll kontrollen över dina data",
+    "Adapt field dictionaries, metadata and naming traditions to different languages and cultural conventions. Work with your own files and media folders, keeping your family data under your control.": "Anpassa fältordlistor, metadata och namntraditioner till olika språk och kulturella sedvänjor. Använd egna filer och mediemappar och behåll kontrollen över familjedata.",
+    "Learn Genealogy & Explore": "Lär dig släktforskning och utforska",
+    "Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.": "Börja med interaktiva lärosidor och den inbyggda Viewer-guiden. Utforska verkliga utmaningar inom släktforskning, historiska specialfall och datamodellering i projektets Journal."
   },
   "dictionaryLabels": {
     "name": "Fullständigt namn",
