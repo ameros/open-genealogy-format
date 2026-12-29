@@ -144,6 +144,9 @@ async function run() {
   await page.getByRole("button", { name: /viewer guide|help/i }).click();
   await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Przewodnik OGF Viewer");
   assert.match(await page.locator("#viewer-help-content").innerText(), /Otwórz projekt lub wypróbuj przykład/);
+  await page.evaluate(() => window.OGF_I18N.loadLanguage("fr"));
+  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Guide de l’OGF Viewer");
+  assert.match(await page.locator("#viewer-help-content").innerText(), /Ouvrir un projet ou essayer un exemple/);
   assert.doesNotMatch(await page.locator("#viewer-help-content").innerText(), /Przewodnik techniczny jest obecnie dostępny po angielsku/);
   await page.evaluate(() => window.OGF_I18N.loadLanguage("en"));
   await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "OGF Viewer Guide");
