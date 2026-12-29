@@ -509,7 +509,7 @@
     const guidePath = './VIEWER-GUIDE.md';
     const localizedGuidePath = () => {
       const language = window.OGF_I18N?.language || 'en';
-      return language === 'pl' ? './VIEWER-GUIDE.pl.md' : guidePath;
+      return language === 'en' ? guidePath : `./VIEWER-GUIDE.${language}.md`;
     };
     const isGuidePath = path => path === guidePath || /^\.\/VIEWER-GUIDE\.[a-z]{2}\.md$/.test(path);
     let currentDocument = guidePath;
