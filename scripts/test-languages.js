@@ -76,7 +76,23 @@ if (!/^\d+\.\d+\.\d+$/.test(manifest.projectVersion)) throw new Error('Project v
 if (manifest.formatVersion !== 1 || manifest.metadataContractVersion !== 3) throw new Error('Data contract versions unexpectedly changed');
 console.log(`Language files OK (${codes.join(', ')}); project ${manifest.projectVersion}; data contracts unchanged.`);
 
-const polishGuide = fs.readFileSync(path.join(root, 'VIEWER-GUIDE.pl.md'), 'utf8');
-for (const heading of ['# Przewodnik OGF Viewer', '## Otwórz projekt lub wypróbuj przykład', '## Przeglądaj oś czasu osoby', '## Dokumentacja techniczna', '## Udostępnij osobę']) {
-  if (!polishGuide.includes(heading)) throw new Error(`Polish Viewer Guide is missing '${heading}'`);
+const guideLanguages = {
+  pl: ['# Przewodnik OGF Viewer', '## Otwórz projekt lub wypróbuj przykład', '## Przeglądaj oś czasu osoby', '## Dokumentacja techniczna', '## Udostępnij osobę'],
+  fr: ['# Guide de l’OGF Viewer', '## Ouvrir un projet ou essayer un exemple', '## Explorer la chronologie d’une personne', '## Documentation technique', '## Partager une personne'],
+  es: ['# Guía de OGF Viewer', '## Abrir un proyecto o probar un ejemplo', '## Explorar la cronología de una persona', '## Documentación técnica', '## Compartir una persona'],
+  it: ['# Guida di OGF Viewer', '## Aprire un progetto o provare un esempio', '## Esplorare la cronologia di una persona', '## Documentazione tecnica', '## Condividere una persona'],
+  de: ['# OGF-Viewer-Handbuch', '## Ein Projekt öffnen oder ein Beispiel ausprobieren', '## Die Zeitleiste einer Person erkunden', '## Technische Dokumentation', '## Eine Person teilen'],
+  nl: ['# OGF Viewer-handleiding', '## Een project openen of een voorbeeld proberen', '## De tijdlijn van een persoon verkennen', '## Technische documentatie', '## Een persoon delen'],
+  no: ['# OGF Viewer-veiledning', '## Åpne et prosjekt eller prøve et eksempel', '## Utforske en persons tidslinje', '## Teknisk dokumentasjon', '## Dele en person'],
+  da: ['# OGF Viewer-vejledning', '## Åbn et projekt eller prøv et eksempel', '## Udforsk en persons tidslinje', '## Teknisk dokumentation', '## Del en person'],
+  sv: ['# OGF Viewer-guide', '## Öppna ett projekt eller prova ett exempel', '## Utforska en persons tidslinje', '## Teknisk dokumentation', '## Dela en person'],
+  cs: ['# Průvodce OGF Viewerem', '## Otevřít projekt nebo vyzkoušet ukázku', '## Prozkoumat časovou osu osoby', '## Technická dokumentace', '## Sdílet osobu']
+};
+for (const [code, headings] of Object.entries(guideLanguages)) {
+  const guidePath = path.join(root, `VIEWER-GUIDE.${code}.md`);
+  if (!fs.existsSync(guidePath)) throw new Error(`Missing localized Viewer Guide: ${code}`);
+  const guide = fs.readFileSync(guidePath, 'utf8');
+  for (const heading of headings) {
+    if (!guide.includes(heading)) throw new Error(`Viewer Guide ${code} is missing '${heading}'`);
+  }
 }
