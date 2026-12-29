@@ -1377,27 +1377,26 @@ function renderInspectorDetailed() {
   if (!doc) {
     container.innerHTML = `
                             <section class="empty-state empty-state-welcome" aria-labelledby="welcome-heading">
-                              <h2 id="welcome-heading">Start building your family history</h2>
-                              <p>
-                                Add your first person or family, or explore sample data
-                                to see how Open Genealogy Format works.
-                              </p>
+                              <h2 id="welcome-heading" data-ogf-i18n="Start building your family history">Start building your family history</h2>
+                              <p data-ogf-i18n="Add your first person or family, or explore sample data to see how Open Genealogy Format works.">Add your first person or family, or explore sample data to see how Open Genealogy Format works.</p>
                               <div class="welcome-feature-grid" aria-label="Explore OGF features">
                                 <article class="welcome-feature">
-                                  <h3>Create &amp; Edit Free</h3>
-                                  <p>Use this <strong>free online family tree maker</strong> to build genealogy records <strong>from scratch</strong> or edit existing data directly in your browser. Work with individuals, families, sources and human-readable <strong>YAML</strong>, or <a href="#import-gedcom" data-import-gedcom>import existing GEDCOM</a> files. No sign-up required.</p>
+                                  <h3 data-ogf-i18n="Create &amp; Edit Free">Create &amp; Edit Free</h3>
+                                  <p data-ogf-i18n="Use this free online family tree maker to build genealogy records from scratch or edit existing data directly in your browser. Work with individuals, families, sources and human-readable YAML, or import existing GEDCOM files. No sign-up required.">Use this free online family tree maker to build genealogy records from scratch or edit existing data directly in your browser. Work with individuals, families, sources and human-readable YAML, or import existing GEDCOM files. No sign-up required.</p>
+                                  <a href="#import-gedcom" data-import-gedcom data-ogf-i18n="Import GEDCOM">Import GEDCOM</a>
                                 </article>
                                 <article class="welcome-feature">
-                                  <h3>Visualize &amp; Print Charts</h3>
-                                  <p><strong>Visualize your family tree</strong> with interactive <strong>vertical and horizontal tree charts</strong>, <strong>person timelines</strong> and a <strong>source network</strong> graph. Generate print-ready <strong>PDF family tree books</strong> (ancestry, descendants or complete), scalable <strong>SVGs</strong> and large-format plotter charts (<strong>A4 to A0</strong>).</p>
+                                  <h3 data-ogf-i18n="Visualize &amp; Print Charts">Visualize &amp; Print Charts</h3>
+                                  <p data-ogf-i18n="Visualize your family tree with interactive vertical and horizontal tree charts, person timelines and a source network graph. Generate print-ready PDF family tree books, scalable SVGs and large-format plotter charts (A4 to A0).">Visualize your family tree with interactive vertical and horizontal tree charts, person timelines and a source network graph. Generate print-ready PDF family tree books, scalable SVGs and large-format plotter charts (A4 to A0).</p>
                                 </article>
                                 <article class="welcome-feature">
-                                  <h3>Customize &amp; Own Your Data</h3>
-                                  <p>Adapt field dictionaries, metadata and <strong>naming traditions</strong> to different languages and cultural conventions. Work with your own files and media folders, keeping your family data under your control.</p>
+                                  <h3 data-ogf-i18n="Customize &amp; Own Your Data">Customize &amp; Own Your Data</h3>
+                                  <p data-ogf-i18n="Adapt field dictionaries, metadata and naming traditions to different languages and cultural conventions. Work with your own files and media folders, keeping your family data under your control.">Adapt field dictionaries, metadata and naming traditions to different languages and cultural conventions. Work with your own files and media folders, keeping your family data under your control.</p>
                                 </article>
                                 <article class="welcome-feature">
-                                  <h3>Learn Genealogy &amp; Explore</h3>
-                                  <p>Get started with interactive <a href="./learn/">online learning pages</a> and the built-in Viewer Guide. Explore real-world <strong>genealogy research issues</strong>, historical edge cases and data modelling in the <a href="./journal/">project Journal</a>.</p>
+                                  <h3 data-ogf-i18n="Learn Genealogy &amp; Explore">Learn Genealogy &amp; Explore</h3>
+                                  <p data-ogf-i18n="Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.">Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.</p>
+                                  <p><a href="./learn/" data-ogf-i18n="Learn OGF online">Learn OGF online</a> · <a href="./journal/" data-ogf-i18n="Journal">Journal</a></p>
                                 </article>
                               </div>
                             </section>
