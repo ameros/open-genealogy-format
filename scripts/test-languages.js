@@ -17,6 +17,13 @@ for (const code of codes) {
   }
   if (!data.translations['Viewer language']) throw new Error(`Missing Viewer language label in ${file}`);
   if (code !== 'en') {
+    for (const key of ['OGF Viewer Guide', 'Learn OGF online', 'Journal', 'Need help?', 'Back to Viewer Guide']) {
+      if (typeof data.translations[key] !== 'string' || !data.translations[key].trim()) {
+        throw new Error(`Missing localized Viewer help navigation '${key}' in ${file}`);
+      }
+    }
+  }
+  if (code !== 'en') {
     for (const key of [
       'Create & Edit Free',
       'Use this free online family tree maker to build genealogy records from scratch or edit existing data directly in your browser. Work with individuals, families, sources and human-readable YAML, or import existing GEDCOM files. No sign-up required.',
@@ -68,3 +75,8 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, 'VERSION.json'), 'ut
 if (!/^\d+\.\d+\.\d+$/.test(manifest.projectVersion)) throw new Error('Project version must use semantic versioning');
 if (manifest.formatVersion !== 1 || manifest.metadataContractVersion !== 3) throw new Error('Data contract versions unexpectedly changed');
 console.log(`Language files OK (${codes.join(', ')}); project ${manifest.projectVersion}; data contracts unchanged.`);
+
+const polishGuide = fs.readFileSync(path.join(root, 'VIEWER-GUIDE.pl.md'), 'utf8');
+for (const heading of ['# Przewodnik OGF Viewer', '## Otwórz projekt lub wypróbuj przykład', '## Przeglądaj oś czasu osoby', '## Dokumentacja techniczna', '## Udostępnij osobę']) {
+  if (!polishGuide.includes(heading)) throw new Error(`Polish Viewer Guide is missing '${heading}'`);
+}
