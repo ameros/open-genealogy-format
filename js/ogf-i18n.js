@@ -52,6 +52,12 @@
 
   function translateElement(element) {
     if (!(element instanceof Element) || element.closest("[data-ogf-no-i18n],#yaml-editor,#viewer-help-content,.record-card,.record-list-item,.tree-node,.network-node,.timeline-event")) return;
+    const translationKey = element.getAttribute("data-ogf-i18n");
+    if (translationKey) {
+      const translated = translate(translationKey);
+      if (element.textContent !== translated) element.textContent = translated;
+      return;
+    }
     for (const attr of ["title", "aria-label", "placeholder"]) {
       const value = element.getAttribute(attr);
       if (value !== null) {
