@@ -212,7 +212,15 @@
     "9th-great-grandparents": "Vorfahren der 12. Generation",
     "9th-great-grandchildren": "Nachkommen der 12. Generation",
     "10th-great-grandparents": "Vorfahren der 13. Generation",
-    "10th-great-grandchildren": "Nachkommen der 13. Generation"
+    "10th-great-grandchildren": "Nachkommen der 13. Generation",
+    "Create & Edit Free": "Kostenlos erstellen und bearbeiten",
+    "Use this free online family tree maker to build genealogy records from scratch or edit existing data directly in your browser. Work with individuals, families, sources and human-readable YAML, or import existing GEDCOM files. No sign-up required.": "Nutze diesen kostenlosen Online-Stammbaum-Editor, um genealogische Datensätze von Grund auf zu erstellen oder vorhandene Daten im Browser zu bearbeiten. Arbeite mit Personen, Familien, Quellen und lesbarem YAML oder importiere GEDCOM-Dateien. Keine Anmeldung erforderlich.",
+    "Visualize & Print Charts": "Stammbäume visualisieren und drucken",
+    "Visualize your family tree with interactive vertical and horizontal tree charts, person timelines and a source network graph. Generate print-ready PDF family tree books, scalable SVGs and large-format plotter charts (A4 to A0).": "Erkunde interaktive vertikale und horizontale Stammbäume, Personen-Zeitachsen und ein Quellennetzwerk. Erstelle druckfertige PDF-Familienbücher, SVG-Dateien und großformatige Stammbäume (A4 bis A0).",
+    "Customize & Own Your Data": "Daten anpassen und selbst verwalten",
+    "Adapt field dictionaries, metadata and naming traditions to different languages and cultural conventions. Work with your own files and media folders, keeping your family data under your control.": "Passe Feldwörterbücher, Metadaten und Namenstraditionen an verschiedene Sprachen und kulturelle Gepflogenheiten an. Verwende eigene Dateien und Medienordner und behalte die Kontrolle über deine Familiendaten.",
+    "Learn Genealogy & Explore": "Genealogie lernen und entdecken",
+    "Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.": "Beginne mit interaktiven Lernseiten und dem integrierten Viewer-Handbuch. Entdecke praktische Herausforderungen der Ahnenforschung, historische Sonderfälle und Datenmodellierung im Projekt-Journal."
   },
   "dictionaryLabels": {
     "name": "Vollständiger Name",
