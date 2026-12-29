@@ -51,7 +51,7 @@
     "Person timeline": "Personens tidslinje",
     "Close timeline": "Lukk tidslinje",
     "OGF Viewer Guide": "OGF Viewer-veiledning",
-    "Learn OGF online": "Lær OGF på nett",
+    "Learn OGF online": "Lær OGF på nettet",
     "Loading guide…": "Laster veiledning…",
     "Close": "Lukk",
     "Cancel": "Avbryt",
@@ -222,7 +222,10 @@
     "Learn Genealogy & Explore": "Lær slektsforskning og utforsk",
     "Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.": "Kom i gang med interaktive læringssider og den innebygde Viewer-guiden. Utforsk reelle utfordringer i slektsforskning, historiske særtilfeller og datamodellering i prosjektjournalen.",
     "Import GEDCOM": "Importer GEDCOM",
-    "The detailed technical guide is currently available in English.": "Den detaljerte tekniske veiledningen er foreløpig tilgjengelig på engelsk."
+    "The detailed technical guide is currently available in English.": "Den detaljerte tekniske veiledningen er foreløpig tilgjengelig på engelsk.",
+    "Journal": "Journal",
+    "Need help?": "Trenger du hjelp?",
+    "Back to Viewer Guide": "Tilbake til OGF Viewer-veiledningen"
   },
   "dictionaryLabels": {
     "name": "Fullt navn",
