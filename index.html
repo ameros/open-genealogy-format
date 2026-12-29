@@ -507,6 +507,11 @@
     if (!modal || !openButton || !closeButton || !content) return;
 
     const guidePath = './VIEWER-GUIDE.md';
+    const localizedGuidePath = () => {
+      const language = window.OGF_I18N?.language || 'en';
+      return language === 'en' ? guidePath : `./VIEWER-GUIDE.${language}.md`;
+    };
+    const isGuidePath = path => path === guidePath || /^\.\/VIEWER-GUIDE\.[a-z]{2}\.md$/.test(path);
     let currentDocument = guidePath;
     let loadedDocuments = new Map();
 
@@ -613,8 +618,7 @@
         else intro.push(lines[i]);
       }
       if (current) sections.push(current);
-      let html = `<div class="help-document-heading"><h2>${escapeHtml(title)}</h2>${sourcePath !== guidePath ? '<button type="button" class="secondary help-back-to-guide">Back to Viewer Guide</button>' : ''}</div>`;
-      if (sourcePath === guidePath) html += '<p class="help-guide-language-note" data-ogf-guide-language-note></p>';
+      let html = `<div class="help-document-heading"><h2>${escapeHtml(title)}</h2>${!isGuidePath(sourcePath) ? '<button type="button" class="secondary help-back-to-guide">Back to Viewer Guide</button>' : ''}</div>`;
       html += renderMarkdownBody(intro, sourcePath);
       html += sections.map((section, index) => `<details class="help-section"${index === 0 ? ' open' : ''}><summary>${inlineMarkdown(section.title, sourcePath)}</summary><div class="help-section-body">${renderMarkdownBody(section.lines, sourcePath)}</div></details>`).join('');
       return html || '<p class="help-error">This document is empty.</p>';
@@ -632,8 +636,6 @@
         }
         currentDocument = path;
         content.innerHTML = renderMarkdown(markdown, path);
-        const languageNote = content.querySelector("[data-ogf-guide-language-note]");
-        if (languageNote) languageNote.textContent = window.OGF_I18N?.translate("The detailed technical guide is currently available in English.") || "The detailed technical guide is currently available in English.";
         content.scrollTop = 0;
       } catch (error) {
         console.warn('Could not load OGF documentation:', path, error);
@@ -648,10 +650,14 @@
         loadDocument(docLink.getAttribute('data-help-document'));
         return;
       }
-      if (event.target.closest('.help-back-to-guide')) loadDocument(guidePath);
+      if (event.target.closest('.help-back-to-guide')) loadDocument(localizedGuidePath());
     });
 
-    function openHelp() { modal.classList.add('open'); loadDocument(guidePath); closeButton.focus(); }
+    function openHelp() { modal.classList.add('open'); loadDocument(localizedGuidePath()); closeButton.focus(); }
+    document.addEventListener('ogf:language-changed', () => {
+      if (!modal.classList.contains('open')) return;
+      if (isGuidePath(currentDocument)) loadDocument(localizedGuidePath());
+    });
     function closeHelp() { modal.classList.remove('open'); openButton.focus(); }
     openButton.addEventListener('click', openHelp);
     closeButton.addEventListener('click', closeHelp);
