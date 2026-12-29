@@ -7,7 +7,13 @@ shared conventions and a **toolbox for genealogy enthusiasts** — so people can
 work with their own data using the tools that suit them. The OGF Viewer is one
 such tool, not the boundary of what can be built with OGF.
 
-[ _>> You can read it - you can write it <<_ ](https://ameros.github.io/open-genealogy-format/learn/) · [OGF Journal](https://ameros.github.io/open-genealogy-format/journal/)
+[ _>> You can read it - you can write it <<_ ](https://ameros.github.io/open-genealogy-format/learn/)
+
+---
+
+_Try it now in the browser with [OGF Viewer](https://ameros.github.io/open-genealogy-format/) — a free, client-side genealogy editor and SVG tree visualizer where families act as full tree nodes with shared photos and dedicated family cards._
+
+---
 
 It uses YAML multi-document files and keeps records, metadata and presentation separate.
 
@@ -22,6 +28,15 @@ from GEDCOM or other source formats. The viewer starts with an empty project by
 loading reusable defaults from `defaults/meta.yaml` and
 `defaults/dictionary.yaml`. These standalone YAML documents can be copied and
 adapted for other OGF projects. For a practical introduction written for genealogists, visit [OGF Learn](https://ameros.github.io/open-genealogy-format/learn/).
+
+## Why Open Genealogy Viewer?
+
+Unlike read-only GEDCOM visualizers (such as Topola Genealogy Viewer) that treat families merely as connecting lines between individuals, **Open Genealogy Viewer** is both a full client-side editor and a browser-based archive built around a richer relational model:
+
+* **Families as first-class tree nodes:** Following the true `INDI` + `FAM` relational model, each family unit is rendered as its own node on the chart—allowing you to display shared family or wedding photos directly on the tree and open a dedicated **Family Card** with joint events, notes, and sources.
+* **Browser-based editing & source management:** Create and edit individuals, families, sources, and repositories directly in your browser (or via the raw YAML stream) with zero server uploads.
+* **Human-readable, Git-friendly YAML:** Store your entire genealogy in flat, self-describing `.ogf.yaml` files alongside a portable local media folder, complete with custom multilingual dictionaries (`dictionary`) and lossless GEDCOM import.
+* **Multiple analytical views:** Switch seamlessly between the SVG family tree, **Person Timeline**, and **Source Network**, or export clean vector SVG and PDF files.
 
 ## A small example
 
