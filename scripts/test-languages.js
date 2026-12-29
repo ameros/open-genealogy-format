@@ -16,6 +16,24 @@ for (const code of codes) {
     throw new Error(`Invalid Viewer language file: languages/${code}.json`);
   }
   if (!data.translations['Viewer language']) throw new Error(`Missing Viewer language label in ${file}`);
+  if (code !== 'en') {
+    for (const key of [
+      'Create & Edit Free',
+      'Use this free online family tree maker to build genealogy records from scratch or edit existing data directly in your browser. Work with individuals, families, sources and human-readable YAML, or import existing GEDCOM files. No sign-up required.',
+      'Visualize & Print Charts',
+      'Visualize your family tree with interactive vertical and horizontal tree charts, person timelines and a source network graph. Generate print-ready PDF family tree books, scalable SVGs and large-format plotter charts (A4 to A0).',
+      'Customize & Own Your Data',
+      'Adapt field dictionaries, metadata and naming traditions to different languages and cultural conventions. Work with your own files and media folders, keeping your family data under your control.',
+      'Learn Genealogy & Explore',
+      'Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.',
+      'Import GEDCOM',
+      'The detailed technical guide is currently available in English.'
+    ]) {
+      if (typeof data.translations[key] !== 'string' || !data.translations[key].trim()) {
+        throw new Error(`Missing welcome/guide localization '${key}' in ${file}`);
+      }
+    }
+  }
   if (!data.dictionaryLabels || !data.dictionaryLabels.name || !data.dictionaryLabels.birth_date) throw new Error(`Missing localized dictionary labels in ${file}`);
   if (!data.dictionaryDescriptions || !data.dictionaryDescriptions.name || !data.dictionaryDescriptions.birth_date) throw new Error(`Missing localized dictionary descriptions in ${file}`);
   if (code !== 'en') {

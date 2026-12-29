@@ -212,7 +212,17 @@
     "9th-great-grandparents": "Voorouders van de 12e generatie",
     "9th-great-grandchildren": "Afstammelingen van de 12e generatie",
     "10th-great-grandparents": "Voorouders van de 13e generatie",
-    "10th-great-grandchildren": "Afstammelingen van de 13e generatie"
+    "10th-great-grandchildren": "Afstammelingen van de 13e generatie",
+    "Create & Edit Free": "Gratis maken en bewerken",
+    "Use this free online family tree maker to build genealogy records from scratch or edit existing data directly in your browser. Work with individuals, families, sources and human-readable YAML, or import existing GEDCOM files. No sign-up required.": "Gebruik deze gratis online stamboommaker om genealogische gegevens vanaf nul op te bouwen of bestaande gegevens in je browser te bewerken. Werk met personen, families, bronnen en leesbare YAML, of importeer GEDCOM-bestanden. Geen account nodig.",
+    "Visualize & Print Charts": "Stambomen bekijken en afdrukken",
+    "Visualize your family tree with interactive vertical and horizontal tree charts, person timelines and a source network graph. Generate print-ready PDF family tree books, scalable SVGs and large-format plotter charts (A4 to A0).": "Bekijk interactieve verticale en horizontale stambomen, persoons tijdlijnen en een bronnennetwerk. Maak afdrukklare PDF-familieboeken, SVG-bestanden en grote stambomen (A4–A0).",
+    "Customize & Own Your Data": "Pas je gegevens aan en beheer ze zelf",
+    "Adapt field dictionaries, metadata and naming traditions to different languages and cultural conventions. Work with your own files and media folders, keeping your family data under your control.": "Pas veldwoordenboeken, metadata en naamtradities aan verschillende talen en culturele gebruiken aan. Werk met je eigen bestanden en mediamappen en houd zelf de controle over je familiegegevens.",
+    "Learn Genealogy & Explore": "Leer genealogie en ontdek",
+    "Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.": "Begin met interactieve leerpagina’s en de ingebouwde Viewer-handleiding. Verken echte uitdagingen bij genealogisch onderzoek, historische uitzonderingen en gegevensmodellering in het projectjournaal.",
+    "Import GEDCOM": "GEDCOM importeren",
+    "The detailed technical guide is currently available in English.": "De uitgebreide technische handleiding is momenteel in het Engels beschikbaar."
   },
   "dictionaryLabels": {
     "name": "Volledige naam",

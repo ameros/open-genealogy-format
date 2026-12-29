@@ -125,8 +125,8 @@ async function run() {
     "Feature descriptions are not hidden in disclosure controls.");
   assert.equal(await page.locator("#card-container .welcome-feature h3").count(), 4,
     "Every feature article has a visible heading.");
-  assert.equal(await page.locator("#card-container .welcome-feature p").count(), 4,
-    "Every feature description is visible immediately.");
+  assert.equal(await page.locator("#card-container .welcome-feature p").count(), 5,
+    "Every feature description and the resource links are visible immediately.");
   for (const paragraph of await page.locator("#card-container .welcome-feature p").all()) {
     assert.ok(await paragraph.isVisible(), "Feature descriptions are visible without interaction.");
   }
@@ -137,8 +137,14 @@ async function run() {
   assert.equal(await page.locator('meta[property="og:type"]').getAttribute("content"), "website");
   assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute("content"), "summary");
   assert.match(await page.locator("#card-container .welcome-feature").nth(0).innerText(), /free online family tree maker/i);
+  await page.evaluate(() => window.OGF_I18N.loadLanguage("pl"));
+  await page.waitForFunction(() => document.getElementById("welcome-heading")?.textContent === "Zacznij tworzyć historię swojej rodziny");
+  assert.match(await page.locator("#card-container .welcome-feature").nth(0).innerText(), /Twórz i edytuj za darmo/);
+  assert.match(await page.locator("#card-container .welcome-feature").nth(1).innerText(), /Wizualizuj i drukuj wykresy/);
+  await page.evaluate(() => window.OGF_I18N.loadLanguage("en"));
+  await page.waitForFunction(() => document.getElementById("welcome-heading")?.textContent === "Start building your family history");
   const gedcomChooser = page.waitForEvent("filechooser");
-  await page.getByRole("link", { name: /import existing GEDCOM/i }).click();
+  await page.getByRole("link", { name: /import GEDCOM/i }).click();
   await gedcomChooser;
   assert.equal(await page.locator("#ged-input").getAttribute("accept"), ".ged,.gedcom",
     "The homepage GEDCOM link opens the existing GEDCOM file picker.");

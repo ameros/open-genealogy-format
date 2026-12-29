@@ -614,6 +614,7 @@
       }
       if (current) sections.push(current);
       let html = `<div class="help-document-heading"><h2>${escapeHtml(title)}</h2>${sourcePath !== guidePath ? '<button type="button" class="secondary help-back-to-guide">Back to Viewer Guide</button>' : ''}</div>`;
+      if (sourcePath === guidePath) html += '<p class="help-guide-language-note" data-ogf-guide-language-note></p>';
       html += renderMarkdownBody(intro, sourcePath);
       html += sections.map((section, index) => `<details class="help-section"${index === 0 ? ' open' : ''}><summary>${inlineMarkdown(section.title, sourcePath)}</summary><div class="help-section-body">${renderMarkdownBody(section.lines, sourcePath)}</div></details>`).join('');
       return html || '<p class="help-error">This document is empty.</p>';
@@ -631,6 +632,8 @@
         }
         currentDocument = path;
         content.innerHTML = renderMarkdown(markdown, path);
+        const languageNote = content.querySelector("[data-ogf-guide-language-note]");
+        if (languageNote) languageNote.textContent = window.OGF_I18N?.translate("The detailed technical guide is currently available in English.") || "The detailed technical guide is currently available in English.";
         content.scrollTop = 0;
       } catch (error) {
         console.warn('Could not load OGF documentation:', path, error);

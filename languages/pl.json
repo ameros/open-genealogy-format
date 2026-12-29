@@ -253,7 +253,17 @@
     "8th-great-grandchildren": "8x prawnuki",
     "9th-great-grandchildren": "9x prawnuki",
     "10th-great-grandchildren": "10x prawnuki",
-    "Great-grandparents": "Pradziadkowie"
+    "Great-grandparents": "Pradziadkowie",
+    "Create & Edit Free": "Twórz i edytuj za darmo",
+    "Use this free online family tree maker to build genealogy records from scratch or edit existing data directly in your browser. Work with individuals, families, sources and human-readable YAML, or import existing GEDCOM files. No sign-up required.": "Korzystaj z bezpłatnego internetowego kreatora drzew genealogicznych, aby tworzyć dane od podstaw lub edytować je w przeglądarce. Pracuj z osobami, rodzinami, źródłami i czytelnym YAML-em albo importuj pliki GEDCOM. Bez rejestracji.",
+    "Visualize & Print Charts": "Wizualizuj i drukuj wykresy",
+    "Visualize your family tree with interactive vertical and horizontal tree charts, person timelines and a source network graph. Generate print-ready PDF family tree books, scalable SVGs and large-format plotter charts (A4 to A0).": "Przeglądaj interaktywne drzewa genealogiczne w układzie pionowym i poziomym, osie czasu osób oraz sieć powiązań źródeł. Twórz gotowe do druku książki PDF, pliki SVG i wielkoformatowe wykresy (A4–A0).",
+    "Customize & Own Your Data": "Dostosuj i zachowaj kontrolę nad danymi",
+    "Adapt field dictionaries, metadata and naming traditions to different languages and cultural conventions. Work with your own files and media folders, keeping your family data under your control.": "Dostosuj słowniki pól, metadane i tradycje nazewnicze do różnych języków i zwyczajów. Pracuj na własnych plikach i folderach multimediów, zachowując kontrolę nad danymi rodzinnymi.",
+    "Learn Genealogy & Explore": "Poznawaj genealogię i odkrywaj",
+    "Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.": "Rozpocznij od interaktywnych materiałów edukacyjnych i wbudowanego przewodnika. Poznawaj rzeczywiste problemy badań genealogicznych, historyczne wyjątki i modelowanie danych w Dzienniku projektu.",
+    "Import GEDCOM": "Importuj GEDCOM",
+    "The detailed technical guide is currently available in English.": "Przewodnik techniczny jest obecnie dostępny po angielsku."
   },
   "dictionaryLabels": {
     "name": "Imię i nazwisko",

@@ -212,7 +212,17 @@
     "9th-great-grandparents": "Tip8-oldeforældre",
     "9th-great-grandchildren": "Tip8-oldebørn",
     "10th-great-grandparents": "Tip9-oldeforældre",
-    "10th-great-grandchildren": "Tip9-oldebørn"
+    "10th-great-grandchildren": "Tip9-oldebørn",
+    "Create & Edit Free": "Opret og redigér gratis",
+    "Use this free online family tree maker to build genealogy records from scratch or edit existing data directly in your browser. Work with individuals, families, sources and human-readable YAML, or import existing GEDCOM files. No sign-up required.": "Brug denne gratis online slægtstræbygger til at oprette slægtsdata fra bunden eller redigere eksisterende data i browseren. Arbejd med personer, familier, kilder og læsbar YAML, eller importér GEDCOM-filer. Ingen tilmelding.",
+    "Visualize & Print Charts": "Visualisér og udskriv slægtstræer",
+    "Visualize your family tree with interactive vertical and horizontal tree charts, person timelines and a source network graph. Generate print-ready PDF family tree books, scalable SVGs and large-format plotter charts (A4 to A0).": "Udforsk interaktive lodrette og vandrette slægtstræer, personlige tidslinjer og et kildenetværk. Opret udskriftsklare PDF-slægtsbøger, SVG-filer og slægtstræer i stort format (A4–A0).",
+    "Customize & Own Your Data": "Tilpas og behold kontrollen over dine data",
+    "Adapt field dictionaries, metadata and naming traditions to different languages and cultural conventions. Work with your own files and media folders, keeping your family data under your control.": "Tilpas feltordbøger, metadata og navnetraditioner til forskellige sprog og kulturelle skikke. Brug dine egne filer og mediemapper, og behold kontrollen over familiedataene.",
+    "Learn Genealogy & Explore": "Lær slægtsforskning og udforsk",
+    "Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.": "Kom i gang med interaktive læringssider og den indbyggede Viewer-guide. Udforsk reelle udfordringer i slægtsforskning, historiske særtilfælde og datamodellering i projektets Journal.",
+    "Import GEDCOM": "Importér GEDCOM",
+    "The detailed technical guide is currently available in English.": "Den detaljerede tekniske vejledning er indtil videre kun tilgængelig på engelsk."
   },
   "dictionaryLabels": {
     "name": "Fulde navn",

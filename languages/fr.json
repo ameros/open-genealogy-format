@@ -212,7 +212,17 @@
     "9th-great-grandparents": "Ancêtres de la 12e génération",
     "9th-great-grandchildren": "Descendants de la 12e génération",
     "10th-great-grandparents": "Ancêtres de la 13e génération",
-    "10th-great-grandchildren": "Descendants de la 13e génération"
+    "10th-great-grandchildren": "Descendants de la 13e génération",
+    "Create & Edit Free": "Créer et modifier gratuitement",
+    "Use this free online family tree maker to build genealogy records from scratch or edit existing data directly in your browser. Work with individuals, families, sources and human-readable YAML, or import existing GEDCOM files. No sign-up required.": "Utilisez ce créateur gratuit d’arbres généalogiques en ligne pour créer vos données de zéro ou modifier des données existantes dans votre navigateur. Gérez les personnes, familles, sources et fichiers YAML lisibles, ou importez des fichiers GEDCOM. Sans inscription.",
+    "Visualize & Print Charts": "Visualiser et imprimer des arbres",
+    "Visualize your family tree with interactive vertical and horizontal tree charts, person timelines and a source network graph. Generate print-ready PDF family tree books, scalable SVGs and large-format plotter charts (A4 to A0).": "Explorez des arbres interactifs verticaux et horizontaux, des chronologies individuelles et un réseau de sources. Créez des livres généalogiques PDF prêts à imprimer, des fichiers SVG et des arbres grand format (A4 à A0).",
+    "Customize & Own Your Data": "Personnaliser et garder vos données",
+    "Adapt field dictionaries, metadata and naming traditions to different languages and cultural conventions. Work with your own files and media folders, keeping your family data under your control.": "Adaptez les dictionnaires de champs, les métadonnées et les traditions de noms aux langues et usages culturels. Utilisez vos propres fichiers et dossiers multimédias en gardant le contrôle de vos données familiales.",
+    "Learn Genealogy & Explore": "Apprendre la généalogie et explorer",
+    "Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.": "Commencez avec les pages pédagogiques interactives et le guide intégré. Explorez les difficultés réelles de la recherche généalogique, les cas historiques particuliers et la modélisation des données dans le Journal du projet.",
+    "Import GEDCOM": "Importer GEDCOM",
+    "The detailed technical guide is currently available in English.": "Le guide technique détaillé est actuellement disponible en anglais."
   },
   "dictionaryLabels": {
     "name": "Nom complet",
