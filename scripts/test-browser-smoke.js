@@ -138,7 +138,7 @@ async function run() {
   assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute("content"), "summary");
   assert.match(await page.locator("#card-container .welcome-feature").nth(0).innerText(), /free online family tree maker/i);
   await page.evaluate(() => window.OGF_I18N.loadLanguage("pl"));
-  await page.waitForFunction(() => document.getElementById("welcome-heading")?.textContent === "Zacznij budować historię swojej rodziny");
+  await page.waitForFunction(() => document.getElementById("welcome-heading")?.textContent === "Zacznij tworzyć historię swojej rodziny");
   assert.match(await page.locator("#card-container .welcome-feature").nth(0).innerText(), /Twórz i edytuj za darmo/);
   assert.match(await page.locator("#card-container .welcome-feature").nth(1).innerText(), /Wizualizuj i drukuj wykresy/);
   await page.evaluate(() => window.OGF_I18N.loadLanguage("en"));
