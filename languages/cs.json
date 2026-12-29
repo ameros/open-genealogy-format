@@ -212,7 +212,15 @@
     "9th-great-grandparents": "praprapraprapraprapraprapraprarodiče",
     "9th-great-grandchildren": "praprapraprapraprapraprapravnoučata",
     "10th-great-grandparents": "prapraprapraprapraprapraprapraprarodiče",
-    "10th-great-grandchildren": "prapraprapraprapraprapraprapravnoučata"
+    "10th-great-grandchildren": "prapraprapraprapraprapraprapravnoučata",
+    "Create & Edit Free": "Vytvářejte a upravujte zdarma",
+    "Use this free online family tree maker to build genealogy records from scratch or edit existing data directly in your browser. Work with individuals, families, sources and human-readable YAML, or import existing GEDCOM files. No sign-up required.": "Použijte tento bezplatný online nástroj pro tvorbu rodokmenů k vytváření genealogických záznamů od začátku nebo k úpravě existujících dat v prohlížeči. Pracujte s osobami, rodinami, prameny a čitelným YAML nebo importujte soubory GEDCOM. Bez registrace.",
+    "Visualize & Print Charts": "Zobrazujte a tiskněte rodokmeny",
+    "Visualize your family tree with interactive vertical and horizontal tree charts, person timelines and a source network graph. Generate print-ready PDF family tree books, scalable SVGs and large-format plotter charts (A4 to A0).": "Prozkoumejte interaktivní svislé a vodorovné rodokmeny, časové osy osob a síť pramenů. Vytvářejte tiskové PDF knihy, soubory SVG a velkoformátové rodokmeny (A4–A0).",
+    "Customize & Own Your Data": "Přizpůsobte si data a mějte je pod kontrolou",
+    "Adapt field dictionaries, metadata and naming traditions to different languages and cultural conventions. Work with your own files and media folders, keeping your family data under your control.": "Upravte slovníky polí, metadata a tradice pojmenování pro různé jazyky a kulturní zvyklosti. Pracujte s vlastními soubory a složkami médií a mějte rodinná data pod kontrolou.",
+    "Learn Genealogy & Explore": "Poznávejte genealogii a objevujte",
+    "Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.": "Začněte s interaktivními výukovými stránkami a vestavěným průvodcem Viewerem. Prozkoumejte skutečné problémy genealogického výzkumu, historické zvláštnosti a modelování dat v projektovém deníku."
   },
   "dictionaryLabels": {
     "name": "Celé jméno",
