@@ -220,7 +220,9 @@
     "Customize & Own Your Data": "Daten anpassen und selbst verwalten",
     "Adapt field dictionaries, metadata and naming traditions to different languages and cultural conventions. Work with your own files and media folders, keeping your family data under your control.": "Passe Feldwörterbücher, Metadaten und Namenstraditionen an verschiedene Sprachen und kulturelle Gepflogenheiten an. Verwende eigene Dateien und Medienordner und behalte die Kontrolle über deine Familiendaten.",
     "Learn Genealogy & Explore": "Genealogie lernen und entdecken",
-    "Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.": "Beginne mit interaktiven Lernseiten und dem integrierten Viewer-Handbuch. Entdecke praktische Herausforderungen der Ahnenforschung, historische Sonderfälle und Datenmodellierung im Projekt-Journal."
+    "Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.": "Beginne mit interaktiven Lernseiten und dem integrierten Viewer-Handbuch. Entdecke praktische Herausforderungen der Ahnenforschung, historische Sonderfälle und Datenmodellierung im Projekt-Journal.",
+    "Import GEDCOM": "GEDCOM importieren",
+    "The detailed technical guide is currently available in English.": "Die ausführliche technische Anleitung ist derzeit auf Englisch verfügbar."
   },
   "dictionaryLabels": {
     "name": "Vollständiger Name",
