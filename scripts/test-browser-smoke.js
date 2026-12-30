@@ -142,7 +142,7 @@ async function run() {
   assert.match(await page.locator("#card-container .welcome-feature").nth(0).innerText(), /Twórz i edytuj za darmo/);
   assert.match(await page.locator("#card-container .welcome-feature").nth(1).innerText(), /Wizualizuj i drukuj wykresy/);
   await page.getByRole("button", { name: /viewer guide|help/i }).click();
-  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Przewodnik OGF Viewer");
+  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Przewodnik Open Genealogy Viewer");
   assert.match(await page.locator("#viewer-help-content").innerText(), /Otwórz projekt lub wypróbuj przykład/);
   const helpLinks = page.locator("#viewer-help-modal .viewer-help-header-actions a");
   assert.equal(await helpLinks.count(), 4, "The help header shows four compact resource links.");
@@ -152,7 +152,7 @@ async function run() {
   assert.deepEqual(await helpLinks.evaluateAll(links => links.map(link => link.getAttribute("aria-label"))), [
     "Poznaj OGF", "Artykuły redakcyjne", "Dołącz do dyskusji", "Potrzebujesz pomocy?"
   ]);
-  assert.equal(await page.locator("#viewer-help-title").getAttribute("title"), "Przewodnik OGF Viewer");
+  assert.equal(await page.locator("#viewer-help-title").getAttribute("title"), "Przewodnik Open Genealogy Viewer");
   assert.deepEqual(await helpLinks.evaluateAll(links => links.map(link => link.querySelector("i")?.className)), [
     "icon-graduation-cap", "icon-rss", "icon-messages-square", "icon-hand-helping"
   ], "The Viewer help links use the curated Lucide font icon classes.");
@@ -174,11 +174,11 @@ async function run() {
   assert.notEqual(helpHeaderColors.guide, helpHeaderColors.links,
     "The guide symbol stays muted gray while resource icons use the green action colour.");
   await page.evaluate(() => window.OGF_I18N.loadLanguage("fr"));
-  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Guide de l’OGF Viewer");
+  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Guide Open Genealogy Viewer");
   assert.match(await page.locator("#viewer-help-content").innerText(), /Ouvrir un projet ou essayer un exemple/);
   assert.doesNotMatch(await page.locator("#viewer-help-content").innerText(), /Przewodnik techniczny jest obecnie dostępny po angielsku/);
   await page.evaluate(() => window.OGF_I18N.loadLanguage("en"));
-  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "OGF Viewer Guide");
+  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Open Genealogy Viewer Guide");
   await page.evaluate(() => document.getElementById("viewer-help-modal").classList.remove("open"));
   await page.waitForFunction(() => document.getElementById("welcome-heading")?.textContent === "Start building your family history");
   const gedcomChooser = page.waitForEvent("filechooser");
