@@ -568,6 +568,18 @@
     .record-card > .generation-heading { display: block; width: 100%; margin: 0 0 3mm; padding: 0 0 1.5mm; border-bottom: 1px solid var(--journal-outline); color: var(--action); font-size: 12.5pt; font-weight: 500; text-align: left; break-after: avoid; page-break-after: avoid; }
     h3 { margin: 0; color: var(--accent); font-size: 11.5pt; font-weight: 600; }
     .generation { margin: 0; }
+
+    .proband-timeline { margin: 4mm 0 7mm; padding: 4mm; border: 1px solid var(--journal-outline); border-radius: 2mm; background: #fff; break-inside: auto; page-break-inside: auto; }
+    .proband-timeline > h2 { margin-bottom: 1mm; }
+    .timeline-intro { margin: 0 0 3mm; color: var(--journal-muted); font-size: 8pt; }
+    .timeline-events { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5mm; align-items: stretch; }
+    .timeline-event-card { position: relative; min-width: 0; padding: 2.5mm; border: 1px solid var(--journal-outline); border-top: 2px solid var(--action); border-radius: 1.5mm; background: var(--journal-surface); break-inside: avoid; page-break-inside: avoid; }
+    .timeline-event-index { display: block; margin-bottom: 1mm; color: var(--action); font-size: 7pt; font-weight: 600; }
+    .timeline-event-card h3 { margin: 0 0 1mm; font-size: 8.5pt; overflow-wrap: anywhere; }
+    .timeline-event-date { display: block; margin-bottom: 1mm; color: var(--journal-text); font-size: 8pt; font-weight: 500; }
+    .timeline-event-details { display: flex; flex-direction: column; gap: .5mm; color: var(--journal-muted); font-size: 7pt; overflow-wrap: anywhere; }
+    .timeline-detail-label { font-weight: 500; }
+    @media print { .proband-timeline { break-before: auto; page-break-before: auto; } }
     .generation-start { display: block; break-inside: avoid; page-break-inside: avoid; }
     .branch-start { break-inside: avoid; page-break-inside: avoid; }
     /* Let a pair flow across pages when its combined cards do not fit; each card remains indivisible. */
@@ -635,6 +647,49 @@
     @media print { html, body, .record-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .record-card { box-shadow: none; } a { color: inherit; text-decoration: none; } }
   `;
 
+
+  function buildProbandTimelineMarkup(proband, data) {
+    const timeline = window.OGFTimeline;
+    if (!timeline?.buildPersonTimeline) return "";
+    const result = timeline.buildPersonTimeline({
+      docs: app.getDocs?.() || [],
+      meta: data.meta || app.getMeta?.() || {},
+      dictionary: data.dictionary || app.getDictionary?.() || {},
+      personId: proband.id
+    });
+    if (!result.person || !result.events.length) return "";
+    const events = result.events.map((event, index) => {
+      const details = (event.details || []).map(detail =>
+        '<span class="timeline-detail"><span class="timeline-detail-label">' +
+        escapeHtml(t(detail.label || "")) + '</span> ' + escapeHtml(String(detail.value || "").replace(/@([^@\s]+)@/g, (token, id) => { const target = data.byId?.get(id); return target ? displayTitle(target) : ""; })) + '</span>'
+      ).join("");
+      const date = event.showDate === false || !event.date ? "" :
+        '<span class="timeline-event-date">' + escapeHtml(event.date) + '</span>';
+      const label = event.showLabel === false || !event.label ? "" :
+        '<h3>' + escapeHtml(event.label) + '</h3>';
+      return '<article class="timeline-event-card timeline-event-' + escapeHtml(event.kind || "person") + '">' +
+        '<span class="timeline-event-index">' + (index + 1) + '</span>' + label + date +
+        (details ? '<div class="timeline-event-details">' + details + '</div>' : '') +
+        '</article>';
+    }).join("");
+    return '<section class="proband-timeline" aria-label="' + escapeHtml(t("Person timeline")) + '">' +
+      '<h2>' + escapeHtml(t("Person timeline")) + '</h2>' +
+      '<p class="timeline-intro">' + escapeHtml(t("Chronological events in this person’s life and linked family records")) + '</p>' +
+      '<div class="timeline-events">' + events + '</div></section>';
+  }
+
+  function insertProbandTimeline(markup, proband, data) {
+    const timelineMarkup = buildProbandTimelineMarkup(proband, data);
+    if (!timelineMarkup) return markup;
+    const container = document.createElement("div");
+    container.innerHTML = markup;
+    const anchor = container.querySelector("#" + CSS.escape(personAnchor(proband.id)));
+    const pair = anchor?.closest(".record-pair");
+    if (!pair) return markup;
+    pair.insertAdjacentHTML("afterend", timelineMarkup);
+    return container.innerHTML;
+  }
+
   function buildReportHtml(proband, data) {
     data.reportPersonIds = new Set([
       ...(data.additionalReportPersonIds || []),
@@ -663,7 +718,7 @@
 
     const renderedFamilyIds = new Set();
     const renderedSpouseIds = new Set();
-    const generationMarkup = data.generations.map((generation, index) => {
+    let generationMarkup = data.generations.map((generation, index) => {
       const heading = generationNames[generation.index] ? t(generationNames[generation.index]) : "";
       const familyConfig = data.meta?.tree?.family || {};
       const partnerFields = configuredFields(familyConfig.partners);
@@ -733,6 +788,7 @@
           pair.join("") + '</div>'
         ).join("") + '</section>';
     }).join("");
+    generationMarkup = insertProbandTimeline(generationMarkup, proband, data);
     const submitterMarkup = (data.submitters || []).length
       ? '<section class="related-submitters"><h2>' + escapeHtml(t("Submitters")) + '</h2>' +
         (data.submitters || []).map((doc, index) =>

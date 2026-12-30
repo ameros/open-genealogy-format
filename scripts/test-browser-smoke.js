@@ -552,6 +552,17 @@ async function run() {
     document.documentElement.dataset.printRequested === "true"
   , { timeout: 15000 });
   const reportText = await reportPage.locator("body").innerText();
+  const ancestryTimeline = reportPage.locator(".proband-timeline");
+  assert.equal(await ancestryTimeline.count(), 1, "The ancestry book should include one proband timeline.");
+  assert.ok(await ancestryTimeline.locator(".timeline-event-card").count() > 0,
+    "The ancestry proband timeline should contain the configured chronological events.");
+  const ancestryTimelineText = await ancestryTimeline.innerText();
+  assert.match(ancestryTimelineText, /Rodzic|Małżonek/,
+    "Timeline relationship labels should use the active Viewer language.");
+  assert.doesNotMatch(ancestryTimelineText, /\b(?:Parent|Spouse)\b/,
+    "English relationship labels should not leak into a Polish PDF timeline.");
+  assert.equal(await ancestryTimeline.evaluate(node => node.previousElementSibling?.classList.contains("record-pair")), true,
+    "The proband timeline should follow the proband's opening details pair.");
   assert.match(reportText, /Ta książka przedstawia jej wszystkich bezpośrednich przodków/);
   assert.match(reportText, /John F\. Kennedy/);
   assert.match(reportText, /John F\. Kennedy\s+♂/,
@@ -786,6 +797,13 @@ async function run() {
     document.documentElement.dataset.printRequested === "true"
   , { timeout: 15000 });
   const descendantsText = await descendantsPage.locator("body").innerText();
+  const descendantsTimeline = descendantsPage.locator(".proband-timeline");
+  assert.equal(await descendantsTimeline.count(), 1, "The descendants book should include one proband timeline.");
+  assert.ok(await descendantsTimeline.locator(".timeline-event-card").count() > 0,
+    "The descendants proband timeline should contain the configured chronological events.");
+  const descendantsTimelineDetailLabels = await descendantsTimeline.locator(".timeline-detail-label").allInnerTexts();
+  assert.doesNotMatch(descendantsTimelineDetailLabels.join(" "), /\b(?:Parent|Spouse|Child)\b/,
+    "English relationship detail labels should not leak into a Polish PDF timeline.");
   const descendantTextMarkers = await descendantsPage.locator("body").evaluate(body => {
     const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
     const markers = [];
@@ -870,6 +888,10 @@ async function run() {
   , { timeout: 20000 });
   const combinedText = await combinedPage.locator("body").innerText();
   assert.match(combinedText, /John F\. Kennedy/);
+  assert.equal(await combinedPage.locator(".proband-timeline").count(), 1,
+    "The combined family book should retain exactly one proband timeline.");
+  assert.ok(await combinedPage.locator(".proband-timeline .timeline-event-card").count() > 0,
+    "The combined family book should retain the proband's chronological events.");
   const combinedTocPeople = await combinedPage.locator(".combined-toc a[href^='#person-']").evaluateAll(nodes =>
     nodes.map(node => node.getAttribute("href").slice(1)));
   const combinedReportPeople = await combinedPage.locator(

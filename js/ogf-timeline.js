@@ -373,6 +373,17 @@
     const spouseDeathKeys = new Set();
     const relatedFamilyIds = new Set();
 
+    const partnerDisplayName = (family, partnerId) => {
+      const partner = records.find(record => record.id === partnerId && record.type === individualType);
+      if (!partner) return '';
+      for (const field of partnerFields) {
+        if (!extractReferences(family.map?.[field], records).includes(partnerId)) continue;
+        const contextual = root.OGFApp?.getContextualReferenceTitle?.(family, field, partner);
+        if (contextual) return scalarText(contextual);
+      }
+      return scalarText(root.OGFApp?.getRecordTitle?.(partner)) || scalarText(partner.map?.name) || partnerId;
+    };
+
     for (const family of families) {
       const partnerIds = [...new Set(partnerFields.flatMap(field => extractReferences(family.map?.[field], records)))];
       if (!partnerIds.includes(personId)) continue;
@@ -382,16 +393,11 @@
         const marriage = collectConfiguredEvents(family, familyConfig.marriage, '', dictionary, 'marriage');
         marriage.events.forEach(event => {
           event.relatedRecords = partnerIds.filter(id => id !== personId).map(id => {
-            const partner = records.find(record => record.id === id && record.type === individualType);
-            if (!partner) return null;
-            const partnerName = scalarText(root.OGFApp?.getRecordTitle?.(partner)) || scalarText(partner.map?.name) || id;
-            return { id, label: `Open ${partnerName}` };
+            const partnerName = partnerDisplayName(family, id);
+            return partnerName ? { id, label: `Open ${partnerName}` } : null;
           }).filter(Boolean);
           const spouseNames = partnerIds.filter(id => id !== personId).map(id => {
-            const partner = records.find(record => record.id === id && record.type === individualType);
-            return partner
-              ? (scalarText(root.OGFApp?.getRecordTitle?.(partner)) || scalarText(partner.map?.name) || '')
-              : '';
+            return partnerDisplayName(family, id);
           }).filter(Boolean);
           if (spouseNames.length) {
             event.details.unshift({ key: 'spouse', label: 'Spouse', value: spouseNames.join(', ') });
@@ -403,10 +409,7 @@
         const divorce = collectConfiguredEvents(family, familyConfig.divorce, '', dictionary, 'divorce');
         divorce.events.forEach(event => {
           const spouseNames = partnerIds.filter(id => id !== personId).map(id => {
-            const partner = records.find(record => record.id === id && record.type === individualType);
-            return partner
-              ? (scalarText(root.OGFApp?.getRecordTitle?.(partner)) || scalarText(partner.map?.name) || '')
-              : '';
+            return partnerDisplayName(family, id);
           }).filter(Boolean);
           if (spouseNames.length) event.details.unshift({ key: 'spouse', label: 'Spouse', value: spouseNames.join(', ') });
         });
