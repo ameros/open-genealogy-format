@@ -559,7 +559,7 @@ async function run() {
   const ancestryTimelineText = await ancestryTimeline.innerText();
   assert.match(ancestryTimelineText, /Rodzic|Małżonek/,
     "Timeline relationship labels should use the active Viewer language.");
-  assert.doesNotMatch(ancestryTimelineText, /\\b(?:Parent|Spouse)\\b/,
+  assert.doesNotMatch(ancestryTimelineText, /\b(?:Parent|Spouse)\b/,
     "English relationship labels should not leak into a Polish PDF timeline.");
   assert.equal(await ancestryTimeline.evaluate(node => node.previousElementSibling?.classList.contains("record-pair")), true,
     "The proband timeline should follow the proband's opening details pair.");
@@ -802,7 +802,7 @@ async function run() {
   assert.ok(await descendantsTimeline.locator(".timeline-event-card").count() > 0,
     "The descendants proband timeline should contain the configured chronological events.");
   const descendantsTimelineText = await descendantsTimeline.innerText();
-  assert.doesNotMatch(descendantsTimelineText, /\\b(?:Parent|Spouse|Child)\\b/,
+  assert.doesNotMatch(descendantsTimelineText, /\b(?:Parent|Spouse|Child)\b/,
     "English relationship labels should not leak into a Polish PDF timeline.");
   const descendantTextMarkers = await descendantsPage.locator("body").evaluate(body => {
     const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
