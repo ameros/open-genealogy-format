@@ -7,7 +7,7 @@ date: 2026-12-15
 status: published
 image: assets/journal/names-and-identity/cover.webp
 social_image: https://ameros.github.io/open-genealogy-format/assets/journal/names-and-identity/social.jpg
-image_alt: OGF Viewer showing a family record with a contextual spouse name beside the corresponding YAML fields.
+image_alt: Open Genealogy Viewer showing a family record with a contextual spouse name beside the corresponding YAML fields.
 ---
 
 I first ran into this while trying to sort out my grandmother's names and marriages in my family tree. I wanted to record the names she used at different points in her life, but I wasn't sure where each one belonged. Should every surname become another name on her Individual record? Or did some of them belong to the particular family relationship in which she used them?
