@@ -663,7 +663,7 @@ async function run() {
   assert.ok(await familyDiagrams.count() > 0, "Family record cards with linked partners or children should render compact relationship diagrams.");
   assert.equal(await reportPage.locator(".family-diagram").count(), await reportPage.locator(".generation .family-diagram").count(),
     "Each included Family record should appear once inside its partner generation.");
-  assert.ok(await reportPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').count() > 0,
+  assert.ok(await reportPage.locator('.family-diagram a.family-diagram-link-overlay[href^="#person-"]').count() > 0,
     "Diagram person nodes should link to their corresponding Individual cards.");
   const ancestryDiagramPalette = await reportPage.locator(".family-diagram svg").first().evaluate(svg => {
     const styles = getComputedStyle(document.documentElement);
@@ -779,7 +779,7 @@ async function run() {
   const descendantDiagrams = descendantsPage.locator(".family-diagram svg");
   assert.ok(await descendantDiagrams.count() > 0,
     "Descendant Family records should render compact relationship diagrams.");
-  assert.ok(await descendantsPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').count() > 0,
+  assert.ok(await descendantsPage.locator('.family-diagram a.family-diagram-link-overlay[href^="#person-"]').count() > 0,
     "Descendant diagram person nodes should link to their corresponding Individual cards.");
   const descendantsDiagramImageSources = await descendantsPage.locator(".family-diagram image").evaluateAll(nodes =>
     nodes.map(node => node.getAttribute("href") || node.getAttributeNS("http://www.w3.org/1999/xlink", "href")));
@@ -802,7 +802,7 @@ async function run() {
     "The proband's parents must not be added as Individual records to a descendants report.");
   assert.equal(await descendantsPage.locator("#family-" + spouseOnlyFamilyId).count(), 0,
     "A spouse's separate marriage must not be included when that spouse is only related through the proband's lineage.");
-  const diagramPersonLinks = await descendantsPage.locator('.family-diagram a.family-diagram-person[href^="#person-"]').evaluateAll(nodes =>
+  const diagramPersonLinks = await descendantsPage.locator('.family-diagram a.family-diagram-link-overlay[href^="#person-"]').evaluateAll(nodes =>
     nodes.map(node => node.getAttribute("href")));
   for (const href of diagramPersonLinks) {
     assert.equal(await descendantsPage.locator(href).count(), 1,
@@ -878,7 +878,7 @@ async function run() {
     "The proband's marriage diagram must remain interleaved in the opening generation of the complete report.");
   assert.ok(await combinedPage.locator(".combined-proband .record-card > .generation-heading").filter({ hasText: /Małżonkowie|Spouses/ }).count() > 0,
     "The complete report must keep the spouse heading inline in the spouse card.");
-  const combinedSpouseAnchors = await combinedPage.locator(".combined-proband .family-diagram a.family-diagram-person[href^='#person-']").evaluateAll(nodes =>
+  const combinedSpouseAnchors = await combinedPage.locator(".combined-proband .family-diagram a.family-diagram-link-overlay[href^='#person-']").evaluateAll(nodes =>
     nodes.map(node => node.getAttribute("href").slice(1)));
   assert.ok(combinedSpouseAnchors.length > 0,
     "The opening Family diagram must retain clickable spouse nodes.");
