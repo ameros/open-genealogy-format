@@ -115,6 +115,10 @@ async function run() {
   page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   attachBrowserDiagnostics(page);
 
+  // The initial empty Viewer state presents all four feature descriptions
+  // immediately, with semantic articles and homepage search/social metadata.
+  await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
+
   // The Project menu keeps creation separate from the sample catalogue and
   // links to the published JFK family book PDF example.
   const projectMenu = page.locator("#project-menu");
@@ -142,9 +146,6 @@ async function run() {
   assert.match(guideText, /\[John F\. Kennedy family book PDF\]\(samples\/Family%20book%20%E2%80%94%20John%20F\.%20Kennedy\.pdf\)/,
     "The Viewer Guide must link to the same JFK family book PDF example.");
 
-  // The initial empty Viewer state presents all four feature descriptions
-  // immediately, with semantic articles and homepage search/social metadata.
-  await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
   await page.locator("#card-container .welcome-feature").first().waitFor({ state: "visible" });
   assert.equal(await page.locator("#card-container article.welcome-feature").count(), 4,
     "The empty Viewer state presents four feature articles.");
