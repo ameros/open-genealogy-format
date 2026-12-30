@@ -394,7 +394,7 @@
         marriage.events.forEach(event => {
           event.relatedRecords = partnerIds.filter(id => id !== personId).map(id => {
             const partnerName = partnerDisplayName(family, id);
-            return { id, label: `Open ${partnerName}` };
+            return partnerName ? { id, label: `Open ${partnerName}` } : null;
           }).filter(Boolean);
           const spouseNames = partnerIds.filter(id => id !== personId).map(id => {
             return partnerDisplayName(family, id);
