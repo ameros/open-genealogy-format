@@ -1,6 +1,6 @@
 # OGF-Viewer-Handbuch
 
-Dieses Handbuch erläutert die wichtigsten Funktionen des OGF Viewers für genealogische Projekte.
+Dieses Handbuch erläutert die wichtigsten Funktionen des Open Genealogy Viewers für genealogische Projekte.
 
 ## Ein Projekt öffnen oder ein Beispiel ausprobieren
 
