@@ -1,12 +1,12 @@
 ---
 title: Three ways to explore your data
-description: Explore family relationships, life events and source connections in the OGF Viewer.
+description: Explore family relationships, life events and source connections in the Open Genealogy Viewer (OGV).
 slug: explore-your-data
 ---
 
 # Three ways to explore your data
 
-The OGF Viewer offers three views of the same records. Each view helps you notice a different kind of connection. They do not add facts or change your data.
+The Open Genealogy Viewer (OGV) offers three views of the same records. Each view helps you notice a different kind of connection. They do not add facts or change your data.
 
 ## Family Tree
 

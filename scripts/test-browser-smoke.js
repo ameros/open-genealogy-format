@@ -142,14 +142,43 @@ async function run() {
   assert.match(await page.locator("#card-container .welcome-feature").nth(0).innerText(), /Twórz i edytuj za darmo/);
   assert.match(await page.locator("#card-container .welcome-feature").nth(1).innerText(), /Wizualizuj i drukuj wykresy/);
   await page.getByRole("button", { name: /viewer guide|help/i }).click();
-  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Przewodnik OGF Viewer");
+  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Przewodnik Open Genealogy Viewer");
   assert.match(await page.locator("#viewer-help-content").innerText(), /Otwórz projekt lub wypróbuj przykład/);
+  const helpLinks = page.locator("#viewer-help-modal .viewer-help-header-actions a");
+  assert.equal(await helpLinks.count(), 4, "The help header shows four compact resource links.");
+  assert.deepEqual(await helpLinks.evaluateAll(links => links.map(link => link.getAttribute("href"))), [
+    "./learn/", "./journal/", "https://github.com/ameros/open-genealogy-format/discussions", "./services.html"
+  ]);
+  assert.deepEqual(await helpLinks.evaluateAll(links => links.map(link => link.getAttribute("aria-label"))), [
+    "Poznaj OGF", "Artykuły redakcyjne", "Dołącz do dyskusji", "Potrzebujesz pomocy?"
+  ]);
+  assert.equal(await page.locator("#viewer-help-title").getAttribute("title"), "Przewodnik Open Genealogy Viewer");
+  assert.deepEqual(await helpLinks.evaluateAll(links => links.map(link => link.querySelector("i")?.className)), [
+    "icon-graduation-cap", "icon-rss", "icon-messages-square", "icon-hand-helping"
+  ], "The Viewer help links use the curated Lucide font icon classes.");
+  const renderedHelpGlyphs = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return {
+      fontLoaded: document.fonts.check('19px "OGV Lucide"'),
+      codepoints: [...document.querySelectorAll("#viewer-help-modal .viewer-help-header-link i")]
+        .map(icon => getComputedStyle(icon, "::before").content.codePointAt(1))
+    };
+  });
+  assert.equal(renderedHelpGlyphs.fontLoaded, true, "The curated Lucide WOFF2 font loads in the Viewer.");
+  assert.deepEqual(renderedHelpGlyphs.codepoints, [0xe234, 0xe14a, 0xe40d, 0xe3b8],
+    "Each Viewer help link resolves to its exact Lucide Static 1.84.0 glyph.");
+  const helpHeaderColors = await page.evaluate(() => ({
+    guide: getComputedStyle(document.getElementById("viewer-help-title")).color,
+    links: getComputedStyle(document.querySelector("#viewer-help-modal .viewer-help-header-link")).color
+  }));
+  assert.notEqual(helpHeaderColors.guide, helpHeaderColors.links,
+    "The guide symbol stays muted gray while resource icons use the green action colour.");
   await page.evaluate(() => window.OGF_I18N.loadLanguage("fr"));
-  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Guide de l’OGF Viewer");
+  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Guide de l’Open Genealogy Viewer");
   assert.match(await page.locator("#viewer-help-content").innerText(), /Ouvrir un projet ou essayer un exemple/);
   assert.doesNotMatch(await page.locator("#viewer-help-content").innerText(), /Przewodnik techniczny jest obecnie dostępny po angielsku/);
   await page.evaluate(() => window.OGF_I18N.loadLanguage("en"));
-  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "OGF Viewer Guide");
+  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Open Genealogy Viewer Guide");
   await page.evaluate(() => document.getElementById("viewer-help-modal").classList.remove("open"));
   await page.waitForFunction(() => document.getElementById("welcome-heading")?.textContent === "Start building your family history");
   const gedcomChooser = page.waitForEvent("filechooser");

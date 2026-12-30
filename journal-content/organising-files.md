@@ -7,7 +7,7 @@ date: 2026-12-12
 status: published
 image: assets/journal/organising-files/cover.webp
 social_image: assets/journal/organising-files/social.jpg
-image_alt: Screenshot of OGF Viewer showing John F. Kennedy’s individual record and portrait, with a Finder window displaying the usa-presidents project folders for families and individuals.
+image_alt: Screenshot of Open Genealogy Viewer showing John F. Kennedy’s individual record and portrait, with a Finder window displaying the usa-presidents project folders for families and individuals.
 ---
 A family-history project quickly grows beyond the family tree. Alongside names and dates, you gather photographs, certificates, register images, transcriptions, correspondence and research notes. When those files are scattered across a computer, it becomes harder to find the evidence behind a conclusion—and easier to leave something behind when you move to a new machine or make a backup.
 
@@ -101,7 +101,7 @@ A project is portable when its files can be moved together without having to rep
 
 When moving the project, copy the complete top-level folder and preserve its internal structure. Avoid renaming or moving individual media folders unless you are also prepared to update the references in your genealogy data. If you reorganise the files, check that the photographs and documents still open from the records that refer to them.
 
-When working with local images in the OGF Viewer, use **Open → Select media folder** and select the top-level folder of your genealogy project (`my-family-history/`). The Viewer uses the file paths in your records to locate the images, so the folder structure and filenames need to match.
+When working with local images in OGV, use **Open → Select media folder** and select the top-level folder of your genealogy project (`my-family-history/`). The Viewer uses the file paths in your records to locate the images, so the folder structure and filenames need to match.
 
 ## Back up the whole project
 

@@ -1,6 +1,6 @@
-# OGF Viewer Guide
+# Open Genealogy Viewer Guide
 
-A short guide to working with genealogy projects in the OGF viewer.
+A short guide to working with genealogy projects in the Open Genealogy Viewer (OGV).
 
 ## Open a project or try a sample
 

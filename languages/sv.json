@@ -50,8 +50,8 @@
     "Open record": "Öppna post",
     "Person timeline": "Personens tidslinje",
     "Close timeline": "Stäng tidslinje",
-    "OGF Viewer Guide": "OGF Viewer-guide",
-    "Learn OGF online": "Lär dig OGF online",
+    "Open Genealogy Viewer Guide": "Open Genealogy Viewer-guide",
+    "Learn OGF online": "Lär dig OGF",
     "Loading guide…": "Läser in handbok…",
     "Close": "Stäng",
     "Cancel": "Avbryt",
@@ -223,9 +223,10 @@
     "Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.": "Börja med interaktiva lärosidor och den inbyggda Viewer-guiden. Utforska verkliga utmaningar inom släktforskning, historiska specialfall och datamodellering i projektets Journal.",
     "Import GEDCOM": "Importera GEDCOM",
     "The detailed technical guide is currently available in English.": "Den detaljerade tekniska guiden finns för närvarande på engelska.",
-    "Journal": "Journal",
+    "Journal": "Redaktionella artiklar",
     "Need help?": "Behöver du hjälp?",
-    "Back to Viewer Guide": "Tillbaka till OGF Viewer-guiden"
+    "Back to Viewer Guide": "Tillbaka till OGF Viewer-guiden",
+    "Discussions": "Delta i diskussionerna"
   },
   "dictionaryLabels": {
     "name": "Fullständigt namn",

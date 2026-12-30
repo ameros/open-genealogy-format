@@ -70,7 +70,7 @@ assert.match(index, /<link rel="canonical" href="https:\/\/ameros\.github\.io\/o
 assert.match(index, /property="og:type" content="website"/, "Journal index uses website Open Graph type");
 assert.match(index, /"@type":"Blog"/, "Journal index has Blog structured data");
 assert.ok(index.includes("/css/editorial.css"), "Journal uses the same Greens-n-Roses stylesheet as Learn");
-assert.ok(index.includes("Learning Guide") && index.includes("OGF Viewer"), "Journal index links to the Guide and Viewer");
+assert.ok(index.includes("Learning Guide") && index.includes(">OGV</a>"), "Journal index links to the Guide and Viewer");
 assert.ok(index.includes("journal-home-intro") && !index.includes("class=\"journal-hero\""), "Journal home uses a compact introduction without a separate oversized hero image");
 assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/") && index.includes("names-and-identity/") && index.includes("facts-and-events/"), "Journal home lists the four published articles");
 const articleCardSlugs = [...index.matchAll(/<article class="journal-card">([\s\S]*?)<\/article>/g)].map(([, card]) => (card.match(/href="([^"]+)"/) || [])[1]);
@@ -145,6 +145,6 @@ assert.ok(!sitemap.includes("/journal/what-ogf-is-for/"), "the OGF purpose draft
 assert.ok(fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8").includes("sitemap.xml"), "robots.txt points to the sitemap");
 const organisingSource = fs.readFileSync(path.join(ROOT, "journal-content/organising-files.md"), "utf8");
 assert.ok(organisingSource.includes("individuals/clinton-william-1/portrait.jpg"), "organising article includes a YAML media path example");
-assert.ok(organisingSource.includes("OGF Viewer"), "organising article uses the correct Viewer name");
-assert.ok(!organisingSource.includes("OGV Viewer"), "organising article does not use the wrong Viewer name");
+assert.ok(organisingSource.includes("OGV") && organisingSource.includes("Open Genealogy Viewer"), "organising article uses the agreed Viewer names");
+assert.ok(!organisingSource.includes("OGF Viewer") && !organisingSource.includes("OGV Viewer"), "organising article does not use obsolete or malformed Viewer names");
 console.log(`OGF Journal checks passed (${published.length} published articles; ${drafts.length + sources.length - published.length} drafts excluded; ${linksChecked} local links checked).`);

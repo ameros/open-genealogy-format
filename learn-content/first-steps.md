@@ -45,7 +45,7 @@ Later, you can connect people with a Family record. See [People and families](..
 
 ## Open your file
 
-Open the [OGF Viewer](../../index.html), choose **Open YAML file**, and select your file. You can also start from a complete example in [Learn from the samples](../samples/).
+Open the [OGV](../../index.html), choose **Open YAML file**, and select your file. You can also start from a complete example in [Learn from the samples](../samples/).
 
 For a compact example with custom field names, open the [Custom Keys sample in the Viewer](../../index.html?sample=en-custom&individual=I1) or [read its YAML](../../samples/sample-en-custom-keys.ogf.yaml).
 

@@ -50,8 +50,8 @@
     "Open record": "Record openen",
     "Person timeline": "Persoonstijdlijn",
     "Close timeline": "Tijdlijn sluiten",
-    "OGF Viewer Guide": "OGF Viewer-handleiding",
-    "Learn OGF online": "Leer OGF online kennen",
+    "Open Genealogy Viewer Guide": "Open Genealogy Viewer-handleiding",
+    "Learn OGF online": "Leer OGF kennen",
     "Loading guide…": "Handleiding laden…",
     "Close": "Sluiten",
     "Cancel": "Annuleren",
@@ -223,9 +223,10 @@
     "Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.": "Begin met interactieve leerpagina’s en de ingebouwde Viewer-handleiding. Verken echte uitdagingen bij genealogisch onderzoek, historische uitzonderingen en gegevensmodellering in het projectjournaal.",
     "Import GEDCOM": "GEDCOM importeren",
     "The detailed technical guide is currently available in English.": "De uitgebreide technische handleiding is momenteel in het Engels beschikbaar.",
-    "Journal": "Dagboek",
+    "Journal": "Redactionele artikelen",
     "Need help?": "Hulp nodig?",
-    "Back to Viewer Guide": "Terug naar de OGF Viewer-handleiding"
+    "Back to Viewer Guide": "Terug naar de OGF Viewer-handleiding",
+    "Discussions": "Doe mee aan de discussies"
   },
   "dictionaryLabels": {
     "name": "Volledige naam",

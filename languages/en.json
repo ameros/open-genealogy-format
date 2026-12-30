@@ -50,8 +50,8 @@
     "Open record": "Open record",
     "Person timeline": "Person timeline",
     "Close timeline": "Close timeline",
-    "OGF Viewer Guide": "OGF Viewer Guide",
-    "Learn OGF online": "Learn OGF online",
+    "Open Genealogy Viewer Guide": "Open Genealogy Viewer Guide",
+    "Learn OGF online": "Learn OGF",
     "Loading guide…": "Loading guide…",
     "Close": "Close",
     "Cancel": "Cancel",
@@ -171,7 +171,10 @@
     "7th-great-grandchildren": "7th-great-grandchildren",
     "8th-great-grandchildren": "8th-great-grandchildren",
     "9th-great-grandchildren": "9th-great-grandchildren",
-    "10th-great-grandchildren": "10th-great-grandchildren"
+    "10th-great-grandchildren": "10th-great-grandchildren",
+    "Discussions": "Join the discussions",
+    "Journal": "Editorial articles",
+    "Need help?": "Need help?"
   },
   "dictionaryLabels": {
     "name": "Full name",

@@ -1,6 +1,6 @@
-# Przewodnik OGF Viewer
+# Przewodnik Open Genealogy Viewer
 
-Krótki przewodnik po pracy z projektami genealogicznymi w OGF Viewer.
+Krótki przewodnik po pracy z projektami genealogicznymi w Open Genealogy Viewer.
 
 ## Otwórz projekt lub wypróbuj przykład
 

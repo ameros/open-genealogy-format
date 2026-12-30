@@ -158,7 +158,7 @@ function pageTemplate(article, articles, bodyHtml) {
 <link rel="stylesheet" href="${SITE_URL}/css/editorial.css">
 </head>
 <body>
-<header class="site-header"><div class="header-inner"><a class="brand" href="${homeHref}">Open Genealogy Format <small>Learn · Practical guide</small></a><nav class="header-links" aria-label="Main navigation"><a href="${homeHref}">OGF viewer</a><a href="${SITE_URL}/journal/">Journal</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
+<header class="site-header"><div class="header-inner"><a class="brand" href="${homeHref}">Open Genealogy Format <small>Learn · Practical guide</small></a><nav class="header-links" aria-label="Main navigation"><a href="${homeHref}">OGV</a><a href="${SITE_URL}/journal/">Journal</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project on GitHub</a></nav></div></header>
 <div class="layout${article.slug === "index" ? " home-layout" : ""}">${nav}<main>${article.slug === "index" ? "" : '<a class="back-link" href="../">← Guide overview</a>'}<article>${bodyHtml}${pagination}</article></main></div>
 <footer class="site-footer"><div class="footer-inner">Open Genealogy Format · Practical guides for reading and writing family-history data. <a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">Project source</a>.</div></footer>
 </body></html>`;

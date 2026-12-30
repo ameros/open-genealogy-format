@@ -8,7 +8,7 @@ slug: samples
 
 Samples are complete OGF projects you can open, read and adapt. They show different ways to organise records and configure the Viewer.
 
-Open a sample in the [OGF Viewer](../../index.html), or use one of the direct links below. Each YAML link opens the file itself.
+Open a sample in the [OGV](../../index.html), or use one of the direct links below. Each YAML link opens the file itself.
 
 ## Choose an example
 

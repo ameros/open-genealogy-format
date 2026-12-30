@@ -50,8 +50,8 @@
     "Open record": "Otevřít záznam",
     "Person timeline": "Časová osa osoby",
     "Close timeline": "Zavřít časovou osu",
-    "OGF Viewer Guide": "Průvodce OGF Viewerem",
-    "Learn OGF online": "Poznejte OGF online",
+    "Open Genealogy Viewer Guide": "Průvodce Open Genealogy Viewerem",
+    "Learn OGF online": "Poznejte OGF",
     "Loading guide…": "Načítání příručky…",
     "Close": "Zavřít",
     "Cancel": "Zrušit",
@@ -223,9 +223,10 @@
     "Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.": "Začněte s interaktivními výukovými stránkami a vestavěným průvodcem Viewerem. Prozkoumejte skutečné problémy genealogického výzkumu, historické zvláštnosti a modelování dat v projektovém deníku.",
     "Import GEDCOM": "Importovat GEDCOM",
     "The detailed technical guide is currently available in English.": "Podrobný technický průvodce je zatím dostupný v angličtině.",
-    "Journal": "Deník",
+    "Journal": "Redakční články",
     "Need help?": "Potřebujete pomoc?",
-    "Back to Viewer Guide": "Zpět na průvodce OGF"
+    "Back to Viewer Guide": "Zpět na průvodce OGF",
+    "Discussions": "Zapojit se do diskuzí"
   },
   "dictionaryLabels": {
     "name": "Celé jméno",

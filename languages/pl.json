@@ -50,8 +50,8 @@
     "Open record": "Otwórz rekord",
     "Person timeline": "Oś czasu osoby",
     "Close timeline": "Zamknij oś czasu",
-    "OGF Viewer Guide": "Przewodnik OGF Viewer",
-    "Learn OGF online": "Poznaj OGF online",
+    "Open Genealogy Viewer Guide": "Przewodnik Open Genealogy Viewer",
+    "Learn OGF online": "Poznaj OGF",
     "Loading guide…": "Wczytywanie instrukcji…",
     "Close": "Zamknij",
     "Cancel": "Anuluj",
@@ -264,9 +264,10 @@
     "Get started with interactive online learning pages and the built-in Viewer Guide. Explore real-world genealogy research issues, historical edge cases and data modelling in the project Journal.": "Rozpocznij od interaktywnych materiałów edukacyjnych i wbudowanego przewodnika. Poznawaj rzeczywiste problemy badań genealogicznych, historyczne wyjątki i modelowanie danych w Dzienniku projektu.",
     "Import GEDCOM": "Importuj GEDCOM",
     "The detailed technical guide is currently available in English.": "Przewodnik techniczny jest obecnie dostępny po angielsku.",
-    "Journal": "Dziennik",
+    "Journal": "Artykuły redakcyjne",
     "Need help?": "Potrzebujesz pomocy?",
-    "Back to Viewer Guide": "Wróć do przewodnika OGF"
+    "Back to Viewer Guide": "Wróć do przewodnika OGF",
+    "Discussions": "Dołącz do dyskusji"
   },
   "dictionaryLabels": {
     "name": "Imię i nazwisko",

@@ -80,11 +80,11 @@ birt_date: "ABT 1890"
 
 The GEDCOM date expression is retained in the OGF field; it is not converted into a more precise date or rewritten in another notation. In OGF, your text files remain the single source of truth; viewers can render timelines or trees without altering the underlying data.
 
-The OGF Viewer offers different ways to explore that same project. You can follow family relationships, look at a person's timeline, or examine how sources connect to the people and events they support.
+The Open Genealogy Viewer (OGV) offers different ways to explore that same project. You can follow family relationships, look at a person's timeline, or examine how sources connect to the people and events they support.
 
 ## Try it with an example
 
-You can [open a GEDCOM-derived family-history sample in the OGF Viewer](../../index.html?sample=en-gedcom&individual=I1604), then explore the [Source Network example](../../index.html?sample=en-source-network&source=S1&view=source-network). The [OGF Learning Guide](../../learn/) explains how the records, metadata and dictionary fit together.
+You can [open a GEDCOM-derived family-history sample in the Open Genealogy Viewer (OGV)](../../index.html?sample=en-gedcom&individual=I1604), then explore the [Source Network example](../../index.html?sample=en-source-network&source=S1&view=source-network). The [OGF Learning Guide](../../learn/) explains how the records, metadata and dictionary fit together.
 
 Whichever application you use, keep an untouched copy of the original project before importing or converting it. After the move, check representative records against that copy and make sure the sources behind your conclusions are still connected to the people and events they support. That small review is more reliable than assuming that a successful import means nothing changed.
 

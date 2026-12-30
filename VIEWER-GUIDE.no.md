@@ -1,6 +1,6 @@
-# OGF Viewer-veiledning
+# Open Genealogy Viewer-veiledning
 
-Denne veiledningen beskriver hovedfunksjonene i OGF Viewer for arbeid med slektsprosjekter.
+Denne veiledningen beskriver hovedfunksjonene i Open Genealogy Viewer for arbeid med slektsprosjekter.
 
 ## Åpne et prosjekt eller prøve et eksempel
 
