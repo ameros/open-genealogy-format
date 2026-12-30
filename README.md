@@ -31,7 +31,7 @@ adapted for other OGF projects. For a practical introduction written for genealo
 
 ## Why Open Genealogy Viewer?
 
-Unlike read-only GEDCOM visualizers (such as Topola Genealogy Viewer) that treat families merely as connecting lines between individuals, **Open Genealogy Viewer** is both a full client-side editor and a browser-based archive built around a richer relational model:
+Unlike read-only GEDCOM visualizers that treat families merely as connecting lines between individuals, **Open Genealogy Viewer** is both a full client-side editor and a browser-based archive built around a richer relational model:
 
 * **Families as first-class tree nodes:** Following the true `INDI` + `FAM` relational model, each family unit is rendered as its own node on the chart—allowing you to display shared family or wedding photos directly on the tree and open a dedicated **Family Card** with joint events, notes, and sources.
 * **Browser-based editing & source management:** Create and edit individuals, families, sources, and repositories directly in your browser (or via the raw YAML stream) with zero server uploads.
