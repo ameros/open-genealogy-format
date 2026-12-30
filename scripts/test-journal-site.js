@@ -70,7 +70,7 @@ assert.match(index, /<link rel="canonical" href="https:\/\/ameros\.github\.io\/o
 assert.match(index, /property="og:type" content="website"/, "Journal index uses website Open Graph type");
 assert.match(index, /"@type":"Blog"/, "Journal index has Blog structured data");
 assert.ok(index.includes("/css/editorial.css"), "Journal uses the same Greens-n-Roses stylesheet as Learn");
-assert.ok(index.includes("Learning Guide") && index.includes("OGF Viewer"), "Journal index links to the Guide and Viewer");
+assert.ok(index.includes("Learning Guide") && index.includes(">OGV</a>"), "Journal index links to the Guide and Viewer");
 assert.ok(index.includes("journal-home-intro") && !index.includes("class=\"journal-hero\""), "Journal home uses a compact introduction without a separate oversized hero image");
 assert.ok(index.includes("organising-files/") && index.includes("gedcom-shared-standard/") && index.includes("names-and-identity/") && index.includes("facts-and-events/"), "Journal home lists the four published articles");
 const articleCardSlugs = [...index.matchAll(/<article class="journal-card">([\s\S]*?)<\/article>/g)].map(([, card]) => (card.match(/href="([^"]+)"/) || [])[1]);
