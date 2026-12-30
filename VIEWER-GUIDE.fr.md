@@ -1,6 +1,6 @@
-# Guide de l’OGF Viewer
+# Guide de l’Open Genealogy Viewer
 
-Ce guide présente les principales fonctions de l’OGF Viewer pour travailler avec des projets généalogiques.
+Ce guide présente les principales fonctions de l’Open Genealogy Viewer pour travailler avec des projets généalogiques.
 
 ## Ouvrir un projet ou essayer un exemple
 
