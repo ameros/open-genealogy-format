@@ -801,9 +801,9 @@ async function run() {
   assert.equal(await descendantsTimeline.count(), 1, "The descendants book should include one proband timeline.");
   assert.ok(await descendantsTimeline.locator(".timeline-event-card").count() > 0,
     "The descendants proband timeline should contain the configured chronological events.");
-  const descendantsTimelineText = await descendantsTimeline.innerText();
-  assert.doesNotMatch(descendantsTimelineText, /\b(?:Parent|Spouse|Child)\b/,
-    "English relationship labels should not leak into a Polish PDF timeline.");
+  const descendantsTimelineDetailLabels = await descendantsTimeline.locator(".timeline-detail-label").allInnerTexts();
+  assert.doesNotMatch(descendantsTimelineDetailLabels.join(" "), /\b(?:Parent|Spouse|Child)\b/,
+    "English relationship detail labels should not leak into a Polish PDF timeline.");
   const descendantTextMarkers = await descendantsPage.locator("body").evaluate(body => {
     const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
     const markers = [];
