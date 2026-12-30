@@ -8,7 +8,7 @@ slug: how-ogf-works
 
 Open Genealogy Format (OGF) stores family-history information in a text file. You can read and edit the file yourself, and different compatible tools can work with the same data.
 
-The OGF Viewer is one of those tools. It helps you read records, edit information and explore it in different ways. Your data stays in the OGF file, not in a separate Viewer-only copy.
+The Open Genealogy Viewer (OGV) is one of those tools. It helps you read records, edit information and explore it in different ways. Your data stays in the OGF file, not in a separate OGV-only copy.
 
 ## One set of data, different views
 
