@@ -56,3 +56,9 @@
 .icon-minus::before { content: "\e11c"; }
 
 .icon-user-round-pen::before { content: "\e5fd"; }
+
+/* Viewer help resources from Lucide Static 1.84.0. */
+.icon-graduation-cap::before { content: "\\e234"; }
+.icon-rss::before { content: "\\e14a"; }
+.icon-messages-square::before { content: "\\e40d"; }
+.icon-hand-helping::before { content: "\\e3b8"; }
