@@ -143,7 +143,7 @@ async function run() {
     "The linked JFK example must contain a PDF document.");
   await page.locator("#project-menu-btn").click();
   const guideText = fs.readFileSync(path.join(ROOT, "VIEWER-GUIDE.md"), "utf8");
-  assert.match(guideText, /\[John F\. Kennedy family book PDF\]\(samples\/Family%20book%20%E2%80%94%20John%20F\.%20Kennedy\.pdf\)/,
+  assert.match(guideText, /\[John F\. Kennedy family book PDF\]\(https:\/\/ameros\.github\.io\/open-genealogy-format\/samples\/Family%20book%20%E2%80%94%20John%20F\.%20Kennedy\.pdf\)/,
     "The Viewer Guide must link to the same JFK family book PDF example.");
 
   await page.locator("#card-container .welcome-feature").first().waitFor({ state: "visible" });
