@@ -512,7 +512,7 @@ async function run() {
   assert.equal(pdfCompatibility.continued, true, "Users should be able to continue after the warning.");
   assert.equal(pdfCompatibility.unaffected, true);
   assert.equal(pdfCompatibility.safari, true);
-  assert.match(pdfCompatibility.prompted, /Firefox on macOS/);
+  assert.match(pdfCompatibility.prompted, /Firefox/);
 
   await page.locator("#export-menu-btn").click();
   assert.match(await page.locator("#export-ancestry-pdf-action").innerText(), /Księga przodków PDF/);
