@@ -150,7 +150,7 @@ async function run() {
     "./learn/", "./journal/", "https://github.com/ameros/open-genealogy-format/discussions", "./services.html"
   ]);
   assert.deepEqual(await helpLinks.evaluateAll(links => links.map(link => link.getAttribute("aria-label"))), [
-    "Poznaj OGF online", "Dziennik", "Dyskusje", "Potrzebujesz pomocy?"
+    "Poznaj OGF", "Artykuły redakcyjne", "Dołącz do dyskusji", "Potrzebujesz pomocy?"
   ]);
   assert.equal(await page.locator("#viewer-help-title").getAttribute("title"), "Przewodnik OGF Viewer");
   assert.deepEqual(await helpLinks.evaluateAll(links => links.map(link => link.querySelector("i")?.className)), [
