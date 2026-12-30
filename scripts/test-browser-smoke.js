@@ -693,9 +693,13 @@ async function run() {
   const ancestryDocumentUrl = await reportPage.evaluate(() => location.href.split("#")[0]);
   assert.ok(!ancestryDocumentUrl.startsWith("blob:"), "The ancestry report must not use a temporary blob URL.");
   const ancestryAnchorBases = await reportPage.locator('a[href^="#"]').evaluateAll(nodes =>
-    nodes.map(node => new URL(node.getAttribute("href"), document.baseURI).href));
-  assert.ok(ancestryAnchorBases.every(url => url.startsWith("about:blank#")),
-    "Ancestry report fragment links must resolve against the report document.");
+    nodes.map(node => new URL(node.getAttribute("href"), document.baseURI)));
+  const ancestryDocumentUrl = new URL(await reportPage.evaluate(() => location.href));
+  assert.ok(ancestryAnchorBases.every(url =>
+    url.origin === ancestryDocumentUrl.origin &&
+    url.pathname === ancestryDocumentUrl.pathname &&
+    url.search === ancestryDocumentUrl.search),
+    "Ancestry report fragment links must resolve within the report document.");
   await assertNoLocalExternalLinks(reportPage, "Ancestry report");
   const pdfPath = path.join(ROOT, "test-results", "ancestry-report-jfk.pdf");
   fs.mkdirSync(path.dirname(pdfPath), { recursive: true });
@@ -785,9 +789,13 @@ async function run() {
   const descendantsDocumentUrl = await descendantsPage.evaluate(() => location.href.split("#")[0]);
   assert.ok(!descendantsDocumentUrl.startsWith("blob:"), "The descendants report must not use a temporary blob URL.");
   const descendantsAnchorBases = await descendantsPage.locator('a[href^="#"]').evaluateAll(nodes =>
-    nodes.map(node => new URL(node.getAttribute("href"), document.baseURI).href));
-  assert.ok(descendantsAnchorBases.every(url => url.startsWith("about:blank#")),
-    "Descendants report fragment links must resolve against the report document.");
+    nodes.map(node => new URL(node.getAttribute("href"), document.baseURI)));
+  const descendantsDocumentUrl = new URL(await descendantsPage.evaluate(() => location.href));
+  assert.ok(descendantsAnchorBases.every(url =>
+    url.origin === descendantsDocumentUrl.origin &&
+    url.pathname === descendantsDocumentUrl.pathname &&
+    url.search === descendantsDocumentUrl.search),
+    "Descendants report fragment links must resolve within the report document.");
   await assertNoLocalExternalLinks(descendantsPage, "Descendants report");
   const descendantsPdfPath = path.join(ROOT, "test-results", "descendants-report-kennedy.pdf");
   await descendantsPage.pdf({ path: descendantsPdfPath, format: "A4", landscape: true, printBackground: true });
