@@ -389,11 +389,40 @@
 <!-- Viewer help is rendered from the project-root Markdown guide. -->
 <div class="modal-backdrop" id="viewer-help-modal" role="dialog" aria-modal="true" aria-labelledby="viewer-help-title">
   <div class="modal viewer-help-modal">
-    <div class="modal-header">
-      <span id="viewer-help-title">OGF Viewer Guide</span>
-      <a class="secondary" href="./learn/" target="_blank" rel="noopener noreferrer" style="margin-left:auto; text-decoration:none;">Learn OGF online</a>
-      <a class="secondary" href="./journal/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Journal</a>
-      <a class="secondary" href="./services.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Need help?</a>
+    <div class="modal-header viewer-help-header">
+      <span id="viewer-help-title" class="viewer-help-header-guide" title="OGF Viewer Guide" aria-label="OGF Viewer Guide">
+        <i class="icon-circle-help" aria-hidden="true"></i>
+        <span class="viewer-help-visually-hidden">OGF Viewer Guide</span>
+      </span>
+      <div class="viewer-help-header-actions">
+        <a class="viewer-help-header-link" href="./learn/" target="_blank" rel="noopener noreferrer" title="Learn OGF online" aria-label="Learn OGF online">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+            <path d="M22 10v6" />
+            <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+          </svg>
+        </a>
+        <a class="viewer-help-header-link" href="./journal/" target="_blank" rel="noopener noreferrer" title="Journal" aria-label="Journal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M4 11a9 9 0 0 1 9 9" />
+            <path d="M4 4a16 16 0 0 1 16 16" />
+            <circle cx="5" cy="19" r="1" />
+          </svg>
+        </a>
+        <a class="viewer-help-header-link" href="https://github.com/ameros/open-genealogy-format/discussions" target="_blank" rel="noopener noreferrer" title="Discussions" aria-label="Discussions">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" />
+          </svg>
+        </a>
+        <a class="viewer-help-header-link" href="./services.html" target="_blank" rel="noopener noreferrer" title="Need help?" aria-label="Need help?">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14" />
+            <path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" />
+            <path d="m2 13 6 6" />
+          </svg>
+        </a>
+      </div>
       <button id="close-viewer-help-btn" class="icon-button" type="button" title="Close" aria-label="Close"><i class="icon-x" aria-hidden="true"></i></button>
     </div>
     <div class="modal-body" id="viewer-help-content" aria-live="polite"><p>Loading guide…</p></div>
