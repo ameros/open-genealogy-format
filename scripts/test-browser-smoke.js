@@ -694,11 +694,11 @@ async function run() {
   assert.ok(!ancestryDocumentUrl.startsWith("blob:"), "The ancestry report must not use a temporary blob URL.");
   const ancestryAnchorBases = await reportPage.locator('a[href^="#"]').evaluateAll(nodes =>
     nodes.map(node => new URL(node.getAttribute("href"), document.baseURI)));
-  const ancestryDocumentUrl = new URL(await reportPage.evaluate(() => location.href));
+  const ancestryDocumentBase = new URL(ancestryDocumentUrl);
   assert.ok(ancestryAnchorBases.every(url =>
-    url.origin === ancestryDocumentUrl.origin &&
-    url.pathname === ancestryDocumentUrl.pathname &&
-    url.search === ancestryDocumentUrl.search),
+    url.origin === ancestryDocumentBase.origin &&
+    url.pathname === ancestryDocumentBase.pathname &&
+    url.search === ancestryDocumentBase.search),
     "Ancestry report fragment links must resolve within the report document.");
   await assertNoLocalExternalLinks(reportPage, "Ancestry report");
   const pdfPath = path.join(ROOT, "test-results", "ancestry-report-jfk.pdf");
@@ -790,11 +790,11 @@ async function run() {
   assert.ok(!descendantsDocumentUrl.startsWith("blob:"), "The descendants report must not use a temporary blob URL.");
   const descendantsAnchorBases = await descendantsPage.locator('a[href^="#"]').evaluateAll(nodes =>
     nodes.map(node => new URL(node.getAttribute("href"), document.baseURI)));
-  const descendantsDocumentUrl = new URL(await descendantsPage.evaluate(() => location.href));
+  const descendantsDocumentBase = new URL(descendantsDocumentUrl);
   assert.ok(descendantsAnchorBases.every(url =>
-    url.origin === descendantsDocumentUrl.origin &&
-    url.pathname === descendantsDocumentUrl.pathname &&
-    url.search === descendantsDocumentUrl.search),
+    url.origin === descendantsDocumentBase.origin &&
+    url.pathname === descendantsDocumentBase.pathname &&
+    url.search === descendantsDocumentBase.search),
     "Descendants report fragment links must resolve within the report document.");
   await assertNoLocalExternalLinks(descendantsPage, "Descendants report");
   const descendantsPdfPath = path.join(ROOT, "test-results", "descendants-report-kennedy.pdf");
