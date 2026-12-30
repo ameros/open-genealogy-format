@@ -145,6 +145,6 @@ assert.ok(!sitemap.includes("/journal/what-ogf-is-for/"), "the OGF purpose draft
 assert.ok(fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8").includes("sitemap.xml"), "robots.txt points to the sitemap");
 const organisingSource = fs.readFileSync(path.join(ROOT, "journal-content/organising-files.md"), "utf8");
 assert.ok(organisingSource.includes("individuals/clinton-william-1/portrait.jpg"), "organising article includes a YAML media path example");
-assert.ok(organisingSource.includes("OGF Viewer"), "organising article uses the correct Viewer name");
-assert.ok(!organisingSource.includes("OGV Viewer"), "organising article does not use the wrong Viewer name");
+assert.ok(organisingSource.includes("OGV") && organisingSource.includes("Open Genealogy Viewer"), "organising article uses the agreed Viewer names");
+assert.ok(!organisingSource.includes("OGF Viewer") && !organisingSource.includes("OGV Viewer"), "organising article does not use obsolete or malformed Viewer names");
 console.log(`OGF Journal checks passed (${published.length} published articles; ${drafts.length + sources.length - published.length} drafts excluded; ${linksChecked} local links checked).`);
