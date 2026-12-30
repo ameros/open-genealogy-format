@@ -4,14 +4,14 @@ OGF is a human-readable, self-describing format for genealogical data.
 
 It is not another all-in-one genealogy application. OGF provides an open format,
 shared conventions and a **toolbox for genealogy enthusiasts** — so people can
-work with their own data using the tools that suit them. The OGF Viewer is one
+work with their own data using the tools that suit them. The Open Genealogy Viewer (OGV) is one
 such tool, not the boundary of what can be built with OGF.
 
 [ _>> You can read it - you can write it <<_ ](https://ameros.github.io/open-genealogy-format/learn/)
 
 ---
 
-_Try it now in the browser with [OGF Viewer](https://ameros.github.io/open-genealogy-format/) — a free, client-side genealogy editor and SVG tree visualizer where families act as full tree nodes with shared photos and dedicated family cards._
+_Try it now in the browser with [OGV](https://ameros.github.io/open-genealogy-format/) — a free, client-side genealogy editor and SVG tree visualizer where families act as full tree nodes with shared photos and dedicated family cards._
 
 ---
 
