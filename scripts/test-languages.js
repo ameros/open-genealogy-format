@@ -16,6 +16,11 @@ for (const code of codes) {
     throw new Error(`Invalid Viewer language file: languages/${code}.json`);
   }
   if (!data.translations['Viewer language']) throw new Error(`Missing Viewer language label in ${file}`);
+  for (const key of ['Discussions']) {
+    if (typeof data.translations[key] !== 'string' || !data.translations[key].trim()) {
+      throw new Error(`Missing translated Viewer help link '${key}' in ${file}`);
+    }
+  }
   if (code !== 'en') {
     for (const key of ['OGF Viewer Guide', 'Learn OGF online', 'Journal', 'Need help?', 'Back to Viewer Guide']) {
       if (typeof data.translations[key] !== 'string' || !data.translations[key].trim()) {
