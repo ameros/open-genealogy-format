@@ -720,7 +720,7 @@
       'if (fallback && !image.dataset.fallbackTried) { image.dataset.fallbackTried = "true"; image.src = fallback; }' +
       '}, { once: true });' +
       'document.addEventListener("click", event => {' +
-      'const link = event.target.closest?.("a[href^=\\\"#\\\"]"); if (!link) return;' +
+      'const link = event.target.closest?.("a"); if (!link || !link.getAttribute("href")?.startsWith("#")) return;' +
       'const target = document.getElementById(decodeURIComponent(link.getAttribute("href").slice(1))); if (!target) return;' +
       'event.preventDefault(); history.replaceState(null, "", link.getAttribute("href")); target.scrollIntoView();' +
       '});' +
