@@ -95,7 +95,7 @@ main{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:18
   border-radius:8px; color:var(--action); text-decoration:none;
   transition:background-color .15s ease, color .15s ease;
 }
-.viewer-help-header-link svg { display:block; width:19px; height:19px; }
+.viewer-help-header-link > i { display:block; font-size:19px; line-height:1; }
 .viewer-help-header-link:hover,
 .viewer-help-header-link:focus-visible {
   color:var(--action); background:var(--actionSoft);
