@@ -153,10 +153,9 @@ async function run() {
     "Poznaj OGF online", "Dziennik", "Dyskusje", "Potrzebujesz pomocy?"
   ]);
   assert.equal(await page.locator("#viewer-help-title").getAttribute("title"), "Przewodnik OGF Viewer");
-  assert.equal(await helpLinks.nth(0).locator("svg path").count(), 3, "The Learn link uses the Lucide graduation-cap icon.");
-  assert.equal(await helpLinks.nth(1).locator("svg path").count(), 2, "The Journal link uses the Lucide RSS icon.");
-  assert.equal(await helpLinks.nth(2).locator("svg path").count(), 2, "The Discussions link uses the Lucide messages-square icon.");
-  assert.equal(await helpLinks.nth(3).locator("svg path").count(), 3, "The Need help link uses the Lucide hand-helping icon.");
+  assert.deepEqual(await helpLinks.evaluateAll(links => links.map(link => link.querySelector("i")?.className)), [
+    "icon-graduation-cap", "icon-rss", "icon-messages-square", "icon-hand-helping"
+  ], "The Viewer help links use the curated Lucide font icon classes.");
   const helpHeaderColors = await page.evaluate(() => ({
     guide: getComputedStyle(document.getElementById("viewer-help-title")).color,
     links: getComputedStyle(document.querySelector("#viewer-help-modal .viewer-help-header-link")).color
