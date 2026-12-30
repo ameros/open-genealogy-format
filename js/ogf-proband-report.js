@@ -311,9 +311,6 @@
       link.replaceWith(node);
     });
 
-    const base = a.createElement("base");
-    base.href = "about:blank";
-    a.head.prepend(base);
     const heading= a.querySelector("title");
     if (heading) heading.textContent=t("Family book")+" — "+title;
     a.documentElement.lang=window.OGF_I18N?.language || ancestry.meta?.language || "en";
