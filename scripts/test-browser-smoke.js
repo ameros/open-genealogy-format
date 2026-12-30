@@ -156,6 +156,17 @@ async function run() {
   assert.deepEqual(await helpLinks.evaluateAll(links => links.map(link => link.querySelector("i")?.className)), [
     "icon-graduation-cap", "icon-rss", "icon-messages-square", "icon-hand-helping"
   ], "The Viewer help links use the curated Lucide font icon classes.");
+  const renderedHelpGlyphs = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return {
+      fontLoaded: document.fonts.check('19px "OGV Lucide"'),
+      codepoints: [...document.querySelectorAll("#viewer-help-modal .viewer-help-header-link i")]
+        .map(icon => getComputedStyle(icon, "::before").content.codePointAt(1))
+    };
+  });
+  assert.equal(renderedHelpGlyphs.fontLoaded, true, "The curated Lucide WOFF2 font loads in the Viewer.");
+  assert.deepEqual(renderedHelpGlyphs.codepoints, [0xe234, 0xe14a, 0xe40d, 0xe3b8],
+    "Each Viewer help link resolves to its exact Lucide Static 1.84.0 glyph.");
   const helpHeaderColors = await page.evaluate(() => ({
     guide: getComputedStyle(document.getElementById("viewer-help-title")).color,
     links: getComputedStyle(document.querySelector("#viewer-help-modal .viewer-help-header-link")).color
