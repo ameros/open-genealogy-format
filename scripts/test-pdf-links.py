@@ -3,7 +3,7 @@
 from pathlib import Path
 import ipaddress
 import sys
-from urllib.parse import urlsplit, parse_qsl
+from urllib.parse import urlsplit, parse_qsl, unquote
 
 from pypdf import PdfReader
 
@@ -97,6 +97,21 @@ def validate_pdf(path: Path) -> tuple[int, int]:
                         raise AssertionError(
                             f"{path.name}: empty URI link on page {page_number}"
                         )
+                    # Chromium emits a URI annotation and a named PDF destination
+                    # over the same rectangle for fragment links. With the report's
+                    # about:blank base, accept that URI only when the matching local
+                    # destination annotation is present on the same clickable area.
+                    if str(uri).startswith("about:blank#"):
+                        fragment = unquote(str(uri).split("#", 1)[1]).lstrip("/")
+                        rect = annotation.get("/Rect")
+                        paired = any(
+                            other_ref.get_object().get("/Subtype") == "/Link" and
+                            other_ref.get_object().get("/Rect") == rect and
+                            str(other_ref.get_object().get("/Dest", "")).lstrip("/") == fragment
+                            for other_ref in page.get("/Annots", [])
+                        )
+                        if paired:
+                            continue
                     validate_external_uri(str(uri), path.name, page_number)
                     external += 1
                     continue
