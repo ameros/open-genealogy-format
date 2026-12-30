@@ -144,6 +144,25 @@ async function run() {
   await page.getByRole("button", { name: /viewer guide|help/i }).click();
   await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Przewodnik OGF Viewer");
   assert.match(await page.locator("#viewer-help-content").innerText(), /Otwórz projekt lub wypróbuj przykład/);
+  const helpLinks = page.locator("#viewer-help-modal .viewer-help-header-actions a");
+  assert.equal(await helpLinks.count(), 4, "The help header shows four compact resource links.");
+  assert.deepEqual(await helpLinks.evaluateAll(links => links.map(link => link.getAttribute("href"))), [
+    "./learn/", "./journal/", "https://github.com/ameros/open-genealogy-format/discussions", "./services.html"
+  ]);
+  assert.deepEqual(await helpLinks.evaluateAll(links => links.map(link => link.getAttribute("aria-label"))), [
+    "Poznaj OGF online", "Dziennik", "Dyskusje", "Potrzebujesz pomocy?"
+  ]);
+  assert.equal(await page.locator("#viewer-help-title").getAttribute("title"), "Przewodnik OGF Viewer");
+  assert.equal(await helpLinks.nth(0).locator("svg path").count(), 3, "The Learn link uses the Lucide graduation-cap icon.");
+  assert.equal(await helpLinks.nth(1).locator("svg path").count(), 2, "The Journal link uses the Lucide RSS icon.");
+  assert.equal(await helpLinks.nth(2).locator("svg path").count(), 2, "The Discussions link uses the Lucide messages-square icon.");
+  assert.equal(await helpLinks.nth(3).locator("svg path").count(), 3, "The Need help link uses the Lucide hand-helping icon.");
+  const helpHeaderColors = await page.evaluate(() => ({
+    guide: getComputedStyle(document.getElementById("viewer-help-title")).color,
+    links: getComputedStyle(document.querySelector("#viewer-help-modal .viewer-help-header-link")).color
+  }));
+  assert.notEqual(helpHeaderColors.guide, helpHeaderColors.links,
+    "The guide symbol stays muted gray while resource icons use the green action colour.");
   await page.evaluate(() => window.OGF_I18N.loadLanguage("fr"));
   await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Guide de l’OGF Viewer");
   assert.match(await page.locator("#viewer-help-content").innerText(), /Ouvrir un projet ou essayer un exemple/);
