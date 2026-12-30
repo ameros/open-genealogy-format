@@ -1,6 +1,6 @@
-# OGF Viewer-vejledning
+# Open Genealogy Viewer-vejledning
 
-Denne vejledning gennemgår de vigtigste funktioner i OGF Viewer til genealogiske projekter.
+Denne vejledning gennemgår de vigtigste funktioner i Open Genealogy Viewer til genealogiske projekter.
 
 ## Åbn et projekt eller prøv et eksempel
 
