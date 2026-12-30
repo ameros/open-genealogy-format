@@ -326,7 +326,7 @@
     const selected=(app.getDocs?.()||[]).find(doc=>plainId(doc.id)===plainId(app.getSelectedId?.()));
     const individualType=app.getMeta?.()?.tree?.individual_type||"Individual";
     if(!selected||selected.type!==individualType) return;
-    const popup=window.open("","_blank");
+    const popup=window.open("about:blank","_blank");
     if(!popup){window.alert(t("Please allow pop-ups to open the family book."));return;}
     popup.document.write("<!doctype html><title>"+escapeHtml(t("Preparing family book…"))+"</title><p>"+escapeHtml(t("Preparing family book…"))+"</p>");
     const ancestry=window.OGFAncestryReport.buildAncestry(selected);
