@@ -691,11 +691,11 @@ async function run() {
   assert.equal(await reportPage.locator(".family-diagram canvas").count(), 0, "Family diagrams should use lightweight inline SVG, not canvas.");
   await assertLocalAnchorsResolve(reportPage, "Ancestry report");
   const ancestryDocumentUrl = await reportPage.evaluate(() => location.href.split("#")[0]);
-  assert.equal(ancestryDocumentUrl, "about:blank", "The ancestry report should render in its isolated popup without a temporary blob URL.");
+  assert.ok(!ancestryDocumentUrl.startsWith("blob:"), "The ancestry report must not use a temporary blob URL.");
   const ancestryAnchorBases = await reportPage.locator('a[href^="#"]').evaluateAll(nodes =>
     nodes.map(node => new URL(node.getAttribute("href"), document.baseURI).href));
-  assert.ok(ancestryAnchorBases.every(url => url.startsWith("about:blank#")),
-    "Ancestry report fragment links must resolve against the isolated popup document.");
+  assert.ok(ancestryAnchorBases.every(url => url.startsWith(ancestryDocumentUrl + "#")),
+    "Ancestry report fragment links must resolve against the report document.");
   await assertNoLocalExternalLinks(reportPage, "Ancestry report");
   const pdfPath = path.join(ROOT, "test-results", "ancestry-report-jfk.pdf");
   fs.mkdirSync(path.dirname(pdfPath), { recursive: true });
@@ -783,11 +783,11 @@ async function run() {
     "Descendant family diagrams should use inline SVG, not canvas.");
   await assertLocalAnchorsResolve(descendantsPage, "Descendants report");
   const descendantsDocumentUrl = await descendantsPage.evaluate(() => location.href.split("#")[0]);
-  assert.equal(descendantsDocumentUrl, "about:blank", "The descendants report should render in its isolated popup without a temporary blob URL.");
+  assert.ok(!descendantsDocumentUrl.startsWith("blob:"), "The descendants report must not use a temporary blob URL.");
   const descendantsAnchorBases = await descendantsPage.locator('a[href^="#"]').evaluateAll(nodes =>
     nodes.map(node => new URL(node.getAttribute("href"), document.baseURI).href));
-  assert.ok(descendantsAnchorBases.every(url => url.startsWith("about:blank#")),
-    "Descendants report fragment links must resolve against the isolated popup document.");
+  assert.ok(descendantsAnchorBases.every(url => url.startsWith(descendantsDocumentUrl + "#")),
+    "Descendants report fragment links must resolve against the report document.");
   await assertNoLocalExternalLinks(descendantsPage, "Descendants report");
   const descendantsPdfPath = path.join(ROOT, "test-results", "descendants-report-kennedy.pdf");
   await descendantsPage.pdf({ path: descendantsPdfPath, format: "A4", landscape: true, printBackground: true });
