@@ -553,11 +553,10 @@
     .family-diagram .ogf-tree-person-dates { fill: var(--journal-muted); font: 8px "Poppins", "Outfit", system-ui, sans-serif; }
     .family-diagram .ogf-tree-family-name { fill: var(--journal-muted); font: 9px "Poppins", "Outfit", system-ui, sans-serif; }
     .family-diagram .ogf-tree-person-dates.has-image { text-anchor: start; }
-    .family-diagram a.family-diagram-person { cursor: pointer; }
+    .family-diagram-link-overlay { cursor: pointer; }
     .family-diagram .family-diagram-person-clickable .ogf-tree-person-name { text-decoration: underline; text-decoration-color: var(--action); text-decoration-style: dotted; text-underline-offset: 2px; }
-    .family-diagram-link-overlay { position: absolute; z-index: 2; display: block; background: transparent; }
+    .family-diagram-link-overlay { position: absolute; z-index: 2; display: block; background: transparent; cursor: pointer; }
     .family-diagram-link-overlay:focus-visible { outline: 2px solid var(--action); outline-offset: 1px; border-radius: 8px; }
-    .family-diagram-link-overlay:hover ~ svg .family-diagram-person-clickable rect { stroke-width: 4; }
     .family-diagram .ogf-tree-family-marker { fill: var(--treeFamilyOutline, #d9b84b); stroke: var(--treeFamilyOutline, #d9b84b); stroke-width: 1; }
     .family-diagram-person:hover rect { stroke-width: 4; }
 
