@@ -68,7 +68,7 @@ for (const heading of ["Start with OGF", "Record your research", "Organise your 
   assert.ok(indexPage.includes(heading), `Learn index contains the ${heading} group`);
 }
 assert.ok(indexPage.includes("Your first OGF file") && indexPage.includes("People and families"), "Learn index gives beginners a clear starting path");
-assert.ok(indexPage.includes("Open the OGF Viewer") && indexPage.includes("Viewer Guide"), "Learn index links to the Viewer and its manual");
+assert.ok(indexPage.includes("Open OGV") && indexPage.includes("Viewer Guide"), "Learn index links to OGV and its manual");
 assert.ok(indexPage.indexOf("people-and-families/") < indexPage.indexOf("dates-and-sources/"), "people and families come before evidence");
 assert.ok(indexPage.indexOf("repeated-groups/") < indexPage.indexOf("places-and-coordinates/"), "events come before map coordinates");
 assert.ok(!indexPage.includes("organising-files/") && !indexPage.includes("Organising genealogy files"), "file organisation is kept out of the technical guide");
