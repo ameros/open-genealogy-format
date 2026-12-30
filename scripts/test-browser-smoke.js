@@ -174,7 +174,7 @@ async function run() {
   assert.notEqual(helpHeaderColors.guide, helpHeaderColors.links,
     "The guide symbol stays muted gray while resource icons use the green action colour.");
   await page.evaluate(() => window.OGF_I18N.loadLanguage("fr"));
-  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Guide Open Genealogy Viewer");
+  await page.waitForFunction(() => document.querySelector("#viewer-help-content h2")?.textContent === "Guide de l’Open Genealogy Viewer");
   assert.match(await page.locator("#viewer-help-content").innerText(), /Ouvrir un projet ou essayer un exemple/);
   assert.doesNotMatch(await page.locator("#viewer-help-content").innerText(), /Przewodnik techniczny jest obecnie dostępny po angielsku/);
   await page.evaluate(() => window.OGF_I18N.loadLanguage("en"));
