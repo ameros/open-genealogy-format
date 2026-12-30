@@ -297,6 +297,11 @@
     // their diagrams may contain links to people included in the other book
     // but not actually rendered in this combined document. Keep those SVG
     // nodes visible, but make them static unless their anchor exists here.
+    main.querySelectorAll('.family-diagram-link-overlay[href^="#"]').forEach(link => {
+      let targetId = "";
+      try { targetId = decodeURIComponent(link.getAttribute("href").slice(1)); } catch (_) {}
+      if (!targetId || !a.getElementById(targetId)) link.remove();
+    });
     main.querySelectorAll('svg a[href^="#"]').forEach(link => {
       let targetId = "";
       try { targetId = decodeURIComponent(link.getAttribute("href").slice(1)); } catch (_) {}
