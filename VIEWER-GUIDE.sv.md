@@ -1,6 +1,6 @@
-# OGF Viewer-guide
+# Open Genealogy Viewer-guide
 
-Den här guiden beskriver de viktigaste funktionerna i OGF Viewer för arbete med släktforskningsprojekt.
+Den här guiden beskriver de viktigaste funktionerna i Open Genealogy Viewer för arbete med släktforskningsprojekt.
 
 ## Öppna ett projekt eller prova ett exempel
 
