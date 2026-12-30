@@ -90,7 +90,7 @@ In the last example, the two residences are separate occurrences. Each date stay
 
 ## Configuring the timeline in OGF
 
-This is the approach I used in Open Genealogy Format (OGF) and the OGF Viewer. The data can use the field names and grouping that make sense to the researcher. The metadata tells the Viewer which date fields to interpret for the timeline.
+This is the approach I used in Open Genealogy Format (OGF) and the Open Genealogy Viewer (OGV). The data can use the field names and grouping that make sense to the researcher. The metadata tells the Viewer which date fields to interpret for the timeline.
 
 The configuration lives under the `tree` section of the `@meta@` document. Birth, death and burial can be mapped explicitly, while `additional_dates` identifies other date-bearing fields:
 
