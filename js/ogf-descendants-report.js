@@ -611,7 +611,7 @@
     const events = result.events.map((event, index) => {
       const details = (event.details || []).map(detail =>
         '<span class="timeline-detail"><span class="timeline-detail-label">' +
-        escapeHtml(detail.label || "") + '</span> ' + escapeHtml(String(detail.value || "").replace(/@([^@\s]+)@/g, (token, id) => { const target = data.byId?.get(id); return target ? displayTitle(target) : ""; })) + '</span>'
+        escapeHtml(t(detail.label || "")) + '</span> ' + escapeHtml(String(detail.value || "").replace(/@([^@\s]+)@/g, (token, id) => { const target = data.byId?.get(id); return target ? displayTitle(target) : ""; })) + '</span>'
       ).join("");
       const date = event.showDate === false || !event.date ? "" :
         '<span class="timeline-event-date">' + escapeHtml(event.date) + '</span>';
