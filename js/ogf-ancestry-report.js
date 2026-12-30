@@ -392,6 +392,7 @@
       }
       return limited.length ? limited : [""];
     };
+    const diagramLinkOverlays = [];
     const personNode = (person, x, y, clickable = true) => {
       const gender = genderClass(person);
       const image = imageHref(person);
@@ -427,9 +428,15 @@
           '" width="38" height="50" preserveAspectRatio="xMidYMid slice"/>' : "") +
         text + dates;
       const nodeClass = 'family-diagram-person ogf-gender-' + esc(gender);
-      return clickable && data.reportPersonIds?.has(plainId(person.id)) === true
-        ? '<a class="' + nodeClass + '" href="#' + esc(anchor) + '">' + nodeContent + '</a>'
-        : '<g class="' + nodeClass + ' family-diagram-person-static">' + nodeContent + '</g>';
+      const linked = clickable && data.reportPersonIds?.has(plainId(person.id)) === true;
+      if (linked) {
+        diagramLinkOverlays.push('<a class="family-diagram-link-overlay" href="#' + esc(anchor) +
+          '" aria-label="' + esc(displayTitle(person)) + '" title="' + esc(displayTitle(person)) +
+          '" style="left:' + (x / width * 100) + '%;top:' + (y / height * 100) +
+          '%;width:' + (personWidth / width * 100) + '%;height:' + (personHeight / height * 100) + '%"></a>');
+      }
+      return '<g class="' + nodeClass + (linked ? ' family-diagram-person-clickable' : ' family-diagram-person-static') +
+        '">' + nodeContent + '</g>';
     };
 
     const partnerGap = personWidth + gap;
@@ -471,7 +478,7 @@
       esc(t("Family relationship diagram")) + '">' +
       '<g class="family-diagram-lines">' + partnerPaths + childPaths + '</g>' +
       partnerNodes.map(item => personNode(item.person, item.x, top, data.reportPersonIds?.has(plainId(item.person.id)) === true)).join("") +
-      familyMarker + familyTitle + childNodes + '</svg></div>';
+      familyMarker + familyTitle + childNodes + '</svg>' + diagramLinkOverlays.join("") + '</div>';
   }  function recordMarkup(doc, roles, data) {
     let hasImage = false;
     try { hasImage = Boolean(app.getImageUrl?.(doc)); } catch (_) {}
@@ -579,7 +586,7 @@
     .record-content { display: table-cell; width: 72%; min-width: 0; vertical-align: top; }
     .record-content header { display: block; margin: 0 0 1.5mm; padding: 0; border: 0; background: transparent; box-shadow: none; }
     .record-roles { margin: 1mm 0 0; color: var(--action); font-size: 8pt; }
-    .family-diagram { width: 100%; max-width: 160mm; margin: 3mm 0 2mm; break-inside: avoid; page-break-inside: avoid; }
+    .family-diagram { position: relative; width: 100%; max-width: 160mm; margin: 3mm 0 2mm; break-inside: avoid; page-break-inside: avoid; }
     .family-diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
     .family-diagram-lines path { fill: none; stroke: var(--auraOutline); stroke-width: 2; stroke-linecap: round; }
     .family-diagram-person, .family-diagram-family { text-decoration: none; }
@@ -592,11 +599,10 @@
     .family-diagram .ogf-tree-family-name { fill: var(--journal-muted); font: 9px "Poppins", "Outfit", system-ui, sans-serif; }
     .family-diagram .ogf-tree-person-dates.has-image { text-anchor: start; }
     .family-diagram a.family-diagram-person { cursor: pointer; }
-    .family-diagram a.family-diagram-person .ogf-tree-person-name { text-decoration: underline; text-decoration-color: var(--action); text-decoration-style: dotted; text-underline-offset: 2px; }
-    .family-diagram a.family-diagram-person:hover .ogf-tree-person-name,
-    .family-diagram a.family-diagram-person:focus .ogf-tree-person-name { text-decoration-color: currentColor; }
-    .family-diagram a.family-diagram-person:focus { outline: none; }
-    .family-diagram a.family-diagram-person:focus rect { stroke-width: 4; }
+    .family-diagram .family-diagram-person-clickable .ogf-tree-person-name { text-decoration: underline; text-decoration-color: var(--action); text-decoration-style: dotted; text-underline-offset: 2px; }
+    .family-diagram-link-overlay { position: absolute; z-index: 2; display: block; background: transparent; }
+    .family-diagram-link-overlay:focus-visible { outline: 2px solid var(--action); outline-offset: 1px; border-radius: 8px; }
+    .family-diagram-link-overlay:hover ~ svg .family-diagram-person-clickable rect { stroke-width: 4; }
     .family-diagram .ogf-tree-family-marker { fill: var(--treeFamilyOutline, #d9b84b); stroke: var(--treeFamilyOutline, #d9b84b); stroke-width: 1; }
     .family-diagram-person:hover rect { stroke-width: 4; }
 
