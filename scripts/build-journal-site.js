@@ -88,7 +88,7 @@ function readingMinutes(markdown) {
   return Math.max(1, Math.ceil(words / 220));
 }
 function header() {
-  return `<header class="site-header"><div class="header-inner"><a class="brand" href="${JOURNAL_URL}/" aria-label="Open Genealogy Journal home">Open Genealogy Journal <small>Editorial articles</small></a><nav class="header-links" aria-label="Main navigation"><a href="${SITE_URL}/index.html">OGF Viewer</a><a href="${SITE_URL}/learn/">Learning Guide</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>`;
+  return `<header class="site-header"><div class="header-inner"><a class="brand" href="${JOURNAL_URL}/" aria-label="Open Genealogy Journal home">Open Genealogy Journal <small>Editorial articles</small></a><nav class="header-links" aria-label="Main navigation"><a href="${SITE_URL}/index.html">OGV</a><a href="${SITE_URL}/learn/">Learning Guide</a><a href="https://github.com/ameros/open-genealogy-format" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>`;
 }
 function footer() {
   return `<footer class="site-footer"><div class="footer-inner">Open Genealogy Journal · Editorial articles about genealogy, data and the stories between them.</div></footer>`;
