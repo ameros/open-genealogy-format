@@ -1,6 +1,6 @@
-# Průvodce OGF Viewerem
+# Průvodce Open Genealogy Viewerem
 
-Tento průvodce popisuje hlavní funkce OGF Vieweru pro práci s genealogickými projekty.
+Tento průvodce popisuje hlavní funkce Open Genealogy Vieweru pro práci s genealogickými projekty.
 
 ## Otevřít projekt nebo vyzkoušet ukázku
 
