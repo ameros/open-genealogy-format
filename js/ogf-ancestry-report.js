@@ -802,6 +802,7 @@
       : t("Print this person's ancestry book or save it as PDF");
   }
   button.addEventListener("click", () => {
+    if (!confirmPdfCompatibility()) return;
     const selected = (app.getDocs?.() || []).find(doc => plainId(doc.id) === plainId(app.getSelectedId?.()));
     const individualType = (app.getMeta?.()?.tree || {}).individual_type || "Individual";
     if (!selected || selected.type !== individualType) return;
