@@ -4249,6 +4249,15 @@ window.OGFApp = {
   getGenderClass,
   getSelectedId: () => state.selectedId,
   getRecordTitle: doc => getRecordTitle(doc, Object.fromEntries(state.docs.map(item => [item.id, item]))),
+  getContextualReferenceTitle: (sourceDoc, sourceField, target) => {
+    const docMap = Object.fromEntries(state.docs.map(item => [item.id, item]));
+    const configured = getConfiguredReferenceDisplay(state.meta, sourceField);
+    if (configured && sourceDoc) {
+      const label = resolveDisplayTemplate(sourceDoc, configured.display, docMap);
+      if (label) return label;
+    }
+    return target ? getRecordTitle(target, docMap) : "";
+  },
   getImageUrl: doc => getImageCandidates(doc)[0] || null,
   getImageDisplayUrl: url => getRemoteMediaDisplayUrl(url),
   getCachedImageBlob: url => getCachedRemoteImageBlob(url),
