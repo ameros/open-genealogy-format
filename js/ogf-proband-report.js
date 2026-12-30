@@ -335,8 +335,10 @@
       await embedImages([ancestry,descendants]);
       if(popup.closed)return;
       const html=buildCombinedHtml(selected,ancestry,descendants);
-      const url=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
-      popup.location.replace(url); popup.focus();
+      popup.document.open();
+      popup.document.write(html);
+      popup.document.close();
+      popup.focus();
     })().catch(error=>{console.error(error);if(!popup.closed)popup.document.body.textContent=error.message;});
   });
   document.getElementById("export-menu-btn")?.addEventListener("click",updateAvailability);

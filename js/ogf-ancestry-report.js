@@ -868,9 +868,9 @@
         }
       }));
       if (popup.closed) return;
-      const reportBlob = new Blob([buildReportHtml(selected, data)], { type: "text/html;charset=utf-8" });
-      const reportUrl = URL.createObjectURL(reportBlob);
-      popup.location.replace(reportUrl);
+      popup.document.open();
+      popup.document.write(buildReportHtml(selected, data));
+      popup.document.close();
       popup.focus();
     })();
   });
