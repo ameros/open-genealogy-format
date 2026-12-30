@@ -118,6 +118,34 @@ async function run() {
   // The initial empty Viewer state presents all four feature descriptions
   // immediately, with semantic articles and homepage search/social metadata.
   await page.goto(baseUrl + "/index.html", { waitUntil: "domcontentloaded" });
+
+  // The Project menu keeps creation separate from the sample catalogue and
+  // links to the published JFK family book PDF example.
+  const projectMenu = page.locator("#project-menu");
+  await page.locator("#project-menu-btn").click();
+  const projectMenuItems = await projectMenu.locator(":scope > button, :scope > a, :scope > .toolbar-menu-label").evaluateAll(nodes =>
+    nodes.map(node => ({ tag: node.tagName, text: node.textContent.trim(), sample: node.getAttribute("data-sample") })));
+  const newProjectIndex = projectMenuItems.findIndex(item => item.sample === "new");
+  const projectSamplesIndex = projectMenuItems.findIndex(item => item.text === "Project samples");
+  const firstSampleIndex = projectMenuItems.findIndex(item => item.sample === "en");
+  const pdfExamplesIndex = projectMenuItems.findIndex(item => item.text === "PDF examples");
+  assert.ok(newProjectIndex >= 0 && projectSamplesIndex > newProjectIndex && firstSampleIndex > projectSamplesIndex,
+    "New empty project must appear above the Project samples section.");
+  assert.ok(pdfExamplesIndex > firstSampleIndex, "PDF examples must appear below the project sample list.");
+  const jfkPdfLink = projectMenu.locator('a[href="samples/Family%20book%20%E2%80%94%20John%20F.%20Kennedy.pdf"]');
+  assert.equal(await jfkPdfLink.count(), 1, "The project menu must expose one JFK family book PDF example.");
+  assert.equal(await jfkPdfLink.innerText(), "Family book — John F. Kennedy");
+  const pdfResponse = await page.request.get(new URL(await jfkPdfLink.getAttribute("href"), baseUrl + "/").toString());
+  assert.equal(pdfResponse.status(), 200, "The linked JFK PDF example must be served successfully.");
+  assert.match(pdfResponse.headers()["content-type"] || "", /application\/pdf/i,
+    "The linked JFK example must be served with a PDF content type.");
+  assert.equal((await pdfResponse.body()).subarray(0, 4).toString(), "%PDF",
+    "The linked JFK example must contain a PDF document.");
+  await page.locator("#project-menu-btn").click();
+  const guideText = fs.readFileSync(path.join(ROOT, "VIEWER-GUIDE.md"), "utf8");
+  assert.match(guideText, /\[John F\. Kennedy family book PDF\]\(https:\/\/ameros\.github\.io\/open-genealogy-format\/samples\/Family%20book%20%E2%80%94%20John%20F\.%20Kennedy\.pdf\)/,
+    "The Viewer Guide must link to the same JFK family book PDF example.");
+
   await page.locator("#card-container .welcome-feature").first().waitFor({ state: "visible" });
   assert.equal(await page.locator("#card-container article.welcome-feature").count(), 4,
     "The empty Viewer state presents four feature articles.");

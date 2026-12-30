@@ -1094,6 +1094,18 @@ a:hover,
 .toolbar-menu { position:absolute; z-index:1200; top:calc(100% + 7px); right:0; width:max-content; max-width:calc(100vw - 32px); box-sizing:border-box; min-width:164px; padding:5px; background:var(--auraVariant); border:1px solid var(--auraOutline); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.16); }
 .toolbar-menu[hidden] { display:none !important; }
 .toolbar-menu button { display:flex; align-items:center; gap:9px; width:100%; min-width:0; box-sizing:border-box; padding:9px 10px; border:0; border-radius:7px; background:transparent; color:inherit; text-align:left; white-space:normal; overflow-wrap:anywhere; cursor:pointer; }
+
+.toolbar-menu .toolbar-menu-link {
+  display:flex; align-items:center; gap:10px; width:100%; min-height:36px;
+  box-sizing:border-box; padding:7px 10px; border-radius:8px;
+  color:var(--onAuraVariant); text-align:left; font-size:13px;
+  text-decoration:none; overflow-wrap:anywhere;
+}
+.toolbar-menu .toolbar-menu-link [class^="icon-"] { width:16px; height:16px; flex:0 0 16px; color:var(--muted); }
+.toolbar-menu .toolbar-menu-link:hover, .toolbar-menu .toolbar-menu-link:focus-visible {
+  color:var(--action); background:var(--actionSoft); outline:none;
+}
+.toolbar-menu .toolbar-menu-link:hover [class^="icon-"], .toolbar-menu .toolbar-menu-link:focus-visible [class^="icon-"] { color:var(--action); }
 .toolbar-menu button:hover, .toolbar-menu button:focus-visible { background:var(--auraSoft); outline:none; }
 
 /* Record reference helpers (OGF 1.5.0). */
