@@ -764,6 +764,11 @@
       'const fallback = image.dataset.fallbackSrc;' +
       'if (fallback && !image.dataset.fallbackTried) { image.dataset.fallbackTried = "true"; image.src = fallback; }' +
       '}, { once: true });' +
+      'document.addEventListener("click", event => {' +
+      'const link = event.target.closest?.("a"); if (!link || !link.getAttribute("href")?.startsWith("#")) return;' +
+      'const target = document.getElementById(decodeURIComponent(link.getAttribute("href").slice(1))); if (!target) return;' +
+      'event.preventDefault(); window.location.hash = link.getAttribute("href"); target.scrollIntoView();' +
+      '});' +
       'window.addEventListener("load", async () => {' +
       'const imageTimeout = new Promise(resolve => setTimeout(resolve, 15000));' +
       'const htmlImagesReady = Promise.all(images.map(image => new Promise(resolve => {' +
@@ -795,7 +800,7 @@
     const selected = (app.getDocs?.() || []).find(doc => plainId(doc.id) === plainId(app.getSelectedId?.()));
     const individualType = (app.getMeta?.()?.tree || {}).individual_type || "Individual";
     if (!selected || selected.type !== individualType) return;
-    const popup = window.open("", "_blank");
+    const popup = window.open("about:blank", "_blank");
     if (!popup) {
       window.alert(t("Please allow pop-ups to open the ancestry book."));
       return;
@@ -868,9 +873,9 @@
         }
       }));
       if (popup.closed) return;
-      const reportBlob = new Blob([buildReportHtml(selected, data)], { type: "text/html;charset=utf-8" });
-      const reportUrl = URL.createObjectURL(reportBlob);
-      popup.location.replace(reportUrl);
+      popup.document.open();
+      popup.document.write(buildReportHtml(selected, data));
+      popup.document.close();
       popup.focus();
     })();
   });

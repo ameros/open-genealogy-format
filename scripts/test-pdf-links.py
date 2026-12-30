@@ -97,6 +97,7 @@ def validate_pdf(path: Path) -> tuple[int, int]:
                         raise AssertionError(
                             f"{path.name}: empty URI link on page {page_number}"
                         )
+                    # Internal links must be native PDF destinations, not URI actions.
                     validate_external_uri(str(uri), path.name, page_number)
                     external += 1
                     continue

@@ -326,7 +326,7 @@
     const selected=(app.getDocs?.()||[]).find(doc=>plainId(doc.id)===plainId(app.getSelectedId?.()));
     const individualType=app.getMeta?.()?.tree?.individual_type||"Individual";
     if(!selected||selected.type!==individualType) return;
-    const popup=window.open("","_blank");
+    const popup=window.open("about:blank","_blank");
     if(!popup){window.alert(t("Please allow pop-ups to open the family book."));return;}
     popup.document.write("<!doctype html><title>"+escapeHtml(t("Preparing family book…"))+"</title><p>"+escapeHtml(t("Preparing family book…"))+"</p>");
     const ancestry=window.OGFAncestryReport.buildAncestry(selected);
@@ -335,8 +335,10 @@
       await embedImages([ancestry,descendants]);
       if(popup.closed)return;
       const html=buildCombinedHtml(selected,ancestry,descendants);
-      const url=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
-      popup.location.replace(url); popup.focus();
+      popup.document.open();
+      popup.document.write(html);
+      popup.document.close();
+      popup.focus();
     })().catch(error=>{console.error(error);if(!popup.closed)popup.document.body.textContent=error.message;});
   });
   document.getElementById("export-menu-btn")?.addEventListener("click",updateAvailability);
