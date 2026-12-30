@@ -2,6 +2,7 @@
   "language": "en",
   "name": "English",
   "translations": {
+    "Firefox on macOS may not preserve internal PDF links. Use Chrome or Safari for reliable PDF navigation. You can continue, but some links may not work. Continue anyway?": "Firefox on macOS may not preserve internal PDF links. Use Chrome or Safari for reliable PDF navigation. You can continue, but some links may not work. Continue anyway?",
     "Open project, import GEDCOM or browse samples": "Open project, import GEDCOM or browse samples",
     "Open YAML…": "Open YAML…",
     "Import GEDCOM…": "Import GEDCOM…",

@@ -489,6 +489,31 @@ async function run() {
     app.getDocs = () => [...docs, syntheticFamily];
     return syntheticId;
   });
+  const pdfCompatibility = await page.evaluate(() => {
+    const checker = window.OGFAncestryReport?.isFirefoxMac;
+    const confirm = window.OGFAncestryReport?.confirmPdfCompatibility;
+    if (typeof checker !== "function" || typeof confirm !== "function") return null;
+    const firefoxMac = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7; rv:134.0) Gecko/20100101 Firefox/134.0";
+    const firefoxWindows = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0";
+    const safariMac = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15";
+    let prompted = "";
+    const cancelled = confirm(firefoxMac, message => { prompted = message; return false; });
+    const continued = confirm(firefoxMac, () => true);
+    const unaffected = confirm(firefoxWindows, () => { throw new Error("Windows Firefox must not prompt"); });
+    const safari = confirm(safariMac, () => { throw new Error("Safari must not prompt"); });
+    return { detectsFirefoxMac: checker(firefoxMac), detectsFirefoxWindows: checker(firefoxWindows),
+      detectsSafariMac: checker(safariMac), cancelled, continued, unaffected, safari, prompted };
+  });
+  assert.ok(pdfCompatibility, "PDF browser compatibility helper should be available.");
+  assert.equal(pdfCompatibility.detectsFirefoxMac, true);
+  assert.equal(pdfCompatibility.detectsFirefoxWindows, false);
+  assert.equal(pdfCompatibility.detectsSafariMac, false);
+  assert.equal(pdfCompatibility.cancelled, false, "Users should be able to cancel the Firefox PDF export warning.");
+  assert.equal(pdfCompatibility.continued, true, "Users should be able to continue after the warning.");
+  assert.equal(pdfCompatibility.unaffected, true);
+  assert.equal(pdfCompatibility.safari, true);
+  assert.match(pdfCompatibility.prompted, /Firefox/);
+
   await page.locator("#export-menu-btn").click();
   assert.match(await page.locator("#export-ancestry-pdf-action").innerText(), /Księga przodków PDF/);
   const reportPopupPromise = page.waitForEvent("popup");

@@ -13,6 +13,11 @@
   const familyAnchor = value => "family-" + encodeURIComponent(plainId(value));
   const displayTitle = doc => app.getRecordTitle?.(doc) || doc.map?.name || doc.id;
   const t = value => window.OGF_I18N?.translate?.(value) || value;
+  const isFirefoxMac = userAgent =>
+    /Firefox\/\d+/i.test(String(userAgent || "")) &&
+    /Macintosh;.*Mac OS X/i.test(String(userAgent || ""));
+  const confirmPdfCompatibility = (userAgent = navigator.userAgent, confirmFn = message => window.confirm(message)) =>
+    !isFirefoxMac(userAgent) || confirmFn(t("Firefox on macOS may not preserve internal PDF links. Use Chrome or Safari for reliable PDF navigation. You can continue, but some links may not work. Continue anyway?"));
 
   function referenceIds(value) {
     if (value === null || value === undefined) return [];
@@ -797,6 +802,7 @@
       : t("Print this person's ancestry book or save it as PDF");
   }
   button.addEventListener("click", () => {
+    if (!confirmPdfCompatibility()) return;
     const selected = (app.getDocs?.() || []).find(doc => plainId(doc.id) === plainId(app.getSelectedId?.()));
     const individualType = (app.getMeta?.()?.tree || {}).individual_type || "Individual";
     if (!selected || selected.type !== individualType) return;
@@ -882,5 +888,5 @@
   document.getElementById("export-menu-btn")?.addEventListener("click", updateAvailability);
   window.addEventListener("ogf:data-updated", updateAvailability);
   updateAvailability();
-  window.OGFAncestryReport = { buildAncestry, buildReportHtml, plainId, configuredFields, fieldReferences };
+  window.OGFAncestryReport = { buildAncestry, buildReportHtml, plainId, configuredFields, fieldReferences, isFirefoxMac, confirmPdfCompatibility };
 })();
