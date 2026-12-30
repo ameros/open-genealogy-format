@@ -323,6 +323,7 @@
     button.disabled=!selected||selected.type!==individualType;
   }
   button.addEventListener("click",()=>{
+    if (window.OGFAncestryReport?.confirmPdfCompatibility?.() === false) return;
     const selected=(app.getDocs?.()||[]).find(doc=>plainId(doc.id)===plainId(app.getSelectedId?.()));
     const individualType=app.getMeta?.()?.tree?.individual_type||"Individual";
     if(!selected||selected.type!==individualType) return;
